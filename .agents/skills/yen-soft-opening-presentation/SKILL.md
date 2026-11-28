@@ -9,6 +9,9 @@ description: Plan, draft, build, or review Yên Coffee & Tea presentations for s
 
 - Xác định người xem, nơi xem và một hành động chính. Với khách, mặc định là hiểu Yên đang mở thử, biết lúc nào ghé và mở được chỉ đường. Với đội quán, chốt thử điều gì, ai phụ trách và ghi nhận ra sao. Nếu cần cả hai, làm hai luồng nội dung theo đúng người xem.
 - Xác minh lịch, giờ, địa điểm, ghim bản đồ, món hoặc khu vực thực sự phục vụ trước khi viết bản công khai. Dùng thông tin mới nhất mà chủ quán đã chốt. Nếu còn thiếu, đi tiếp bằng storyboard có ô cần xác nhận. Giữ ngày từ thư mời hoặc bản nháp cũ ở trạng thái tham khảo cho đến khi được xác nhận cho đúng đợt mở thử.
+- Mốc chủ quán đã chốt, tính đến 29/11/2026: khai trương chính thức 12/12/2026, có mở thử vài hôm trước đó và ngày mở thử còn để ngỏ. Cho tới khi có ngày, viết "mở thử trước khai trương" và mời khách ghé trải nghiệm.
+- Mời đúng thứ đã có ở quán. Món, sách hoặc khu vực chưa sẵn thì ẩn sau một công tắc để mở lại nhanh khi có.
+- Trang chủ mang thông báo khai trương và lối vào thư mời. Góc chơi và các nhánh tự chọn khác nằm trong thư mời (chủ quán quyết định 28/11/2026, `tests/goc-choi.test.mjs` giữ điều này).
 - Ưu tiên ảnh thật được chủ quán chọn. Gắn nhãn minh họa khi dùng mô hình hoặc hình dựng. Giữ giọng tiếng Việt tự nhiên, ngắn, giống người trong quán đang mời khách. Bám nhận diện Yên hiện có.
 
 ## Lên storyboard rồi chọn định dạng
@@ -21,6 +24,7 @@ description: Plan, draft, build, or review Yên Coffee & Tea presentations for s
 
 ## Kiểm tra trước khi giao
 
+- Khi sửa hoặc kiểm tra bản web trên yencafeday.netlify.app (trang chủ, `/soon/`, Góc chơi), đọc [references/ban-web-netlify.md](references/ban-web-netlify.md) trước: đổi ngày giờ, huy hiệu Netlify che nút, chạm và điều hướng, cỡ màn hình, đường không WebGL, xác nhận bản đã lên.
 - Thử với người lần đầu xem. Hỏi họ tìm được ngày giờ, nơi ghé và việc cần làm ở đâu. Ghi nhận chỗ chờ lâu, bấm nhầm hoặc đọc chưa kịp. Sửa điều gây trục trặc trước khi thêm hiệu ứng.
 - Mở trên đúng thiết bị. Với điện thoại, thử chiều dọc, bấm link và nút điều khiển bằng một tay. Với màn chiếu, xem từ vị trí khách đứng và thử khi tắt tiếng. Kiểm tra tiếng, dừng, xem tiếp và điểm kết nếu có tự chuyển.
-- Giao storyboard, bản trình chiếu hoặc preview đúng yêu cầu, nêu các chi tiết còn cần xác nhận và những gì đã kiểm tra. Chỉ công bố hoặc triển khai khi được yêu cầu. Nếu đã triển khai, xác nhận bản công khai tải đúng nội dung.
+- Giao storyboard, bản trình chiếu hoặc preview đúng yêu cầu, nêu các chi tiết còn cần xác nhận, những gì đã kiểm tra và những gì chưa thử được (điện thoại thật, Safari, Firefox, âm thanh). Chỉ công bố hoặc triển khai khi được yêu cầu. Nếu đã triển khai, xác nhận bản công khai tải đúng nội dung.
