@@ -1,0 +1,4 @@
+interface:
+  display_name: "Interactive Content từ Ebook"
+  short_description: "Biến cả cuốn sách thành trải nghiệm tương tác"
+  default_prompt: "Dùng $ebook-interactive-content để lập bản đồ toàn bộ ebook này và chuyển thành các mô-đun tương tác bằng tiếng Việt."
