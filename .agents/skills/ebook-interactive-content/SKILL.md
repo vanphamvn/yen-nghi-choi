@@ -1,13 +1,19 @@
 ---
 name: ebook-interactive-content
-description: Turn an entire ebook, PDF, EPUB, or supplied book into a source-grounded interactive experience. Use for whole-book storyboards, interactive explainers, quizzes, branching scenarios, simulations, guided exercises, or a mobile web experience. Support a single chapter or excerpt when explicitly requested.
+description: Find and verify a source for a book using its title, author, link, or supplied ebook, then process the whole PDF, EPUB, or web edition into source-grounded interactive content. Use for book sourcing, ebook extraction or OCR, whole-book storyboards, branching scenarios, quizzes, simulations, guided exercises, and mobile web experiences.
 ---
 
-# Tạo nội dung tương tác từ ebook
+# Tìm nguồn sách và tạo nội dung tương tác
+
+## Tìm và xử lý bản sách
+
+1. Bắt đầu từ tên sách, tác giả, link hoặc file người dùng có. Nếu chưa có toàn văn, tra nguồn để xác minh đúng cuốn và đúng ấn bản, rồi tìm bản có thể đọc. Ưu tiên tài liệu người dùng có quyền truy cập, nhà xuất bản, tác giả, kho mở và thư viện. Dùng [quy trình tìm nguồn và trích xuất ebook](references/source-workflow.md).
+2. Ghi nguồn, ấn bản, ngôn ngữ và mức truy cập. Đối chiếu mục lục, kiểm tra đủ các chương và trích xuất theo định dạng. Khi gặp bản xem trước, thiếu chương hoặc bị giới hạn truy cập, dùng phần đọc được để chuẩn bị bản đồ và ghi rõ cần thêm gì. Chỉ chuyển ý đã đọc thành nội dung có nguồn.
+
 ## Lập bản đồ toàn cuốn
 
-1. Xác định độc giả, định dạng và việc họ làm được sau khi hoàn thành. Mặc định lấy toàn cuốn làm phạm vi. Nếu nguồn mới có một phần, tiếp tục với phần đọc được và đánh dấu các chương còn thiếu. Dùng tên sách, tác giả, phiên bản nếu có và phạm vi đã đọc.
-2. Đọc mục lục và lập bảng bao phủ trước khi dựng màn. Ghi các chương, phần mở đầu, kết luận và phụ lục có ý liên quan. Mỗi dòng ghi ý cần giữ, vị trí nguồn, mô-đun đích và trạng thái. Với EPUB, ghi chương và tiêu đề mục. Với PDF, dùng số trang in khi tin cậy và phân biệt với số trang của file nếu chúng lệch. Đối chiếu ảnh trang gốc khi OCR, bảng hoặc hình ảnh ảnh hưởng tới kết luận.
+1. Xác định độc giả, định dạng và việc họ làm được sau khi hoàn thành. Mặc định lấy toàn cuốn làm phạm vi. Ghi riêng phần nào đã có nguồn và phần nào đang thiếu.
+2. Lập bảng bao phủ trước khi dựng màn. Ghi các chương, phần mở đầu, kết luận và phụ lục có ý liên quan. Mỗi dòng ghi ý cần giữ, vị trí nguồn, mô-đun đích và trạng thái.
 3. Xếp mô-đun theo mạch lập luận hoặc thứ tự cần để học. Một chương có thể có hoạt động riêng, được chia ra hoặc được gộp với chương khác. Để lại liên kết từ mỗi chương về đúng mô-đun. Nếu có phần chỉ dùng làm tham khảo, ghi lý do và nơi người đọc xem lại. Với sách dài, triển khai lần lượt theo lô dựa trên cùng bảng bao phủ.
 4. Đặt một kết quả có thể quan sát cho từng mô-đun. Kết cả cuốn bằng một bài tổng hợp buộc người đọc kết hợp ý từ nhiều chương. Khi nguồn chưa đầy đủ hoặc hoạt động chưa dựng, ghi trạng thái đúng với phần đã làm.
 
