@@ -17,8 +17,6 @@
 | Nhìn lại | [Lý do từ sách] | [Hệ quả và điều kiện] | [Thử lại hoặc đi tiếp] | [Thấy được điều cần nhớ] |
 | Áp dụng | [Ý có thể dùng lại] | [Một bối cảnh mới] | [Chọn hoặc tự viết bước tiếp] | [Kết thúc hoặc xem lại nguồn] |
 
-## Ví dụ tình huống giả lập
+## Bài áp dụng cuối
 
-Khách mở trang quán Yên để tìm đường. Trang hiện cả giờ mở cửa, chỉ đường, chuyện của quán và hai trò chơi. Cho người đọc thử đưa **Chỉ đường** lên đầu, giấu mọi thứ trong **Thêm**, hoặc bắt khách chơi trước. Phản hồi nêu khách thực hiện được gì, phải bấm thêm ở đâu và khi nào giờ mở cửa cần nằm cạnh nút chỉ đường. Khi dùng với ebook thật, gắn từng ý giải thích với mục tương ứng trong sách.
-
-Bài áp dụng cuối nên đưa người đọc vào một tình huống khác. Ví dụ, họ phải vừa rút bớt lượt bấm khi mở một lời mời, vừa cho người xem đủ thời gian đọc ngày giờ. Yêu cầu họ nêu phương án, lý do từ từng chương và cách kiểm tra phương án đó.
+Đặt một tình huống mới phù hợp với chủ đề sách và người đọc. Yêu cầu họ chọn hoặc đề xuất một phương án, dùng ý từ ít nhất hai chương để giải thích và nêu cách kiểm tra kết quả. Dùng ví dụ viết riêng và ghi nguồn của từng nguyên tắc được vận dụng.
