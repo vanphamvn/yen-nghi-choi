@@ -32,6 +32,13 @@ description: Find and verify a source for a book using its title, author, link, 
 - Diễn giải bằng lời mới và ghi vị trí trong sách. Gắn nhãn ví dụ tự xây dựng hoặc suy luận. Đưa chi tiết cần đọc thêm vào đúng chỗ người đọc cần, giảm lượt bấm chỉ để hiện tiếp chữ. Dùng [mẫu bản đồ toàn cuốn và storyboard](references/storyboard.md) khi thiết kế hoặc rà soát.
 - Cho người đọc tự điều chỉnh nhịp ở màn cần suy nghĩ. Nếu phần kể có tự chuyển, hiện trạng thái, cho dừng, để âm thanh bật bằng tay và giữ nguyên nhịp chạy khi bấm loa.
 
+## Chất lượng hình ảnh và nhịp trải nghiệm
+
+- Lấy [thư mời Yên](https://yencafeday.vercel.app/soon/) làm mốc chất lượng cho bản tương tác. Học cách mở đầu có chủ ý, tạo điểm nhìn chính, chuyển cảnh có lý do và giữ thao tác gọn. Chọn bảng màu, kiểu chữ, chất liệu và hình ảnh theo cuốn sách. Đề xuất một hướng thị giác phù hợp trước khi mở rộng toàn bộ nội dung.
+- Dựng thử ba trạng thái liên tiếp **mở đầu → thao tác → phản hồi** trong cùng một hệ thị giác. Mỗi màn có một trọng tâm và một việc người đọc cần làm. Tạo ít nhất một tương tác tiêu biểu mà thao tác của người đọc làm thay đổi hình ảnh, kết quả hoặc diễn biến để ý trong sách trở nên dễ hiểu hơn.
+- Dồn chuyển động và chi tiết vào khoảnh khắc đáng nhớ, chẳng hạn một hình hé lộ sau lựa chọn hoặc một chuyển cảnh cho thấy nguyên nhân và kết quả. Giữ màn đọc và suy nghĩ ổn định. Bỏ lượt bấm chỉ để hiện tiếp chữ. Dùng Tạm dừng hoặc Tiếp khi cần, giữ nút chính dễ thấy, và hỗ trợ giảm chuyển động.
+- Trước khi giao bản web, xem thử trên khung dọc nhỏ và màn hình rộng. Kiểm tra độ rõ của tiếng Việt, tương phản, cách xuống dòng, vùng chạm, phản hồi, chuyển bài và việc dùng khi tắt tiếng. Nếu chưa xem được bản chạy, ghi rõ giới hạn kiểm tra.
+
 ## Dựng và kiểm tra
 
 - Nếu cần kịch bản, giao bản đồ toàn cuốn và storyboard theo mô-đun. Nếu cần bản tương tác, dựng và kiểm tra luồng từ mục lục đến bài tổng hợp trong định dạng đã chọn. Với web độc lập, ưu tiên chạy trên máy người đọc và giữ đáp án trong phiên nếu yêu cầu chưa cần lưu. Khi chia sẻ, giữ ebook và dữ liệu người đọc riêng tư, dùng phần diễn giải và ví dụ mới, trích dẫn nguồn và chỉ đưa tài sản từ sách vào theo quyền sử dụng đã xác nhận.
