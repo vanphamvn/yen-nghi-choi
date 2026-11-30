@@ -27,6 +27,7 @@ description: Find and verify a source for a book using its title, author, link, 
 | Chuyển ý thành việc làm | Phản tư, thử một bước nhỏ hoặc lập kế hoạch |
 | Kết nối các ý của toàn cuốn | Tình huống mới cần dùng ý từ nhiều mô-đun |
 
+- Chọn bối cảnh theo chủ đề sách và độc giả. Chỉ gắn ví dụ với một thương hiệu, dự án hay địa điểm cụ thể khi người dùng yêu cầu hoặc đã chọn bối cảnh đó cho bài.
 - Tổ chức **gặp tình huống → làm một việc → nhận phản hồi → thử áp dụng**. Dùng một hành động chính mỗi màn. Giải thích lý do, hậu quả và điều kiện làm kết quả đổi khác. Với câu hỏi khách quan, kiểm tra đáp án duy nhất và phản hồi từng lựa chọn. Với tình huống mở, giải thích đánh đổi.
 - Diễn giải bằng lời mới và ghi vị trí trong sách. Gắn nhãn ví dụ tự xây dựng hoặc suy luận. Đưa chi tiết cần đọc thêm vào đúng chỗ người đọc cần, giảm lượt bấm chỉ để hiện tiếp chữ. Dùng [mẫu bản đồ toàn cuốn và storyboard](references/storyboard.md) khi thiết kế hoặc rà soát.
 - Cho người đọc tự điều chỉnh nhịp ở màn cần suy nghĩ. Nếu phần kể có tự chuyển, hiện trạng thái, cho dừng, để âm thanh bật bằng tay và giữ nguyên nhịp chạy khi bấm loa.
