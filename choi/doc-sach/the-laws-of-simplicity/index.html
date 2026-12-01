@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/choi/choi.css">
+<link rel="stylesheet" href="./reader.css">
+<link rel="stylesheet" href="./motion.css">
+<script type="module" src="./reader.js"></script>
+<title>The Laws of Simplicity | Đọc sách</title>
+</head>
+<body>
+<main class="page reader">
+  <header class="top"><a class="back" href="/choi/doc-sach/">Đọc sách</a><span class="fine">John Maeda</span></header>
+  <div class="intro" id="intro">
+    <div class="cover-art" aria-hidden="true"><canvas id="cover-canvas" width="680" height="490"></canvas></div>
+    <div class="cover-copy">
+      <p class="cover-author">John Maeda</p>
+      <h1>The Laws<br>of Simplicity</h1>
+      <p class="lede">10 luật và 3 chìa khóa qua 15 cảnh.</p>
+      <button class="go" id="start" type="button" hidden>Bắt đầu trình chiếu</button>
+    </div>
+    <noscript><p>Bật JavaScript để xem phần trình bày và làm bài thực hành.</p></noscript>
+  </div>
+  <section id="presentation" aria-label="Phần trình bày" hidden>
+    <div class="presentation-toolbar">
+      <p class="fine" id="slide-position"></p>
+      <button class="back" id="advance-slide" type="button">Bấm hoặc chạm để tiếp</button>
+    </div>
+    <div class="spread" id="slide-surface">
+      <figure class="motion-plate">
+        <div class="map-viewport" id="map-viewport" aria-hidden="true">
+          <div class="map-world" id="map-world"><canvas id="map-route" width="2200" height="1060"></canvas></div>
+        </div>
+        <figcaption id="scene-caption"></figcaption>
+      </figure>
+      <article class="reader-text">
+        <p class="fine" id="slide-chapter"></p>
+        <h2 id="slide-title" tabindex="-1"></h2>
+        <p id="slide-idea"></p>
+        <div class="slide-example">
+          <h3>Ví dụ</h3>
+          <p id="slide-example"></p>
+        </div>
+        <p id="slide-takeaway" class="slide-takeaway"></p>
+      </article>
+    </div>
+  </section>
+  <section id="reader" aria-label="Bài thực hành" hidden>
+    <div class="reader-tools">
+      <label for="lesson">Mục lục</label>
+      <select id="lesson"></select>
+      <span class="fine" id="progress"></span>
+      <button class="back" type="button" id="review-slides">Xem lại phần trình bày</button>
+    </div>
+    <div class="spread">
+      <div id="stage" class="reader-art" aria-hidden="true">
+        <span id="law" class="reader-law"></span>
+        <div id="tiles" class="reader-tiles"></div>
+      </div>
+      <article class="reader-text">
+        <p id="chapter" class="fine"></p>
+        <h2 id="title" tabindex="-1"></h2>
+        <div id="body"></div>
+        <nav class="reader-nav" aria-label="Chuyển bài">
+          <button class="back" type="button" id="previous">Bài trước</button>
+          <button class="back next" type="button" id="next">Bài tiếp</button>
+        </nav>
+      </article>
+    </div>
+  </section>
+  <details class="sources">
+    <summary>Nguồn đọc</summary>
+    <p><em>The Laws of Simplicity</em> của John Maeda, MIT Press, 2006. Các tình huống và số liệu được viết riêng cho bài thực hành.</p>
+    <ul><li><a href="https://mitpress.mit.edu/9780262260954/the-laws-of-simplicity/">Ấn bản ebook của MIT Press</a></li>
+    <li><a href="https://lawsofsimplicity.com/">Trích đoạn do John Maeda công bố</a></li>
+    <li><a href="https://books.google.com/books/about/The_Laws_of_Simplicity.html?id=lh9gRQ4i_zwC">Mục lục và số trang tham chiếu</a></li></ul>
+  </details>
+</main>
+</body>
+</html>
