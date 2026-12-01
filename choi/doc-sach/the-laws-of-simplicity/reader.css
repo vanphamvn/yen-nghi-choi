@@ -33,3 +33,11 @@
   .reader-art { min-height: 0; gap: 20px; }
   .reader-tiles span { min-height: 52px; }
 }
+
+#slide-progress { width: min(190px, 45%); height: 10px; accent-color: var(--burg); }
+.slide-example { margin: 16px 0; padding: 12px 14px; background: var(--paper); border-left: 3px solid #9a5522; }
+.slide-example h3 { margin: 0 0 5px; font-size: 1rem; }
+.slide-example p { margin: 0; }
+.reader-text .slide-takeaway { margin-bottom: 12px; font-family: var(--serif); font-size: 1.1rem; font-weight: 600; color: var(--burg); }
+#review-slides { margin-left: auto; }
+@media (max-width: 440px) { #review-slides { margin-left: 0; } }

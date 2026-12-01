@@ -16,15 +16,43 @@
   <div class="intro" id="intro">
     <p class="fine">10 luật · 3 chìa khóa</p>
     <h1>The Laws of Simplicity</h1>
-    <p class="lede">Thử bớt, sắp xếp và giữ lại điều quan trọng qua 15 tình huống ngắn.</p>
-    <button class="go" id="start" type="button" hidden>Mở sách</button>
-    <noscript><p>Bật JavaScript để thử các tình huống và xem phản hồi.</p></noscript>
+    <p class="lede">Đi qua 10 luật và 3 chìa khóa của John Maeda, rồi thử áp dụng vào các tình huống thực tế.</p>
+    <button class="go" id="start" type="button" hidden>Bắt đầu đọc</button>
+    <noscript><p>Bật JavaScript để xem phần trình bày và làm bài thực hành.</p></noscript>
   </div>
+  <section id="presentation" aria-label="Phần trình bày" hidden>
+    <div class="reader-tools">
+      <span class="fine" id="slide-page"></span>
+      <progress id="slide-progress" aria-label="Tiến độ phần trình bày"></progress>
+      <button class="back" id="return-quiz" type="button" hidden>Quay lại quiz</button>
+    </div>
+    <div class="spread">
+      <div class="reader-art" id="slide-art" aria-hidden="true">
+        <span class="reader-law" id="slide-law"></span>
+        <div class="reader-tiles" id="slide-tiles"></div>
+      </div>
+      <article class="reader-text">
+        <p class="fine" id="slide-chapter"></p>
+        <h2 id="slide-title" tabindex="-1"></h2>
+        <p id="slide-idea"></p>
+        <div class="slide-example">
+          <h3>Ví dụ</h3>
+          <p id="slide-example"></p>
+        </div>
+        <p id="slide-takeaway" class="slide-takeaway"></p>
+        <nav class="reader-nav" aria-label="Chuyển trang trình bày">
+          <button class="back" type="button" id="slide-previous">Trang trước</button>
+          <button class="back next" type="button" id="slide-next">Trang tiếp</button>
+        </nav>
+      </article>
+    </div>
+  </section>
   <section id="reader" aria-label="Bài thực hành" hidden>
     <div class="reader-tools">
       <label for="lesson">Mục lục</label>
       <select id="lesson"></select>
       <span class="fine" id="progress"></span>
+      <button class="back" type="button" id="review-slides">Xem lại phần trình bày</button>
     </div>
     <div class="spread">
       <div id="stage" class="reader-art" aria-hidden="true">

@@ -1,4 +1,5 @@
 import { lessons, capstone } from "./lessons.js";
+import { presentation } from "./presentation.js";
 
 const element = id => document.getElementById(id);
 const create = (tag, text, className) => {
@@ -125,6 +126,15 @@ function renderCapstone() {
   if (projectReviewed) review();
 }
 
+function animateSection(section) {
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    section.animate?.(
+      [{ opacity: 0.5, transform: "translateY(5px)" }, { opacity: 1, transform: "translateY(0)" }],
+      { duration: 200, easing: "ease-out" }
+    );
+  }
+}
+
 function open(index) {
   current = index;
   menu.value = String(index);
@@ -135,9 +145,7 @@ function open(index) {
   element("next").textContent = index === lessons.length - 1 ? "Bài tổng hợp" : "Bài tiếp";
   if (index === lessons.length) renderCapstone();
   else renderLesson();
-  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    body.animate?.([{ opacity: 0.5, transform: "translateY(5px)" }, { opacity: 1, transform: "translateY(0)" }], { duration: 200, easing: "ease-out" });
-  }
+  animateSection(body);
   showProgress();
   element("title").focus();
 }
@@ -147,9 +155,53 @@ menu.add(new Option("Bài tổng hợp", String(lessons.length)));
 menu.addEventListener("change", () => open(Number(menu.value)));
 element("previous").addEventListener("click", () => open(current - 1));
 element("next").addEventListener("click", () => open(current + 1));
-element("start").addEventListener("click", () => {
+const slideSection = element("presentation");
+const quizSection = element("reader");
+const slideProgress = element("slide-progress");
+const slideNext = element("slide-next");
+let slide = 0;
+slideProgress.max = presentation.length;
+
+function openSlide(index) {
+  slide = index;
+  const [group, law, page] = lessons[index];
+  const [title, idea, example, takeaway, tiles] = presentation[index];
   element("intro").hidden = true;
-  element("reader").hidden = false;
-  open(0);
+  quizSection.hidden = true;
+  slideSection.hidden = false;
+  element("slide-art").dataset.tone = index < 4 ? "ink" : index < 10 ? "warm" : "moss";
+  element("slide-page").textContent = "Trang " + (index + 1) + " / " + presentation.length;
+  slideProgress.value = index + 1;
+  element("slide-law").textContent = law;
+  element("slide-chapter").textContent = group + " · tr. " + page;
+  element("slide-title").textContent = title;
+  element("slide-idea").textContent = idea;
+  element("slide-example").textContent = example;
+  element("slide-takeaway").textContent = takeaway;
+  element("slide-tiles").replaceChildren(...tiles.map(label => create("span", label)));
+  element("slide-previous").disabled = index === 0;
+  slideNext.textContent = index === presentation.length - 1 ? "Bắt đầu quiz" : "Trang tiếp";
+  animateSection(slideSection.querySelector("article"));
+  element("slide-title").focus();
+}
+
+element("start").addEventListener("click", () => openSlide(0));
+element("slide-previous").addEventListener("click", () => openSlide(slide - 1));
+slideNext.addEventListener("click", () => {
+  if (slide < presentation.length - 1) {
+    openSlide(slide + 1);
+    return;
+  }
+  showQuiz();
 });
+
+function showQuiz() {
+  slideSection.hidden = true;
+  quizSection.hidden = false;
+  element("return-quiz").hidden = false;
+  open(current);
+}
+
+element("return-quiz").addEventListener("click", showQuiz);
+element("review-slides").addEventListener("click", () => openSlide(Math.min(current, presentation.length - 1)));
 element("start").hidden = false;
