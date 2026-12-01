@@ -26,14 +26,10 @@
   </div>
   <section id="presentation" aria-label="Phần trình bày" hidden>
     <div class="presentation-toolbar">
-      <div class="presentation-position">
-        <select id="slide-position" aria-label="Chọn phần trình chiếu"></select>
-        <p class="presentation-status fine" id="playback-status" role="status"></p>
-      </div>
-      <button class="back" id="playback" type="button"></button>
-      <button class="back next" id="enter-quiz" type="button" hidden>Vào quiz</button>
+      <p class="fine" id="slide-position"></p>
+      <button class="back" id="advance-slide" type="button">Bấm hoặc chạm để tiếp</button>
     </div>
-    <div class="spread">
+    <div class="spread" id="slide-surface">
       <figure class="motion-plate">
         <div class="map-viewport" id="map-viewport" aria-hidden="true">
           <div class="map-world" id="map-world"><canvas id="map-route" width="2200" height="1060"></canvas></div>
