@@ -1,5 +1,6 @@
 import { lessons, capstone } from "./lessons.js";
 import { presentation } from "./presentation.js";
+import { createPlate, sceneActions } from "./motion.js";
 
 const element = id => document.getElementById(id);
 const create = (tag, text, className) => {
@@ -161,11 +162,27 @@ const slideProgress = element("slide-progress");
 const slideNext = element("slide-next");
 let slide = 0;
 slideProgress.max = presentation.length;
+const plate = createPlate(element("slide-canvas"));
+createPlate(element("cover-canvas")).open(0, true);
+const sceneButton = element("scene-action");
+let demonstrated = false;
+
+function updateSceneControls() {
+  const [action, before, after] = sceneActions[slide];
+  element("scene-caption").textContent = demonstrated ? after : before;
+  sceneButton.textContent = demonstrated ? "Về trạng thái đầu" : action;
+}
+
+sceneButton.addEventListener("click", () => {
+  demonstrated = !demonstrated;
+  updateSceneControls();
+  plate.demonstrate(demonstrated);
+});
 
 function openSlide(index) {
   slide = index;
   const [group, law, page] = lessons[index];
-  const [title, idea, example, takeaway, tiles] = presentation[index];
+  const [title, idea, example, takeaway] = presentation[index];
   element("intro").hidden = true;
   quizSection.hidden = true;
   slideSection.hidden = false;
@@ -178,7 +195,9 @@ function openSlide(index) {
   element("slide-idea").textContent = idea;
   element("slide-example").textContent = example;
   element("slide-takeaway").textContent = takeaway;
-  element("slide-tiles").replaceChildren(...tiles.map(label => create("span", label)));
+  demonstrated = false;
+  updateSceneControls();
+  plate.open(index);
   element("slide-previous").disabled = index === 0;
   slideNext.textContent = index === presentation.length - 1 ? "Bắt đầu quiz" : "Trang tiếp";
   animateSection(slideSection.querySelector("article"));
@@ -204,4 +223,15 @@ function showQuiz() {
 
 element("return-quiz").addEventListener("click", showQuiz);
 element("review-slides").addEventListener("click", () => openSlide(Math.min(current, presentation.length - 1)));
+slideSection.addEventListener("keydown", event => {
+  if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+  if (event.key === "ArrowLeft" && slide > 0) {
+    event.preventDefault();
+    openSlide(slide - 1);
+  }
+  if (event.key === "ArrowRight" && slide < presentation.length - 1) {
+    event.preventDefault();
+    openSlide(slide + 1);
+  }
+});
 element("start").hidden = false;

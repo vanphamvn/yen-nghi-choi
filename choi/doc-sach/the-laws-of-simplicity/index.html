@@ -7,6 +7,7 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/choi/choi.css">
 <link rel="stylesheet" href="./reader.css">
+<link rel="stylesheet" href="./motion.css">
 <script type="module" src="./reader.js"></script>
 <title>The Laws of Simplicity | Đọc sách</title>
 </head>
@@ -14,10 +15,13 @@
 <main class="page reader">
   <header class="top"><a class="back" href="/choi/doc-sach/">Đọc sách</a><span class="fine">John Maeda</span></header>
   <div class="intro" id="intro">
-    <p class="fine">10 luật · 3 chìa khóa</p>
-    <h1>The Laws of Simplicity</h1>
-    <p class="lede">Đi qua 10 luật và 3 chìa khóa của John Maeda, rồi thử áp dụng vào các tình huống thực tế.</p>
-    <button class="go" id="start" type="button" hidden>Bắt đầu đọc</button>
+    <div class="cover-art" aria-hidden="true"><canvas id="cover-canvas" width="680" height="490"></canvas></div>
+    <div class="cover-copy">
+      <p class="cover-author">John Maeda</p>
+      <h1>The Laws<br>of Simplicity</h1>
+      <p class="lede">10 luật và 3 chìa khóa. Chạm vào từng hình để thấy một ý trở nên rõ hơn.</p>
+      <button class="go" id="start" type="button" hidden>Mở sách</button>
+    </div>
     <noscript><p>Bật JavaScript để xem phần trình bày và làm bài thực hành.</p></noscript>
   </div>
   <section id="presentation" aria-label="Phần trình bày" hidden>
@@ -27,10 +31,16 @@
       <button class="back" id="return-quiz" type="button" hidden>Quay lại quiz</button>
     </div>
     <div class="spread">
-      <div class="reader-art" id="slide-art" aria-hidden="true">
-        <span class="reader-law" id="slide-law"></span>
-        <div class="reader-tiles" id="slide-tiles"></div>
-      </div>
+      <figure class="motion-plate" id="slide-art">
+        <div class="plate-image">
+          <span class="reader-law" id="slide-law" aria-hidden="true"></span>
+          <canvas id="slide-canvas" width="600" height="410" aria-hidden="true"></canvas>
+        </div>
+        <figcaption>
+          <p id="scene-caption" aria-live="polite"></p>
+          <button class="back scene-action" id="scene-action" type="button"></button>
+        </figcaption>
+      </figure>
       <article class="reader-text">
         <p class="fine" id="slide-chapter"></p>
         <h2 id="slide-title" tabindex="-1"></h2>

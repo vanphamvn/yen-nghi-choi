@@ -1,0 +1,59 @@
+.reader > * { max-width: 1160px; }
+.reader .intro {
+  position: relative;
+  isolation: isolate;
+  min-height: clamp(500px, 73vh, 750px);
+  display: grid;
+  align-items: center;
+  padding: clamp(24px, 5.5vw, 76px);
+  overflow: hidden;
+  background: #0a161e;
+  color: #f9edd5;
+  box-shadow: 0 24px 48px #17232b32;
+}
+.cover-art {
+  position: absolute;
+  inset: 0 0 0 30%;
+  z-index: -1;
+  mask-image: linear-gradient(90deg, transparent, black 21%);
+}
+.cover-art canvas { display: block; width: 100%; height: 100%; object-fit: cover; }
+.cover-copy { max-width: 38rem; }
+.cover-author { color: #e5bc83; margin: 0 0 16px; font-size: .9rem; }
+.cover-copy h1 {
+  color: #f9edd5;
+  font-size: clamp(52px, 9vw, 126px);
+  line-height: .86;
+  letter-spacing: -.065em;
+  filter: none;
+}
+.cover-copy .lede { max-width: 28ch; margin-top: 24px; color: #f4dfb8; font: 400 1rem/1.5 var(--sans); }
+.cover-copy .go { background: #f2cb8e; color: #21170f; box-shadow: none; }
+#presentation .reader-tools { padding-bottom: 10px; border-bottom: 1px solid #b9ad9e; }
+#presentation .reader-text { padding: clamp(0px, 1vw, 14px) 0 0; }
+#presentation .reader-text h2 { font-size: clamp(29px, 4.25vw, 60px); line-height: 1.04; letter-spacing: -.038em; margin: .15em 0 .32em; }
+#presentation .reader-text h2:focus { outline: none; }
+.motion-plate { margin: 0; min-width: 0; background: #0d1a23; color: #f8eed8; box-shadow: 0 15px 32px #15232b26; }
+.plate-image { position: relative; }
+.plate-image canvas { display: block; width: 100%; aspect-ratio: 60/41; }
+.plate-image .reader-law { position: absolute; top: 12px; left: 15px; color: #f5d6a6; font-size: clamp(16px, 2.4vw, 24px); text-shadow: 0 2px 10px #101922; }
+.motion-plate figcaption { border-top: 1px solid #ffffff35; padding: 11px 14px 13px; display: grid; gap: 6px; }
+.motion-plate figcaption p { margin: 0; font-size: .9rem; color: #f5ead3; }
+.motion-plate .scene-action { justify-self: start; color: #f5d6a6; border-color: #f5d6a69c; padding-inline: .8em; text-align: left; }
+.motion-plate .scene-action:hover { color: #16242d; background: #f5d6a6; }
+.motion-plate :focus-visible { outline-color: #f5d6a6; }
+.slide-example { border: 1px solid #c1ad97; border-left: 4px solid #9a5522; box-shadow: 3px 4px 0 #d4c7b357; }
+@media (min-width: 950px) {
+  #presentation .spread { grid-template-columns: minmax(0,1.05fr) minmax(0,.95fr); }
+  .motion-plate { position: sticky; top: 14px; }
+}
+@media (max-width: 660px) {
+  .reader .intro { min-height: 540px; align-items: end; padding: 24px 18px 28px; }
+  .cover-art { inset: 0 0 27%; mask-image: linear-gradient(180deg, black 46%, transparent 96%); }
+  .cover-copy .lede { margin-top: 15px; }
+  .cover-copy .go { margin-top: 12px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .cover-copy { animation: cover-reveal .55s ease-out both; }
+  @keyframes cover-reveal { from { opacity: 0; transform: translateY(12px) } to { opacity: 1; transform: none } }
+}
