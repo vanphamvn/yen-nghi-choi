@@ -19,27 +19,26 @@
     <div class="cover-copy">
       <p class="cover-author">John Maeda</p>
       <h1>The Laws<br>of Simplicity</h1>
-      <p class="lede">10 luật và 3 chìa khóa. Chạm vào từng hình để thấy một ý trở nên rõ hơn.</p>
-      <button class="go" id="start" type="button" hidden>Mở sách</button>
+      <p class="lede">10 luật và 3 chìa khóa qua 15 cảnh.</p>
+      <button class="go" id="start" type="button" hidden>Bắt đầu trình chiếu</button>
     </div>
     <noscript><p>Bật JavaScript để xem phần trình bày và làm bài thực hành.</p></noscript>
   </div>
   <section id="presentation" aria-label="Phần trình bày" hidden>
-    <div class="reader-tools">
-      <span class="fine" id="slide-page"></span>
-      <progress id="slide-progress" aria-label="Tiến độ phần trình bày"></progress>
-      <button class="back" id="return-quiz" type="button" hidden>Quay lại quiz</button>
+    <div class="presentation-toolbar">
+      <div class="presentation-position">
+        <select id="slide-position" aria-label="Chọn phần trình chiếu"></select>
+        <p class="presentation-status fine" id="playback-status" role="status"></p>
+      </div>
+      <button class="back" id="playback" type="button"></button>
+      <button class="back next" id="enter-quiz" type="button" hidden>Vào quiz</button>
     </div>
     <div class="spread">
-      <figure class="motion-plate" id="slide-art">
-        <div class="plate-image">
-          <span class="reader-law" id="slide-law" aria-hidden="true"></span>
-          <canvas id="slide-canvas" width="600" height="410" aria-hidden="true"></canvas>
+      <figure class="motion-plate">
+        <div class="map-viewport" id="map-viewport" aria-hidden="true">
+          <div class="map-world" id="map-world"><canvas id="map-route" width="2200" height="1060"></canvas></div>
         </div>
-        <figcaption>
-          <p id="scene-caption" aria-live="polite"></p>
-          <button class="back scene-action" id="scene-action" type="button"></button>
-        </figcaption>
+        <figcaption id="scene-caption"></figcaption>
       </figure>
       <article class="reader-text">
         <p class="fine" id="slide-chapter"></p>
@@ -50,10 +49,6 @@
           <p id="slide-example"></p>
         </div>
         <p id="slide-takeaway" class="slide-takeaway"></p>
-        <nav class="reader-nav" aria-label="Chuyển trang trình bày">
-          <button class="back" type="button" id="slide-previous">Trang trước</button>
-          <button class="back next" type="button" id="slide-next">Trang tiếp</button>
-        </nav>
       </article>
     </div>
   </section>

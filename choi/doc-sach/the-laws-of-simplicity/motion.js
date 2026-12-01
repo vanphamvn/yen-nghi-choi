@@ -197,25 +197,25 @@ const scenes = [
   }
 ];
 
-export const sceneActions = [
-  ["Gom về một điểm", "Nhiều hướng cùng tranh sự chú ý.", "Một điểm chính cho người xem biết nên nhìn đâu."],
-  ["Bớt các nút phụ", "Chín thao tác cùng xuất hiện.", "Việc chính nổi lên. Các phần phụ lùi về sau."],
-  ["Xếp theo nhóm", "Các mục đang nằm lẫn nhau.", "Ba nhóm cho thấy mỗi mục nên nằm ở đâu."],
-  ["Rút nhịp chờ", "Phần vòng sáng tượng trưng cho thời gian chờ.", "Nhịp chờ ngắn lại. Thời gian đọc được tính riêng."],
-  ["Kéo mép đoạn âm", "Mép trái đánh dấu điểm bắt đầu.", "Đưa mép sang phải để bỏ đoạn im ở đầu."],
-  ["Tạo một điểm nhấn", "Mọi phần nặng như nhau về thị giác.", "Các phần lùi lại làm nổi rõ điểm chính."],
-  ["Đánh dấu lối vào", "Ba cánh cửa nhìn giống nhau.", "Một dấu hiệu tại chỗ nối bản đồ với cánh cửa đúng."],
-  ["Mở kỷ niệm", "Một hình nhỏ đánh dấu khoảnh khắc.", "Chi tiết có ý nghĩa được dành một lần xuất hiện riêng."],
-  ["Hiện bước xem lại", "Bản nháp vẫn nằm ở phía người gửi.", "Bước xem lại giúp dự đoán điều xảy ra sau khi bấm."],
-  ["Tách hai phép đo", "Một đường đo ở ngoài khung.", "Đường đo bên trong chỉ rõ chiều còn thiếu."],
-  ["Gộp phần lặp", "Nhiều tấm cùng mô tả một chuyện.", "Một tấm giữ phần có ích, những phần trùng được gộp."],
-  ["Dời việc xử lý", "Các lớp hình phải sẵn sàng trước khi dùng.", "Đưa khâu xử lý ra sau để phần chính hiện sớm."],
-  ["Mở nguồn dùng chung", "Từng nơi giữ một bản riêng.", "Các nơi cùng dẫn về một nguồn có thể dùng lại."],
-  ["Giảm phần tiêu hao", "Các khối tượng trưng cho công suất đang dùng.", "Giảm phần chạy dư và giữ công việc ở mức đủ dùng."],
-  ["Giữ một kỷ niệm", "Một vật nhỏ chứa cả câu chuyện.", "Nhìn lại điều khiến anh muốn giữ vật đó."]
+export const sceneCaptions = [
+  ["Nhiều hướng cùng tranh sự chú ý.", "Một điểm chính cho người xem biết nên nhìn đâu."],
+  ["Chín thao tác cùng xuất hiện.", "Việc chính nổi lên. Các phần phụ lùi về sau."],
+  ["Các mục đang nằm lẫn nhau.", "Ba nhóm cho thấy mỗi mục nên nằm ở đâu."],
+  ["Phần vòng sáng tượng trưng cho thời gian chờ.", "Nhịp chờ ngắn lại. Thời gian đọc được tính riêng."],
+  ["Mép trái đánh dấu điểm bắt đầu.", "Đưa mép sang phải để bỏ đoạn im ở đầu."],
+  ["Mọi phần nặng như nhau về thị giác.", "Các phần lùi lại làm nổi rõ điểm chính."],
+  ["Ba cánh cửa nhìn giống nhau.", "Một dấu hiệu tại chỗ nối bản đồ với cánh cửa đúng."],
+  ["Một hình nhỏ đánh dấu khoảnh khắc.", "Chi tiết có ý nghĩa được dành một lần xuất hiện riêng."],
+  ["Bản nháp vẫn nằm ở phía người gửi.", "Bước xem lại giúp dự đoán điều xảy ra sau khi bấm."],
+  ["Một đường đo ở ngoài khung.", "Đường đo bên trong chỉ rõ chiều còn thiếu."],
+  ["Nhiều tấm cùng mô tả một chuyện.", "Một tấm giữ phần có ích, những phần trùng được gộp."],
+  ["Các lớp hình phải sẵn sàng trước khi dùng.", "Đưa khâu xử lý ra sau để phần chính hiện sớm."],
+  ["Từng nơi giữ một bản riêng.", "Các nơi cùng dẫn về một nguồn có thể dùng lại."],
+  ["Các khối tượng trưng cho công suất đang dùng.", "Giảm phần chạy dư và giữ công việc ở mức đủ dùng."],
+  ["Một vật nhỏ chứa cả câu chuyện.", "Nhìn lại điều khiến anh muốn giữ vật đó."],
 ];
 
-function draw(canvas, index, progress) {
+export function draw(canvas, index, progress) {
   const ctx = canvas.getContext("2d");
   if (!ctx) return;
   const width = canvas.width;

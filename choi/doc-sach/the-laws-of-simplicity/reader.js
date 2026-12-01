@@ -1,6 +1,7 @@
 import { lessons, capstone } from "./lessons.js";
 import { presentation } from "./presentation.js";
-import { createPlate, sceneActions } from "./motion.js";
+import { createPlate, sceneCaptions } from "./motion.js";
+import { createStoryMap } from "./story-map.js";
 
 const element = id => document.getElementById(id);
 const create = (tag, text, className) => {
@@ -158,80 +159,124 @@ element("previous").addEventListener("click", () => open(current - 1));
 element("next").addEventListener("click", () => open(current + 1));
 const slideSection = element("presentation");
 const quizSection = element("reader");
-const slideProgress = element("slide-progress");
-const slideNext = element("slide-next");
-let slide = 0;
-slideProgress.max = presentation.length;
-const plate = createPlate(element("slide-canvas"));
+const position = element("slide-position");
+const playback = element("playback");
+const quizButton = element("enter-quiz");
+const caption = element("scene-caption");
+const map = createStoryMap(element("map-viewport"), element("map-world"), element("map-route"), lessons);
 createPlate(element("cover-canvas")).open(0, true);
-const sceneButton = element("scene-action");
-let demonstrated = false;
+lessons.forEach(([, law], index) => position.add(new Option(`${index + 1}/${lessons.length} · ${law}`, String(index))));
 
-function updateSceneControls() {
-  const [action, before, after] = sceneActions[slide];
-  element("scene-caption").textContent = demonstrated ? after : before;
-  sceneButton.textContent = demonstrated ? "Về trạng thái đầu" : action;
+let slide = 0;
+let playing = false;
+let reviewing = false;
+let completed = false;
+let timer;
+let tickStart;
+let remaining = 0;
+let waitingForDemo = false;
+
+function updatePlayback() {
+  playback.hidden = completed;
+  playback.textContent = playing ? "Tạm dừng" : "Tiếp tục";
+  quizButton.hidden = !reviewing && slide !== presentation.length - 1;
+  element("playback-status").textContent = completed ? "Đã xem đến phần cuối" : playing ? "Đang tự chạy" : "Đã tạm dừng";
 }
 
-sceneButton.addEventListener("click", () => {
-  demonstrated = !demonstrated;
-  updateSceneControls();
-  plate.demonstrate(demonstrated);
-});
+function suspendTimer() {
+  if (timer === undefined) return;
+  clearTimeout(timer);
+  timer = undefined;
+  remaining = Math.max(0, remaining - (performance.now() - tickStart));
+}
 
-function openSlide(index) {
+function schedule() {
+  if (!playing || document.hidden || slideSection.hidden) return;
+  tickStart = performance.now();
+  timer = setTimeout(() => {
+    timer = undefined;
+    if (waitingForDemo) {
+      showDemonstration();
+      schedule();
+    } else if (slide < presentation.length - 1) {
+      openSlide(slide + 1);
+    } else {
+      const moveFocus = document.activeElement === playback;
+      completed = true;
+      playing = false;
+      updatePlayback();
+      if (moveFocus) quizButton.focus();
+    }
+  }, remaining);
+}
+
+function showDemonstration() {
+  waitingForDemo = false;
+  map.demonstrate();
+  caption.textContent = sceneCaptions[slide][1];
+  const words = presentation[slide].join(" ").trim().split(/\s+/).length;
+  remaining = Math.max(9500, words * 205);
+}
+
+function openSlide(index, focusPosition = false) {
+  suspendTimer();
+  completed = false;
   slide = index;
-  const [group, law, page] = lessons[index];
+  const [group, , page] = lessons[index];
   const [title, idea, example, takeaway] = presentation[index];
   element("intro").hidden = true;
   quizSection.hidden = true;
   slideSection.hidden = false;
-  element("slide-art").dataset.tone = index < 4 ? "ink" : index < 10 ? "warm" : "moss";
-  element("slide-page").textContent = "Trang " + (index + 1) + " / " + presentation.length;
-  slideProgress.value = index + 1;
-  element("slide-law").textContent = law;
+  position.value = String(index);
   element("slide-chapter").textContent = group + " · tr. " + page;
   element("slide-title").textContent = title;
   element("slide-idea").textContent = idea;
   element("slide-example").textContent = example;
   element("slide-takeaway").textContent = takeaway;
-  demonstrated = false;
-  updateSceneControls();
-  plate.open(index);
-  element("slide-previous").disabled = index === 0;
-  slideNext.textContent = index === presentation.length - 1 ? "Bắt đầu quiz" : "Trang tiếp";
-  animateSection(slideSection.querySelector("article"));
-  element("slide-title").focus();
+  caption.textContent = sceneCaptions[index][0];
+  const travelTime = map.open(index);
+  waitingForDemo = true;
+  remaining = travelTime + 1200;
+  if (!playing) showDemonstration();
+  updatePlayback();
+  schedule();
+  if (focusPosition) position.focus();
 }
 
-element("start").addEventListener("click", () => openSlide(0));
-element("slide-previous").addEventListener("click", () => openSlide(slide - 1));
-slideNext.addEventListener("click", () => {
-  if (slide < presentation.length - 1) {
-    openSlide(slide + 1);
-    return;
-  }
-  showQuiz();
+element("start").addEventListener("click", () => {
+  playing = true;
+  openSlide(0, true);
+});
+position.addEventListener("change", () => openSlide(Number(position.value)));
+playback.addEventListener("click", () => {
+  playing = !playing;
+  if (playing) schedule();
+  else suspendTimer();
+  updatePlayback();
+});
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden) suspendTimer();
+  else schedule();
 });
 
-function showQuiz() {
+quizButton.addEventListener("click", () => {
+  suspendTimer();
+  playing = false;
   slideSection.hidden = true;
   quizSection.hidden = false;
-  element("return-quiz").hidden = false;
   open(current);
-}
+});
 
-element("return-quiz").addEventListener("click", showQuiz);
-element("review-slides").addEventListener("click", () => openSlide(Math.min(current, presentation.length - 1)));
+element("review-slides").addEventListener("click", () => {
+  reviewing = true;
+  openSlide(Math.min(current, presentation.length - 1), true);
+});
 slideSection.addEventListener("keydown", event => {
-  if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
-  if (event.key === "ArrowLeft" && slide > 0) {
-    event.preventDefault();
-    openSlide(slide - 1);
-  }
-  if (event.key === "ArrowRight" && slide < presentation.length - 1) {
-    event.preventDefault();
-    openSlide(slide + 1);
-  }
+  if (event.target === position || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+  const step = event.key === "ArrowLeft" ? -1 : event.key === "ArrowRight" ? 1 : 0;
+  const nextSlide = slide + step;
+  if (!step || nextSlide < 0 || nextSlide >= presentation.length) return;
+  event.preventDefault();
+  openSlide(nextSlide);
 });
 element("start").hidden = false;
