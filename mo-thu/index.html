@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#3a2617">
+<meta name="description" content="Yên Coffee &amp; Tea ở Láng Dài, Đất Đỏ mở thử từ 05.12 đến 12.12.2026. Có cà phê, matcha và trà. Mời bạn ghé.">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Yên mở thử từ 05.12 | Mời bạn ghé">
+<meta property="og:description" content="Tờ bill đầu tiên của Yên, in cho bạn. Mở thử từ 05.12 đến 12.12.2026 ở Láng Dài, Đất Đỏ.">
+<meta property="og:image" content="https://yencafeday.netlify.app/mo-thu/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700&family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,900;1,9..144,400&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<title>Yên mở thử từ 05.12 | Mời bạn ghé</title>
+<script>document.documentElement.classList.add('js')</script>
+<style>
+/* Yên mở thử: the invitation is the first bill the café's printer ever prints.
+   A bill is tall and narrow, like a phone held upright, so the whole thing is one strip the thumb pulls down.
+   The date sits at the top of the strip and a "Chỉ đường" button never leaves the screen: someone in a hurry needs nothing else.
+   No storage, no network calls, no sound. Everything is readable with scripts off and with reduced motion. */
+:root{--wood:#4a3120;--wood2:#3a2617;--paper:#fbfaf5;--ink:#26221f;--faint:#6d665e;--burg:#6a2028;--leaf:#40561f;--amber:#9a5522;
+  --serif:'Fraunces',Georgia,'Times New Roman',serif;--sans:'Be Vietnam Pro',system-ui,-apple-system,'Segoe UI',sans-serif;--mono:'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{background:var(--wood2)}
+body{margin:0;min-height:100dvh;color:var(--ink);font:400 16px/1.55 var(--sans);overflow-x:hidden;-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%}
+a,button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid #f0b46a;outline-offset:3px;border-radius:6px}
+.bill :focus-visible{outline-color:#a64b1d}
+
+/* the counter: walnut boards, and the light that comes through the big tree in the yard */
+.counter{position:fixed;inset:0;z-index:-2;background:
+  repeating-linear-gradient(90deg,rgba(0,0,0,.16) 0 2px,rgba(0,0,0,0) 2px 118px),
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='900'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.012 .5' numOctaves='3' seed='7'/%3E%3CfeColorMatrix values='0 0 0 0 .1 0 0 0 0 .05 0 0 0 0 .02 0 0 0 .55 -.12'/%3E%3C/filter%3E%3Crect width='420' height='900' filter='url(%23g)'/%3E%3C/svg%3E"),
+  linear-gradient(180deg,#59391f,var(--wood) 40%,var(--wood2))}
+.sun{position:fixed;inset:-10%;z-index:6;pointer-events:none;mix-blend-mode:multiply;opacity:.5}
+.sun svg{width:100%;height:100%;display:block}
+.sun g{transform-origin:20% 0;animation:sway 11s ease-in-out infinite alternate}
+.sun g:nth-child(2){transform-origin:90% 10%;animation-duration:14s;animation-delay:-5s}
+@keyframes sway{from{transform:rotate(-2.2deg) translateX(-8px)}to{transform:rotate(2.4deg) translateX(10px)}}
+
+.page{position:relative;width:100%;max-width:424px;margin:0 auto;padding:max(14px,env(safe-area-inset-top)) 12px calc(150px + env(safe-area-inset-bottom))}
+
+/* the printer the bill comes out of */
+.printer{position:relative;z-index:3;height:74px;border-radius:14px 14px 8px 8px;background:linear-gradient(180deg,#3b3f42,#1d2022 62%,#111314);box-shadow:0 10px 18px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,255,255,.16);display:flex;align-items:center;gap:12px;padding:0 16px 12px;color:#e9e4d8}
+.printer::after{content:'';position:absolute;left:10px;right:10px;bottom:7px;height:6px;border-radius:3px;background:#000;box-shadow:inset 0 2px 3px rgba(255,255,255,.08)}
+.printer .logo{display:block;width:62px;aspect-ratio:1450/585;background:#e9e4d8;-webkit-mask:url(/yen-logo.svg) center/contain no-repeat;mask:url(/yen-logo.svg) center/contain no-repeat}
+.printer .lbl{font:500 12px/1.2 var(--mono);letter-spacing:.04em;opacity:.82;flex:1;min-width:0}
+.printer .led{width:9px;height:9px;border-radius:50%;background:#8fd36a;box-shadow:0 0 8px #8fd36a}
+.js .printer.busy .led{animation:blink .22s steps(2) infinite}
+@keyframes blink{50%{opacity:.25}}
+
+/* the bill */
+.bill{position:relative;z-index:2;margin:-13px 9px 0;filter:drop-shadow(0 14px 16px rgba(0,0,0,.38))}
+.js .bill.feeding{animation:feed 1.5s steps(17,end) both}
+@keyframes feed{from{transform:translateY(-100vh);clip-path:inset(0 0 calc(100% - 100vh) 0)}to{transform:none;clip-path:inset(0 0 calc(100% - 100vh) 0)}}
+.sheet,.stub{position:relative;background:var(--paper);padding:0 20px;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .4 0 0 0 0 .38 0 0 0 0 .34 0 0 0 .1 0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E")}
+.sheet{padding-top:30px;padding-bottom:22px}
+.sheet::before{content:'';position:absolute;left:0;right:0;top:0;height:30px;background:linear-gradient(rgba(20,16,12,.26),rgba(20,16,12,0));pointer-events:none}
+.sheet::after,.stub::before,.stub::after{content:'';position:absolute;left:0;right:0;height:8px;background:linear-gradient(135deg,var(--paper) 50%,transparent 50%) 0 0/16px 8px repeat-x,linear-gradient(225deg,var(--paper) 50%,transparent 50%) 0 0/16px 8px repeat-x}
+.sheet::after,.stub::after{top:100%}
+.stub::before{bottom:100%;transform:scaleY(-1)}
+.stub{padding-top:18px;padding-bottom:26px;border-top:2px dashed rgba(38,34,31,.34);transform-origin:12% 0;transition:transform .7s cubic-bezier(.3,1.4,.4,1)}
+.bill.torn .stub{border-top-color:var(--paper);transform:translateY(22px) rotate(-2.4deg)}
+
+.mono{font-family:var(--mono)}
+.c{text-align:center}
+.tiny{margin:0;font:500 12px/1.5 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--faint)}
+.rule{margin:20px 0;border:0;border-top:2px dashed rgba(38,34,31,.3)}
+.blogo{display:block;width:118px;margin:0 auto 10px;aspect-ratio:1450/585;background:var(--burg);-webkit-mask:url(/yen-logo.svg) center/contain no-repeat;mask:url(/yen-logo.svg) center/contain no-repeat}
+h1{margin:14px 0 2px;text-align:center;text-wrap:balance;font:900 clamp(40px,12.4vw,54px)/.98 var(--serif);font-variation-settings:'opsz' 144;letter-spacing:-.015em;color:var(--burg)}
+.first{margin:6px 0 0;text-align:center;font:italic 400 17px/1.4 var(--serif)}
+.when{position:relative;margin:34px 0 0;padding:14px 12px 12px;border:2px solid var(--ink);text-align:center}
+.when .k{display:block;font:600 12px/1.3 var(--mono);letter-spacing:.14em;text-transform:uppercase}
+.when .d{display:block;margin:4px 0 2px;font:600 clamp(21px,7.6vw,31px)/1.15 var(--mono);letter-spacing:-.02em;white-space:nowrap}
+.when .d i{font-style:normal;color:var(--burg);padding:0 .1em}
+.when .y{display:block;font:500 14px/1.4 var(--mono);text-wrap:balance}
+.stamp{position:absolute;right:-12px;top:-22px;padding:.2em .6em .16em;border:3px solid var(--burg);border-radius:8px;color:var(--burg);font:900 19px/1 var(--serif);letter-spacing:.08em;transform:rotate(9deg);background:rgba(251,250,245,.72);filter:url(#rough);opacity:.9}
+.js .stamp{opacity:0}
+.js .when.in .stamp{animation:thunk .42s cubic-bezier(.2,1.5,.4,1) .55s both}
+@keyframes thunk{from{opacity:0;transform:rotate(-4deg) scale(2.6)}60%{opacity:1}to{opacity:.9;transform:rotate(9deg) scale(1)}}
+.row{display:flex;align-items:baseline;gap:8px;margin:10px 0 0;font:500 15px/1.45 var(--mono)}
+.row .l{flex:0 1 auto;min-width:0}
+.row .dots{flex:1;min-width:12px;border-bottom:2px dotted rgba(38,34,31,.4);transform:translateY(-4px)}
+.row .r{flex:none;text-align:right;font-weight:600}
+.now{margin:14px 0 0;padding:.55em .8em;background:var(--ink);color:var(--paper);text-align:center;font:600 15px/1.4 var(--mono)}
+
+h2{margin:0 0 4px;font:600 13px/1.4 var(--mono);letter-spacing:.14em;text-transform:uppercase}
+.sub{margin:0;font:400 15px/1.5 var(--sans);color:var(--faint)}
+.item{display:grid;grid-template-columns:54px minmax(0,1fr) auto;align-items:center;gap:12px;margin-top:14px}
+.item svg{width:54px;height:66px;overflow:visible}
+.item b{display:block;font:600 22px/1.15 var(--serif);font-variation-settings:'opsz' 60}
+.item span{display:block;font:400 14px/1.4 var(--sans);color:var(--faint)}
+.item .has{font:600 15px/1 var(--mono);padding:.42em .6em;border:2px solid var(--leaf);color:var(--leaf);border-radius:4px;transform:rotate(-4deg)}
+.glass{fill:none;stroke:var(--ink);stroke-width:2.4;stroke-linejoin:round;stroke-linecap:round}
+.liq{transition:transform 1.5s cubic-bezier(.25,.8,.3,1)}
+.js .item .liq{transform:translateY(46px)}
+.js .item.in .liq{transform:none}
+.steam{fill:none;stroke:var(--faint);stroke-width:2;stroke-linecap:round;stroke-dasharray:5 7;animation:steam 2.4s linear infinite}
+@keyframes steam{to{stroke-dashoffset:-24}}
+
+.days{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:14px 0 0;padding:0;list-style:none}
+.days li{position:relative;padding:8px 2px 9px;border:2px solid var(--ink);text-align:center;font:500 12px/1.2 var(--mono)}
+.days b{display:block;font:600 24px/1.1 var(--mono)}
+.days .past{color:var(--faint);border-color:rgba(38,34,31,.34)}
+.days .past::after{content:'';position:absolute;left:50%;top:50%;width:22px;height:22px;margin:-11px 0 0 -11px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#59391f,var(--wood2));box-shadow:inset 0 2px 3px rgba(0,0,0,.6)}
+.days .today{background:var(--ink);color:var(--paper)}
+.days .open{border-color:var(--burg);color:var(--burg)}
+.days .open.today{background:var(--burg);color:var(--paper)}
+
+.pics{display:flex;gap:14px;margin:16px -20px 0;padding:10px 20px 16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.pics::-webkit-scrollbar{display:none}
+.pic{flex:none;width:min(84%,300px);margin:0 auto;padding:10px 10px 12px;background:#fff;box-shadow:0 6px 14px rgba(38,34,31,.24);transform:rotate(var(--t,-1.6deg));scroll-snap-align:center;position:relative}
+.pics.many .pic{margin:0}
+.pic::before{content:'';position:absolute;left:50%;top:-11px;width:86px;height:24px;margin-left:-43px;background:rgba(214,196,150,.8);transform:rotate(-3deg);box-shadow:0 1px 2px rgba(0,0,0,.14)}
+.pic img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:70% 52%}
+.pic figcaption{margin:9px 2px 0;font:400 14px/1.4 var(--sans);color:var(--ink)}
+.pic figcaption small{display:block;font:500 12px/1.4 var(--mono);color:var(--faint)}
+
+.say{margin:0;font:italic 400 18px/1.5 var(--serif)}
+.total{display:flex;align-items:baseline;gap:8px;margin:18px 0 0;padding-top:12px;border-top:3px double var(--ink);font:600 15px/1.4 var(--mono)}
+.total .dots{flex:1;min-width:12px;border-bottom:2px dotted rgba(38,34,31,.4);transform:translateY(-4px)}
+.total .r{font:600 19px/1.2 var(--serif);font-style:italic;color:var(--burg)}
+.ring{position:absolute;right:-4px;bottom:150px;width:92px;height:92px;pointer-events:none;opacity:.34;transform:rotate(-20deg)}
+.js .ring{opacity:0;transition:opacity 1.2s .5s}
+.js .ring.in{opacity:.34}
+.tear{display:flex;align-items:center;justify-content:center;gap:.5em;width:100%;min-height:48px;margin:18px 0 0;padding:.4em 1em;border:2px solid var(--ink);border-radius:999px;background:transparent;font:600 15px/1.2 var(--mono);cursor:pointer;transition:background-color .16s,color .16s}
+.tear:hover{background:var(--ink);color:var(--paper)}
+.tear[disabled]{opacity:.5;cursor:default;background:transparent;color:var(--ink)}
+html:not(.js) .tear{display:none}
+
+.stub h2{color:var(--burg)}
+.where{margin:6px 0 0;font:600 26px/1.15 var(--serif);font-variation-settings:'opsz' 100}
+.host{display:grid;grid-template-columns:minmax(0,1fr) 104px;align-items:end;gap:6px;margin-top:4px}
+.host img{display:block;width:104px;height:104px;margin-bottom:-8px;animation:bob 3.6s ease-in-out infinite alternate}
+@keyframes bob{to{transform:translateY(-5px) rotate(2deg)}}
+.go{display:flex;align-items:center;justify-content:center;gap:.6em;min-height:58px;margin:16px 0 0;padding:.5em 1.2em;border-radius:999px;background:var(--burg);color:#f8efe0;font:700 19px/1.2 var(--sans);text-decoration:none;box-shadow:0 8px 16px rgba(60,20,24,.3);transition:transform .16s ease-out}
+.go:hover{transform:translateY(-2px)}
+.go:active{transform:translateY(1px)}
+.go svg{width:22px;height:22px;flex:none}
+.bars{height:46px;margin:22px 0 6px;background:repeating-linear-gradient(90deg,var(--ink) 0 2px,transparent 2px 5px,var(--ink) 5px 6px,transparent 6px 10px,var(--ink) 10px 14px,transparent 14px 16px,var(--ink) 16px 17px,transparent 17px 22px,var(--ink) 22px 25px,transparent 25px 27px)}
+
+/* printed line by line as it comes into view */
+.js .ln{clip-path:inset(0 0 100% 0)}
+.js .ln.in{clip-path:inset(-40px -40px -40px -40px);transition:clip-path .5s steps(7,end) var(--d,0s)}
+
+/* the one thing that never leaves the screen. Bottom left, because the host's badge owns the bottom-right corner. */
+.fab{position:fixed;z-index:20;left:max(12px,env(safe-area-inset-left));bottom:calc(12px + env(safe-area-inset-bottom));display:inline-flex;align-items:center;gap:.5em;min-height:52px;max-width:calc(100vw - 236px);padding:.4em 1.1em;border-radius:999px;background:#f8efe0;color:var(--burg);font:700 17px/1.1 var(--sans);text-decoration:none;white-space:nowrap;box-shadow:0 8px 20px rgba(0,0,0,.5),0 0 0 2px var(--burg) inset;transition:transform .16s ease-out,opacity .26s}
+.fab svg{width:20px;height:20px;flex:none}
+.fab:active{transform:translateY(1px)}
+.fab.away{opacity:0;pointer-events:none;visibility:hidden}
+
+@media (min-width:760px){.page{max-width:460px;padding-top:34px}}
+@media (prefers-reduced-motion:reduce){
+  .js .bill.feeding{animation:none}
+  .js .ln,.js .ln.in{clip-path:none;transition:none}
+  .js .stamp{opacity:.9}.js .when.in .stamp{animation:none}
+  .js .item .liq{transform:none;transition:none}
+  .sun g,.steam,.host img,.led{animation:none!important}
+  .js .ring{opacity:.34;transition:none}
+  .stub{transition:none}
+}
+</style>
+</head>
+<body>
+<div class="counter" aria-hidden="true"></div>
+<div class="sun" aria-hidden="true">
+  <svg viewBox="0 0 400 800" preserveAspectRatio="xMidYMid slice">
+    <defs><filter id="soft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="7"/></filter></defs>
+    <g filter="url(#soft)" fill="#2b2110" fill-opacity=".34">
+      <ellipse cx="40" cy="70" rx="46" ry="15" transform="rotate(28 40 70)"/><ellipse cx="96" cy="128" rx="52" ry="16" transform="rotate(-18 96 128)"/><ellipse cx="22" cy="196" rx="44" ry="14" transform="rotate(40 22 196)"/><ellipse cx="130" cy="40" rx="40" ry="13" transform="rotate(12 130 40)"/><ellipse cx="74" cy="262" rx="50" ry="15" transform="rotate(-30 74 262)"/><ellipse cx="10" cy="330" rx="42" ry="13" transform="rotate(22 10 330)"/><ellipse cx="150" cy="200" rx="34" ry="11" transform="rotate(50 150 200)"/>
+    </g>
+    <g filter="url(#soft)" fill="#2b2110" fill-opacity=".28">
+      <ellipse cx="372" cy="110" rx="48" ry="15" transform="rotate(-34 372 110)"/><ellipse cx="318" cy="46" rx="42" ry="13" transform="rotate(16 318 46)"/><ellipse cx="392" cy="236" rx="46" ry="14" transform="rotate(-52 392 236)"/><ellipse cx="336" cy="180" rx="36" ry="12" transform="rotate(28 336 180)"/><ellipse cx="380" cy="470" rx="50" ry="15" transform="rotate(-24 380 470)"/><ellipse cx="350" cy="560" rx="40" ry="12" transform="rotate(36 350 560)"/>
+    </g>
+  </svg>
+</div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="rough"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="2.2"/></filter></svg>
+
+<div class="page">
+  <div class="printer" id="printer" aria-hidden="true"><span class="logo"></span><span class="lbl">MÁY IN CỦA YÊN</span><span class="led"></span></div>
+
+  <main class="bill" id="bill">
+    <div class="sheet">
+      <span class="blogo" role="img" aria-label="Yên Coffee &amp; Tea"></span>
+      <p class="tiny c ln">Phiếu mời · Số 0001</p>
+      <h1 class="ln" style="--d:.08s">Mời bạn ghé Yên</h1>
+      <p class="first ln" style="--d:.16s">Tờ bill đầu tiên của Yên, in cho bạn.</p>
+
+      <div class="when ln" id="when" style="--d:.24s">
+        <span class="stamp" aria-hidden="true">MỞ THỬ</span>
+        <span class="k">Yên mở thử</span>
+        <span class="d">05.12<i aria-hidden="true">→</i><span class="mono" style="position:absolute;clip:rect(0 0 0 0);width:1px;height:1px;overflow:hidden"> đến </span>12.12</span>
+        <span class="y">thứ Bảy 05.12.2026 đến thứ Bảy 12.12.2026</span>
+      </div>
+      <p class="row ln" style="--d:.32s"><span class="l">Giờ mở cửa</span><span class="dots"></span><span class="r" id="gio">Yên báo sau</span></p>
+      <p class="row ln" style="--d:.38s"><span class="l">Ở đâu</span><span class="dots"></span><span class="r">Láng Dài, Đất Đỏ</span></p>
+      <p class="now ln" id="nay" style="--d:.46s">Mở thử từ 05.12.2026</p>
+
+      <hr class="rule">
+      <h2 class="ln">Tuần này Yên có</h2>
+      <p class="sub ln">Ba thứ thôi. Mấy món khác Yên còn đang tập.</p>
+
+      <div class="item ln">
+        <svg viewBox="0 0 54 66" aria-hidden="true">
+          <defs><clipPath id="g1"><path d="M12 22h30l-3 34a4 4 0 0 1-4 4H19a4 4 0 0 1-4-4z"/></clipPath></defs>
+          <path class="steam" d="M21 16q-4-5 0-9M33 16q4-5 0-9"/>
+          <g clip-path="url(#g1)"><g class="liq"><rect x="8" y="27" width="38" height="40" fill="#4a2c1a"/><rect x="8" y="27" width="38" height="6" fill="#c79a63"/></g></g>
+          <path class="glass" d="M12 22h30l-3 34a4 4 0 0 1-4 4H19a4 4 0 0 1-4-4zM42 28h4a5 5 0 0 1 0 14h-5"/>
+        </svg>
+        <div><b>Cà phê</b><span>cho người cần tỉnh</span></div><i class="has" aria-label="có bán">CÓ</i>
+      </div>
+      <div class="item ln">
+        <svg viewBox="0 0 54 66" aria-hidden="true">
+          <defs><clipPath id="g2"><path d="M11 14h32l-4 43a3 3 0 0 1-3 3H18a3 3 0 0 1-3-3z"/></clipPath></defs>
+          <g clip-path="url(#g2)"><g class="liq"><rect x="8" y="22" width="38" height="44" fill="#7c9a3a"/><rect x="8" y="22" width="38" height="8" fill="#d7e6ad"/><rect x="17" y="34" width="9" height="9" rx="2" fill="#a9c26a" transform="rotate(14 21 38)"/><rect x="28" y="40" width="9" height="9" rx="2" fill="#a9c26a" transform="rotate(-18 32 44)"/></g></g>
+          <path class="glass" d="M11 14h32l-4 43a3 3 0 0 1-3 3H18a3 3 0 0 1-3-3zM33 4l-5 30"/>
+        </svg>
+        <div><b>Matcha</b><span>cho người thích xanh</span></div><i class="has" aria-label="có bán">CÓ</i>
+      </div>
+      <div class="item ln">
+        <svg viewBox="0 0 54 66" aria-hidden="true">
+          <defs><clipPath id="g3"><path d="M9 28h36v12a18 18 0 0 1-36 0z"/></clipPath></defs>
+          <path class="steam" d="M22 22q-4-5 0-9M32 22q4-5 0-9"/>
+          <g clip-path="url(#g3)"><g class="liq"><rect x="6" y="32" width="42" height="30" fill="#c7822b"/><rect x="6" y="32" width="42" height="4" fill="#e3b46a"/><path d="M22 44q6-7 12 0q-6 6-12 0z" fill="#5c7a2a"/></g></g>
+          <path class="glass" d="M9 28h36v12a18 18 0 0 1-36 0zM45 32h3a5 5 0 0 1 0 10h-4M14 62h26"/>
+        </svg>
+        <div><b>Trà</b><span>cho người muốn chậm</span></div><i class="has" aria-label="có bán">CÓ</i>
+      </div>
+
+      <hr class="rule">
+      <h2 class="ln">Tuần mở thử</h2>
+      <p class="sub ln">Ghé ngày nào trong tuần này cũng được.</p>
+      <ol class="days ln" id="days">
+        <li data-d="5">T7<b>05</b></li><li data-d="6">CN<b>06</b></li><li data-d="7">T2<b>07</b></li><li data-d="8">T3<b>08</b></li>
+        <li data-d="9">T4<b>09</b></li><li data-d="10">T5<b>10</b></li><li data-d="11">T6<b>11</b></li><li data-d="12" class="open">T7<b>12</b></li>
+      </ol>
+      <p class="row ln"><span class="l">Khai trương chính thức</span><span class="dots"></span><span class="r">12.12.2026</span></p>
+
+      <hr class="rule">
+      <div class="pics ln" id="pics">
+        <figure class="pic"><img src="mo-hinh.jpg" width="900" height="1200" loading="lazy" alt="Quán Yên nhìn từ ngoài đường: tường trắng có chữ Yên Coffee &amp; Tea, cây lớn che sân lát đá xám, cổng có tấm biển đỏ, một bộ bàn ghế trước cửa."><figcaption>Quán nằm sau cái cây lớn. <small>Hình: mô hình giấy của quán</small></figcaption></figure>
+      </div>
+
+      <hr class="rule">
+      <p class="say ln">Mở thử là Yên còn đang tập. Có gì chưa ngon, chưa trơn, bạn nói Yên nghe nha.</p>
+      <p class="total ln"><span>Tổng cộng</span><span class="dots"></span><span class="r">một buổi ngồi yên</span></p>
+      <svg class="ring" id="ring" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="40" fill="none" stroke="#7a4a22" stroke-width="5" stroke-dasharray="150 9 60 4 40 14" filter="url(#rough)"/><circle cx="50" cy="50" r="35" fill="none" stroke="#7a4a22" stroke-width="1.5" stroke-opacity=".5"/></svg>
+      <button class="tear" id="tear" type="button">✂ Xé cuống chỉ đường</button>
+    </div>
+
+    <div class="stub" id="stub">
+      <h2>Cuống chỉ đường</h2>
+      <div class="host">
+        <div>
+          <p class="where">Yên Coffee &amp; Tea</p>
+          <p class="sub">Láng Dài, Đất Đỏ. Bấm nút dưới, bản đồ dẫn tới tận cổng.</p>
+        </div>
+        <img src="/assets/cuc-yen/sprites/barista.webp" width="104" height="104" loading="lazy" alt="Cục Yên đội nón, ôm ly cà phê">
+      </div>
+      <a class="go" id="go" href="https://maps.app.goo.gl/e17fvkNJsagMkmWj6" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.500C5 14.800 12 21 12 21z"/><circle cx="12" cy="9.500" r="2.500"/></svg>Chỉ đường tới Yên</a>
+      <p class="row"><span class="l">Mở thử</span><span class="dots"></span><span class="r">05.12 đến 12.12.2026</span></p>
+      <p class="row"><span class="l">Khai trương</span><span class="dots"></span><span class="r">12.12.2026</span></p>
+      <p class="row"><span class="l">Thu ngân</span><span class="dots"></span><span class="r">Cục Yên</span></p>
+      <div class="bars" aria-hidden="true"></div>
+      <p class="tiny c">Hẹn gặp bạn ở Yên</p>
+    </div>
+  </main>
+</div>
+
+<a class="fab" id="fab" href="https://maps.app.goo.gl/e17fvkNJsagMkmWj6" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.500C5 14.800 12 21 12 21z"/><circle cx="12" cy="9.500" r="2.500"/></svg>Chỉ đường</a>
+
+<script src="thong-tin.js"></script>
+<script>
+(() => {
+  'use strict';
+  const $ = (s) => document.querySelector(s);
+  const info = window.YEN_MO_THU || {};
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const bill = $('#bill');
+
+  // hours and real photos come from thong-tin.js, so the owner can fill them in without touching this page
+  if (typeof info.gio === 'string' && info.gio.trim()) $('#gio').textContent = info.gio.trim();
+  const pics = $('#pics');
+  (Array.isArray(info.anh) ? info.anh : []).forEach((a, i) => { if (!a || !a.tep) return;
+    const f = document.createElement('figure'); f.className = 'pic'; f.style.setProperty('--t', (i % 2 ? -1.4 : 1.8) + 'deg');
+    const im = document.createElement('img'); im.src = 'anh/' + a.tep; im.alt = a.chu || 'Ảnh quán Yên'; im.loading = 'lazy'; im.style.objectPosition = '50% 50%';
+    const c = document.createElement('figcaption'); c.textContent = a.chu || ''; f.append(im, c); pics.appendChild(f); pics.classList.add('many'); });
+
+  // what day is it at the café (Việt Nam is UTC+7 all year). ?homnay=2026-12-07 is for checking.
+  const q = new URLSearchParams(location.search).get('homnay');
+  const vn = q && /^\d{4}-\d{2}-\d{2}$/.test(q) ? new Date(q + 'T00:00:00Z') : new Date(Date.now() + 7 * 3600e3);
+  const today = Date.UTC(vn.getUTCFullYear(), vn.getUTCMonth(), vn.getUTCDate()), DAY = 864e5;
+  const SOFT = Date.UTC(2026, 11, 5), OPEN = Date.UTC(2026, 11, 12);
+  const left = Math.round((SOFT - today) / DAY);
+  $('#nay').textContent = today < SOFT ? (left === 1 ? 'Mai là Yên mở thử' : 'Còn ' + left + ' ngày nữa là Yên mở thử')
+    : today < OPEN ? 'Hôm nay Yên đang mở thử. Ghé nha.'
+    : today === OPEN ? 'Hôm nay Yên khai trương. Ghé nha.' : 'Yên khai trương rồi. Ghé lúc nào cũng được.';
+  document.querySelectorAll('#days li').forEach((li) => { const d = Date.UTC(2026, 11, +li.dataset.d);
+    if (d < today) li.classList.add('past'); else if (d === today) { li.classList.add('today'); li.setAttribute('aria-current', 'date'); } });
+
+  // the bill feeds out of the printer once, then each line prints as it comes into view
+  const lines = [...document.querySelectorAll('.ln, .item, #ring')];
+  const show = (e) => e.classList.add('in');
+  if (reduce || !('IntersectionObserver' in window)) lines.forEach(show);
+  else {
+    const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { show(e.target); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
+    const start = () => lines.forEach((e) => io.observe(e));
+    const printer = $('#printer'); printer.classList.add('busy'); bill.classList.add('feeding');
+    let done = false; const end = () => { if (done) return; done = true; bill.classList.remove('feeding'); printer.classList.remove('busy'); start(); };
+    bill.addEventListener('animationend', (e) => { if (e.target === bill) end(); }); setTimeout(end, 1900);
+  }
+
+  // tearing the stub off is a flourish: the directions button works whether or not anyone tears
+  const tear = $('#tear'), stub = $('#stub');
+  tear.addEventListener('click', () => { bill.classList.add('torn'); tear.disabled = true; tear.textContent = 'Xé rồi. Cuống ở dưới.';
+    stub.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' }); $('#go').focus({ preventScroll: true }); });
+
+  // the floating button steps aside when the big one on the stub is on screen
+  if ('IntersectionObserver' in window) new IntersectionObserver((es) => es.forEach((e) => $('#fab').classList.toggle('away', e.isIntersecting)), { threshold: .6 }).observe($('#go'));
+})();
+</script>
+</body>
+</html>
