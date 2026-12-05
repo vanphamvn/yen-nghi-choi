@@ -19,3 +19,9 @@
 - `/sop/ban-giao-ca/`: Một ca sau tiếp nối được ca trước; checklist 5 mục, bản đề xuất cần quản lý duyệt.
 
 Không thay đổi công thức, giới hạn bảo quản, SLA, chính sách thu/hoàn tiền hoặc quyền xử lý khi chưa được duyệt. Dữ liệu ca và sự cố ghi ở hệ thống nội bộ, không trên SOP công khai.
+
+## Đào tạo và lập kế hoạch
+
+- `/sop/dao-tao/`: 4 giai đoạn, 16 mục thực hành, 6 tình huống ôn tập. Không thay thế phê duyệt làm việc độc lập.
+- `/sop/du-bao-nguyen-lieu/`: máy tính nhu cầu nhập theo tiêu thụ, ngày bao phủ, tồn, hàng về, dự phòng và quy cách. Ví dụ đá là giả định, không phải định mức của Yên. Không lưu dữ liệu.
+- Kiểm thử: `node --test tests/sop-development.test.mjs`.
