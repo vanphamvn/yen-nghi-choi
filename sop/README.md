@@ -25,3 +25,9 @@ Không thay đổi công thức, giới hạn bảo quản, SLA, chính sách th
 - `/sop/dao-tao/`: 4 giai đoạn, 16 mục thực hành, 6 tình huống ôn tập. Không thay thế phê duyệt làm việc độc lập.
 - `/sop/du-bao-nguyen-lieu/`: máy tính nhu cầu nhập theo tiêu thụ, ngày bao phủ, tồn, hàng về, dự phòng và quy cách. Ví dụ đá là giả định, không phải định mức của Yên. Không lưu dữ liệu.
 - Kiểm thử: `node --test tests/sop-development.test.mjs`.
+
+## Quản lý và cải tiến
+- `/sop/gia-von/`: máy tính giá vốn/lãi góp từng ly, dữ liệu giả định; không phải lợi nhuận ròng.
+- `/sop/dashboard/`: nhập thủ công số liệu giả định, không kết nối POS, không lưu lịch sử.
+- `/sop/cai-tien/`: PDCA và quản lý phiên bản; lịch rà soát đề xuất cần duyệt.
+- Kiểm thử: `node --test tests/sop-management.test.mjs`.
