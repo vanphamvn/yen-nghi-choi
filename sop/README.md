@@ -43,3 +43,5 @@ Không thay đổi công thức, giới hạn bảo quản, SLA, chính sách th
 - `/sop/danh-gia-nhan-vien/`: Đánh giá nhân viên — Quan sát năng lực · phản hồi.
 - `/sop/noi-quy/`: Nội quy và văn hóa — Tôn trọng · an toàn · báo lỗi.
 - Checklist và điểm chỉ ở trang hiện tại; không lưu hồ sơ ứng viên, không tự động tuyển. Chính sách Yên về ca và công việc rủi ro là đề xuất cần duyệt. Kiểm pháp luật trước khi nhận việc.
+
+- Phạm vi tuyển dụng: từ đủ 15 tuổi trở lên, bao gồm người trưởng thành, không giới hạn học sinh. Phiếu phỏng vấn có nhóm tuổi để kiểm tra điều kiện; đổi nhóm tuổi hoặc ứng viên phải kiểm lại checklist. Không lưu nhóm tuổi.
