@@ -45,3 +45,5 @@ Không thay đổi công thức, giới hạn bảo quản, SLA, chính sách th
 - Checklist và điểm chỉ ở trang hiện tại; không lưu hồ sơ ứng viên, không tự động tuyển. Chính sách Yên về ca và công việc rủi ro là đề xuất cần duyệt. Kiểm pháp luật trước khi nhận việc.
 
 - Phạm vi tuyển dụng: từ đủ 15 tuổi trở lên, bao gồm người trưởng thành, không giới hạn học sinh. Phiếu phỏng vấn có nhóm tuổi để kiểm tra điều kiện; đổi nhóm tuổi hoặc ứng viên phải kiểm lại checklist. Không lưu nhóm tuổi.
+
+- Tuyển dụng, phỏng vấn và ngày đầu nhận việc: chọn nhóm tuổi ở đầu trang; nhánh nội dung, câu hỏi, hồ sơ và checklist thay đổi theo lựa chọn. Checklist chỉ đếm mục chung và mục đang áp dụng. Đổi nhóm tuổi xóa các checklist phụ thuộc, giữ điểm tiêu chí chung; ứng viên tiếp theo xóa toàn bộ. Không lưu lựa chọn, không mặc định nhóm tuổi.
