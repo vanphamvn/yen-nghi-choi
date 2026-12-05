@@ -7,3 +7,15 @@
 - /sop/cafe/ là hướng dẫn máy Wega, được giữ nguyên ngoài liên kết về danh mục.
 
 - `/sop/don-hang-lon/`: quy trình đơn từ 10 ly; phiếu theo dõi số ly đạt QC theo dòng, checklist, không lưu thông tin. Ngưỡng 20 ly là đề xuất cần duyệt; không có SLA giả định.
+
+## Vận hành hàng ngày (06.12.2026)
+
+- `/sop/mo-ca/`: Kiểm tra quầy trước khi nhận khách; checklist 6 mục, bản đề xuất cần quản lý duyệt.
+- `/sop/dong-ca/`: Đối soát, bảo quản và khóa quầy; checklist 7 mục, bản đề xuất cần quản lý duyệt.
+- `/sop/phuc-vu/`: Đúng khách, đúng món, đúng thứ tự; checklist 5 mục, bản đề xuất cần quản lý duyệt.
+- `/sop/nguyen-lieu/`: Kiểm tồn, nhãn mẻ, nhập hàng và hao hụt; checklist 5 mục, bản đề xuất cần quản lý duyệt.
+- `/sop/ve-sinh/`: Bàn tay, dụng cụ, bề mặt, khu khách và WC; checklist 7 mục, bản đề xuất cần quản lý duyệt.
+- `/sop/su-co/`: Dừng nguy cơ, bảo vệ khách, báo đúng người; checklist 5 mục, bản đề xuất cần quản lý duyệt.
+- `/sop/ban-giao-ca/`: Một ca sau tiếp nối được ca trước; checklist 5 mục, bản đề xuất cần quản lý duyệt.
+
+Không thay đổi công thức, giới hạn bảo quản, SLA, chính sách thu/hoàn tiền hoặc quyền xử lý khi chưa được duyệt. Dữ liệu ca và sự cố ghi ở hệ thống nội bộ, không trên SOP công khai.
