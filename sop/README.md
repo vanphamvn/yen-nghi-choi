@@ -31,3 +31,6 @@ Không thay đổi công thức, giới hạn bảo quản, SLA, chính sách th
 - `/sop/dashboard/`: nhập thủ công số liệu giả định, không kết nối POS, không lưu lịch sử.
 - `/sop/cai-tien/`: PDCA và quản lý phiên bản; lịch rà soát đề xuất cần duyệt.
 - Kiểm thử: `node --test tests/sop-management.test.mjs`.
+
+## Dữ liệu chuẩn
+- `/sop/du-lieu-chuan/`: quy trình đối chiếu công thức, nhập giá mua và kiểm duyệt giá vốn. Master dữ liệu thật được quản lý riêng tư; không commit URL nội bộ, chứng từ, định lượng bí mật hoặc giá thật lên repo công khai. Không có kết nối trực tiếp với master.
