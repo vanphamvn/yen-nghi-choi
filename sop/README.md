@@ -34,3 +34,12 @@ Không thay đổi công thức, giới hạn bảo quản, SLA, chính sách th
 
 ## Dữ liệu chuẩn
 - `/sop/du-lieu-chuan/`: quy trình đối chiếu công thức, nhập giá mua và kiểm duyệt giá vốn. Master dữ liệu thật được quản lý riêng tư; không commit URL nội bộ, chứng từ, định lượng bí mật hoặc giá thật lên repo công khai. Không có kết nối trực tiếp với master.
+
+## Nhân sự (06.12.2026)
+- `/sop/tuyen-dung/`: Tuyển dụng — Xác định nhu cầu · sàng lọc · nhận việc.
+- `/sop/phong-van/`: Phỏng vấn nhân viên — 10 câu hỏi · bài mô phỏng · phiếu 7 tiêu chí.
+- `/sop/nhan-vien-duoi-18/`: Nhân viên 15–17 tuổi — Pháp lý · công việc · lịch an toàn.
+- `/sop/nhan-vien-moi/`: Ngày đầu làm việc — Hợp đồng · hướng dẫn · checklist.
+- `/sop/danh-gia-nhan-vien/`: Đánh giá nhân viên — Quan sát năng lực · phản hồi.
+- `/sop/noi-quy/`: Nội quy và văn hóa — Tôn trọng · an toàn · báo lỗi.
+- Checklist và điểm chỉ ở trang hiện tại; không lưu hồ sơ ứng viên, không tự động tuyển. Chính sách Yên về ca và công việc rủi ro là đề xuất cần duyệt. Kiểm pháp luật trước khi nhận việc.
