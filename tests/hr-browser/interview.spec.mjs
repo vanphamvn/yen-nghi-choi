@@ -1,4 +1,5 @@
 import {test,expect} from '@playwright/test';
+import {readFile} from 'node:fs/promises';
 const pass='synthetic-hr-test-only';
 async function create(page){await page.goto('/admin/hr/');await page.locator('#pass').fill(pass);await page.locator('#confirm-pass').fill(pass);await page.locator('#unlock-button').click();await expect(page.locator('#workspace')).toBeVisible();}
 async function unlock(page,p=pass){await page.locator('#pass').fill(p);await page.locator('#unlock-button').click();}
@@ -25,5 +26,67 @@ test('a clean stale tab still auto-locks without overwriting the vault', async (
   await expect(other.locator('#pass')).toBeFocused();
   await unlock(other);
   await expect(other.locator('#history button')).toHaveCount(1);
+  await other.close();
+});
+
+test('idle lock protects a conflicted draft and offers encrypted recovery', async ({page, context, browser}) => {
+  await create(page);
+  await page.locator('#new').click();
+  await expect(page.locator('#save-state')).toContainText('Đã lưu');
+  const other = await context.newPage();
+  await other.clock.install();
+  await other.goto('/admin/hr/');
+  await unlock(other);
+  await other.locator('#history button').click();
+
+  await page.locator('#evidence').fill('NEWER_SAVED_SYNTHETIC');
+  await page.locator('#save').click();
+  await expect(page.locator('#save-state')).toContainText('Đã lưu');
+  await expect(other.locator('#status')).toContainText('thay đổi từ tab khác');
+  const saved = await page.evaluate(() => localStorage.getItem('yen-hr-encrypted-v1'));
+  await other.locator('#evidence').fill('CONFLICT_RECOVERY_SYNTHETIC');
+  await other.locator('#save').click();
+  await expect(other.locator('#save-state')).toContainText('Chưa lưu');
+  await other.clock.fastForward(5 * 60 * 1000 + 1000);
+  await expect(other.locator('#recovery')).toBeVisible();
+  await expect(other.locator('#download-recovery')).toBeFocused();
+  await expect(other.locator('#workspace')).toBeHidden();
+  await expect(other.locator('#unlock')).toBeHidden();
+  await expect(other.locator('#evidence')).toHaveValue('');
+  expect(await page.evaluate(() => localStorage.getItem('yen-hr-encrypted-v1'))).toBe(saved);
+
+  const pending = other.waitForEvent('download');
+  await other.locator('#download-recovery').click();
+  const download = await pending;
+  expect(download.suggestedFilename()).toMatch(/^yen-hr-recovery-/);
+  const file = await download.path();
+  expect(file).toBeTruthy();
+  const ciphertext = await readFile(file, 'utf8');
+  expect(ciphertext).not.toContain('CONFLICT_RECOVERY_SYNTHETIC');
+  expect(JSON.parse(ciphertext)).toMatchObject({v:1,ct:expect.any(String)});
+
+  const recoveryContext = await browser.newContext();
+  try {
+    const recovered = await recoveryContext.newPage();
+    await recovered.goto(page.url());
+    await recovered.locator('#pass').fill(pass);
+    await recovered.getByText('Khôi phục từ tệp mã hóa',{exact:true}).click();
+    await recovered.locator('#backup-file').setInputFiles(file);
+    await recovered.locator('#restore').click();
+    await recovered.locator('#history button').click();
+    await expect(recovered.locator('#evidence')).toHaveValue('CONFLICT_RECOVERY_SYNTHETIC');
+  } finally {
+    await recoveryContext.close();
+  }
+
+  other.once('dialog', d => d.dismiss());
+  await other.locator('#dismiss-recovery').click();
+  await expect(other.locator('#recovery')).toBeVisible();
+  other.once('dialog', d => d.accept());
+  await other.locator('#dismiss-recovery').click();
+  await expect(other.locator('#pass')).toBeFocused();
+  await unlock(other);
+  await other.locator('#history button').click();
+  await expect(other.locator('#evidence')).toHaveValue('NEWER_SAVED_SYNTHETIC');
   await other.close();
 });
