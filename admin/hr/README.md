@@ -18,3 +18,5 @@ Tab không có thay đổi chưa lưu vẫn phải khóa khi tab khác đã cậ
 
 ## HR-02 · Interview workflow
 One question at a time, 10 common plus four age-specific prompts; optional 200-character non-identifying evidence and asked/skipped status. Skipped requires reason. Age change removes age-specific answers but keeps common answers. Existing v1 backups without answers remain readable. Search by generated ID and filter by age/status. Completion still requires age, seven scores and checklist; explicit confirmation if unanswered questions remain. No real applicant identity, network sync or production approval. New regression tests pending CI and owner acceptance.
+
+Shared staging prototype: `/admin/hr-shared/`. See `SHARED-STAGING.md` for activation gates; no real applicant data or production provisioning.

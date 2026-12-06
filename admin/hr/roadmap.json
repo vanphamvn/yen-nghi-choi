@@ -80,12 +80,13 @@
       ],
       "dependsOn": [
         "HR-01"
-      ]
+      ],
+      "blocker": "Supabase/Netlify staging implementation prepared; dedicated project and approved account/budget/retention setup not provisioned"
     },
     {
       "id": "HR-04",
       "target": "2026-12-20",
-      "status": "planned",
+      "status": "implemented_qa_pending",
       "title": "Authenticated shared interview records",
       "acceptance": [
         "Server-enforced access controls; two individual accounts",
@@ -96,7 +97,8 @@
       "dependsOn": [
         "HR-02",
         "HR-03"
-      ]
+      ],
+      "blocker": "Staging API, SQL and UI implemented but provider, two-account DB integration, independent security review, backup and production acceptance not verified."
     },
     {
       "id": "HR-05",
