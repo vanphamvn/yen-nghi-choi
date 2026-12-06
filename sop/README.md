@@ -49,3 +49,5 @@ Không thay đổi công thức, giới hạn bảo quản, SLA, chính sách th
 - Tuyển dụng, phỏng vấn và ngày đầu nhận việc: chọn nhóm tuổi ở đầu trang; nhánh nội dung, câu hỏi, hồ sơ và checklist thay đổi theo lựa chọn. Checklist chỉ đếm mục chung và mục đang áp dụng. Đổi nhóm tuổi xóa các checklist phụ thuộc, giữ điểm tiêu chí chung; ứng viên tiếp theo xóa toàn bộ. Không lưu lựa chọn, không mặc định nhóm tuổi.
 
 - Phỏng vấn v1.1: mã lượt riêng, sao chép 14 cột A:N (nhóm tuổi, bảy điểm, tổng, tiến độ checklist, phiên bản) sang bảng riêng được quản lý cấp quyền. Không tự ghi vào Drive, không lưu dữ liệu cá nhân ở web công khai. Bổ sung bằng chứng và quyết định trong bảng riêng; kiểm dòng trước khi reset. Giữ mã khi sao chép lại, tạo mã mới khi sang ứng viên tiếp theo.
+
+- Bản thử nghiệm `/admin/hr/`: kho mã hóa cục bộ chỉ dùng dữ liệu giả định, tự lưu nháp, lịch sử và backup. Chưa có auth máy chủ, phân quyền, đồng bộ; không nhập dữ liệu nhận diện thật trước khi duyệt và QA bảo mật.
