@@ -1,0 +1,19 @@
+import {test,expect} from '@playwright/test';
+const endpoint='**/api/yen-hr';
+async function mock(page,db,role='owner'){
+ let logged=false,expired=false;
+ await page.route(endpoint,async route=>{const b=route.request().postDataJSON();const send=(body,status=200)=>route.fulfill({status,contentType:'application/json',body:JSON.stringify(body)});
+ if(b.action==='login'){logged=true;expired=false;return send({role,records:db.rows});}
+ if(b.action==='logout'){logged=false;return send({ok:true});}
+ if(!logged||expired)return send({error:'login_required'},401);
+ if(b.action==='list')return send({role,records:db.rows});
+ if(b.action==='save'){const old=db.rows.find(x=>x.id===b.record.id);if((old?.revision||0)!==b.revision)return send({error:'conflict'},409);const item={id:b.record.id,record:b.record,revision:b.revision+1};db.rows=[item,...db.rows.filter(x=>x.id!==item.id)];return send(item);}
+ if(b.action==='history')return send([]);
+ if(b.action==='delete')return role==='owner'?send({deleted:true}):send({error:'not_authorized'},403);
+ return send({error:'invalid'},400);});
+ return ()=>{expired=true;};
+}
+async function login(page){await page.goto('/admin/hr-shared/');await page.locator('#email').fill('synthetic@example.test');await page.locator('#password').fill('synthetic-test-password');await page.locator('#login button').click();await expect(page.locator('#workspace')).toBeVisible();}
+test('two mocked accounts share a draft and stale revision conflicts',async({page,context})=>{const db={rows:[]};await mock(page,db);await login(page);await page.locator('#new').click();await page.locator('#age').selectOption('adult');await page.locator('#evidence').fill('SYNTHETIC_SHARED');await page.locator('#save').click();await expect(page.locator('#save-status')).toContainText('Đã lưu trên máy chủ');const other=await context.newPage();await mock(other,db,'manager');await login(other);await other.locator('#history button').click();await expect(other.locator('#evidence')).toHaveValue('SYNTHETIC_SHARED');await expect(other.locator('#delete')).toBeHidden();await page.locator('#evidence').fill('SYNTHETIC_NEW');await page.locator('#save').click();await expect(page.locator('#save-status')).toContainText('Đã lưu trên máy chủ');await other.locator('#evidence').fill('SYNTHETIC_STALE');await other.locator('#save').click();await expect(other.locator('#save-status')).toContainText('thiết bị khác');expect(db.rows[0].record.evidence).toBe('SYNTHETIC_NEW');other.once('dialog',d=>d.accept());await other.locator('#reload').click();await expect(other.locator('#evidence')).toHaveValue('SYNTHETIC_NEW');expect(await other.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+1)).toBe(true);await other.close();});
+test('session expiry hides workspace and clears applicant form',async({page})=>{const db={rows:[]};const expire=await mock(page,db);await login(page);await page.locator('#new').click();await page.locator('#evidence').fill('SYNTHETIC_CLEAR');await page.locator('#save').click();await expect(page.locator('#save-status')).toContainText('Đã lưu trên máy chủ');expire();await page.locator('#refresh').click();await expect(page.locator('#workspace')).toBeHidden();await expect(page.locator('#login')).toBeVisible();await expect(page.locator('#evidence')).toHaveCount(0);await expect(page.locator('#history')).toBeEmpty();await expect(page.locator('#status')).toContainText('hết hạn');});
+test('unconfigured API does not display a login or workspace',async({page})=>{await page.route(endpoint,route=>route.fulfill({status:503,contentType:'application/json',body:'{"error":"unconfigured"}'}));await page.goto('/admin/hr-shared/');await expect(page.locator('#status')).toContainText('chưa cấu hình');await expect(page.locator('#login')).toBeHidden();await expect(page.locator('#workspace')).toBeHidden();});

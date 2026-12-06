@@ -104,7 +104,7 @@
         "HR-02",
         "HR-03"
       ],
-      "blocker": "Live SQL integration 9 scenarios passed with rolled-back synthetic claims; actual Supabase login, Netlify preview configuration, two-device E2E, independent review and backup pending."
+      "blocker": "Actual Auth dashboard settings and two accounts, Netlify runtime variables, live HTTP and two-device E2E, independent review/backup pending; new mock browser tests and readiness probe committed, CI pending."
     },
     {
       "id": "HR-05",
