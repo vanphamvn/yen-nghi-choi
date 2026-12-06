@@ -1,5 +1,6 @@
 import {test,expect} from '@playwright/test';
 import {readFile} from 'node:fs/promises';
+import {openVault} from '../../admin/hr/vault.mjs';
 const pass='synthetic-hr-test-only';
 async function create(page){await page.goto('/admin/hr/');await page.locator('#pass').fill(pass);await page.locator('#confirm-pass').fill(pass);await page.locator('#unlock-button').click();await expect(page.locator('#workspace')).toBeVisible();}
 async function unlock(page,p=pass){await page.locator('#pass').fill(p);await page.locator('#unlock-button').click();}
@@ -33,17 +34,21 @@ test('idle lock protects a conflicted draft and offers encrypted recovery', asyn
   await create(page);
   await page.locator('#new').click();
   await expect(page.locator('#save-state')).toContainText('Đã lưu');
+  const originalId = await page.locator('#candidate-id').textContent();
   const other = await context.newPage();
   await other.clock.install();
   await other.goto('/admin/hr/');
   await unlock(other);
   await other.locator('#history button').click();
 
-  await page.locator('#evidence').fill('NEWER_SAVED_SYNTHETIC');
-  await page.locator('#save').click();
-  await expect(page.locator('#save-state')).toContainText('Đã lưu');
+  await page.locator('#new').click();
+  await expect(page.locator('#history button')).toHaveCount(2);
+  const newerId = await page.locator('#candidate-id').textContent();
+  expect(newerId).not.toBe(originalId);
   await expect(other.locator('#status')).toContainText('thay đổi từ tab khác');
   const saved = await page.evaluate(() => localStorage.getItem('yen-hr-encrypted-v1'));
+  const latest = (await openVault(saved, pass)).value.records;
+  expect(latest.map(r => r.id)).toEqual([originalId, newerId]);
   await other.locator('#evidence').fill('CONFLICT_RECOVERY_SYNTHETIC');
   await other.locator('#save').click();
   await expect(other.locator('#save-state')).toContainText('Chưa lưu');
@@ -86,7 +91,10 @@ test('idle lock protects a conflicted draft and offers encrypted recovery', asyn
   await other.locator('#dismiss-recovery').click();
   await expect(other.locator('#pass')).toBeFocused();
   await unlock(other);
-  await other.locator('#history button').click();
-  await expect(other.locator('#evidence')).toHaveValue('NEWER_SAVED_SYNTHETIC');
+  await expect(other.locator('#history button')).toHaveCount(2);
+  await expect(other.locator('#history')).toContainText(newerId);
+  await other.locator('#history .history-row').filter({hasText:originalId}).getByRole('button').click();
+  await expect(other.locator('#candidate-id')).toHaveText(originalId);
+  await expect(other.locator('#evidence')).toHaveValue('');
   await other.close();
 });
