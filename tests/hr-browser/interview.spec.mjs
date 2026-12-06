@@ -98,3 +98,19 @@ test('idle lock protects a conflicted draft and offers encrypted recovery', asyn
   await expect(other.locator('#evidence')).toHaveValue('');
   await other.close();
 });
+
+
+test('clearing storage elsewhere invalidates the open vault without recreating it', async ({page, context}) => {
+ await create(page); const other=await context.newPage(); await other.goto('/admin/hr/');
+ await other.evaluate(()=>localStorage.clear()); await expect(page.locator('#status')).toContainText('thay đổi từ tab khác');
+ await page.locator('#new').click(); await expect(page.locator('#editor')).toBeHidden();
+ await page.locator('#lock').click(); await expect(page.locator('#workspace')).toBeHidden();
+ expect(await page.evaluate(()=>localStorage.getItem('yen-hr-encrypted-v1'))).toBeNull(); await other.close();
+});
+test('unsupported browser cannot create a vault through implicit form submission', async ({page}) => {
+ await page.addInitScript(()=>Object.defineProperty(navigator,'locks',{value:undefined,configurable:true}));
+ await page.goto('/admin/hr/'); await expect(page.locator('#status')).toContainText('Không thể dùng kho');
+ await page.locator('#pass').fill(pass); await page.locator('#confirm-pass').fill(pass);
+ await page.locator('#unlock-form').evaluate(form=>form.dispatchEvent(new Event('submit',{bubbles:true,cancelable:true})));
+ await expect(page.locator('#workspace')).toBeHidden(); expect(await page.evaluate(()=>localStorage.getItem('yen-hr-encrypted-v1'))).toBeNull();
+});

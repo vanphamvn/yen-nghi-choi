@@ -18,7 +18,7 @@
         "Browser tests for draft/reload, age change, completion, lock, backup, multi-tab conflict pass",
         "Review backup restore, five-minute idle lock, accessibility and mobile widths"
       ],
-      "blocker": "Encrypted recovery regression CI, independent security review, and visual/accessibility pass on iPhone Safari remain pending.",
+      "blocker": "WebKit and new security regression CI pending, real iPhone Safari and independent security review pending. No production release.",
       "evidence": [
         {
           "date": "2026-12-06",
@@ -44,6 +44,13 @@
           "test": "GitHub Actions HR QA #2: Node and Chromium at 1440, 390 and 320 CSS px",
           "result": "7 Node and 18 browser tests passed, including clean stale-tab lock; before recovery update",
           "url": "https://github.com/vanphamvn/yen-nghi-choi/actions/runs/47597504631"
+        },
+        {
+          "date": "2026-12-06",
+          "commit": "f4c29a9fcd0dd68d1ea60886c6bc3f460809a516",
+          "test": "HR QA #5",
+          "result": "7 Node and 21 Chromium tests passed; recovery without overwriting newer vault",
+          "url": "https://github.com/vanphamvn/yen-nghi-choi/actions/runs/47598792740"
         }
       ]
     },

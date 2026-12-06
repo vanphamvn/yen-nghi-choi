@@ -12,3 +12,6 @@
 06/12/2026: vault/model unit test 3/3 passed on exact hash-matched files (see roadmap evidence). Baseline HR CI passed 7 Node and 15 Chromium tests on c4efb268. `HR QA` workflow uses synthetic data only, no production credentials.
 
 Tab không có thay đổi chưa lưu vẫn phải khóa khi tab khác đã cập nhật kho. Thao tác khóa không ghi đè; khi mở lại, tab đọc bản mới nhất.
+
+## 06/12/2026: HR-01 compatibility/security hardening
+- Reject unsupported or embedded browsers before opening/creating/restoring; validate records before retaining the key. Clear password inputs after failed restore. Storage clear events invalidate the open vault; history navigation with bfcache attempts to lock. Hosting rules add HR-scoped frame denial and no-store. These do not establish server auth or origin isolation. Added WebKit 390px CI project and two regression cases. Actual iPhone and independent security review still required; synthetic records only. No real HR data.
