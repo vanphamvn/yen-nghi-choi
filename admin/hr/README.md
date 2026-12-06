@@ -4,9 +4,11 @@
 - Web Crypto AES-GCM 256 bit, PBKDF2-SHA256 600.000 vòng, salt 16 byte, IV mới 12 byte mỗi lần ghi, key không export được và chỉ ở bộ nhớ. localStorage chứa envelope mã hóa; CSP connect-src none. Tự lưu có debounce 400ms; tự khóa sau 5 phút không tương tác nếu lưu thành công. Web Locks bắt buộc, khóa ghi giữa tab cùng origin và kiểm revision trước/sau mã hóa; không ghi đè nếu dữ liệu đã thay đổi. Nếu lưu lỗi, có lựa chọn khóa và bỏ thay đổi chưa lưu sau xác nhận. Không dùng trên thiết bị chung.
 - Xóa browser data, đổi origin, quên mật khẩu có thể mất dữ liệu. Tệp backup mã hóa có thể khôi phục trên trình duyệt/kho trống với mật khẩu gốc. Không đưa mật khẩu vào repo, không ghi nhận PII. Đối thủ có quyền thực thi JS cùng origin hoặc máy đã nhiễm malware có thể lấy dữ liệu khi mở kho; CSP không thay thế bảo mật origin. Không dùng bản thử nghiệm với hồ sơ nhận diện thật.
 - Bước cloud: chọn nhà cung cấp auth có tài khoản riêng, datastore private, phân quyền theo server, session cookie HttpOnly/Secure/SameSite, CSRF, kiểm quyền mỗi endpoint, schema validation, audit events, retention/deletion, backup và kiểm thử. Cần owner duyệt dịch vụ/chi phí/thu thập dữ liệu trước triển khai. Không dùng bí mật chung hardcode hoặc localStorage làm đăng nhập máy chủ.
-- QA: chạy node --test tests/sop-hr-vault.test.mjs và Playwright tests; kiểm sai mật khẩu, dữ liệu sửa byte, reload, đổi tuổi, draft, hoàn tất, xóa, backup/restore, lock, viewport và xung đột. Chưa xác nhận thực thi browser.
+- QA: chạy node --test tests/sop-hr-vault.test.mjs và Playwright tests; kiểm sai mật khẩu, dữ liệu sửa byte, reload, đổi tuổi, draft, hoàn tất, xóa, backup/restore, lock, viewport và xung đột. Đã chạy Chromium trong CI cho bản trước sửa lỗi tab cũ; xem bằng chứng trong roadmap.
 
 ## Roadmap và QA
-- Xem `ROADMAP.md` và `roadmap.json`. Cấu hình Playwright riêng không ảnh hưởng bộ game. Test synthetic ở desktop, 390px, 320px; chưa xác nhận chạy thành công.
+- Xem `ROADMAP.md` và `roadmap.json`. Cấu hình Playwright riêng không ảnh hưởng bộ game. Test bằng dữ liệu giả trên Chromium ở desktop, 390px và 320px; không thay thế kiểm trên iPhone Safari.
 
-06/12/2026: vault/model unit test 3/3 passed on exact hash-matched files (see roadmap evidence). Full HR suite and browser CI not yet confirmed. `HR QA` workflow uses synthetic data only, no production credentials.
+06/12/2026: vault/model unit test 3/3 passed on exact hash-matched files (see roadmap evidence). Baseline HR CI passed 7 Node and 15 Chromium tests on c4efb268. `HR QA` workflow uses synthetic data only, no production credentials.
+
+Tab không có thay đổi chưa lưu vẫn phải khóa khi tab khác đã cập nhật kho. Thao tác khóa không ghi đè; khi mở lại, tab đọc bản mới nhất.

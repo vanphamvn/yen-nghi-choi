@@ -8,3 +8,22 @@ test('another tab cannot overwrite a newer vault',async({page,context})=>{await 
 
 test('encrypted backup can restore into empty browser and preserve draft; delete persists',async({page,browser})=>{await create(page);await page.locator('#new').click();await expect(page.locator('#editor')).toBeVisible();await page.locator('#age').selectOption('minor');await page.locator('#evidence').fill('RESTORE_SYNTHETIC');await page.locator('#save').click();await expect(page.locator('#save-state')).toContainText('Đã lưu');const pending=page.waitForEvent('download');await page.locator('#backup').click();const backup=await pending;const file=await backup.path();expect(file).toBeTruthy();const isolated=await browser.newContext();try{const restored=await isolated.newPage();await restored.goto(page.url());await restored.locator('#pass').fill(pass);await restored.getByText('Khôi phục từ tệp mã hóa',{exact:true}).click();await restored.locator('#backup-file').setInputFiles(file);await restored.locator('#restore').click();await expect(restored.locator('#workspace')).toBeVisible();await restored.locator('#history button').click();await expect(restored.locator('#evidence')).toHaveValue('RESTORE_SYNTHETIC');await expect(restored.locator('#age')).toHaveValue('minor');restored.once('dialog',d=>d.accept());await restored.locator('#delete-record').click();await expect(restored.locator('#history button')).toHaveCount(0);await restored.locator('#lock').click();await expect(restored.locator('#workspace')).toBeHidden();await unlock(restored);await expect(restored.locator('#workspace')).toBeVisible();await expect(restored.locator('#history button')).toHaveCount(0);}finally{await isolated.close();}});
 test('idle timer starts immediately after unlocking',async({page})=>{await page.clock.install();await create(page);await page.clock.fastForward(5*60*1000+1000);await expect(page.locator('#workspace')).toBeHidden();await expect(page.locator('#status')).toContainText('Đã khóa');});
+
+test('a clean stale tab still auto-locks without overwriting the vault', async ({page, context}) => {
+  await create(page);
+  await expect(page.locator('#new')).toBeFocused();
+  const other = await context.newPage();
+  await other.clock.install();
+  await other.goto('/admin/hr/');
+  await unlock(other);
+  await expect(other.locator('#workspace')).toBeVisible();
+  await page.locator('#new').click();
+  await expect(page.locator('#save-state')).toContainText('Đã lưu');
+  await expect(other.locator('#status')).toContainText('thay đổi từ tab khác');
+  await other.clock.fastForward(5 * 60 * 1000 + 1000);
+  await expect(other.locator('#workspace')).toBeHidden();
+  await expect(other.locator('#pass')).toBeFocused();
+  await unlock(other);
+  await expect(other.locator('#history button')).toHaveCount(1);
+  await other.close();
+});

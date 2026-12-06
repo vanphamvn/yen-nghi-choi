@@ -19,8 +19,9 @@ Bắt đầu 06/12/2026. Mốc ngày là mục tiêu đề xuất, không cam k�
 - Dừng tại cổng owner trước việc trả phí, cấp quyền, xử lý dữ liệu thật hoặc thay đổi production.
 
 ## Lệnh kiểm thử
-`node --test tests/sop-hr*.test.mjs` và `npx playwright test --config=playwright.hr.config.mjs`. Phải có bằng chứng chạy thật, không chỉ có file test. Còn cần kiểm tra restore và idle timer ở browser, kiểm tra trực quan trên iPhone và review bảo mật độc lập.
+`node --test tests/sop-hr*.test.mjs` và `npx playwright test --config=playwright.hr.config.mjs`. Phải có bằng chứng chạy thật, không chỉ có file test. Còn cần kiểm tra trực quan trên iPhone Safari, khả năng tiếp cận và review bảo mật độc lập.
 
 ## Nhật ký QA 06/12/2026
 - SHA `9bbcb6a180fc013ba746f197928a19a651324214`: 3/3 unit tests passed on Node 22.16.0; exact three files retrieved via GitHub connector and copied locally, verified with `git hash-object` against remote blob IDs. Covered scoring, completion gate, AES-GCM roundtrip, wrong password, tampered ciphertext and fresh IV. Not a full checkout or a browser test.
-- Added browser regression cases for encrypted backup restore/delete and five-minute idle lock; added dedicated HR QA workflow. Execution still needs actual CI run evidence. HR-01 remains open until browser/visual/security review is complete.
+- Baseline SHA `c4efb268`: [HR QA #1](https://github.com/vanphamvn/yen-nghi-choi/actions/runs/47596955751) passed 7 Node + 15 Chromium tests (1440/390/320 CSS px), including backup restore/delete and idle lock. Chromium mobile emulation is not iPhone Safari.
+- Follow-up: a stale tab with no unsaved changes now locks without writing; added regression coverage and keyboard focus checks. If a tab has unsaved changes and can’t save, the existing explicit discard option still applies. HR-01 remains open pending follow-up CI, visual/accessibility QA and independent security review.
