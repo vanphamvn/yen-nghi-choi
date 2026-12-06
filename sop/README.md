@@ -51,3 +51,5 @@ Không thay đổi công thức, giới hạn bảo quản, SLA, chính sách th
 - Phỏng vấn v1.1: mã lượt riêng, sao chép 14 cột A:N (nhóm tuổi, bảy điểm, tổng, tiến độ checklist, phiên bản) sang bảng riêng được quản lý cấp quyền. Không tự ghi vào Drive, không lưu dữ liệu cá nhân ở web công khai. Bổ sung bằng chứng và quyết định trong bảng riêng; kiểm dòng trước khi reset. Giữ mã khi sao chép lại, tạo mã mới khi sang ứng viên tiếp theo.
 
 - Bản thử nghiệm `/admin/hr/`: kho mã hóa cục bộ chỉ dùng dữ liệu giả định, tự lưu nháp, lịch sử và backup. Chưa có auth máy chủ, phân quyền, đồng bộ; không nhập dữ liệu nhận diện thật trước khi duyệt và QA bảo mật.
+
+- Theo dõi phát triển HR: `admin/hr/ROADMAP.md` và `admin/hr/roadmap.json`. Mốc thời gian là đề xuất, không tự động phê duyệt dịch vụ hoặc dữ liệu cá nhân.

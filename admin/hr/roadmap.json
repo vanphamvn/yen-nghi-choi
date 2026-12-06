@@ -1,0 +1,95 @@
+{
+  "updated": "2026-12-06",
+  "scope": "Yên SOP & HR",
+  "pr": 293,
+  "principles": [
+    "No real identifying applicant records in public or experimental pages",
+    "Do not purchase services, change production hosting or provision real-person data collection without owner approval",
+    "No done status without evidence; separate implemented, verified, released"
+  ],
+  "milestones": [
+    {
+      "id": "HR-01",
+      "target": "2026-12-08",
+      "status": "implemented_qa_pending",
+      "title": "Local vault stability and QA",
+      "acceptance": [
+        "Unit tests pass",
+        "Browser tests for draft/reload, age change, completion, lock, backup, multi-tab conflict pass",
+        "Review backup restore, five-minute idle lock, accessibility and mobile widths"
+      ],
+      "blocker": "Local GitHub checkout DNS failure; CI/browser execution not yet verified"
+    },
+    {
+      "id": "HR-02",
+      "target": "2026-12-10",
+      "status": "planned",
+      "title": "Interview UX",
+      "acceptance": [
+        "Step-by-step interview with current question, progress, evidence and explicit save state",
+        "Test 15–17 and 18+ flows",
+        "Synthetic user acceptance with owner"
+      ],
+      "dependsOn": [
+        "HR-01"
+      ]
+    },
+    {
+      "id": "HR-03",
+      "target": "2026-12-13",
+      "status": "owner_gate",
+      "title": "Shared HR architecture",
+      "acceptance": [
+        "Compare existing hosting-compatible auth/datastore choices, costs and privacy",
+        "Owner approves provider, data fields, retention, account access and budget before provision"
+      ],
+      "dependsOn": [
+        "HR-01"
+      ]
+    },
+    {
+      "id": "HR-04",
+      "target": "2026-12-20",
+      "status": "planned",
+      "title": "Authenticated shared interview records",
+      "acceptance": [
+        "Server-enforced access controls; two individual accounts",
+        "Drafts and history sync across devices",
+        "Audit metadata, conflict resolution, deletion and backup tested",
+        "Unauthorized API access denied; synthetic-only staging until owner approval"
+      ],
+      "dependsOn": [
+        "HR-02",
+        "HR-03"
+      ]
+    },
+    {
+      "id": "HR-05",
+      "target": "2026-12-27",
+      "status": "planned",
+      "title": "Onboarding and skill matrix",
+      "acceptance": [
+        "Hire decision remains human, onboarding checklist adapts by age",
+        "Training evidence and approved task scope recorded",
+        "No automatic grant of hazardous tasks"
+      ],
+      "dependsOn": [
+        "HR-04"
+      ]
+    },
+    {
+      "id": "HR-06",
+      "target": "2027-01-10",
+      "status": "planned",
+      "title": "Scheduling, attendance and payroll foundation",
+      "acceptance": [
+        "Age-aware schedule conflict and working-hour checks",
+        "Attendance review and wage calculation with owner-approved rates",
+        "Current labor-law verification; manager confirms before payroll"
+      ],
+      "dependsOn": [
+        "HR-05"
+      ]
+    }
+  ]
+}

@@ -5,3 +5,6 @@
 - Xóa browser data, đổi origin, quên mật khẩu có thể mất dữ liệu. Tệp backup mã hóa có thể khôi phục trên trình duyệt/kho trống với mật khẩu gốc. Không đưa mật khẩu vào repo, không ghi nhận PII. Đối thủ có quyền thực thi JS cùng origin hoặc máy đã nhiễm malware có thể lấy dữ liệu khi mở kho; CSP không thay thế bảo mật origin. Không dùng bản thử nghiệm với hồ sơ nhận diện thật.
 - Bước cloud: chọn nhà cung cấp auth có tài khoản riêng, datastore private, phân quyền theo server, session cookie HttpOnly/Secure/SameSite, CSRF, kiểm quyền mỗi endpoint, schema validation, audit events, retention/deletion, backup và kiểm thử. Cần owner duyệt dịch vụ/chi phí/thu thập dữ liệu trước triển khai. Không dùng bí mật chung hardcode hoặc localStorage làm đăng nhập máy chủ.
 - QA: chạy node --test tests/sop-hr-vault.test.mjs và Playwright tests; kiểm sai mật khẩu, dữ liệu sửa byte, reload, đổi tuổi, draft, hoàn tất, xóa, backup/restore, lock, viewport và xung đột. Chưa xác nhận thực thi browser.
+
+## Roadmap và QA
+- Xem `ROADMAP.md` và `roadmap.json`. Cấu hình Playwright riêng không ảnh hưởng bộ game. Test synthetic ở desktop, 390px, 320px; chưa xác nhận chạy thành công.
