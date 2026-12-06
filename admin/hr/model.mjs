@@ -6,5 +6,18 @@ export const DECISIONS=["Chưa quyết định","Đánh giá thêm","Mời nhậ
 export const ROLES=["Chưa chốt","Phục vụ","Phụ quầy","Thu ngân","Barista","Đa nhiệm","Phụ trách ca"];
 export const allowedChecks=age=>[...CHECKS.common.map((_,i)=>"common-"+i),...(CHECKS[age]||[]).map((_,i)=>age+"-"+i),...CHECKS.end.map((_,i)=>"end-"+i)];
 export function total(scores){return Array.isArray(scores)&&scores.length===7&&scores.every(n=>Number.isInteger(n)&&n>=1&&n<=5)?Math.round(scores.reduce((s,n,i)=>s+n*CRITERIA[i].weight/5,0)*10)/10:null;}
-export function validRecord(r){return !!r&&typeof r==="object"&&/^PV-[A-F0-9]{16}$/.test(r.id)&&typeof r.created==="string"&&Number.isFinite(Date.parse(r.created))&&typeof r.updated==="string"&&Number.isFinite(Date.parse(r.updated))&&["","minor","adult"].includes(r.age)&&Array.isArray(r.scores)&&r.scores.length===7&&r.scores.every(n=>n===null||(Number.isInteger(n)&&n>=1&&n<=5))&&Array.isArray(r.checks)&&r.checks.every(x=>allowedChecks(r.age).includes(x))&&new Set(r.checks).size===r.checks.length&&ROLES.includes(r.role)&&DECISIONS.includes(r.decision)&&typeof r.evidence==="string"&&r.evidence.length<=2000&&typeof r.schedule==="string"&&r.schedule.length<=300&&["draft","complete"].includes(r.state)&& (r.state!=="complete"||(r.age!==""&&total(r.scores)!==null&&allowedChecks(r.age).every(x=>r.checks.includes(x))));}
+export function validRecord(r){return !!r&&typeof r==="object"&&/^PV-[A-F0-9]{16}$/.test(r.id)&&typeof r.created==="string"&&Number.isFinite(Date.parse(r.created))&&typeof r.updated==="string"&&Number.isFinite(Date.parse(r.updated))&&["","minor","adult"].includes(r.age)&&Array.isArray(r.scores)&&r.scores.length===7&&r.scores.every(n=>n===null||(Number.isInteger(n)&&n>=1&&n<=5))&&Array.isArray(r.checks)&&r.checks.every(x=>allowedChecks(r.age).includes(x))&&new Set(r.checks).size===r.checks.length&&ROLES.includes(r.role)&&DECISIONS.includes(r.decision)&&typeof r.evidence==="string"&&r.evidence.length<=2000&&typeof r.schedule==="string"&&r.schedule.length<=300&&validAnswers(r.answers,r.age)&&["draft","complete"].includes(r.state)&& (r.state!=="complete"||(r.age!==""&&total(r.scores)!==null&&allowedChecks(r.age).every(x=>r.checks.includes(x))));}
 export function blankRecord(id,now){return {id,created:now,updated:now,age:"",scores:Array(7).fill(null),checks:[],role:"Chưa chốt",schedule:"",evidence:"",decision:"Chưa quyết định",state:"draft"};}
+
+// Optional v1 extension: stable question IDs, backward-compatible with old encrypted backups.
+export function interviewQuestions(age){
+ return [...QUESTIONS.map((q,i)=>({id:"q-"+i,...q})),...(EXTRA[age]||[]).map((q,i)=>({id:age+"-"+i,title:"Bổ sung theo nhóm tuổi · "+(i+1),q,hint:"Ghi nhận bằng chứng liên quan công việc; không ghi thông tin nhận diện."}))];
+}
+export function validAnswers(answers,age){
+ if(answers===undefined)return true;
+ if(!answers||typeof answers!=="object"||Array.isArray(answers))return false;
+ const ids=new Set(interviewQuestions(age).map(q=>q.id));
+ return Object.entries(answers).every(([id,v])=>ids.has(id)&&v&&typeof v==="object"&&Object.keys(v).every(k=>["status","note"].includes(k))&&["pending","asked","skipped"].includes(v.status)&&typeof v.note==="string"&&v.note.length<=200&&(v.status!=="skipped"||v.note.trim().length>0));
+}
+export function questionProgress(r){const questions=interviewQuestions(r.age);return {total:questions.length,done:questions.filter(q=>["asked","skipped"].includes(r.answers?.[q.id]?.status)).length};}
+export function retainCommonAnswers(answers){return Object.fromEntries(Object.entries(answers||{}).filter(([id])=>/^q-[0-9]$/.test(id)));}

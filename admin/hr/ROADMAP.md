@@ -5,7 +5,7 @@ Bắt đầu 06/12/2026. Mốc ngày là mục tiêu đề xuất, không cam k�
 | Mã | Mục tiêu | Mốc | Trạng thái |
 |---|---|---|---|
 | HR-01 | Local vault stability and QA | 2026-12-08 | implemented_qa_pending |
-| HR-02 | Interview UX | 2026-12-10 | planned |
+| HR-02 | Interview UX | 2026-12-10 | implemented_qa_pending |
 | HR-03 | Shared HR architecture | 2026-12-13 | owner_gate |
 | HR-04 | Authenticated shared interview records | 2026-12-20 | planned |
 | HR-05 | Onboarding and skill matrix | 2026-12-27 | planned |
@@ -29,3 +29,5 @@ Bắt đầu 06/12/2026. Mốc ngày là mục tiêu đề xuất, không cam k�
 - SHA `3efaeff`: [HR QA #2](https://github.com/vanphamvn/yen-nghi-choi/actions/runs/47597504631) passed 7 Node + 18 Chromium tests across the three configured widths. This predates the encrypted recovery flow.
 
 - SHA `f4c29a9fcd0dd68d1ea60886c6bc3f460809a516`: HR QA #5 passed 7 Node + 21 Chromium tests ([run](https://github.com/vanphamvn/yen-nghi-choi/actions/runs/47598792740)). Added WebKit 390px project and regression cases for storage clearing and unsupported browsers. Source-level review found restore credential cleanup, validation-before-key assignment, and embedding/cache hardening opportunities. CI and preview HTTP header verification pending. Linux Playwright WebKit is not a physical iPhone Safari test; independent review remains open.
+
+- HR-02: one-question navigation, age-specific evidence, progress, history search and age filter implemented; legacy records compatible, browser QA on new SHA pending. HR-01 real iPhone/security gate remains open; no production release.

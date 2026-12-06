@@ -15,3 +15,6 @@ Tab không có thay đổi chưa lưu vẫn phải khóa khi tab khác đã cậ
 
 ## 06/12/2026: HR-01 compatibility/security hardening
 - Reject unsupported or embedded browsers before opening/creating/restoring; validate records before retaining the key. Clear password inputs after failed restore. Storage clear events invalidate the open vault; history navigation with bfcache attempts to lock. Hosting rules add HR-scoped frame denial and no-store. These do not establish server auth or origin isolation. Added WebKit 390px CI project and two regression cases. Actual iPhone and independent security review still required; synthetic records only. No real HR data.
+
+## HR-02 · Interview workflow
+One question at a time, 10 common plus four age-specific prompts; optional 200-character non-identifying evidence and asked/skipped status. Skipped requires reason. Age change removes age-specific answers but keeps common answers. Existing v1 backups without answers remain readable. Search by generated ID and filter by age/status. Completion still requires age, seven scores and checklist; explicit confirmation if unanswered questions remain. No real applicant identity, network sync or production approval. New regression tests pending CI and owner acceptance.

@@ -18,7 +18,7 @@
         "Browser tests for draft/reload, age change, completion, lock, backup, multi-tab conflict pass",
         "Review backup restore, five-minute idle lock, accessibility and mobile widths"
       ],
-      "blocker": "WebKit and new security regression CI pending, real iPhone Safari and independent security review pending. No production release.",
+      "blocker": "Linux WebKit and Chromium CI passed on 2350499; physical iPhone Safari and independent security review pending. No production release.",
       "evidence": [
         {
           "date": "2026-12-06",
@@ -57,7 +57,7 @@
     {
       "id": "HR-02",
       "target": "2026-12-10",
-      "status": "planned",
+      "status": "implemented_qa_pending",
       "title": "Interview UX",
       "acceptance": [
         "Step-by-step interview with current question, progress, evidence and explicit save state",
@@ -66,7 +66,8 @@
       ],
       "dependsOn": [
         "HR-01"
-      ]
+      ],
+      "blocker": "New SHA CI, owner synthetic acceptance and HR-01 gate pending"
     },
     {
       "id": "HR-03",
