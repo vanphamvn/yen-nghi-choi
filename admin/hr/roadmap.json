@@ -81,7 +81,13 @@
       "dependsOn": [
         "HR-01"
       ],
-      "blocker": "Supabase/Netlify staging implementation prepared; dedicated project and approved account/budget/retention setup not provisioned"
+      "blocker": "Owner selected Supabase Free for staging; external Supabase connection/project provisioning, region availability and secure Netlify configuration pending. Production data, retention and access approval still separate.",
+      "evidence": [
+        {
+          "date": "2026-12-06",
+          "result": "Owner selected Supabase Free for staging, $0 budget; no paid plan or real records approved."
+        }
+      ]
     },
     {
       "id": "HR-04",
@@ -98,7 +104,7 @@
         "HR-02",
         "HR-03"
       ],
-      "blocker": "Staging API, SQL and UI implemented but provider, two-account DB integration, independent security review, backup and production acceptance not verified."
+      "blocker": "Mock/API CI green at 7a7b5a7; live database contract script prepared, not executed. Two accounts, network integration, backup and security acceptance pending."
     },
     {
       "id": "HR-05",

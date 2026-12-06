@@ -33,3 +33,5 @@ Bắt đầu 06/12/2026. Mốc ngày là mục tiêu đề xuất, không cam k�
 - HR-02: one-question navigation, age-specific evidence, progress, history search and age filter implemented; legacy records compatible, browser QA on new SHA pending. HR-01 real iPhone/security gate remains open; no production release.
 
 - HR-03/04: shared staging source added; owner gate still applies to external service, real records and production. See SHARED-STAGING.md; no live database or account provisioning yet.
+
+- Owner selected Supabase Free for staging; Singapore proposed. SQL rollback QA script added. Project connection and provisioning pending; no live database tests or real records. Previous SHA `7a7b5a7` HR QA CI green.
