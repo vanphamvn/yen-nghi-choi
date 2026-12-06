@@ -1,0 +1,10 @@
+import {estimate,review} from './capacity-math.mjs';
+const form=document.querySelector('#estimate-form'),out=document.querySelector('#calc-result'),rf=document.querySelector('#review-form'),ro=document.querySelector('#review-result');
+const numbers=(f,names)=>Object.fromEntries(names.map(n=>[n,f.elements.namedItem(n).valueAsNumber]));
+const clear=()=>{out.textContent='Chưa có ước tính.'};
+form.addEventListener('input',clear);
+form.addEventListener('reset',clear);
+document.querySelector('#sample').addEventListener('click',()=>{for(const [k,v] of Object.entries({referenceCups:15,referenceMinutes:50,cups:15,queueMinutes:0,bufferPercent:20}))form.elements.namedItem(k).value=v;form.elements.namedItem('comparable').checked=false;clear();out.textContent='Ví dụ giả định đã điền. Chỉ xác nhận ô đối chiếu khi điều kiện phù hợp.'});
+form.addEventListener('submit',e=>{e.preventDefault();if(!form.reportValidity())return;try{const r=estimate(numbers(form,['referenceCups','referenceMinutes','cups','queueMinutes','bufferPercent']));out.textContent='Công suất tham chiếu: '+r.rate.toLocaleString('vi-VN',{maximumFractionDigits:1})+' ly/giờ. Ước tính cơ sở: '+r.base+' phút. Có dự phòng: '+r.buffered+' phút. Kiểm tra lại với quầy trước khi hẹn.'}catch{out.textContent='Kiểm tra lại số liệu.'}});
+rf.addEventListener('input',()=>{ro.textContent='Chưa đối chiếu.'});rf.addEventListener('reset',()=>{ro.textContent='Chưa đối chiếu.'});
+rf.addEventListener('submit',e=>{e.preventDefault();if(!rf.reportValidity())return;try{const r=review(numbers(rf,['total','waiting','prep','production','qc']));ro.textContent='Thời gian chưa phân loại: '+r.unclassified.toLocaleString('vi-VN',{maximumFractionDigits:1})+' phút. Xác minh nguyên nhân bằng quan sát; không kết luận điểm nghẽn chỉ từ giai đoạn dài nhất.'}catch{ro.textContent='Tổng các giai đoạn vượt thời gian thực tế hoặc số liệu không hợp lệ. Kiểm tra chồng lấn và nhập lại.'}});

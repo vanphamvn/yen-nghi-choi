@@ -53,3 +53,6 @@ Không thay đổi công thức, giới hạn bảo quản, SLA, chính sách th
 - Bản thử nghiệm `/admin/hr/`: kho mã hóa cục bộ chỉ dùng dữ liệu giả định, tự lưu nháp, lịch sử và backup. Chưa có auth máy chủ, phân quyền, đồng bộ; không nhập dữ liệu nhận diện thật trước khi duyệt và QA bảo mật.
 
 - Theo dõi phát triển HR: `admin/hr/ROADMAP.md` và `admin/hr/roadmap.json`. Mốc thời gian là đề xuất, không tự động phê duyệt dịch vụ hoặc dữ liệu cá nhân.
+
+## Công suất và thời gian chờ
+- `/sop/cong-suat/`: dự báo theo đơn tương đương, thời gian xếp hàng và dự phòng; đối chiếu thời gian từng giai đoạn không chồng lấn; liên kết phiếu QC. Không lưu dữ liệu, không kết nối POS, không tự động hẹn giờ. Ví dụ giả định, dự phòng 20% cần chủ quán duyệt; không ngoại suy công suất khi khác nhân sự/nhóm món. Test: `node --test tests/sop-capacity.test.mjs`.
