@@ -8,3 +8,5 @@
 
 ## Roadmap và QA
 - Xem `ROADMAP.md` và `roadmap.json`. Cấu hình Playwright riêng không ảnh hưởng bộ game. Test synthetic ở desktop, 390px, 320px; chưa xác nhận chạy thành công.
+
+06/12/2026: vault/model unit test 3/3 passed on exact hash-matched files (see roadmap evidence). Full HR suite and browser CI not yet confirmed. `HR QA` workflow uses synthetic data only, no production credentials.

@@ -18,7 +18,20 @@
         "Browser tests for draft/reload, age change, completion, lock, backup, multi-tab conflict pass",
         "Review backup restore, five-minute idle lock, accessibility and mobile widths"
       ],
-      "blocker": "Local GitHub checkout DNS failure; CI/browser execution not yet verified"
+      "blocker": "Vault unit tests verified 3/3 on exact hash-matched files; full checkout unavailable (DNS). Full HR suite, browser CI, visual/security review pending.",
+      "evidence": [
+        {
+          "date": "2026-12-06",
+          "commit": "9bbcb6a180fc013ba746f197928a19a651324214",
+          "test": "node --test tests/sop-hr-vault.test.mjs",
+          "result": "3 passed, 0 failed; Node v22.16.0; three source/test Git blob hashes verified against exact fetched commit",
+          "blobs": {
+            "admin/hr/model.mjs": "a3eaab1bdbb6a001121adb29494f7429c53303e2",
+            "admin/hr/vault.mjs": "05eb8d50851a8475d56cd5a0d1d206bcf92098cc",
+            "tests/sop-hr-vault.test.mjs": "2f27f7d7123c35cd58bc0f809d2a02902342a487"
+          }
+        }
+      ]
     },
     {
       "id": "HR-02",
