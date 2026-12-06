@@ -72,7 +72,7 @@
     {
       "id": "HR-03",
       "target": "2026-12-13",
-      "status": "owner_gate",
+      "status": "implemented_qa_pending",
       "title": "Shared HR architecture",
       "acceptance": [
         "Compare existing hosting-compatible auth/datastore choices, costs and privacy",
@@ -81,7 +81,7 @@
       "dependsOn": [
         "HR-01"
       ],
-      "blocker": "Owner selected Supabase Free for staging; external Supabase connection/project provisioning, region availability and secure Netlify configuration pending. Production data, retention and access approval still separate.",
+      "blocker": "Free dedicated Singapore project provisioned by owner approval; auth settings, account setup, retention and production approval pending",
       "evidence": [
         {
           "date": "2026-12-06",
@@ -104,7 +104,7 @@
         "HR-02",
         "HR-03"
       ],
-      "blocker": "Mock/API CI green at 7a7b5a7; live database contract script prepared, not executed. Two accounts, network integration, backup and security acceptance pending."
+      "blocker": "Live SQL integration 9 scenarios passed with rolled-back synthetic claims; actual Supabase login, Netlify preview configuration, two-device E2E, independent review and backup pending."
     },
     {
       "id": "HR-05",

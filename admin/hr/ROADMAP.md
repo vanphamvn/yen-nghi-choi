@@ -35,3 +35,5 @@ Bắt đầu 06/12/2026. Mốc ngày là mục tiêu đề xuất, không cam k�
 - HR-03/04: shared staging source added; owner gate still applies to external service, real records and production. See SHARED-STAGING.md; no live database or account provisioning yet.
 
 - Owner selected Supabase Free for staging; Singapore proposed. SQL rollback QA script added. Project connection and provisioning pending; no live database tests or real records. Previous SHA `7a7b5a7` HR QA CI green.
+
+- HR-03/04: dedicated Free Supabase Singapore project provisioned; applied schema, private RPC hardening and audit alias correction; 9 transactional SQL scenarios passed, all synthetic records rolled back. Remaining: auth signup disable, two synthetic users, Netlify staging env, actual HTTP/E2E, retention/backup, review. No production or real data.

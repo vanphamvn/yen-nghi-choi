@@ -25,7 +25,7 @@ alter table yen_hr_private.interviews enable row level security;
 alter table yen_hr_private.events enable row level security;
 revoke all on all tables in schema yen_hr_private from public, anon, authenticated;
 -- RPC is the only application interface; each branch checks current membership.
-create function public.yen_hr_v1(p_action text,p_record jsonb default null,p_revision integer default null,p_id text default null)
+create function yen_hr_private.yen_hr_v1(p_action text,p_record jsonb default null,p_revision integer default null,p_id text default null)
 returns jsonb language plpgsql security definer set search_path = '' as $$
 declare actor uuid := auth.uid(); member_role text; row_data yen_hr_private.interviews%rowtype; rec_id text; result jsonb; allowed text[]; k text; item jsonb; age text;
 begin
@@ -35,7 +35,7 @@ begin
   select coalesce(jsonb_agg(to_jsonb(i) order by i.updated_at desc),'[]'::jsonb) into result from (select id,record,revision,updated_at from yen_hr_private.interviews order by updated_at desc limit 250) i;
   return jsonb_build_object('role',member_role,'records',result);
  elsif p_action='history' then
-  select coalesce(jsonb_agg(to_jsonb(e) order by e.event_id desc),'[]'::jsonb) into result from (select event_id,record_id,actor,action,revision,at from yen_hr_private.events where record_id=p_id order by event_id desc limit 100) e;
+  select coalesce(jsonb_agg(to_jsonb(e) order by e.event_id desc),'[]'::jsonb) into result from (select ev.event_id,ev.record_id,ev.actor,ev.action,ev.revision,ev.at from yen_hr_private.events ev where ev.record_id=p_id order by ev.event_id desc limit 100) e;
   return result;
  elsif p_action='save' then
   if p_record is null or jsonb_typeof(p_record) is distinct from 'object' or octet_length(p_record::text)>24000 or p_revision is null or p_revision<0 then raise exception 'Invalid record' using errcode='22023'; end if;
@@ -83,6 +83,13 @@ begin
  end if;
  raise exception 'Invalid action' using errcode='22023';
 end $$;
-revoke all on function public.yen_hr_v1(text,jsonb,integer,text) from public, anon, authenticated;
+revoke all on function yen_hr_private.yen_hr_v1(text,jsonb,integer,text) from public, anon, authenticated;
+grant usage on schema yen_hr_private to authenticated;
+grant execute on function yen_hr_private.yen_hr_v1(text,jsonb,integer,text) to authenticated;
+create function public.yen_hr_v1(p_action text,p_record jsonb default null,p_revision integer default null,p_id text default null)
+returns jsonb language sql security invoker set search_path = '' as $wrapper$
+select yen_hr_private.yen_hr_v1(p_action,p_record,p_revision,p_id);
+$wrapper$;
+revoke all on function public.yen_hr_v1(text,jsonb,integer,text) from public,anon,authenticated;
 grant execute on function public.yen_hr_v1(text,jsonb,integer,text) to authenticated;
 commit;
