@@ -1,2 +1,14 @@
+# Allow only public sharing assets for Meta's link-preview crawler.
+# Retain the existing no-index policy for search engines and internal pages.
+User-agent: facebookexternalhit
+User-agent: Facebot
+Allow: /$
+Allow: /?
+Allow: /index.html$
+Allow: /index.html?
+Allow: /og-preview.png$
+Allow: /og-preview.png?
+Disallow: /
+
 User-agent: *
 Disallow: /
