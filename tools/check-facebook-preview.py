@@ -12,6 +12,7 @@ from urllib.error import HTTPError
 
 ROOT = Path(__file__).resolve().parents[1]
 ORIGIN = "https://yencafeday.com"
+IMAGE_ORIGIN = "https://yencafeday.netlify.app"
 META = "facebookexternalhit/1.1 (+http://www.facebook.com/externalhit_uatext.php)"
 AGENTS = ("facebookexternalhit", "Facebot")
 PUBLIC = ("/", "/?v=1", "/index.html", "/index.html?v=1", "/og-preview.png", "/og-preview.png?v=1", "/robots.txt")
@@ -69,7 +70,10 @@ def html_check(data):
     tags = Tags()
     tags.feed(data.decode("utf-8"))
     assert tags.meta.get("og:url") == ORIGIN + "/"
-    assert tags.meta.get("og:image") == ORIGIN + "/og-preview.png"
+    assert tags.meta.get("og:image") == IMAGE_ORIGIN + "/og-preview.png"
+    assert tags.meta.get("og:image:secure_url") == IMAGE_ORIGIN + "/og-preview.png"
+    assert tags.meta.get("og:image:width") == "1200"
+    assert tags.meta.get("og:image:height") == "630"
     for key in ("og:title", "og:description"):
         assert tags.meta.get(key), key
 
@@ -110,7 +114,7 @@ def main():
                     check(fetch(origin, path, agent))
                 except Exception as exc:
                     print(f"FAIL {origin}{path}: {exc}")
-                    if origin == ORIGIN:
+                    if origin == ORIGIN or (origin == IMAGE_ORIGIN and path == "/og-preview.png"):
                         failures.append((path, str(exc)))
     if failures:
         sys.exit(1)
