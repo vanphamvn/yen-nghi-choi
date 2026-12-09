@@ -2,7 +2,7 @@ name: Facebook link preview
 on:
   workflow_dispatch:
   push:
-    branches: [main, fix/facebook-preview-diagnostics]
+    branches: [main, fix/facebook-preview-diagnostics, fix/meta-crawler-http-probe]
     paths:
       - robots.txt
       - index.html
@@ -31,3 +31,29 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: python3 -u tools/check-facebook-preview.py --live
+  meta-protocol-probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: DNS and Meta-style HTTP requests
+        shell: bash
+        run: |
+          set -uo pipefail
+          for host in yencafeday.com yencafeday.netlify.app; do
+            echo "=== DNS $host ==="
+            dig +short "$host" A
+            dig +short "$host" AAAA
+            for ua in 'facebookexternalhit/1.1 (+http://www.facebook.com/externalhit_uatext.php)' 'facebookexternalhit/1.1' 'facebookcatalog/1.0' 'Facebot'; do
+              for path in / /robots.txt /og-preview.png '/?fbprobe=20261210'; do
+                echo "=== $host $path $ua ==="
+                if curl --silent --show-error --compressed --http1.1 --max-time 12 -H 'Range: bytes=0-524288' -H 'Connection: close' -A "$ua" -D /tmp/meta-headers -o /tmp/meta-body "https://$host$path"; then
+                  grep -Ei '^(HTTP/|server:|content-type:|content-range:|content-encoding:|location:|x-nf-request-id:|x-robots-tag:|cache-control:|vary:)' /tmp/meta-headers || true
+                  if [[ "$path" == / || "$path" == /\?* ]]; then
+                    grep -aE 'property="og:(title|description|image)"' /tmp/meta-body | head -3 || true
+                  elif [[ "$path" == /robots.txt ]]; then
+                    head -40 /tmp/meta-body
+                  fi
+                fi
+              done
+            done
+          done
