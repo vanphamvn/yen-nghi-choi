@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-06",
+  "updated": "2026-12-10",
   "scope": "Yên SOP & HR",
   "pr": 293,
   "principles": [
@@ -18,7 +18,7 @@
         "Browser tests for draft/reload, age change, completion, lock, backup, multi-tab conflict pass",
         "Review backup restore, five-minute idle lock, accessibility and mobile widths"
       ],
-      "blocker": "Linux WebKit and Chromium CI passed on 2350499; physical iPhone Safari and independent security review pending. No production release.",
+      "blocker": "CI verified on d8da8bd3; physical iPhone Safari, visual/accessibility acceptance and independent security review remain pending; no production release.",
       "evidence": [
         {
           "date": "2026-12-06",
@@ -51,6 +51,13 @@
           "test": "HR QA #5",
           "result": "7 Node and 21 Chromium tests passed; recovery without overwriting newer vault",
           "url": "https://github.com/vanphamvn/yen-nghi-choi/actions/runs/47598792740"
+        },
+        {
+          "date": "2026-12-10",
+          "commit": "d8da8bd3bf4cfd42d5b5ffbe8f0530647353c484",
+          "test": "Review of HR QA #12 execution log (executed 2026-12-06; not a new run)",
+          "result": "13 Node passed, 0 failed; 52 browser passed; all four workflows successful; Vercel and Netlify preview statuses success",
+          "url": "https://github.com/vanphamvn/yen-nghi-choi/actions/runs/47617136803/job/145979786034"
         }
       ]
     },
@@ -67,7 +74,16 @@
       "dependsOn": [
         "HR-01"
       ],
-      "blocker": "New SHA CI, owner synthetic acceptance and HR-01 gate pending"
+      "blocker": "CI verified on d8da8bd3; owner synthetic acceptance and HR-01 gate pending.",
+      "evidence": [
+        {
+          "date": "2026-12-10",
+          "commit": "d8da8bd3bf4cfd42d5b5ffbe8f0530647353c484",
+          "test": "Review of HR QA #12 execution log (executed 2026-12-06; not a new run)",
+          "result": "13 Node passed, 0 failed; 52 browser passed; all four workflows successful; Vercel and Netlify preview statuses success",
+          "url": "https://github.com/vanphamvn/yen-nghi-choi/actions/runs/47617136803/job/145979786034"
+        }
+      ]
     },
     {
       "id": "HR-03",

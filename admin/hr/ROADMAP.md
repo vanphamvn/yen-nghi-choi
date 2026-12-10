@@ -37,3 +37,7 @@ Bắt đầu 06/12/2026. Mốc ngày là mục tiêu đề xuất, không cam k�
 - Owner selected Supabase Free for staging; Singapore proposed. SQL rollback QA script added. Project connection and provisioning pending; no live database tests or real records. Previous SHA `7a7b5a7` HR QA CI green.
 
 - HR-03/04: dedicated Free Supabase Singapore project provisioned; applied schema, private RPC hardening and audit alias correction; 9 transactional SQL scenarios passed, all synthetic records rolled back. Remaining: auth signup disable, two synthetic users, Netlify staging env, actual HTTP/E2E, retention/backup, review. No production or real data.
+
+## Đối chiếu nghiệm thu 10/12/2026
+- SHA `d8da8bd3bf4cfd42d5b5ffbe8f0530647353c484`: [HR QA #12 log](https://github.com/vanphamvn/yen-nghi-choi/actions/runs/47617136803/job/145979786034) xác nhận 13 Node đạt, 0 lỗi, 52 browser đạt; 4 workflow thành công, Vercel/Netlify preview success. Test chạy 06/12, đối chiếu 10/12, không phải lượt chạy mới.
+- HR-01 quá mốc và HR-02 đến mốc mục tiêu; giữ nguyên trạng thái chưa nghiệm thu. Cần iPhone Safari thật, kiểm tra trực quan/accessibility, review bảo mật độc lập, rồi owner thử hai luồng tuổi bằng dữ liệu giả. Không đổi production hoặc mở rộng phạm vi.
