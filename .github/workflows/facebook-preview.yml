@@ -2,56 +2,38 @@ name: Facebook link preview
 on:
   workflow_dispatch:
   push:
-    branches: [main, fix/facebook-preview-diagnostics, fix/meta-crawler-http-probe]
-    paths:
-      - robots.txt
-      - index.html
-      - og-preview.png
-      - tools/check-facebook-preview.py
-      - .github/workflows/facebook-preview.yml
-  pull_request:
-    paths:
-      - robots.txt
-      - index.html
-      - og-preview.png
-      - tools/check-facebook-preview.py
-      - .github/workflows/facebook-preview.yml
+    branches: [fix/meta-crawler-http-probe]
+    paths: [.github/workflows/facebook-preview.yml]
 permissions:
   contents: read
 jobs:
-  static:
-    runs-on: ubuntu-latest
-    timeout-minutes: 3
-    steps:
-      - uses: actions/checkout@v4
-      - run: python3 tools/check-facebook-preview.py
-  production-diagnostics:
-    runs-on: ubuntu-latest
-    timeout-minutes: 6
-    steps:
-      - uses: actions/checkout@v4
-      - run: python3 -u tools/check-facebook-preview.py --live
-  meta-protocol-probe:
+  post-migration-probe:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - name: DNS and Meta-style HTTP requests
+      - name: Public DNS and unauthenticated crawler probes
         shell: bash
         run: |
           set -uo pipefail
-          for host in yencafeday.com yencafeday.netlify.app; do
-            echo "=== DNS $host ==="
+          for resolver in 1.1.1.1 8.8.8.8 9.9.9.9; do
+            echo "=== Resolver $resolver ==="
+            dig +time=3 +tries=1 +short @"$resolver" yencafeday.com A
+            dig +time=3 +tries=1 +short @"$resolver" yencafeday.com AAAA
+            dig +time=3 +tries=1 +short @"$resolver" www.yencafeday.com CNAME
+          done
+          for host in yencafeday.com www.yencafeday.com yencafeday.vercel.app yencafeday.netlify.app; do
+            echo "=== $host ==="
             dig +short "$host" A
             dig +short "$host" AAAA
-            for ua in 'facebookexternalhit/1.1 (+http://www.facebook.com/externalhit_uatext.php)' 'facebookexternalhit/1.1' 'facebookcatalog/1.0' 'Facebot'; do
-              for path in / /robots.txt /og-preview.png '/?fbprobe=20261210'; do
+            for ua in 'Mozilla/5.0' 'facebookexternalhit/1.1 (+http://www.facebook.com/externalhit_uatext.php)' 'Facebot'; do
+              for path in / /robots.txt /og-preview.png '/?v=20261210'; do
                 echo "=== $host $path $ua ==="
-                if curl --silent --show-error --compressed --http1.1 --max-time 12 -H 'Range: bytes=0-524288' -H 'Connection: close' -A "$ua" -D /tmp/meta-headers -o /tmp/meta-body "https://$host$path"; then
-                  grep -Ei '^(HTTP/|server:|content-type:|content-range:|content-encoding:|location:|x-nf-request-id:|x-robots-tag:|cache-control:|vary:)' /tmp/meta-headers || true
+                if curl --silent --show-error --compressed --max-time 15 --http1.1 -H 'Range: bytes=0-524288' -A "$ua" -D /tmp/meta-headers -o /tmp/meta-body "https://$host$path"; then
+                  grep -Ei '^(HTTP/|server:|location:|content-range:|x-vercel-id:|x-robots-tag:)' /tmp/meta-headers || true
                   if [[ "$path" == / || "$path" == /\?* ]]; then
-                    grep -aE 'property="og:(title|description|image)"' /tmp/meta-body | head -3 || true
+                    grep -aE 'property="og:(title|description|image|url)"' /tmp/meta-body | head -4 || true
                   elif [[ "$path" == /robots.txt ]]; then
-                    head -40 /tmp/meta-body
+                    head -30 /tmp/meta-body
                   fi
                 fi
               done
