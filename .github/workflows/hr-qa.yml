@@ -1,0 +1,44 @@
+name: HR QA
+on:
+  pull_request:
+    paths:
+      - 'admin/hr/**'
+      - 'sop/**'
+      - 'tests/sop-hr*.test.mjs'
+      - 'tests/hr-browser/**'
+      - 'playwright.hr.config.mjs'
+      - 'package*.json'
+      - '.github/workflows/hr-qa.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: hr-qa-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - name: HR unit and contract tests
+        run: node --test tests/sop-hr*.test.mjs
+      - name: Install Chromium and WebKit
+        run: npx playwright install --with-deps chromium webkit
+      - name: Browser regression tests
+        run: npx playwright test --config=playwright.hr.config.mjs
+      - name: Upload synthetic QA evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: hr-qa-synthetic
+          path: |
+            playwright-report/
+            test-results/
+          if-no-files-found: ignore
+          retention-days: 7

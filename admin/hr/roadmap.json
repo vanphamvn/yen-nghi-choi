@@ -1,0 +1,168 @@
+{
+  "updated": "2026-12-12",
+  "scope": "Yên SOP & HR",
+  "pr": 293,
+  "principles": [
+    "No real identifying applicant records in public or experimental pages",
+    "Do not purchase services, change production hosting or provision real-person data collection without owner approval",
+    "No done status without evidence; separate implemented, verified, released"
+  ],
+  "milestones": [
+    {
+      "id": "HR-01",
+      "target": "2026-12-08",
+      "status": "implemented_qa_pending",
+      "title": "Local vault stability and QA",
+      "acceptance": [
+        "Unit tests pass",
+        "Browser tests for draft/reload, age change, completion, lock, backup, multi-tab conflict pass",
+        "Review backup restore, five-minute idle lock, accessibility and mobile widths"
+      ],
+      "blocker": "CI verified on 6c6f0ac; physical iPhone Safari, visual/accessibility acceptance and independent security review remain pending; no production release.",
+      "evidence": [
+        {
+          "date": "2026-12-06",
+          "commit": "9bbcb6a180fc013ba746f197928a19a651324214",
+          "test": "node --test tests/sop-hr-vault.test.mjs",
+          "result": "3 passed, 0 failed; Node v22.16.0; three source/test Git blob hashes verified against exact fetched commit",
+          "blobs": {
+            "admin/hr/model.mjs": "a3eaab1bdbb6a001121adb29494f7429c53303e2",
+            "admin/hr/vault.mjs": "05eb8d50851a8475d56cd5a0d1d206bcf92098cc",
+            "tests/sop-hr-vault.test.mjs": "2f27f7d7123c35cd58bc0f809d2a02902342a487"
+          }
+        },
+        {
+          "date": "2026-12-06",
+          "commit": "c4efb268504fcafb0a7e73c8f5fcfbc913609327",
+          "test": "GitHub Actions HR QA: Node and Chromium at 1440, 390 and 320 CSS px",
+          "result": "7 Node tests and 15 browser tests passed; synthetic records only",
+          "url": "https://github.com/vanphamvn/yen-nghi-choi/actions/runs/47596955751"
+        },
+        {
+          "date": "2026-12-06",
+          "commit": "3efaeff881251e2c66c361f43966ac4878c40008",
+          "test": "GitHub Actions HR QA #2: Node and Chromium at 1440, 390 and 320 CSS px",
+          "result": "7 Node and 18 browser tests passed, including clean stale-tab lock; before recovery update",
+          "url": "https://github.com/vanphamvn/yen-nghi-choi/actions/runs/47597504631"
+        },
+        {
+          "date": "2026-12-06",
+          "commit": "f4c29a9fcd0dd68d1ea60886c6bc3f460809a516",
+          "test": "HR QA #5",
+          "result": "7 Node and 21 Chromium tests passed; recovery without overwriting newer vault",
+          "url": "https://github.com/vanphamvn/yen-nghi-choi/actions/runs/47598792740"
+        },
+        {
+          "date": "2026-12-10",
+          "commit": "d8da8bd3bf4cfd42d5b5ffbe8f0530647353c484",
+          "test": "Review of HR QA #12 execution log (executed 2026-12-06; not a new run)",
+          "result": "13 Node passed, 0 failed; 52 browser passed; all four workflows successful; Vercel and Netlify preview statuses success",
+          "url": "https://github.com/vanphamvn/yen-nghi-choi/actions/runs/47617136803/job/145979786034"
+        },
+        {
+          "date": "2026-12-12",
+          "commit": "6c6f0aca8b432d8622f5a934bdcb32c0e5cb77b2",
+          "test": "Review HR QA #13 execution log (2026-12-10; not a new run)",
+          "result": "13 Node passed, 0 failed; 52 browser passed; four workflows and both preview statuses successful",
+          "url": "https://github.com/vanphamvn/yen-nghi-choi/actions/runs/48451302325/job/148827913591"
+        }
+      ]
+    },
+    {
+      "id": "HR-02",
+      "target": "2026-12-10",
+      "status": "implemented_qa_pending",
+      "title": "Interview UX",
+      "acceptance": [
+        "Step-by-step interview with current question, progress, evidence and explicit save state",
+        "Test 15–17 and 18+ flows",
+        "Synthetic user acceptance with owner"
+      ],
+      "dependsOn": [
+        "HR-01"
+      ],
+      "blocker": "CI verified on 6c6f0ac; owner synthetic acceptance and HR-01 gate pending.",
+      "evidence": [
+        {
+          "date": "2026-12-10",
+          "commit": "d8da8bd3bf4cfd42d5b5ffbe8f0530647353c484",
+          "test": "Review of HR QA #12 execution log (executed 2026-12-06; not a new run)",
+          "result": "13 Node passed, 0 failed; 52 browser passed; all four workflows successful; Vercel and Netlify preview statuses success",
+          "url": "https://github.com/vanphamvn/yen-nghi-choi/actions/runs/47617136803/job/145979786034"
+        },
+        {
+          "date": "2026-12-12",
+          "commit": "6c6f0aca8b432d8622f5a934bdcb32c0e5cb77b2",
+          "test": "Review HR QA #13 execution log (2026-12-10; not a new run)",
+          "result": "13 Node passed, 0 failed; 52 browser passed; four workflows and both preview statuses successful",
+          "url": "https://github.com/vanphamvn/yen-nghi-choi/actions/runs/48451302325/job/148827913591"
+        }
+      ]
+    },
+    {
+      "id": "HR-03",
+      "target": "2026-12-13",
+      "status": "implemented_qa_pending",
+      "title": "Shared HR architecture",
+      "acceptance": [
+        "Compare existing hosting-compatible auth/datastore choices, costs and privacy",
+        "Owner approves provider, data fields, retention, account access and budget before provision"
+      ],
+      "dependsOn": [
+        "HR-01"
+      ],
+      "blocker": "Free dedicated Singapore project provisioned by owner approval; auth settings, account setup, retention and production approval pending",
+      "evidence": [
+        {
+          "date": "2026-12-06",
+          "result": "Owner selected Supabase Free for staging, $0 budget; no paid plan or real records approved."
+        }
+      ]
+    },
+    {
+      "id": "HR-04",
+      "target": "2026-12-20",
+      "status": "implemented_qa_pending",
+      "title": "Authenticated shared interview records",
+      "acceptance": [
+        "Server-enforced access controls; two individual accounts",
+        "Drafts and history sync across devices",
+        "Audit metadata, conflict resolution, deletion and backup tested",
+        "Unauthorized API access denied; synthetic-only staging until owner approval"
+      ],
+      "dependsOn": [
+        "HR-02",
+        "HR-03"
+      ],
+      "blocker": "Actual Auth dashboard settings and two accounts, Netlify runtime variables, live HTTP and two-device E2E, independent review/backup pending; new mock browser tests and readiness probe committed, CI pending."
+    },
+    {
+      "id": "HR-05",
+      "target": "2026-12-27",
+      "status": "planned",
+      "title": "Onboarding and skill matrix",
+      "acceptance": [
+        "Hire decision remains human, onboarding checklist adapts by age",
+        "Training evidence and approved task scope recorded",
+        "No automatic grant of hazardous tasks"
+      ],
+      "dependsOn": [
+        "HR-04"
+      ]
+    },
+    {
+      "id": "HR-06",
+      "target": "2027-01-10",
+      "status": "planned",
+      "title": "Scheduling, attendance and payroll foundation",
+      "acceptance": [
+        "Age-aware schedule conflict and working-hour checks",
+        "Attendance review and wage calculation with owner-approved rates",
+        "Current labor-law verification; manager confirms before payroll"
+      ],
+      "dependsOn": [
+        "HR-05"
+      ]
+    }
+  ]
+}
