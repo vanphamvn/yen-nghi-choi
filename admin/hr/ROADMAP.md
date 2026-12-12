@@ -41,3 +41,6 @@ Bắt đầu 06/12/2026. Mốc ngày là mục tiêu đề xuất, không cam k�
 ## Đối chiếu nghiệm thu 10/12/2026
 - SHA `d8da8bd3bf4cfd42d5b5ffbe8f0530647353c484`: [HR QA #12 log](https://github.com/vanphamvn/yen-nghi-choi/actions/runs/47617136803/job/145979786034) xác nhận 13 Node đạt, 0 lỗi, 52 browser đạt; 4 workflow thành công, Vercel/Netlify preview success. Test chạy 06/12, đối chiếu 10/12, không phải lượt chạy mới.
 - HR-01 quá mốc và HR-02 đến mốc mục tiêu; giữ nguyên trạng thái chưa nghiệm thu. Cần iPhone Safari thật, kiểm tra trực quan/accessibility, review bảo mật độc lập, rồi owner thử hai luồng tuổi bằng dữ liệu giả. Không đổi production hoặc mở rộng phạm vi.
+
+## Đối chiếu HR-01 12/12/2026
+- SHA `6c6f0aca8b432d8622f5a934bdcb32c0e5cb77b2`: [HR QA #13 log](https://github.com/vanphamvn/yen-nghi-choi/actions/runs/48451302325/job/148827913591) xác nhận 13 Node đạt, 0 lỗi, 52 browser đạt; 4 workflow và hai preview thành công. Đây là đối chiếu log ngày 10/12, không phải test mới. Giữ nguyên gate iPhone thật, visual/accessibility và review bảo mật độc lập. Không đổi code chức năng hoặc production.

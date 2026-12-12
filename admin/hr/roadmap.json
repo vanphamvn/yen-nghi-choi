@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-10",
+  "updated": "2026-12-12",
   "scope": "Yên SOP & HR",
   "pr": 293,
   "principles": [
@@ -18,7 +18,7 @@
         "Browser tests for draft/reload, age change, completion, lock, backup, multi-tab conflict pass",
         "Review backup restore, five-minute idle lock, accessibility and mobile widths"
       ],
-      "blocker": "CI verified on d8da8bd3; physical iPhone Safari, visual/accessibility acceptance and independent security review remain pending; no production release.",
+      "blocker": "CI verified on 6c6f0ac; physical iPhone Safari, visual/accessibility acceptance and independent security review remain pending; no production release.",
       "evidence": [
         {
           "date": "2026-12-06",
@@ -58,6 +58,13 @@
           "test": "Review of HR QA #12 execution log (executed 2026-12-06; not a new run)",
           "result": "13 Node passed, 0 failed; 52 browser passed; all four workflows successful; Vercel and Netlify preview statuses success",
           "url": "https://github.com/vanphamvn/yen-nghi-choi/actions/runs/47617136803/job/145979786034"
+        },
+        {
+          "date": "2026-12-12",
+          "commit": "6c6f0aca8b432d8622f5a934bdcb32c0e5cb77b2",
+          "test": "Review HR QA #13 execution log (2026-12-10; not a new run)",
+          "result": "13 Node passed, 0 failed; 52 browser passed; four workflows and both preview statuses successful",
+          "url": "https://github.com/vanphamvn/yen-nghi-choi/actions/runs/48451302325/job/148827913591"
         }
       ]
     },
@@ -74,7 +81,7 @@
       "dependsOn": [
         "HR-01"
       ],
-      "blocker": "CI verified on d8da8bd3; owner synthetic acceptance and HR-01 gate pending.",
+      "blocker": "CI verified on 6c6f0ac; owner synthetic acceptance and HR-01 gate pending.",
       "evidence": [
         {
           "date": "2026-12-10",
@@ -82,6 +89,13 @@
           "test": "Review of HR QA #12 execution log (executed 2026-12-06; not a new run)",
           "result": "13 Node passed, 0 failed; 52 browser passed; all four workflows successful; Vercel and Netlify preview statuses success",
           "url": "https://github.com/vanphamvn/yen-nghi-choi/actions/runs/47617136803/job/145979786034"
+        },
+        {
+          "date": "2026-12-12",
+          "commit": "6c6f0aca8b432d8622f5a934bdcb32c0e5cb77b2",
+          "test": "Review HR QA #13 execution log (2026-12-10; not a new run)",
+          "result": "13 Node passed, 0 failed; 52 browser passed; four workflows and both preview statuses successful",
+          "url": "https://github.com/vanphamvn/yen-nghi-choi/actions/runs/48451302325/job/148827913591"
         }
       ]
     },
