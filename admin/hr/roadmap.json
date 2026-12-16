@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-12",
+  "updated": "2026-12-16",
   "scope": "Yên SOP & HR",
   "pr": 293,
   "principles": [
@@ -18,7 +18,7 @@
         "Browser tests for draft/reload, age change, completion, lock, backup, multi-tab conflict pass",
         "Review backup restore, five-minute idle lock, accessibility and mobile widths"
       ],
-      "blocker": "CI verified on 6c6f0ac; physical iPhone Safari, visual/accessibility acceptance and independent security review remain pending; no production release.",
+      "blocker": "CI verified on 7c308ad4; physical iPhone Safari, visual/accessibility acceptance and independent security review remain pending; no production release.",
       "evidence": [
         {
           "date": "2026-12-06",
@@ -65,6 +65,13 @@
           "test": "Review HR QA #13 execution log (2026-12-10; not a new run)",
           "result": "13 Node passed, 0 failed; 52 browser passed; four workflows and both preview statuses successful",
           "url": "https://github.com/vanphamvn/yen-nghi-choi/actions/runs/48451302325/job/148827913591"
+        },
+        {
+          "date": "2026-12-16",
+          "commit": "7c308ad4e48f8c5de598be5bb3e146f7818288da",
+          "test": "Review HR QA #14 execution log (2026-12-12; not a new run)",
+          "result": "13 Node passed, 0 failed; 52 browser passed (2.9m); four workflows and both preview statuses successful",
+          "url": "https://github.com/vanphamvn/yen-nghi-choi/actions/runs/48911813698/job/150428830971"
         }
       ]
     },
@@ -81,7 +88,7 @@
       "dependsOn": [
         "HR-01"
       ],
-      "blocker": "CI verified on 6c6f0ac; owner synthetic acceptance and HR-01 gate pending.",
+      "blocker": "CI verified on 7c308ad4; owner synthetic acceptance and HR-01 gate pending.",
       "evidence": [
         {
           "date": "2026-12-10",
@@ -96,6 +103,13 @@
           "test": "Review HR QA #13 execution log (2026-12-10; not a new run)",
           "result": "13 Node passed, 0 failed; 52 browser passed; four workflows and both preview statuses successful",
           "url": "https://github.com/vanphamvn/yen-nghi-choi/actions/runs/48451302325/job/148827913591"
+        },
+        {
+          "date": "2026-12-16",
+          "commit": "7c308ad4e48f8c5de598be5bb3e146f7818288da",
+          "test": "Review HR QA #14 execution log (2026-12-12; not a new run)",
+          "result": "13 Node passed, 0 failed; 52 browser passed (2.9m); four workflows and both preview statuses successful",
+          "url": "https://github.com/vanphamvn/yen-nghi-choi/actions/runs/48911813698/job/150428830971"
         }
       ]
     },

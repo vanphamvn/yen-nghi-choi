@@ -6,7 +6,7 @@ Bắt đầu 06/12/2026. Mốc ngày là mục tiêu đề xuất, không cam k�
 |---|---|---|---|
 | HR-01 | Local vault stability and QA | 2026-12-08 | implemented_qa_pending |
 | HR-02 | Interview UX | 2026-12-10 | implemented_qa_pending |
-| HR-03 | Shared HR architecture | 2026-12-13 | owner_gate |
+| HR-03 | Shared HR architecture | 2026-12-13 | implemented_qa_pending |
 | HR-04 | Authenticated shared interview records | 2026-12-20 | implemented_qa_pending |
 | HR-05 | Onboarding and skill matrix | 2026-12-27 | planned |
 | HR-06 | Scheduling, attendance and payroll foundation | 2027-01-10 | planned |
@@ -44,3 +44,8 @@ Bắt đầu 06/12/2026. Mốc ngày là mục tiêu đề xuất, không cam k�
 
 ## Đối chiếu HR-01 12/12/2026
 - SHA `6c6f0aca8b432d8622f5a934bdcb32c0e5cb77b2`: [HR QA #13 log](https://github.com/vanphamvn/yen-nghi-choi/actions/runs/48451302325/job/148827913591) xác nhận 13 Node đạt, 0 lỗi, 52 browser đạt; 4 workflow và hai preview thành công. Đây là đối chiếu log ngày 10/12, không phải test mới. Giữ nguyên gate iPhone thật, visual/accessibility và review bảo mật độc lập. Không đổi code chức năng hoặc production.
+
+## Đối chiếu HR-01 16/12/2026
+- SHA `7c308ad4e48f8c5de598be5bb3e146f7818288da`: [HR QA #14 log](https://github.com/vanphamvn/yen-nghi-choi/actions/runs/48911813698/job/150428830971) xác nhận 13 Node đạt, 0 lỗi, 52 browser đạt (2,9 phút); bốn workflow và hai preview thành công. Đối chiếu log ngày 12/12, không phải test mới.
+- Đồng bộ trạng thái HR-03 với JSON; không đồng nghĩa nghiệm thu hoặc cấp quyền. HR-01 vẫn cần iPhone thật, visual/accessibility và review bảo mật độc lập; HR-02 cần owner thử dữ liệu giả. Không thay đổi code chức năng, production hay mốc mục tiêu.
+- Bước tiếp theo: ghi thiết bị/iOS, SHA preview, kết quả từng ca lưu nháp/reload/khóa/backup-restore và lỗi trực quan; review độc lập trước đóng HR-01. Không dùng hồ sơ thật.
