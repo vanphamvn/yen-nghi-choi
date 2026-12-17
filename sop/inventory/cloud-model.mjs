@@ -1,7 +1,7 @@
 import {forecast,offset,distance} from "./model.mjs";
 const avg=a=>a.reduce((s,n)=>s+n,0)/a.length;
 export function latestCounts(rows){const m=new Map();for(const r of rows){const k=r.item_id+"|"+r.day,old=m.get(k);if(!old||r.created_at>old.created_at||(r.created_at===old.created_at&&r.id>old.id))m.set(k,r)}return [...m.values()]}
-export function recipeUsage(lines,sales,itemId){const map=new Map(lines.filter(l=>l.item_id===itemId).map(l=>[l.drink_id,Number(l.qty)])),out=new Map();for(const s of sales){if(!map.has(s.drink_id))continue;out.set(s.day,(out.get(s.day)||0)+map.get(s.drink_id)*Number(s.qty))}return [...out].map(([day,used])=>({day,used}))}
+export function recipeUsage(lines,sales,itemId){const map=new Map(lines.filter(l=>l.item_id===itemId).map(l=>[l.drink_id,Number(l.qty)])),out=new Map();for(const s of sales){if(!map.has(s.drink_id))continue;const day=out.get(s.day)||new Map();day.set(s.drink_id,Number(s.qty));out.set(s.day,day)}return [...out].filter(([,day])=>day.size===map.size).map(([day,values])=>({day,used:[...values].reduce((n,[id,qty])=>n+qty*map.get(id),0)}))}
 export function demandEstimate(observations,day){
  const m=new Map();for(const x of observations)if(typeof x.used==="number"&&Number.isFinite(x.used)&&x.used>=0&&distance(x.day,day)>=1&&distance(x.day,day)<=28)m.set(x.day,x.used);
  const all=[...m].map(([day,used])=>({day,used})),recent=all.filter(x=>distance(x.day,day)<=7);if(!all.length)return null;
