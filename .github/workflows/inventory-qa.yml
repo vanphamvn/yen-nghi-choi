@@ -1,0 +1,24 @@
+name: Inventory QA
+on:
+  pull_request:
+    paths:
+      - 'sop/inventory/**'
+      - 'tests/yen-inventory*.test.mjs'
+      - 'tests/inventory-browser/**'
+      - 'playwright.inventory.config.mjs'
+      - '.github/workflows/inventory-qa.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  regression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: node --test tests/yen-inventory*.test.mjs
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium webkit
+      - run: npx playwright test --config=playwright.inventory.config.mjs

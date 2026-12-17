@@ -1,0 +1,31 @@
+begin;
+insert into auth.users(id,email) values ('bd302000-0000-4000-8000-000000000001','yen-inv-qa-staff@example.invalid');
+insert into public.yen_ops_members(user_id,display_name,role) values ('bd302000-0000-4000-8000-000000000001','Inventory QA staff','staff');
+select set_config('request.jwt.claim.sub',(select user_id::text from public.yen_ops_members where role='manager' and active limit 1),true);
+set local role authenticated;
+do $$ declare i uuid; d uuid; p uuid; n int; begin
+ insert into public.yen_inv_items(name,unit,pack,lead,cover,buffer,price) values ('QA synthetic inventory','kg',1,2,7,1,100) returning id into i;
+ insert into public.yen_inv_counts(item_id,day,stock,used) values(i,(now() at time zone 'Asia/Ho_Chi_Minh')::date,5,1);
+ insert into public.yen_inv_drinks(name) values('QA synthetic drink') returning id into d;
+ insert into public.yen_inv_recipe_lines(drink_id,item_id,qty) values(d,i,0.018);
+ insert into public.yen_inv_sales(drink_id,day,qty) values(d,(now() at time zone 'Asia/Ho_Chi_Minh')::date-1,100);
+ insert into public.yen_inv_plans(item_id,qty,unit,price) values(i,10,'kg',100) returning id into p;
+ begin insert into public.yen_inv_plans(item_id,qty,unit,price) values(i,1,'kg',100); raise exception 'FAIL duplicate draft'; exception when unique_violation then null; end;
+ update public.yen_inv_plans set status='approved' where id=p;
+ if (select count(*) from public.yen_inv_plans where id=p and status='approved' and reviewer=auth.uid() and reviewed_at is not null)<>1 then raise exception 'FAIL audit'; end if;
+ update public.yen_inv_plans set status='cancelled' where id=p; get diagnostics n=row_count; if n<>0 then raise exception 'FAIL approved mutable'; end if;
+ begin update public.yen_inv_items set unit='g' where id=i; raise exception 'FAIL unit mutation'; exception when insufficient_privilege then null; end;
+ begin insert into public.yen_inv_counts(item_id,day,stock) values(i,(now() at time zone 'Asia/Ho_Chi_Minh')::date+1,5); raise exception 'FAIL future count'; exception when check_violation then null; end;
+ begin update public.yen_inv_counts set stock=10 where item_id=i; raise exception 'FAIL count mutation'; exception when insufficient_privilege then null; end;
+end $$;
+select set_config('request.jwt.claim.sub','bd302000-0000-4000-8000-000000000001',true);
+do $$ begin
+ if (select count(*) from public.yen_inv_items)<>0 or (select count(*) from public.yen_inv_counts)<>0 or (select count(*) from public.yen_inv_drinks)<>0 or (select count(*) from public.yen_inv_recipe_lines)<>0 or (select count(*) from public.yen_inv_sales)<>0 or (select count(*) from public.yen_inv_plans)<>0 then raise exception 'FAIL staff reads inventory'; end if;
+ begin insert into public.yen_inv_items(name,unit,pack,lead,cover,buffer) values('QA unauthorized','kg',1,1,1,1); raise exception 'FAIL staff insert'; exception when insufficient_privilege then null; end;
+end $$;
+reset role;
+set local role anon;
+do $$ begin begin perform count(*) from public.yen_inv_items; raise exception 'FAIL anon read'; exception when insufficient_privilege then null; end; end $$;
+reset role;
+rollback;
+select 'PASS: manager inventory flow, draft uniqueness, immutable approval and counts, unit protection, staff and anonymous denial; rolled back' as result;
