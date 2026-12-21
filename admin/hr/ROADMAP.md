@@ -52,3 +52,7 @@ Bắt đầu 06/12/2026. Mốc ngày là mục tiêu đề xuất, không cam k�
 
 ## HR-01 20/12/2026
 - 20/12/2026: HR-01 added two synthetic Node regression cases for malformed/oversized backup envelopes and passphrase bounds at b15ba76eaa81fc9f4d88dcb460dea36ddd78ebe0. New tests not executed yet; CI not listed at initial check. Prior head 87add013: four workflows and both previews successful; HR QA run 49694911980. Physical iPhone, visual/accessibility and independent security review remain pending. HR-04 target reached, not accepted; dependencies HR-02/03 remain open. Next: verify new CI logs, fix failures, then physical-device acceptance. No production or real data.
+
+## HR-01 21/12/2026
+- Đối chiếu [HR QA log ngày 20/12](https://github.com/vanphamvn/yen-nghi-choi/actions/runs/50564131626/job/156021163986): head `4aef8f56f059066299a857004cf3170a4822f749`, merge checkout `96e4495bd58b25681e17c5bcb2811a79b5329d2e`. 15 Node đạt, 0 lỗi (cả hai regression mới đạt), 52 browser đạt (3 phút), 4 workflow và 2 preview thành công. Không phải lượt chạy mới. Log base `63c4a4e1528e455f0b8a6251894f0b01548c2884` khác base PR metadata `6570970f`; cần đối chiếu trước nghiệm thu tích hợp.
+- HR-01 vẫn chưa nghiệm thu: iPhone Safari thật, visual/accessibility và review bảo mật độc lập. HR-04 quá mốc, giữ nguyên gate. Không đổi code chức năng, production hoặc dữ liệu thật.
