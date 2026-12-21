@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-20",
+  "updated": "2026-12-21",
   "scope": "Yên SOP & HR",
   "pr": 293,
   "principles": [
@@ -18,7 +18,7 @@
         "Browser tests for draft/reload, age change, completion, lock, backup, multi-tab conflict pass",
         "Review backup restore, five-minute idle lock, accessibility and mobile widths"
       ],
-      "blocker": "New regression CI pending; physical iPhone Safari, visual/accessibility and independent security review pending.",
+      "blocker": "Regression CI passed; physical iPhone Safari, visual/accessibility and independent security review pending.",
       "evidence": [
         {
           "date": "2026-12-06",
@@ -79,6 +79,13 @@
           "test": "Two new synthetic Node regression cases; execution pending",
           "result": "20/12/2026: HR-01 added two synthetic Node regression cases for malformed/oversized backup envelopes and passphrase bounds at b15ba76eaa81fc9f4d88dcb460dea36ddd78ebe0. New tests not executed yet; CI not listed at initial check. Prior head 87add013: four workflows and both previews successful; HR QA run 49694911980. Physical iPhone, visual/accessibility and independent security review remain pending. HR-04 target reached, not accepted; dependencies HR-02/03 remain open. Next: verify new CI logs, fix failures, then physical-device acceptance. No production or real data.",
           "url": "https://github.com/vanphamvn/yen-nghi-choi/commit/b15ba76eaa81fc9f4d88dcb460dea36ddd78ebe0"
+        },
+        {
+          "date": "2026-12-21",
+          "commit": "4aef8f56f059066299a857004cf3170a4822f749",
+          "test": "Review of HR QA execution 2026-12-20 (not a new run)",
+          "result": "15 Node passed, 0 failed, including both new synthetic regression cases; 52 browser passed (3.0m); four workflows and both preview statuses successful. Actual checkout merge ref 96e4495bd58b25681e17c5bcb2811a79b5329d2e; log base 63c4a4e1528e455f0b8a6251894f0b01548c2884 differs from current PR metadata base 6570970f; do not infer current-base integration QA. Owner/device and independent review gates remain open.",
+          "url": "https://github.com/vanphamvn/yen-nghi-choi/actions/runs/50564131626/job/156021163986"
         }
       ]
     },
