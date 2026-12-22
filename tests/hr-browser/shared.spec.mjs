@@ -89,6 +89,8 @@ test('shared completion gaps clear on record change, deletion, logout, removed r
 });
 
 test('shared completion check answers while an autosave is still in flight',async({page})=>{
+  // Wide font: Linux wraps more lines than macOS, and the save then pushed the panel partly off a 320px screen.
+  await page.route('**/admin/hr-shared/shared.css',async route=>{const r=await route.fetch();await route.fulfill({response:r,body:await r.text()+'\nbody,button,input,select,textarea{font-family:Verdana,"DejaVu Sans",sans-serif!important}'});});
   const db={rows:[]};await mock(page,db);
   let release;const held=new Promise(r=>release=r);
   await page.route(endpoint,async route=>{if(route.request().postDataJSON().action==='save')await held;await route.fallback();});

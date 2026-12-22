@@ -49,3 +49,5 @@ $('delete').onclick=async()=>{if(!current||busy||dirty||revision<1||!confirm('X�
 window.addEventListener('beforeunload',e=>{if(dirty||busy){e.preventDefault();e.returnValue='';}});setInterval(()=>{if(!document.hidden&&!busy&&!dirty&&!$('workspace').hidden)void refresh();},30000);
 (async()=>{try{display(await api('list'));status('Đã đồng bộ.');}catch(e){$('login').hidden=e.code===503;status(error(e));}})();
 window.addEventListener('pageshow',e=>{if(e.persisted&&!$('workspace').hidden)void refresh();});
+// A finished save can grow the content above; keep the focused panel fully in view.
+new ResizeObserver(()=>{const panel=$('finish-gaps');if(!panel.hidden&&document.activeElement===panel)panel.scrollIntoView({block:'nearest',behavior:'instant'});}).observe($('workspace'));
