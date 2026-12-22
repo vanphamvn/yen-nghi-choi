@@ -2,7 +2,8 @@
   "schema_version": 1,
   "project": "Yên Lab Beta",
   "owner_decision_date": "2026-11-19",
-  "status": "in-progress",
+  "status": "stopped",
+  "stopped_date": "2026-12-22",
   "source_of_truth": "docs/yen-lab/ROADMAP.md",
   "epic_issue": 124,
   "website": "https://yencafeday.netlify.app/",
@@ -14,7 +15,7 @@
       "requirement": "CI pass + reviewed merge; feature implementation must use active DESIGN.md and skill"
     }
   ],
-  "notes": "M0 foundations F01–F04 accepted with issue/PR evidence; M1 implementation is next. One coordinator resumes via the authorized hourly task and reconciles live work before delegation. Per-tool evidence and production release gates remain mandatory.",
+  "notes": "STOPPED by owner decision 2026-12-22: no further Lab games or tickets, and the hourly coordinator is no longer authorized. Open tasks keep their last status for reference only. Historical note: M0 foundations F01–F04 accepted with issue/PR evidence; M1 implementation is next. One coordinator resumes via the authorized hourly task and reconciles live work before delegation. Per-tool evidence and production release gates remain mandatory.",
   "gates": [
     {
       "id": "M0",

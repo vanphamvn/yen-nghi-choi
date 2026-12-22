@@ -1,5 +1,7 @@
 # Một Tháng Không Yên · roadmap visual novel 30 ngày
 
+> **ĐÃ DỪNG · 22/12/2026 (quyết định chủ quán):** Ngưng phát triển visual novel. Phần đã phát hành vẫn giữ trên `/tinh-huong/`; các issue còn mở không được làm tiếp nếu chủ quán chưa mở lại. Phần bên dưới chỉ để lưu trữ.
+
 > **Status: Ngày 1 (3 tình huống) đã playable ở bản thử; 87 tình huống còn lại PLANNED, không phải 90 cảnh đã code/art.**
 > Trong catalog, `status: planned` nghĩa là chưa có cảnh hoàn chỉnh; `playable` chỉ dành cho phần đã có gameplay và kiểm thử. 
 > Epic [#218](https://github.com/vanphamvn/yen-nghi-choi/issues/218). Nền MVP [#216](https://github.com/vanphamvn/yen-nghi-choi/issues/216) / [PR #217](https://github.com/vanphamvn/yen-nghi-choi/pull/217) đang triển khai riêng.

@@ -1,4 +1,17 @@
-# Active web/UI direction (owner decision 2026-11-19)
+# Current direction (owner decision 2026-12-22)
+
+The owner **stopped Yên Lab game development and the visual novel** (`/tinh-huong/`, epic #218). The focus is now **building knowledge through book reading, community building, and mindfulness**.
+
+- Do **not** build, extend or release Yên Lab games, and do not pick up open Lab tickets (epic #124, #139–#141, #151–#154, #156–#161), unless the owner explicitly reactivates the Lab.
+- Do **not** write, illustrate, build or release further visual-novel days, art or engine work, and do not pick up its tickets (epic #218, #223–#229, #244–#247), unless the owner explicitly reactivates it. Do not run the `vn-coordinator` skill, the `vn-day` workflow or the `vn-*` agents.
+- Any background or scheduled coordinator for these games, including “Điều phối Yên Lab”, must stop. It is no longer authorized.
+- The `/lab/` and `/tinh-huong/` pages already published stay as they are. Fixing something broken on them is fine; removing them needs an owner decision.
+- "Mindfulness" is a focus area, not permission to resume these games. Its format, and the community plan, are not decided yet: ask the owner before starting work on them.
+- The Phaser and 3D games remain stopped.
+
+---
+
+# Web/UI rules (from the 2026-11-19 decision; its Yên Lab priority was superseded on 2026-12-22)
 
 The owner **stopped the Yên Phaser 2D game initiative** and replaced its priority with a lightweight **Yên Lab Beta** page linked from the Yên website, offering optional, evidence-informed interactive calming tools. Do **not** autonomously resume the Phaser roadmap, build sprites, or run continuous game delivery. Preserve existing game files and historical instructions for archival/reference use only, unless the owner explicitly reactivates that game.
 
@@ -6,7 +19,7 @@ The owner **stopped the Yên Phaser 2D game initiative** and replaced its priori
 
 Well-being mini tools must have clear start/stop, accessible reduced-motion fallback and no unauthorized health-data capture. Scientific references support only the underlying techniques unless the custom game itself has been tested.
 
-## Active Yên Lab coordination (owner decision 2026-11-19)
+## Archived Yên Lab coordination (stopped 2026-12-22; applies only if the owner reactivates the Lab)
 
 Use one coordinator agent for the active Yên Lab roadmap. The coordinator reads live issues/PRs and `docs/yen-lab/ops/roadmap.json`, selects work whose dependencies are satisfied, and assigns separate file ownership to implementation and independent QA agents. Keep integration, status reconciliation and release decisions with the coordinator; avoid concurrent edits to shared roadmap files.
 
@@ -32,13 +45,13 @@ Run `node game/preview-2d/tools/audit-art-style.mjs` and the game contract tests
 
 For user-facing gameplay changes, a GitHub PR is **not** a finished production release. Verify exact commit and READY status of the production target, provide the playable URL, or explicitly report deployment blocked.
 
-## Active visual novel scene-composition rule
+## Visual novel scene-composition rule (visual novel stopped 2026-12-22; applies only to fixes on published scenes)
 
 For all work on `/tinh-huong/campaign/` or future illustrated `Một Tháng Không Yên` scenes, **read `.agents/skills/yen-visual-novel-staging/SKILL.md` and `docs/visual-novel/SCENE-SPATIAL-RULES.md` before positioning characters or props**. Cục Yên, employees and customers must stand on the painted floor; coffee equipment and receipts require a painted support surface. Layout coordinates are physical *contact anchors*, not arbitrary image centers. Use `tinh-huong/campaign/scene-composition.mjs` as the source of truth for roles, z-order and furniture-relative y positions, and run `tests/yen-campaign-scene-composition.test.mjs` plus visual browser QA. Do not add prop manipulation to this choice-driven visual novel or treat a reused archived art asset as an instruction to resume Phaser.
 
 ## Visual novel epic coordination (#218)
 
-To continue the 30-day visual novel (VN-P01..P05, VN-F05, VN-F06), use the `vn-coordinator` skill (`.agents/skills/vn-coordinator/SKILL.md`; Claude Code entry `.claude/skills/vn-coordinator/SKILL.md`). It picks work with `node tools/vn-next-work.mjs --gh`, runs one day per PR through the role agents in `.claude/agents/vn-*.md` (writer → independent continuity review → art gaps + wiring → staging → independent QA → release), and alone changes `episodes.json`, the roadmap and issue state. Ticket order and file ownership: `docs/visual-novel/ops/roadmap.json`.
+**Stopped 2026-12-22; only if the owner reactivates it:** to continue the 30-day visual novel (VN-P01..P05, VN-F05, VN-F06), use the `vn-coordinator` skill (`.agents/skills/vn-coordinator/SKILL.md`; Claude Code entry `.claude/skills/vn-coordinator/SKILL.md`). It picks work with `node tools/vn-next-work.mjs --gh`, runs one day per PR through the role agents in `.claude/agents/vn-*.md` (writer → independent continuity review → art gaps + wiring → staging → independent QA → release), and alone changes `episodes.json`, the roadmap and issue state. Ticket order and file ownership: `docs/visual-novel/ops/roadmap.json`.
 
 ## Archived autonomous Game Yên completion (only if owner reactivates the 2D game)
 

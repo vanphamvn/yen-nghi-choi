@@ -1,7 +1,7 @@
 export const meta = {
   name: 'vn-day',
   description: 'Build one day (3 incidents) of the 30-day visual novel: script, continuity review, art gaps, wiring, staging, independent QA with fix loop, optional release',
-  whenToUse: 'Run by the vn-coordinator skill for one eligible day slice from tools/vn-next-work.mjs. Args: {day, ticket, issue, release?}',
+  whenToUse: 'STOPPED 2026-12-22: do not run unless the owner reactivates the visual novel. Run by the vn-coordinator skill for one eligible day slice from tools/vn-next-work.mjs. Args: {day, ticket, issue, release?}',
   phases: [
     { title: 'Script', detail: 'vn-story-writer writes days/dayNN.mjs; vn-continuity-editor reviews; up to 2 fix rounds' },
     { title: 'Art + wiring', detail: 'vn-art-director gap analysis and briefs, vn-engine-dev wires the day (different files, in parallel)' },
