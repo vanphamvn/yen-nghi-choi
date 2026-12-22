@@ -24,7 +24,7 @@
   color: #f9edd5;
   font-size: clamp(52px, 9vw, 126px);
   line-height: .86;
-  letter-spacing: -.065em;
+  letter-spacing: -.02em;
   filter: none;
 }
 .cover-copy .lede { max-width: 28ch; margin-top: 24px; color: #f4dfb8; font: 400 1rem/1.5 var(--sans); }
@@ -40,7 +40,7 @@
 #slide-position { margin-right: auto; font-variant-numeric: tabular-nums; }
 #slide-surface { cursor: pointer; }
 #presentation .reader-text { padding: clamp(0px, 1vw, 14px) 0 0; }
-#presentation .reader-text h2 { font-size: clamp(29px, 4vw, 54px); line-height: 1.06; letter-spacing: -.038em; margin: .15em 0 .32em; }
+#presentation .reader-text h2 { font-size: clamp(29px, 4vw, 54px); line-height: 1.06; letter-spacing: -.012em; margin: .15em 0 .32em; }
 .motion-plate { margin: 0; min-width: 0; align-self: start; background: #0d1a23; color: #f8eed8; box-shadow: 0 15px 32px #15232b26; }
 .map-viewport {
   position: relative;
