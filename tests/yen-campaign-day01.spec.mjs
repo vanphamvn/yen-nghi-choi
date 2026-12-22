@@ -7,6 +7,9 @@ const open = async page => {
   // working in the same DOM that a real Netlify reviewer receives.
   await expect(page.locator("#world")).toHaveAttribute("data-incident","D01-01");
   await expect(page.locator("#choices button")).toHaveCount(3);
+  // The buttons exist before they are shown: measuring earlier reads 0×0 boxes.
+  await expect(page.locator("html")).toHaveAttribute("data-input-ready","true");
+  await expect(page.locator("#choices")).toBeVisible();
 };
 const decide = async (page,id) => {
   await page.locator('#choices [data-choice="'+id+'"]').click();
@@ -25,12 +28,14 @@ test("Day 1: choose directly from illustrated story, then see reactions and debr
  await expect(page.locator("#targets")).toHaveCount(0);
  await expect(page.locator("#reset-mechanic")).toHaveCount(0);
  await expect(page.locator("#scene-evidence,#character-reaction")).toHaveCount(0);
- await expect(page.locator("#level-panel")).toBeVisible();
+ // Owner decision (#241): the XP card never competes with the three answers.
+ await expect(page.locator("#level-panel")).toBeHidden();
  await loaded(page);
  await testInfo.attach("D01-01-before",{body:await page.screenshot({fullPage:true}),contentType:"image/png"});
  const morningFace=await page.locator("#illustrations [data-role=mascot]").getAttribute("src");
  await decide(page,"explain");
  await expect(page.locator("#dialogue")).toContainText("Cảm ơn quán");
+ await expect(page.locator("#level-panel")).toBeVisible();
  await expect(page.locator("#level-panel [data-level=earned]")).toHaveText("Ca này +12 XP");
  await expect(page.locator("#illustrations [data-role=mascot]")).not.toHaveAttribute("src",morningFace);
  await loaded(page);
@@ -637,3 +642,35 @@ test("24 immediate mobile Continue touches stay hittable beneath an injected pre
   await context.close();
  }
 });
+
+// On a short phone the result buttons appear exactly where the answers were, so a
+// synthetic click left over from the first touch used to press a second button.
+for(const [width,height] of [[320,480],[390,844]]){
+ test("one touch presses one button only, for every answer, at "+width+"×"+height,async({browser,baseURL})=>{
+  const context=await browser.newContext({
+   baseURL,viewport:{width,height},isMobile:true,hasTouch:true,deviceScaleFactor:1
+  });
+  try{
+   const page=await context.newPage();
+   const touch=async locator=>{
+    const r=await locator.boundingBox();
+    await page.touchscreen.tap(r.x+r.width/2,r.y+r.height/2);
+    await page.waitForTimeout(100); // give a leftover click time to arrive
+   };
+   for(const answer of [0,1,2]){
+    await open(page);
+    for(const incident of ["D01-01","D01-02","D01-03"]){
+     await expect(page.locator("#world")).toHaveAttribute("data-incident",incident);
+     await touch(page.locator("#choices button").nth(answer));
+     await expect(page.locator("#world")).toHaveAttribute("data-incident",incident);
+     await expect(page.locator("#story")).toHaveAttribute("data-state","resolve");
+     await touch(page.locator("#continue"));
+     if(incident!=="D01-03")await expect(page.locator("#story")).toHaveAttribute("data-state","observe");
+    }
+    await expect(page.locator("#debrief")).toBeVisible();
+   }
+  }finally{
+   await context.close();
+  }
+ });
+}

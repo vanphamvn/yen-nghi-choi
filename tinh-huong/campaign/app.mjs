@@ -29,18 +29,22 @@ function reportGameInputError(error){
 function bindGamePress(button,action){
   let activePointer=null;
   let activeTouch=null;
+  let gestureHandled=false;
   let lastTouchActivation=-Infinity;
   const invoke=()=>{
     try{action()}catch(error){reportGameInputError(error)}
   };
   const activateTouch=event=>{
-    if(button.disabled||button.hidden)return;
-    if(performance.now()-lastTouchActivation<350)return;
-    lastTouchActivation=performance.now();
+    // Cancel first, even when pointerup already acted: that action replaced the
+    // buttons, and an uncancelled touchend clicks whatever is now under the finger.
     event.preventDefault();
+    if(gestureHandled||button.disabled||button.hidden)return;
+    gestureHandled=true;
+    lastTouchActivation=performance.now();
     invoke();
   };
   button.addEventListener("touchstart",event=>{
+    gestureHandled=false;
     if(event.touches.length!==1)return;
     const touch=event.changedTouches[0];
     activeTouch={
@@ -55,14 +59,17 @@ function bindGamePress(button,action){
     if(!touch)return;
     const initial=activeTouch;
     activeTouch=null;
+    if(gestureHandled)event.preventDefault(); // a slow press exits below
     const dx=touch.clientX-initial.x,dy=touch.clientY-initial.y;
     // A drag/scroll is not a game decision.
     if(dx*dx+dy*dy>24*24||performance.now()-initial.time>850)return;
     activateTouch(event);
   },{passive:false});
   button.addEventListener("pointerdown",event=>{
-    if(event.isPrimary&&["touch","pen"].includes(event.pointerType))
+    if(event.isPrimary&&["touch","pen"].includes(event.pointerType)){
       activePointer=event.pointerId;
+      gestureHandled=false;
+    }
   },{passive:true});
   button.addEventListener("pointercancel",event=>{
     if(activePointer===event.pointerId)activePointer=null;
