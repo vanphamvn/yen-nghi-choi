@@ -61,6 +61,7 @@ for (const [width, height] of SIZES) {
         await expect(page.locator("#slide-position")).toHaveText(scene + "/15");
         titles.add(await page.locator("#slide-title").textContent());
         await expectFits(page, width, "scene " + scene);
+        await expect(page.getByRole("button", { name: "Vào bài thực hành" })).toHaveCount(1);
         // Tapping the scene itself also moves on.
         await page.locator(scene % 2 ? "#advance-slide" : "#slide-idea").click();
       }
@@ -174,17 +175,23 @@ test("the whole book works with the keyboard alone", async ({ page }) => {
   await expect(page.locator("#title")).toHaveText("Làm lại trang sự kiện");
 });
 
-test("reduced motion shows every scene in its final state without animation", async ({ page }) => {
+test("reduced motion moves nothing and still shows both captions of every scene", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
+  // Count camera flights and fades as they start: a finished flight is no longer listed by getAnimations().
+  await page.addInitScript(() => {
+    window.started = 0;
+    const animate = Element.prototype.animate;
+    Element.prototype.animate = function (...args) { window.started++; return animate.apply(this, args); };
+  });
   await page.goto(BOOK);
   await page.locator("#start").click();
   for (let scene = 1; scene <= 15; scene++) {
     const before = await page.locator("#scene-caption").textContent();
     await expect(page.locator("#scene-caption")).not.toHaveText(before);
-    expect(await page.evaluate(() => document.getAnimations().length)).toBe(0);
     await page.locator("#advance-slide").click();
   }
   await expect(page.locator("#reader")).toBeVisible();
+  expect(await page.evaluate(() => window.started)).toBe(0);
 });
 
 test.describe("scripts off", () => {

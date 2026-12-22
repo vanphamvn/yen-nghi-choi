@@ -181,6 +181,8 @@ function openSlide(index, focusPosition = false) {
   element("slide-position").textContent = `${index + 1}/${presentation.length}`;
   advance.textContent = last ? "Vào bài thực hành" : "Bấm hoặc chạm để tiếp";
   element("previous-slide").disabled = index === 0;
+  if (last && document.activeElement === element("skip-slides")) focusPosition = true;
+  element("skip-slides").hidden = last;
   element("slide-chapter").textContent = group + " · tr. " + page;
   element("slide-title").textContent = title;
   element("slide-idea").textContent = idea;
