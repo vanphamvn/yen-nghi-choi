@@ -56,3 +56,6 @@ Không thay đổi công thức, giới hạn bảo quản, SLA, chính sách th
 
 ## Công suất và thời gian chờ
 - `/sop/cong-suat/`: dự báo theo đơn tương đương, thời gian xếp hàng và dự phòng; đối chiếu thời gian từng giai đoạn không chồng lấn; liên kết phiếu QC. Không lưu dữ liệu, không kết nối POS, không tự động hẹn giờ. Ví dụ giả định, dự phòng 20% cần chủ quán duyệt; không ngoại suy công suất khi khác nhân sự/nhóm món. Test: `node --test tests/sop-capacity.test.mjs`.
+
+## Kiểm thử trình duyệt (SOP ngoài nhân sự)
+- `npx playwright test -c playwright.sop.config.mjs`: mở mọi trang `/sop/` trừ nhóm nhân sự, `checklist/` và `inventory/` ở 320, 390, 768, 1440 và WebKit 390 (lỗi console, tràn ngang, tương phản, vùng chạm, liên kết) và dùng từng công cụ với số liệu giả định. Cổng riêng 4196, không dùng lại máy chủ đang chạy.
