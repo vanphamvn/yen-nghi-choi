@@ -537,14 +537,18 @@ test("wet floor is an irregular transparent watercolor illustration with no rect
 });
 
 test("initial load never shows an apparently clickable button before game input is ready",async({page})=>{
+ // Hold the story data until the loading state is checked; a fixed delay is a race.
+ let releaseStory;
+ const storyHeld=new Promise(resolve=>{releaseStory=resolve});
  await page.route("**/docs/visual-novel/episodes.json",async route=>{
-  await new Promise(resolve=>setTimeout(resolve,250));
+  await storyHeld;
   await route.continue();
  });
  await page.goto("/tinh-huong/campaign/",{waitUntil:"domcontentloaded"});
  await expect(page.locator("html")).toHaveAttribute("data-input-ready","false");
  await expect(page.locator("#game")).toBeHidden();
  await expect(page.locator("#loading")).toBeVisible();
+ releaseStory();
  await expect(page.locator("html")).toHaveAttribute("data-input-ready","true",{timeout:10000});
  await expect(page.locator("#controls-loading")).toBeHidden();
  await expect(page.locator("#choices")).toBeVisible();
