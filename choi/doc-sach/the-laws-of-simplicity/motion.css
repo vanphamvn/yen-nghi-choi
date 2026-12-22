@@ -28,6 +28,7 @@
   filter: none;
 }
 .cover-copy .lede { max-width: 28ch; margin-top: 24px; color: #f4dfb8; font: 400 1rem/1.5 var(--sans); }
+.cover-note { max-width: 44ch; margin: 10px 0 0; color: #f4dfb8; font-size: .875rem; line-height: 1.5; }
 .cover-copy .go { background: #f2cb8e; color: #21170f; box-shadow: none; }
 .presentation-toolbar {
   display: flex;
@@ -96,6 +97,8 @@
   .cover-copy .lede { margin-top: 15px; }
   .cover-copy .go { margin-top: 12px; }
 }
+/* Two title lines, so the note below does not push the title onto the dot. */
+@media (max-width: 350px) { .cover-copy h1 { font-size: 46px; } }
 @media (prefers-reduced-motion: no-preference) {
   .cover-copy { animation: cover-reveal .55s ease-out both; }
   @keyframes cover-reveal { from { opacity: 0; transform: translateY(12px) } to { opacity: 1; transform: none } }

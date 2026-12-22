@@ -54,6 +54,8 @@ for (const [width, height] of SIZES) {
       await expectFits(page, width, "shelf");
       await page.locator("a.book").click();
       await expectFits(page, width, "cover");
+      await expect(page.locator("#unofficial")).toBeVisible();
+      await expect(page.locator("#unofficial")).toContainText("không phải ấn phẩm của John Maeda hay MIT Press");
 
       await page.locator("#start").click();
       const titles = new Set();
@@ -199,6 +201,7 @@ test.use({ javaScriptEnabled: false });
 test("the visitor gets an explanation, the sources and a way back", async ({ page }) => {
   await page.goto(BOOK);
   await expect(page.locator("noscript p")).toBeVisible();
+  await expect(page.locator("#unofficial")).toBeVisible();
   await expect(page.locator("#start")).toBeHidden();
   await page.locator(".sources summary").click();
   await expect(page.locator(".sources a")).toHaveCount(3);
