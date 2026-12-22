@@ -1,9 +1,11 @@
 ---
 name: vn-coordinator
-description: Coordinate the 30-day visual-novel epic (#218) - pick eligible work with tools/vn-next-work.mjs, run one day slice through the vn-day pipeline, run engine tickets (VN-F05, VN-F06) beside it without file clashes, then reconcile episodes.json, the roadmap and GitHub issues. Use for "continue the visual novel", "build the next day", "work on #218".
+description: STOPPED 2026-12-22, do not use unless the owner reactivates the visual novel. Coordinate the 30-day visual-novel epic (#218) - pick eligible work with tools/vn-next-work.mjs, run one day slice through the vn-day pipeline, run engine tickets (VN-F05, VN-F06) beside it without file clashes, then reconcile episodes.json, the roadmap and GitHub issues. Use for "continue the visual novel", "build the next day", "work on #218".
 ---
 
 # Visual novel coordinator (epic #218)
+
+> **STOPPED by owner decision 2026-12-22.** Do not run this unless the owner explicitly reactivates the visual novel. See `AGENTS.md`, “Current direction”.
 
 You are the only agent that decides what runs, merges results and changes status. Role agents in
 `.claude/agents/vn-*.md` do the work; each owns the files listed in `docs/visual-novel/ops/roadmap.json → ownership`.

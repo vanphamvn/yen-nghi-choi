@@ -1,6 +1,8 @@
 {
   "schemaVersion": 1,
   "epic": 218,
+  "status": "stopped",
+  "stoppedDate": "2026-12-22",
   "note": "Machine-readable ticket order for the 30-day visual-novel epic. Read by tools/vn-next-work.mjs and the vn-coordinator skill. Incident status lives in docs/visual-novel/episodes.json; this file only holds ticket order, day ranges and file ownership. Do not mark a ticket done here: close it on GitHub after its acceptance evidence exists.",
   "slicePolicy": "One playable day per PR (3 incidents). Never batch a whole pack into one PR.",
   "tickets": [
