@@ -21,3 +21,7 @@ export function validAnswers(answers,age){
 }
 export function questionProgress(r){const questions=interviewQuestions(r.age);return {total:questions.length,done:questions.filter(q=>["asked","skipped"].includes(r.answers?.[q.id]?.status)).length};}
 export function retainCommonAnswers(answers){return Object.fromEntries(Object.entries(answers||{}).filter(([id])=>/^q-[0-9]$/.test(id)));}
+// What still blocks completion. Checklist items depend on the age group, so they are only listed once it is known.
+export function completionGaps(r){
+ return {age:!r.age,scores:r.scores.flatMap((n,i)=>n===null?[i]:[]),checks:r.age?allowedChecks(r.age).filter(x=>!r.checks.includes(x)):[]};
+}

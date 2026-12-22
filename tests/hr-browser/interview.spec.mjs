@@ -116,3 +116,54 @@ test('unsupported browser cannot create a vault through implicit form submission
 });
 
 test('question notes persist, age correction removes only age-specific notes, history search and lock clear',async({page})=>{await create(page);await page.locator('#new').click();await page.locator('#age').selectOption('minor');await page.locator('#question-note').fill('COMMON_SYNTHETIC');await page.locator('#question-status').selectOption('asked');await expect(page.locator('#question-progress')).toContainText('1/14');for(let i=0;i<10;i++)await page.locator('#question-next').click();await expect(page.locator('#question-prompt')).toContainText('Lịch học');await page.locator('#question-note').fill('MINOR_SYNTHETIC');await page.locator('#question-status').selectOption('asked');await page.locator('#save').click();await expect(page.locator('#save-state')).toContainText('Đã lưu');const raw=await page.evaluate(()=>localStorage.getItem('yen-hr-encrypted-v1'));expect(raw).not.toContain('COMMON_SYNTHETIC');await page.reload();await unlock(page);await page.locator('#history button').click();await expect(page.locator('#question-note')).toHaveValue('COMMON_SYNTHETIC');await expect(page.locator('#question-progress')).toContainText('2/14');await page.locator('#age').selectOption('adult');await expect(page.locator('#question-progress')).toContainText('1/14');for(let i=0;i<10;i++)await page.locator('#question-next').click();await expect(page.locator('#question-note')).toHaveValue('');await expect(page.locator('#question-prompt')).toContainText('Bán thời gian');await page.locator('#save').click();await expect(page.locator('#save-state')).toContainText('Đã lưu');await page.locator('#age-filter').selectOption('minor');await expect(page.locator('#history button')).toHaveCount(0);await page.locator('#age-filter').selectOption('adult');await expect(page.locator('#history button')).toHaveCount(1);await page.locator('#history-search').fill('NOT-FOUND');await expect(page.locator('#history button')).toHaveCount(0);await page.locator('#lock').click();await expect(page.locator('#question-note')).toHaveValue('');await expect(page.locator('#history-search')).toHaveValue('');});
+
+test('blocked completion shows what is missing next to the button and jumps to it', async ({page}) => {
+  await create(page);
+  await page.locator('#new').click();
+  const gaps = page.locator('#finish-gaps'), items = gaps.locator('button');
+  await expect(gaps).toBeHidden();
+  await page.locator('#finish').click();
+  await expect(gaps).toBeInViewport({ratio: 1});
+  await expect(gaps).toBeFocused();
+  await expect(items).toHaveText([/Nhóm tuổi: chưa xác minh/, /còn 7\/7 tiêu chí, tiếp theo là Trung thực/]);
+  for (const item of await items.all()) expect((await item.boundingBox()).height).toBeGreaterThanOrEqual(44);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1)).toBe(true);
+
+  await items.first().click();
+  await expect(page.locator('#age')).toBeFocused();
+  await expect(page.locator('#age')).toBeInViewport({ratio: 1});
+  await page.locator('#age').selectOption('minor');
+  await expect(items).toHaveText([/còn 7\/7 tiêu chí/, /Checklist: còn 12\/12 mục/]);
+
+  await page.locator('#s-0').selectOption('4');
+  await items.first().click();
+  await expect(page.locator('#s-1')).toBeFocused();
+  await expect(page.locator('#s-1')).toBeInViewport({ratio: 1});
+  for (let i = 1; i < 7; i++) await page.locator('#s-' + i).selectOption('4');
+  await page.locator('[data-check="common-0"]').check();
+  await expect(items).toHaveText([/Checklist: còn 11\/12 mục/]);
+  await items.first().click();
+  await expect(page.locator('[data-check="common-1"]')).toBeFocused();
+
+  await page.locator('#lock').click();
+  await expect(page.locator('#workspace')).toBeHidden();
+  await expect(items).toHaveCount(0);
+  await unlock(page);
+  await page.locator('#history button').click();
+  await expect(gaps).toBeHidden();
+  for (const box of await page.locator('#checks input').all()) await box.check();
+  page.once('dialog', d => d.accept());
+  await page.locator('#finish').click();
+  await expect(page.locator('#save-state')).toContainText('Đã hoàn tất');
+  await expect(gaps).toBeHidden();
+});
+
+test('primary actions inside button rows keep a readable label', async ({page}) => {
+  await create(page);
+  await page.locator('#new').click();
+  const ratios = await page.evaluate(() => {
+    const lum = c => { const [r, g, b] = c.match(/[\d.]+/g).slice(0, 3).map(v => { v /= 255; return v <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4; }); return .2126 * r + .7152 * g + .0722 * b; };
+    return ['new', 'finish', 'download-recovery'].map(id => { const s = getComputedStyle(document.getElementById(id)), a = lum(s.color), b = lum(s.backgroundColor); return (Math.max(a, b) + .05) / (Math.min(a, b) + .05); });
+  });
+  for (const ratio of ratios) expect(ratio).toBeGreaterThanOrEqual(4.5);
+});
