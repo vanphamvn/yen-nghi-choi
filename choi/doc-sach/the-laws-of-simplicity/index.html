@@ -38,7 +38,7 @@
       </figure>
       <article class="reader-text">
         <p class="fine" id="slide-chapter"></p>
-        <h2 id="slide-title" tabindex="-1"></h2>
+        <h2 id="slide-title" tabindex="-1" aria-live="polite"></h2>
         <p id="slide-idea"></p>
         <div class="slide-example">
           <h3>Ví dụ</h3>
@@ -47,6 +47,10 @@
         <p id="slide-takeaway" class="slide-takeaway"></p>
       </article>
     </div>
+    <nav class="reader-nav" aria-label="Chuyển cảnh">
+      <button class="back" type="button" id="previous-slide">Cảnh trước</button>
+      <button class="back" type="button" id="skip-slides">Vào bài thực hành</button>
+    </nav>
   </section>
   <section id="reader" aria-label="Bài thực hành" hidden>
     <div class="reader-tools">

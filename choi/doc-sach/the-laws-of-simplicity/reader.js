@@ -137,7 +137,7 @@ function animateSection(section) {
   }
 }
 
-function open(index) {
+function open(index, moveFocus = true) {
   current = index;
   menu.value = String(index);
   body.replaceChildren();
@@ -149,12 +149,13 @@ function open(index) {
   else renderLesson();
   animateSection(body);
   showProgress();
-  element("title").focus();
+  if (moveFocus) element("title").focus();
 }
 
 lessons.forEach(([group, law], index) => menu.add(new Option(group + " · " + law, String(index))));
 menu.add(new Option("Bài tổng hợp", String(lessons.length)));
-menu.addEventListener("change", () => open(Number(menu.value)));
+// Focus stays in the menu: arrow keys can change it several times before the reader is done choosing.
+menu.addEventListener("change", () => open(Number(menu.value), false));
 element("previous").addEventListener("click", () => open(current - 1));
 element("next").addEventListener("click", () => open(current + 1));
 const slideSection = element("presentation");
@@ -178,7 +179,8 @@ function openSlide(index, focusPosition = false) {
   slideSection.hidden = false;
   const last = index === presentation.length - 1;
   element("slide-position").textContent = `${index + 1}/${presentation.length}`;
-  advance.textContent = last ? "Vào quiz" : "Bấm hoặc chạm để tiếp";
+  advance.textContent = last ? "Vào bài thực hành" : "Bấm hoặc chạm để tiếp";
+  element("previous-slide").disabled = index === 0;
   element("slide-chapter").textContent = group + " · tr. " + page;
   element("slide-title").textContent = title;
   element("slide-idea").textContent = idea;
@@ -199,6 +201,10 @@ function nextScene() {
     openSlide(slide + 1);
     return;
   }
+  openQuiz();
+}
+
+function openQuiz() {
   clearTimeout(demoTimer);
   slideSection.hidden = true;
   quizSection.hidden = false;
@@ -207,6 +213,8 @@ function nextScene() {
 
 element("start").addEventListener("click", () => openSlide(0, true));
 advance.addEventListener("click", nextScene);
+element("previous-slide").addEventListener("click", () => openSlide(slide - 1, slide === 1));
+element("skip-slides").addEventListener("click", openQuiz);
 surface.addEventListener("click", () => {
   if (!window.getSelection()?.toString()) nextScene();
 });

@@ -212,7 +212,7 @@ export const sceneCaptions = [
   ["Các lớp hình phải sẵn sàng trước khi dùng.", "Đưa khâu xử lý ra sau để phần chính hiện sớm."],
   ["Từng nơi giữ một bản riêng.", "Các nơi cùng dẫn về một nguồn có thể dùng lại."],
   ["Các khối tượng trưng cho công suất đang dùng.", "Giảm phần chạy dư và giữ công việc ở mức đủ dùng."],
-  ["Một vật nhỏ chứa cả câu chuyện.", "Nhìn lại điều khiến anh muốn giữ vật đó."],
+  ["Một vật nhỏ chứa cả câu chuyện.", "Nhìn lại điều khiến bạn muốn giữ vật đó."],
 ];
 
 export function draw(canvas, index, progress) {

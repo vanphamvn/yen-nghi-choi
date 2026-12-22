@@ -6,7 +6,7 @@ export const presentation = [
     "Bắt đầu bằng việc người dùng muốn làm xong."],
   ["Bớt bằng cách nhìn vào việc chính",
     "Reduce bắt đầu bằng việc xem chức năng nào còn tạo giá trị. Có thể bỏ phần thừa, thu nhỏ phần gây rối, đưa công cụ phụ đến đúng lúc cần và giữ sự chăm chút ở chi tiết còn lại. Việc rút gọn cần tính cả cách lấy lại chức năng khi người dùng cần.",
-    "Trên máy đọc sách, lật trang diễn ra liên tục. Tra từ chỉ cần sau khi gặp từ lạ. Đặt tra từ cạnh đoạn chữ được chọn giúp mặt màn hình gọn hơn mà người đọc vẫn tìm được công cụ.",
+    "Trên máy đọc sách, lật trang diễn ra liên tục. Tra từ chỉ cần sau khi gặp từ lạ. Đặt tra từ cạnh đoạn chữ được chọn giúp màn hình gọn hơn mà người đọc vẫn tìm được công cụ.",
     "Thử bỏ một thứ rồi kiểm tra xem người dùng còn làm được việc cũ không."],
   ["Gom nhiều thứ thành nhóm dễ đoán",
     "Organize giảm số thứ phải xét cùng lúc bằng cách tạo nhóm có nghĩa. Tên nhóm nên phản ánh cách người dùng nghĩ về công việc. Một nhóm hữu ích giúp họ đoán mục nằm ở đâu, kể cả khi mục đó mới được thêm.",
@@ -58,6 +58,6 @@ export const presentation = [
     "Đặt một ngưỡng đủ rõ rồi tối ưu tài nguyên trong ngưỡng đó."],
   ["Đưa việc đơn giản hóa về đời sống",
     "Ở phần Life, câu hỏi mở rộng sang điều ta thực sự coi trọng. Công cụ có thể giúp ta tự chủ hơn, đồng thời cũng tạo thêm phụ thuộc. Đôi khi một việc có thể làm ngay bằng cách quen thuộc. Đôi khi một vật nhỏ đáng giữ vì ký ức nó mang theo.",
-    "Khi một dự án kết thúc, thử chọn một câu nói, một ảnh hoặc một vật nhỏ giúp anh kể lại điều đáng nhớ nhất. Lý do chọn thường cho biết nhiều hơn số thứ anh giữ.",
+    "Khi một dự án kết thúc, thử chọn một câu nói, một ảnh hoặc một vật nhỏ giúp bạn kể lại điều đáng nhớ nhất. Lý do chọn thường cho biết nhiều hơn số thứ bạn giữ.",
     "Xem công cụ và vật dụng đang phục vụ điều gì trong đời sống của mình."]
 ];

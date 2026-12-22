@@ -24,10 +24,11 @@
 .reader-feedback p:last-child { margin-bottom: 0; }
 .reader-nav { display: flex; justify-content: space-between; gap: 10px; margin-top: 16px; }
 .reader .next { background: var(--burg); color: var(--paper); }
-.reader-field { display: grid; gap: 4px; margin: 0 0 10px; }
+.reader-field { display: grid; grid-template-columns: minmax(0, 1fr); gap: 4px; margin: 0 0 10px; }
 .reader-field input { width: 100%; accent-color: var(--burg); min-height: 44px; }
 .reader summary { cursor: pointer; min-height: 44px; padding-top: 9px; }
 .sources { border-top: 1px solid #b8ab9b; }
+.sources a { display: inline-flex; align-items: center; min-height: 44px; }
 @media (max-width: 660px) {
   .spread { grid-template-columns: 1fr; gap: 12px; }
   .reader-art { min-height: 0; gap: 20px; }

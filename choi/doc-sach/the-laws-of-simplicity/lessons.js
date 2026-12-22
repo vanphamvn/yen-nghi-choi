@@ -51,7 +51,7 @@ export const lessons = [
     ], "Thử dùng trang ngay tại nơi người xem sẽ dùng."],
   ["Luật 7", "Emotion", "63", "Thêm thứ có ý nghĩa",
     "Ứng dụng nhật ký vừa lưu xong một năm ghi chép. Màn kết có thể gợi lại điều gì?",
-    "Anh chọn chi tiết nào?", [
+    "Bạn chọn chi tiết nào?", [
       ["Hiệu ứng rực ở mọi lần lưu", "Rực mỗi ngày", "Ban đầu có thể vui. Lặp mỗi ngày làm mất tính đặc biệt."],
       ["Chỉ hiện mã lần lưu", "Mã xác nhận", "Thông tin xác nhận có ích khi tra cứu. Nó ít gợi lại chuyện đã viết."],
       ["Một kỷ niệm họ đã đánh dấu", "Một kỷ niệm", "Chi tiết từ chính họ gợi lại lý do viết nhật ký. Cho phép bỏ qua nếu họ muốn."]
@@ -64,7 +64,7 @@ export const lessons = [
       ["Xong", "Dễ hiểu nhầm", "Có thể bị hiểu là đã gửi dù vẫn còn bước xác nhận."]
     ], "Nêu đích đến và điều sẽ xảy ra ở thao tác có hậu quả."],
   ["Luật 9", "Failure", "83", "Giữ chỗ cần chi tiết",
-    "Rút mẫu đặt khung ảnh khiến khách nhầm kích thước phủ bì và kích thước lọt lòng.",
+    "Rút gọn mẫu đặt khung ảnh khiến khách nhầm kích thước phủ bì và kích thước lọt lòng.",
     "Sửa gì ở bản kế tiếp?", [
       ["Giữ mẫu ngắn rồi giải thích qua chat", "Thêm lượt hỏi", "Phần việc chuyển sang khách và đội hỗ trợ."],
       ["Khôi phục toàn bộ thông số lên đầu", "Dày trở lại", "Có thể đủ ý, nhưng nhiều chi tiết khác trở lại cùng lúc."],
@@ -81,7 +81,7 @@ export const lessons = [
     "Một trang bản đồ cần hiện tuyến chính trên mạng yếu. Bộ ảnh chi tiết khá nặng.",
     "Xử lý phần nặng ở đâu?", [
       ["Tải mọi lớp rồi mới hiện tuyến", "Tải tất cả", "Thiết bị của khách chịu chi phí cho cả phần chưa dùng."],
-      ["Chuẩn bị ảnh nhẹ, mở bản chi tiết khi cần", "Hiện tuyến trước", "Công nặng nằm ở bước chuẩn bị. Tuyến chính hiện sớm."],
+      ["Chuẩn bị ảnh nhẹ, mở bản chi tiết khi cần", "Hiện tuyến trước", "Việc nặng nằm ở bước chuẩn bị. Tuyến chính hiện sớm."],
       ["Chuyển hết sang ứng dụng khác", "Rời trang", "Công việc dời đi, nhưng khách phải mở thêm một nơi."]
     ], "Kiểm tra phần thiết yếu khi mạng chậm."],
   ["Chìa khóa 2", "Open", "92", "Chia sẻ để người khác dùng lại",
@@ -99,12 +99,12 @@ export const lessons = [
       ["Dùng ảnh tĩnh và bật vào giờ có người", "Đủ dùng", "Bớt phần xử lý và giờ chạy. Kiểm tra lại từ vị trí người xem."]
     ], "Đo tài nguyên và khả năng hoàn thành việc chính cùng lúc."],
   ["Kết sách", "Life", "99", "Chọn điều đáng giữ",
-    "Một dự án vừa kết thúc. Anh chỉ muốn giữ một thứ để nhớ điều đáng quý nhất.",
-    "Anh sẽ giữ gì?", [
-      ["Một câu nói", "Một câu nói", "Một câu có thể giữ lại lý do việc đó quan trọng với anh."],
+    "Một dự án vừa kết thúc. Bạn chỉ muốn giữ một thứ để nhớ điều đáng quý nhất.",
+    "Bạn sẽ giữ gì?", [
+      ["Một câu nói", "Một câu nói", "Một câu có thể giữ lại lý do việc đó quan trọng với bạn."],
       ["Một tấm ảnh", "Một tấm ảnh", "Chọn ảnh vì kỷ niệm nó gợi. Nếu chia sẻ, lưu ý người xuất hiện."],
       ["Một vật nhỏ", "Một vật nhỏ", "Giá trị có thể nằm ở câu chuyện vật đó nhắc tới."]
-    ], "Tự viết hoặc nói một câu về lý do anh muốn giữ điều đó."]
+    ], "Tự viết hoặc nói một câu về lý do bạn muốn giữ điều đó."]
 ];
 
 export const capstone = [
