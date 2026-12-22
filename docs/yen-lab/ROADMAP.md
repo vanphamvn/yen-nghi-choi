@@ -1,5 +1,7 @@
 # Yên Lab Beta · Product Roadmap
 
+> **ĐÃ DỪNG · 22/12/2026 (quyết định chủ quán):** Ngưng phát triển game Yên Lab. Hướng mới: xây dựng kiến thức qua đọc sách, xây dựng cộng đồng và chánh niệm. Mười trò đã phát hành vẫn giữ trên `/lab/`; các issue Lab còn mở không được làm tiếp nếu chủ quán chưa mở lại. Phần bên dưới chỉ để lưu trữ.
+
 **Trạng thái:** M0 complete · M1 in progress (F05 /lab/ shell done, PR #167 · prod `dd72230`; F06 shared game screen done, PR #173 · prod `26059f1`; F07 engine done, PR #175 · prod `c827d3f`; F08 privacy/CSP done, PR #177 · prod `01ca195`; F09 smoke + release gate done, PR #178 · prod `c424928`; **G01 Thở cùng Yên live at `/lab/tho/`**, PR #179 · prod `065111b`; **homepage link live**, M1 gate PR #181 · prod `4a6a9c4`; physical-phone check by owner pending) · **Ngày quyết định:** 19/11/2026 · **Epic:** [#124](https://github.com/vanphamvn/yen-nghi-choi/issues/124) · **Source:** `vanphamvn/yen-nghi-choi`
 
 > **QUYẾT ĐỊNH ĐÃ CHỐT:** Ngưng phát triển Game Yên Phaser 2D, giữ source cũ để lưu trữ. Website Yên sẽ dẫn đến `/lab/`, một bộ mini tools thực hành ngắn giúp khách có cơ hội thư giãn và nhận biết trạng thái của mình. **Nghiên cứu hỗ trợ phương pháp không đồng nghĩa đã chứng minh chính mini game có hiệu quả.**

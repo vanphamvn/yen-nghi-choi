@@ -1,4 +1,16 @@
-# Active web/UI direction (owner decision 2026-11-19)
+# Current direction (owner decision 2026-12-22)
+
+The owner **stopped Yên Lab game development**. The focus is now **building knowledge through book reading, community building, and mindfulness**.
+
+- Do **not** build, extend or release Yên Lab games, and do not pick up open Lab tickets (epic #124, #139–#141, #151–#154, #156–#161), unless the owner explicitly reactivates the Lab.
+- Any background or scheduled Lab coordinator, including “Điều phối Yên Lab”, must stop. It is no longer authorized.
+- The `/lab/` pages already published stay as they are. Fixing something broken on them is fine; removing them needs an owner decision.
+- "Mindfulness" is a focus area, not permission to resume Lab games. Its format, and the community plan, are not decided yet: ask the owner before starting work on them.
+- The Phaser and 3D games remain stopped.
+
+---
+
+# Web/UI rules (from the 2026-11-19 decision; its Yên Lab priority was superseded on 2026-12-22)
 
 The owner **stopped the Yên Phaser 2D game initiative** and replaced its priority with a lightweight **Yên Lab Beta** page linked from the Yên website, offering optional, evidence-informed interactive calming tools. Do **not** autonomously resume the Phaser roadmap, build sprites, or run continuous game delivery. Preserve existing game files and historical instructions for archival/reference use only, unless the owner explicitly reactivates that game.
 
@@ -6,7 +18,7 @@ The owner **stopped the Yên Phaser 2D game initiative** and replaced its priori
 
 Well-being mini tools must have clear start/stop, accessible reduced-motion fallback and no unauthorized health-data capture. Scientific references support only the underlying techniques unless the custom game itself has been tested.
 
-## Active Yên Lab coordination (owner decision 2026-11-19)
+## Archived Yên Lab coordination (stopped 2026-12-22; applies only if the owner reactivates the Lab)
 
 Use one coordinator agent for the active Yên Lab roadmap. The coordinator reads live issues/PRs and `docs/yen-lab/ops/roadmap.json`, selects work whose dependencies are satisfied, and assigns separate file ownership to implementation and independent QA agents. Keep integration, status reconciliation and release decisions with the coordinator; avoid concurrent edits to shared roadmap files.
 
