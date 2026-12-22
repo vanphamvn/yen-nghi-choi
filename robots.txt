@@ -1,2 +1,24 @@
+# Public link-preview resources only. Separate groups for crawler compatibility.
+# All other crawlers remain blocked. robots.txt is not an access-control mechanism.
+User-agent: facebookexternalhit
+Allow: /$
+Allow: /?
+Allow: /index.html$
+Allow: /index.html?
+Allow: /og-preview.png$
+Allow: /og-preview.png?
+Allow: /robots.txt$
+Disallow: /
+
+User-agent: Facebot
+Allow: /$
+Allow: /?
+Allow: /index.html$
+Allow: /index.html?
+Allow: /og-preview.png$
+Allow: /og-preview.png?
+Allow: /robots.txt$
+Disallow: /
+
 User-agent: *
 Disallow: /

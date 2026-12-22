@@ -1,0 +1,33 @@
+name: Facebook link preview
+on:
+  workflow_dispatch:
+  push:
+    branches: [main, fix/facebook-preview-diagnostics]
+    paths:
+      - robots.txt
+      - index.html
+      - og-preview.png
+      - tools/check-facebook-preview.py
+      - .github/workflows/facebook-preview.yml
+  pull_request:
+    paths:
+      - robots.txt
+      - index.html
+      - og-preview.png
+      - tools/check-facebook-preview.py
+      - .github/workflows/facebook-preview.yml
+permissions:
+  contents: read
+jobs:
+  static:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 tools/check-facebook-preview.py
+  production-diagnostics:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -u tools/check-facebook-preview.py --live
