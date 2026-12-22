@@ -1,0 +1,11 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {estimate,review} from '../sop/cong-suat/capacity-math.mjs';
+const base={referenceCups:15,referenceMinutes:50,cups:15,queueMinutes:0,bufferPercent:20};
+test('same mix example, 18 cups/hour and 60 minutes',()=>{assert.deepEqual(estimate(base),{rate:18,production:50,base:50,buffered:60})});
+test('queue counted once and round up',()=>{assert.equal(estimate({...base,cups:10,queueMinutes:5}).buffered,45);assert.equal(estimate({...base,queueMinutes:5,bufferPercent:0}).base,55)});
+test('reject missing, zero, fractional cups, negative queue and invalid buffer',()=>{for(const x of [{referenceCups:0},{cups:1.5},{referenceMinutes:NaN},{queueMinutes:-1},{bufferPercent:101}])assert.throws(()=>estimate({...base,...x}),RangeError)});
+test('review only non-overlapping stages',()=>{assert.equal(review({total:50,waiting:5,prep:10,production:25,qc:5}).unclassified,5);assert.throws(()=>review({total:50,waiting:10,prep:10,production:30,qc:5}),RangeError)});
+test('binary rounding never adds a minute to an exact result',()=>{assert.equal(estimate({...base,bufferPercent:10}).buffered,55);assert.deepEqual(estimate({referenceCups:12,referenceMinutes:30,cups:20,queueMinutes:7,bufferPercent:10}),{rate:24,production:50,base:57,buffered:62});assert.equal(estimate({referenceCups:999,referenceMinutes:1440,cups:1,queueMinutes:0,bufferPercent:0}).base,2)});
+test('rounding up matches exact integer arithmetic over a grid with tenths of a minute',()=>{for(let r=1;r<=30;r+=3)for(let tenths=1;tenths<=1200;tenths+=37)for(let c=1;c<=40;c+=3)for(const q of [0,7])for(const b of [0,5,10,15,20,50]){const num=BigInt(q*r*1000+c*tenths*(100+b)),den=BigInt(r*1000);assert.equal(estimate({referenceCups:r,referenceMinutes:tenths/10,cups:c,queueMinutes:q,bufferPercent:b}).buffered,Number((num+den-1n)/den),[r,tenths,c,q,b].join())}});
+test('stages that add up exactly to the total are accepted, a real excess is not',()=>{assert.equal(review({total:.3,waiting:.1,prep:.2,production:0,qc:0}).unclassified,0);assert.equal(review({total:10.3,waiting:.1,prep:.2,production:5,qc:5}).unclassified,0);assert.throws(()=>review({total:10.3,waiting:.1,prep:.2,production:5,qc:5.1}),RangeError)});
