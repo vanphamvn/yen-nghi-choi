@@ -1,0 +1,4 @@
+interface:
+  display_name: "Interactive Content từ Ebook"
+  short_description: "Tìm nguồn sách và dựng nội dung tương tác"
+  default_prompt: "Dùng $ebook-interactive-content để tìm đúng bản sách từ tên và tác giả tôi gửi, xử lý toàn cuốn và dựng các mô-đun tương tác bằng tiếng Việt."
