@@ -19,7 +19,7 @@ function audit(){
  const ratio=(color,bg)=>{const a=lum(over(rgba(color),bg)),b=lum(bg);return(Math.max(a,b)+.05)/(Math.min(a,b)+.05)};
  for(const e of document.querySelectorAll('body *')){
   if(!visible(e)||e.matches('option,script,noscript')||e.closest(':disabled'))continue;
-  if([...e.childNodes].some(n=>n.nodeType===3&&n.textContent.trim())){const s=getComputedStyle(e),size=parseFloat(s.fontSize),large=size>=24||(size>=18.66&&Number(s.fontWeight)>=700),r=ratio(s.color,background(e));if(r<(large?3:4.5))out.push('contrast '+r.toFixed(2)+' '+name(e))}
+  if([...e.childNodes].some(n=>n.nodeType===3&&n.textContent.trim())){const s=getComputedStyle(e),size=parseFloat(s.fontSize),large=size>=24||(size>=18.66&&Number(s.fontWeight)>=700),r=ratio(s.color,background(e));if(r<(large?3:4.5))out.push('contrast '+r.toFixed(2)+' '+name(e));if(size<14&&!e.matches('.key i'))out.push('text under 14px: '+size+' '+name(e))}// .key i: label drawn on the Wega button
   if(e.placeholder){const r=ratio(getComputedStyle(e,'::placeholder').color,background(e));if(r<4.5)out.push('placeholder contrast '+r.toFixed(2)+' '+name(e))}
  }
  for(const e of document.querySelectorAll('a,button,input,select,summary')){
@@ -29,6 +29,7 @@ function audit(){
   const box=(e.matches('[type=checkbox],[type=radio]')&&e.closest('label')||e).getBoundingClientRect();if(box.width<43.5||box.height<43.5)out.push('target '+Math.round(box.width)+'x'+Math.round(box.height)+' '+name(e));
  }
  for(const e of document.querySelectorAll('[type=checkbox],[type=radio]')){if(!visible(e))continue;const b=e.getBoundingClientRect(),t=e.closest('label')?.querySelector('span')?.getBoundingClientRect();if(b.width>30||b.height>30||t&&t.left<b.right)out.push('checkbox not beside its text: '+name(e.closest('label')||e))}
+ for(const e of document.querySelectorAll('.alert+.jump'))if(e.getBoundingClientRect().top-e.previousElementSibling.getBoundingClientRect().bottom<8)out.push('banner touches the buttons below it');
  return [...new Set(out)];
 }
 
@@ -55,7 +56,7 @@ test('catalog search ignores accents, spacing and hyphens; filters keep their pi
 test('recipe checklist counts and resets',async({page})=>{await page.goto('/sop/ca-phe/ca-phe-muoi/');for(const b of await page.locator('.checklist input').all())await b.check();await expect(page.locator('#count')).toHaveText('5/5 · Hoàn tất kiểm tra');await page.locator('#reset').click();await expect(page.locator('#count')).toHaveText('0/5');});
 
 const fill=async(page,values)=>{for(const [selector,v] of Object.entries(values))await page.locator(selector).fill(String(v))};
-test('capacity: hand-worked estimate, confirmation required, exact stage times',async({page})=>{await page.goto('/sop/cong-suat/');const f='#estimate-form ',go=page.locator(f+'[type=submit]'),out=page.locator('#calc-result');
+test('capacity: hand-worked estimate, confirmation required, exact stage times',async({page})=>{await page.goto('/sop/cong-suat/');await expect(page.locator('#review .intro')).toContainText('Cần đo đủ các giai đoạn');await expect(page.locator('#review-form input[required]')).toHaveCount(5);const f='#estimate-form ',go=page.locator(f+'[type=submit]'),out=page.locator('#calc-result');
  await fill(page,{[f+'[name=referenceCups]']:12,[f+'[name=referenceMinutes]']:30,[f+'[name=cups]']:20,[f+'[name=queueMinutes]']:7,[f+'[name=bufferPercent]']:10});await go.click();await expect(out).toHaveText('Chưa có ước tính.');
  await page.locator('[name=comparable]').check();await go.click();await expect(out).toContainText('24 ly/giờ. Ước tính cơ sở: 57 phút. Có dự phòng: 62 phút.');await fill(page,{[f+'[name=cups]']:21});await expect(out).toHaveText('Chưa có ước tính.');
  const r='#review-form ',times=v=>fill(page,Object.fromEntries(['total','waiting','prep','production','qc'].map((n,i)=>[r+`[name=${n}]`,v[i]])));await times([.3,.1,.2,0,0]);await page.locator(r+'[type=submit]').click();await expect(page.locator('#review-result')).toContainText('chưa phân loại: 0 phút');await times([50,10,10,30,5]);await page.locator(r+'[type=submit]').click();await expect(page.locator('#review-result')).toContainText('vượt thời gian thực tế');});
@@ -75,7 +76,8 @@ test('cost: hand-worked cup, thousands hint, forgotten ingredient, negative marg
  await fill(page,{'#ingredient':'','#price':''});await calc();for(const [id,v] of [['ingredients-total','5.000 đ'],['direct-total','6.500 đ'],['variable-total','7.560 đ'],['contribution','20.440 đ'],['food-rate','23,21%'],['contribution-rate','73%']])await expect(page.locator('#'+id)).toHaveText(v);
  await fill(page,{'#sale':28});await expect(page.locator('#cost-result')).toBeHidden();await calc();await expect(status).toContainText('Lãi góp âm');
  await add('Không',5,0,1,100);await expect(page.locator('.management-row')).toHaveCount(1);await page.locator('#cost-reset').click();await expect(page.locator('.management-row')).toHaveCount(0);
- await page.locator('#cost-example').click();await expect(page.locator('#contribution')).toHaveText('17.000 đ');});
+ await page.locator('#cost-example').click();await expect(page.locator('#contribution')).toHaveText('17.000 đ');
+ await add('W'.repeat(80),1e9,.000001,1e9,.01);await calc();await expect(page.locator('#cost-result')).toBeVisible();expect(await page.evaluate(audit)).toEqual([]);});
 
 test('dashboard: hand-worked period, no sample, impossible counts',async({page})=>{await page.goto('/sop/dashboard/');const keys=['days','orders','drinks','remakes','timedOrders','totalMinutes','largeOrders','largeMinutes','complaints','stockouts'],run=async v=>{await fill(page,Object.fromEntries(keys.map((k,i)=>['#'+k,v[i]])));await page.locator('#dash-form [type=submit]').click()};
  await run([5,100,150,3,40,300,4,100,1,2]);for(const [id,v] of [['ordersPerDay','20'],['drinksPerDay','30'],['avgOrder','7,5'],['avgLarge','25'],['remakesPer100','2'],['timingCoverage','40%'],['complaintsPer100','1'],['stockoutsPerDay','0,4']])await expect(page.locator('#'+id)).toHaveText(v);
@@ -84,7 +86,7 @@ test('dashboard: hand-worked period, no sample, impossible counts',async({page})
 test('large order: thresholds, QC bounds, text stays text, limit and clear',async({page})=>{await page.goto('/sop/don-hang-lon/');const add=async(i,qty,variant='')=>{await page.locator('#drink').selectOption({index:i});await fill(page,{'#variant':variant,'#qty':qty});await page.locator('#add-line [type=submit]').click()},notice=page.locator('#notice');
  await add(1,9);await expect(notice).toContainText('Dưới 10 ly');await add(7,1,'<b>ít đá</b>');await expect(notice).toContainText('Đơn từ 10 ly');await expect(page.locator('.order-line').nth(1)).toContainText('<b>ít đá</b>');await expect(page.locator('.order-line').nth(1)).toContainText('Món chưa chốt');await add(2,10);await expect(notice).toContainText('Đơn từ 20 ly');
  const line=page.locator('.order-line').nth(1),plus=line.getByRole('button',{name:/^Tăng/});await plus.click();await expect(plus).toBeDisabled();await expect(page.locator('#order-count')).toHaveText('1/20');
- for(const bad of [0,1.5,1000])await add(1,bad);await expect(page.locator('.order-line')).toHaveCount(3);for(let i=0;i<10;i++)await add(1,999);await expect(notice).toContainText('vượt giới hạn 9999');await expect(page.locator('#order-count')).toHaveText('1/9011');
- page.once('dialog',d=>d.dismiss());await page.locator('#clear-order').click();await expect(page.locator('#order-count')).toHaveText('1/9011');page.once('dialog',d=>d.accept());await page.locator('#clear-order').click();await expect(page.locator('#order-count')).toHaveText('0/0');});
+ for(const bad of [0,1.5,1000])await add(1,bad);await expect(page.locator('.order-line')).toHaveCount(3);for(let i=0;i<10;i++)await add(1,999);await expect(notice).toContainText('vượt giới hạn 9999');await expect(page.locator('#order-count')).toHaveText('1/9011');await add(3,1,'W'.repeat(100));expect(await page.evaluate(audit)).toEqual([]);
+ page.once('dialog',d=>d.dismiss());await page.locator('#clear-order').click();await expect(page.locator('#order-count')).toHaveText('1/9012');page.once('dialog',d=>d.accept());await page.locator('#clear-order').click();await expect(page.locator('#order-count')).toHaveText('0/0');});
 
 test('training: progress and quiz score',async({page})=>{await page.goto('/sop/dao-tao/');await page.locator('#quiz-grade').click();await expect(page.locator('#quiz-result')).toHaveText('Đúng 0/6 · Đã trả lời 0/6');for(const q of await page.locator('#quiz fieldset').all())await q.locator(`input[value="${await q.getAttribute('data-correct')}"]`).check();await page.locator('#quiz-grade').click();await expect(page.locator('#quiz-result')).toHaveText('Đúng 6/6 · Đã trả lời 6/6');for(const c of await page.locator('#lo-trinh [type=checkbox]').all())await c.check();await expect(page.locator('#train-count')).toContainText('16/16');});
