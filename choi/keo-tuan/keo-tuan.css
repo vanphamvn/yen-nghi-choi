@@ -1,0 +1,32 @@
+/* Kèo của tuần: one dare on a sheet of paper, and a drink that goes down while the time runs.
+   Wall, courtyard, table and papers come from /choi/hieu-nhau/hieu-nhau.css. */
+.which{justify-self:start;margin:0;padding:1px 12px;background:var(--burg);color:#fbf5e8;font-size:15px;font-weight:600}
+[data-state] .which{margin:4px 0 0 6px}
+#dare{padding:0 6px;font-size:clamp(23px,6.6vw,36px);line-height:1.25}
+#art{height:clamp(140px,27dvh,250px)}
+.picture{position:relative;overflow:hidden}
+#art svg{position:absolute;inset:14px 0 0;display:block;width:100%;height:calc(100% - 14px);overflow:visible}
+#count{font-family:var(--serif);font-variant-numeric:tabular-nums}
+.unit{font-family:var(--sans)}
+[data-look="1"]{--tint:#cfd6ac}
+[data-look="2"]{--tint:#c2d5e3}
+[data-look="3"]{--tint:#eac3b4}
+.drink-in{transform:translateY(calc(var(--gone,0)*114px));transition:transform .4s ease-out}
+[data-state=playing] .drink-in{transition:transform 1s linear}
+[data-state=over] .animal{animation:hop .36s ease-out 2}
+[data-state=over] .animal + .animal{animation-delay:.12s}
+@keyframes hop{50%{transform:translateY(-9px)}}
+/* the note lies on the picture, above the glass, so the page never jumps when it appears */
+#words{position:absolute;left:50%;top:7px}
+#words:not(:empty){padding:3px 14px;transform:translateX(-50%) rotate(-1.200deg);animation:none;white-space:nowrap;font-size:clamp(17px,5.2vw,24px);font-weight:600;line-height:1.35;color:var(--burg)}
+.actions{min-height:52px}
+#next{text-align:center;text-wrap:balance}
+#page .actions > *{min-height:52px;min-width:124px;font-size:18px}
+@media (scripting:none){.card,.actions{display:none}}
+@media (max-height:480px){
+  .chair{display:none}.set{padding:8px 0 14px}
+  .card{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto 1fr;gap:6px 12px}
+  .picture{grid-column:2;grid-row:1/span 2}#art{height:calc(100dvh - 232px);min-height:112px}
+  .which{align-self:start}#dare{font-size:22px}
+  #words:not(:empty){font-size:18px}
+}
