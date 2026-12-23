@@ -16,7 +16,7 @@ test("play corner and shelf link to each other, and the shelf holds only books t
   for (const path of books) assert.ok(existsSync(new URL(path + "index.html", root)), path);
 });
 
-const PLAYABLE = { "mindwise": ["Mindwise", "Nicholas Epley", "behavioralscientist.org"], "make-it-stick": ["Make It Stick", "Peter C. Brown", "retrievalpractice.org"], "irresistible": ["Irresistible", "Adam Alter", "ted.com"] };
+const PLAYABLE = { "mindwise": ["Mindwise", "Nicholas Epley", "behavioralscientist.org"], "make-it-stick": ["Make It Stick", "Peter C. Brown", "retrievalpractice.org"], "irresistible": ["Irresistible", "Adam Alter", "ted.com"], "how-charts-lie": ["How Charts Lie", "Alberto Cairo", "ijnet.org"], "verified": ["Verified", "Mike Caulfield", "aft.org"], "foolproof": ["Foolproof", "Sander van der Linden", "xap0000315"] };
 
 test("each playable book is on the shelf, complete, unofficial, sourced, and stores and sends nothing", () => {
   const shared = readFileSync(new URL("choi/doc-sach/sach.js", root), "utf8");
@@ -30,7 +30,7 @@ test("each playable book is on the shelf, complete, unofficial, sourced, and sto
     for (const [, id] of (code + shared).matchAll(/element\("([^"]+)"\)/g)) assert.ok(html.includes('id="' + id + '"'), name + " is missing #" + id);
     for (const [, path] of (html + code).matchAll(/(?:href="|src="|from ")(\/[^"]*\.(?:css|js|svg))"/g)) assert.ok(existsSync(new URL(path.slice(1), root)), name + ": " + path);
     assert.doesNotMatch(html + code + shared, /localStorage|sessionStorage|document\.cookie|indexedDB|\bcaches\b|fetch\(|XMLHttpRequest|sendBeacon|WebSocket|EventSource|<form/, name);
-    assert.doesNotMatch(html, /<input|<textarea|contenteditable/i, name + " asks for nothing typed");
+    assert.doesNotMatch(html, /<input(?![^>]*type="range")|<textarea|contenteditable/i, name + " asks for nothing typed");
     assert.doesNotMatch(html + code, /(?<!\p{L})anh(?!\p{L})|cục yên/iu, name);
   }
 });

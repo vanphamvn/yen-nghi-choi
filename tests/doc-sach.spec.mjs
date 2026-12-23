@@ -34,7 +34,7 @@ for (const [width, height] of SIZES) {
     const phone = width < 700;
     test.use({ viewport: { width, height }, isMobile: phone, hasTouch: phone });
 
-    test("three books, there and back, with nothing loaded from strangers", async ({ page, baseURL }) => {
+    test("six books, there and back, with nothing loaded from strangers", async ({ page, baseURL }) => {
       const problems = [];
       const hosts = new Set();
       page.on("pageerror", error => problems.push(String(error)));
@@ -42,9 +42,9 @@ for (const [width, height] of SIZES) {
       page.on("request", request => { const { host } = new URL(request.url()); if (host !== new URL(baseURL).host) hosts.add(host); });
       await page.goto("/choi/");
       await page.locator(`a[href="${SHELF}"]`).click();
-      await expect(page.locator("a.book")).toHaveCount(3);
+      await expect(page.locator("a.book")).toHaveCount(6);
       await expectFits(page, width, "shelf");
-      for (let at = 0; at < 3; at++) {
+      for (let at = 0; at < 6; at++) {
         await page.locator("a.book").nth(at).click();
         await expect(page.locator("#begin")).toBeEnabled();
         await page.locator(".top .back").click();
@@ -186,6 +186,139 @@ for (const [width, height] of [...SIZES, [844, 390]]) {
   });
 }
 
+for (const [width, height] of [...SIZES, [844, 390]]) {
+  test.describe("books on being fooled, " + width + "px", () => {
+    const phone = width < 700 || height < 500;
+    test.use({ viewport: { width, height }, isMobile: phone, hasTouch: phone });
+    const problems = [];
+    test.beforeEach(({ page }) => {
+      problems.length = 0;
+      page.on("pageerror", error => problems.push(String(error)));
+    });
+    test.afterEach(async ({ page, context }) => {
+      expect(problems).toEqual([]);
+      expect(await page.evaluate(() => localStorage.length + sessionStorage.length)).toBe(0);
+      expect(await context.cookies()).toEqual([]);
+    });
+
+    test("How Charts Lie: bend both charts, then see them opened up", async ({ page }) => {
+      await openBook(page, "how-charts-lie");
+      await expectFits(page, width, "cover");
+      await press(page, page.locator("#begin"));
+      const bars = () => page.locator("#cups-chart rect").evaluateAll(nodes => nodes.map(node => Number(node.getAttribute("height"))));
+      let [low, high] = await bars();
+      expect(high / low).toBeCloseTo(100 / 98, 3);
+      await expect(page.locator("#post-cups")).toBeHidden();
+      // a real drag, from one end of the track to the other
+      const box = await page.locator("#base").boundingBox();
+      await page.mouse.move(box.x + 22, box.y + box.height / 2);
+      await page.mouse.down();
+      await page.mouse.move(box.x + box.width - 2, box.y + box.height / 2, { steps: 8 });
+      await page.mouse.up();
+      await expect(page.locator("#base-out")).toHaveText("97");
+      await page.locator("#base").press("ArrowLeft");
+      [low, high] = await bars();
+      expect(high / low).toBeCloseTo(2, 3);
+      await expect(page.locator("#cups-chart")).toContainText("98");
+      await expectFits(page, width, "cups");
+      await press(page, page.locator("#post-cups"));
+      const months = page.locator("#months button");
+      await months.nth(2).click();
+      await expect(page.locator("#post-marks")).toBeHidden();
+      await months.nth(2).click();
+      await months.nth(0).click();
+      await months.nth(1).click();
+      await expectFits(page, width, "marks");
+      await press(page, page.locator("#post-marks"));
+      await expect(page.locator("#result")).toContainText("bắt đầu từ 96, rồi giấu 2 tháng");
+      await page.locator("summary").click();
+      await expectFits(page, width, "end");
+      await press(page, page.locator("#again"));
+      await expect(page.locator("#base-out")).toHaveText("0");
+    });
+
+    test("Verified: leaving the page is the way through, and ugly is not fake", async ({ page }) => {
+      await openBook(page, "verified");
+      await press(page, page.locator("#begin"));
+      const spots = page.locator(".spots button");
+      for (let at = 0; at < 4; at++) await spots.nth(at).click();
+      await expect(page.locator("#found")).toContainText("Vẫn chỉ có trang này nói về trang này.");
+      await expectFits(page, width, "shiny");
+      await press(page, page.locator("#leave"));
+      await expect(page.locator(".voice")).toHaveCount(3);
+      await expectFits(page, width, "outside");
+      await press(page, page.locator("#no"));
+      await expect(page.locator("#reply")).toHaveText("Phải rồi. Viện bán dây, chó tha dép.");
+      await press(page, page.locator("#next"));
+      await expectFits(page, width, "plain");
+      await press(page, page.locator("#leave"));
+      await press(page, page.locator("#no"));
+      await expect(page.locator("#reply")).toContainText("Oan cho ốc sên.");
+      await press(page, page.locator("#next"));
+      await expect(page.locator("#result")).toHaveText("Soi trong trang 4 chỗ, toàn nghe nó tự kể. Ra ngoài hỏi thì đoán đúng 1 trên 2 trang.");
+      await page.locator("summary").click();
+      await expectFits(page, width, "end");
+    });
+
+    test("Foolproof: write with three tricks, then meet the same three", async ({ page }) => {
+      const answer = { "Tiệm nón": "Bắt chọn phe", "Vịt": "Đổ thừa", "Gà": "Giật gân", "Tiệm cà rốt": "Mượn chuyên gia", "Tiệm bánh": "Hối cho gấp", "Bảng tin xóm": "Không có chiêu" };
+      await openBook(page, "foolproof");
+      await press(page, page.locator("#begin"));
+      const chips = page.locator("#chips button");
+      await expect(page.locator("#headline")).toHaveText("Mèo uống nước.");
+      for (const at of [0, 1]) await chips.nth(at).click();
+      await expect(page.locator("#publish")).toBeHidden();
+      await chips.nth(2).click();
+      await expect(page.locator("#publish")).toBeInViewport({ ratio: 1 });
+      for (const at of [3, 4]) await chips.nth(at).click();
+      await expect(page.locator("#headline")).toHaveText("SỐC!!! Chuyên gia xác nhận: MÈO UỐNG NƯỚC! Hết nước là tại nó! Không chia sẻ là không thương mèo! Coi liền kẻo xóa!");
+      await expectFits(page, width, "write, all five");
+      for (const at of [0, 1]) await chips.nth(at).click();
+      await press(page, page.locator("#publish"));
+      const met = [];
+      for (let turn = 0; turn < 4; turn++) {
+        const name = answer[await page.locator("#by").textContent()];
+        met.push(name);
+        await expectFits(page, width, "spot");
+        await press(page, page.locator("#answers button", { hasText: name }));
+        await expect(page.locator("#reply")).toHaveText(new RegExp("^Trúng\\. " + name));
+        await press(page, page.locator("#next"));
+      }
+      expect(met.sort()).toEqual(["Bắt chọn phe", "Hối cho gấp", "Không có chiêu", "Đổ thừa"].sort());
+      await expect(page.locator("#end-title")).toHaveText("Nhận ra 4 trên 4 tin.");
+      await page.locator("summary").click();
+      await expectFits(page, width, "end");
+    });
+  });
+}
+
+test("the books on being fooled work with the keyboard and reduced motion", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  const enter = async target => { await target.focus(); await page.keyboard.press("Enter"); };
+  await page.goto(SHELF + "how-charts-lie/");
+  await enter(page.locator("#begin"));
+  await expect(page.locator("#cups-title")).toBeFocused();
+  await page.locator("#base").focus();
+  await page.keyboard.press("End");
+  await enter(page.locator("#post-cups"));
+  for (const at of [0, 1]) await enter(page.locator("#months button").nth(at));
+  await enter(page.locator("#post-marks"));
+  await expect(page.locator("#end-title")).toBeFocused();
+  await page.goto(SHELF + "verified/");
+  await enter(page.locator("#begin"));
+  await enter(page.locator("#leave"));
+  await expect(page.locator("#outside-title")).toBeFocused();
+  await enter(page.locator("#yes"));
+  await expect(page.locator("#next")).toBeFocused();
+  await page.goto(SHELF + "foolproof/");
+  await enter(page.locator("#begin"));
+  for (const at of [0, 1, 2]) await enter(page.locator("#chips button").nth(at));
+  await enter(page.locator("#publish"));
+  await expect(page.locator("#post")).toBeFocused();
+  await enter(page.locator("#answers button").first());
+  await expect(page.locator("#next")).toBeFocused();
+});
+
 test("the playable books work with the keyboard and reduced motion", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   const enter = async target => { await target.focus(); await page.keyboard.press("Enter"); };
@@ -222,7 +355,7 @@ test("a double tap presses only one button", async ({ page }) => {
 test.describe("playable books without scripts", () => {
   test.use({ javaScriptEnabled: false });
   test("say that they need JavaScript", async ({ page }) => {
-    for (const name of ["mindwise", "make-it-stick", "irresistible"]) {
+    for (const name of ["mindwise", "make-it-stick", "irresistible", "how-charts-lie", "verified", "foolproof"]) {
       await page.goto(SHELF + name + "/");
       await expect(page.locator("noscript p", { hasText: "Trang này cần JavaScript để chạy." })).toBeVisible();
       await expect(page.locator("#begin")).toBeDisabled();
