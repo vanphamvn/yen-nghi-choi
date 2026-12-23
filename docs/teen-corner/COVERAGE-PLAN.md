@@ -2,6 +2,8 @@
 
 Status: 23/12/2026. The owner asked for the web pieces (B to G) to be built, each in its own session, and approved the four weekly dares in B. The two spare dares are not approved. B is built, not released: see [keo-tuan.md](keo-tuan.md).
 
+**Stopped by the owner, 23/12/2026:** D. "Tụi mình chọn" and E. "Giờ xả hơi". Do not release or restart them unless the owner asks.
+
 **Where we are:** Góc chơi covers quick fun well. Its games are played once, end inside the phone, and nothing on the site gives a reason to come
 back, something to show a friend, or a say in what the café does.
 
@@ -16,8 +18,8 @@ back, something to show a friend, or a say in what the café does.
 | We don't know what they like | A. Watch five groups play | None | Watch and note |
 | No reason to come back | B. "Kèo của tuần" | Medium | Approve the dares |
 | Nothing to film or show | B, and C. "Giữ làm kỷ niệm" | Small | None |
-| They decide nothing | D. "Tụi mình chọn" | Small | A jar, paper, one drink or question to vote on |
-| A break from study is not offered | E. "Giờ xả hơi" | Small | Pick the hours |
+| They decide nothing | ~~D. "Tụi mình chọn"~~ Stopped | None | None |
+| A break from study is not offered | ~~E. "Giờ xả hơi"~~ Stopped | None | None |
 | Hard to choose Yên from outside | F. Menu page, Google | Medium | Drinks, prices, photos |
 | Games are hidden once inside | G. QR on the table | Small | Print and place |
 
@@ -57,13 +59,17 @@ First dares, to approve or change:
 At the end of "Hiểu nhau cỡ nào?", a button saves a small picture: the café's gate, the score line ("Trúng 4 trên 6"), and the date.
 It is made on the phone, has no names and is sent nowhere. If groups use it, add it to other games that end with a funny result.
 
-### D. "Tụi mình chọn"
+### D. "Tụi mình chọn" (stopped)
+**Stopped by the owner, 23/12/2026:** too much regular effort for Yên. Kept below for reference only. A hidden page exists on the unpushed branch `claude/tui-minh-chon-340664`.
+
 A real choice every two weeks, made in the café: two jars, one paper slip each.
 - Examples: which dare returns, which question joins a pack, what a new drink is called.
 - The site shows the current question and the last result: "Tụi bạn chọn: …". No online votes, so nothing about children is collected.
 - **Only ask what Yên will really do.** Show the result within a week, otherwise it teaches them their voice does not count.
 
-### E. "Giờ xả hơi"
+### E. "Giờ xả hơi" (stopped)
+**Stopped by the owner, 23/12/2026:** too much regular effort for Yên. Kept below for reference only. A homepage line and staff sheet exist on the unpushed branch `claude/gio-xa-hoi-31a7ba`.
+
 A fixed after-school time, one or two days a week, when nobody has to study or buy extra to stay.
 - That week's dare is on the board, and the jars are out.
 - "Còn sớm chán" or a quiet game is there for those who came alone. Nobody has to join in.
@@ -88,7 +94,7 @@ Printed cards were set aside earlier, so this needs the owner's yes.
 | 1 | A. Watch five groups | Five short notes; top two games known |
 | 2 | B. Dares: wording, then page | Owner approves the wording; two people start without help; works on phones |
 | 3 | G. QR and F. menu page | Stand on the tables; menu live with the owner's prices |
-| 4 | E and D together | Hours fixed; first real choice made and its result shown |
+| 4 | ~~E and D together~~ | Stopped |
 | 5 | C. Keepsake picture | Works on iPhone and Android |
 
 Steps 1 and 2 can overlap: the wording can be approved while the groups are being watched.
@@ -110,8 +116,8 @@ These limits are our starting guess, not from research.
 ## 6. Owner decisions
 1. Build "Kèo của tuần" next, and are the first four dares right?
 2. QR stand on the tables: yes or no?
-3. Which after-school days and hours?
-4. What first choice will Yên really act on?
+3. ~~Which after-school days and hours?~~ Not needed: E is stopped.
+4. ~~What first choice will Yên really act on?~~ Not needed: D is stopped.
 5. Drinks, prices and photos for the menu page.
 
 ## Evidence
