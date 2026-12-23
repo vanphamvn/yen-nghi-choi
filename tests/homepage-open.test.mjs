@@ -57,7 +57,7 @@ test("the seasonal button is hidden without script, and falling paper stops with
 });
 
 test("every visitor page loads the season, in the head, and staff pages do not", () => {
-  const pages = ["choi/", "choi/doc-sach/", "choi/doc-sach/foolproof/", "choi/doc-sach/how-charts-lie/", "choi/doc-sach/irresistible/", "choi/doc-sach/make-it-stick/", "choi/doc-sach/mindwise/", "choi/doc-sach/verified/", "choi/hieu-nhau/", "choi/tin-hay-xao/", "doc-gi/", "meo-ngu/", "quet-la/", "tim-khac/", "ve-mai/", "soon/"];
+  const pages = ["choi/", "choi/doc-sach/", "choi/doc-sach/foolproof/", "choi/doc-sach/how-charts-lie/", "choi/doc-sach/irresistible/", "choi/doc-sach/make-it-stick/", "choi/doc-sach/mindwise/", "choi/doc-sach/verified/", "choi/hieu-nhau/", "choi/mot-tuan/", "choi/tin-hay-xao/", "doc-gi/", "meo-ngu/", "quet-la/", "tim-khac/", "ve-mai/", "soon/"];
   const head = (p) => { const s = readFileSync(new URL(p + "index.html", root), "utf8"); return s.slice(0, s.indexOf("</head>")); };
   for (const p of ["", ...pages]) assert.match(head(p), /<script src="\/season\/season\.js"(?! defer| async)/, p);
   for (const p of pages) assert.ok(head(p).includes('href="/season/season.css"'), p);
