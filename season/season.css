@@ -1,0 +1,38 @@
+/* The seasonal look for the daylight pages (see season.js). Everything here sits behind the page or above its header:
+   it never covers a game, a card or small text. */
+.season-lights,.season-fall{display:none}
+[data-season] .season-lights,[data-season] .season-fall{display:block}
+[data-season] .page > .top{margin-top:20px}
+.page > .season-lights,.season-lights{position:absolute;left:0;right:0;top:0;z-index:4;width:auto;max-width:none;height:34px;margin:0;padding:0;pointer-events:none;background:url(/season/noel-wire.svg) 0 0/136px 34px;background-repeat:round no-repeat}
+.season-lights i{position:absolute;inset:0;background:url(/season/noel-a.svg) 0 0/136px 34px;background-repeat:round no-repeat;animation:season-warm 3.6s ease-in-out infinite alternate}
+.season-lights i+i{background-image:url(/season/noel-b.svg);animation-direction:alternate-reverse}
+[data-season=nam-moi] .season-lights{background-image:url(/season/nam-moi-wire.svg)}
+[data-season=nam-moi] .season-lights i{background-image:url(/season/nam-moi-a.svg)}
+[data-season=nam-moi] .season-lights i+i{background-image:url(/season/nam-moi-b.svg)}
+@keyframes season-warm{from{opacity:.35}to{opacity:1}}
+
+.page > .season-fall,.season-fall{position:fixed;inset:0;z-index:-1;width:auto;max-width:none;margin:0;padding:0;overflow:hidden;pointer-events:none}
+.season-fall i{position:absolute;top:0;left:var(--x);width:var(--w);aspect-ratio:1;border-radius:50%;background:#fff;box-shadow:0 0 3px rgba(60,85,115,.6);animation:season-fall var(--d) linear var(--dl) infinite}
+.season-fall i.f{border-radius:0;background:url(/season/flake.svg) center/contain no-repeat;box-shadow:none}
+[data-season=nam-moi] .season-fall i{aspect-ratio:1/1.7;border-radius:1px;background:var(--c);box-shadow:none;opacity:.7}
+@keyframes season-fall{from{transform:translate(-2vw,-6vh) rotate(0)}25%{transform:translate(2vw,22vh) rotate(80deg)}50%{transform:translate(-2vw,50vh) rotate(170deg)}75%{transform:translate(2vw,78vh) rotate(250deg)}to{transform:translate(-2vw,106vh) rotate(340deg)}}
+
+.season-btn{display:inline-flex;align-items:center;justify-content:center;gap:.5em;flex:none;width:44px;min-height:44px;margin-left:auto;padding:0;border:0;border-radius:999px;background:#8c1219;color:#fff;font:600 14px/1.2 var(--sans,system-ui,sans-serif);cursor:pointer}
+.season-btn:hover{background:#a5161e}.season-btn svg{width:24px;height:26px;flex:none}
+[data-season=nam-moi] .season-btn{background:#e9b44c;color:#2b1013}[data-season=nam-moi] .season-btn:hover{background:#f4c768}
+@media (max-width:519px){.season-btn span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
+@media (min-width:520px){.season-btn{width:auto;padding:.4em 1.1em .4em .8em}}
+/* the music button: an outline while silent, filled while it plays */
+.season-music{display:inline-flex;align-items:center;justify-content:center;gap:.5em;flex:none;width:44px;min-height:44px;padding:0;border:1.5px solid currentColor;border-radius:999px;background:transparent;color:inherit;font:600 14px/1.2 var(--sans,system-ui,sans-serif);cursor:pointer}
+.season-music[hidden]{display:none}.season-music svg{width:22px;height:22px;flex:none}
+.season-music[aria-pressed=true]{background:#8c1219;border-color:#8c1219;color:#fff}.season-music[aria-pressed=true] .off{display:none}
+@media (max-width:519px){.season-music span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
+@media (min-width:520px){.season-music{width:auto;padding:.4em 1.1em .4em .8em}}
+@media (max-width:374px){[data-season] .page > .top{gap:5px}[data-season] .page > .top .back{padding:0 .65em;font-size:14px;white-space:nowrap}[data-season] .page > .top .logo{width:70px}body > .season-btn{margin-top:46px}}
+.top > .home{position:relative}
+.season-orn{display:none;position:absolute;left:-9px;top:-7px;width:36px;height:auto;pointer-events:none}
+[data-season=noel] .season-orn{display:block}
+
+/* /soon: on the closed envelope, behind its words */
+body > .season-btn{position:fixed;z-index:12;left:max(16px,env(safe-area-inset-left));top:calc(42px + env(safe-area-inset-top))}
+@media (prefers-reduced-motion:reduce){.season-fall{display:none!important}.season-lights i{animation:none}}

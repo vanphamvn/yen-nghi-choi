@@ -400,7 +400,9 @@ body:not(.capture) #app.play-corner-open + .e-more{display:inline-flex}
 }
 .capture #overlays,.capture #bar,.capture #counter,.capture #env,.capture #hot,.capture #stamp{display:none!important}
 
-</style></head><body>
+</style><link rel="stylesheet" href="/season/season.css">
+<script src="/season/season.js" data-page="soon"></script>
+</head><body>
 <svg width="0" height="0" style="position:absolute"><filter id="ink"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="3.2"/></filter>
 <filter id="ink2"><feTurbulence type="fractalNoise" baseFrequency=".035 .5" numOctaves="2" seed="8" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -2.2 1.75" result="m"/><feComposite in="SourceGraphic" in2="m" operator="in" result="c"/><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="3" result="n2"/><feDisplacementMap in="c" in2="n2" scale="3"/></filter></svg>
 <div id="app">

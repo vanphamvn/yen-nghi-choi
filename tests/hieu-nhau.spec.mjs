@@ -13,7 +13,7 @@ const test = base.extend({
 });
 
 async function check(page, width, name) {
-  await page.evaluate(() => Promise.all(document.getAnimations().map(animation => animation.finished.catch(() => {}))));
+  await page.evaluate(() => Promise.all(document.getAnimations().filter(animation => animation.effect.getComputedTiming().endTime !== Infinity /* season lights and snow never end */).map(animation => animation.finished.catch(() => {}))));
   const report = await page.evaluate(limit => {
     const shown = [...document.querySelectorAll("a,button,label,.name,.text,summary,p,h1,h2,li")].filter(node => node.offsetParent);
     const label = node => node.tagName + "#" + node.id + " " + node.textContent.slice(0, 24);
