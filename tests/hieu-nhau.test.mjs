@@ -77,15 +77,14 @@ test("every question has its own picture, and the branch shows matches and misse
 });
 
 test("the end screen opens the shelf page of the same book", () => {
-  for (const topic of [friends, school, phone]) {
+  for (const topic of [friends, school, phone, parents]) {
     const page = read("choi/doc-sach/" + topic.shelf + "/index.html");
     assert.ok(page.includes("<title>" + topic.book + " "), topic.book);
     assert.ok(read("choi/doc-sach/index.html").includes('href="/choi/doc-sach/' + topic.shelf + '/"'), topic.book + " on the shelf");
   }
 });
 
-test("the parents pack fits a parent too: no friend, no sore subjects, and no link to a missing shelf page", () => {
-  assert.equal(parents.shelf, undefined);
+test("the parents pack fits a parent too: no friend and no sore subjects", () => {
   assert.doesNotMatch(JSON.stringify(parents), /đứa|tiền|điểm|phạt|đánh|la mắng|người yêu/i);
   const doc = read("docs/teen-corner/hieu-nhau-packs.md");
   for (const line of [parents.ask + " Đừng cho người kia thấy.", parents.guess, parents.guessAlone, parents.guessedAlone + "…"]) assert.ok(doc.includes("| " + line + " |"), line);

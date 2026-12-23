@@ -29,8 +29,15 @@ Added 23/12/2026, the book named at the end of "Phía sau tấm hình". Wording 
 |---|---|---|---|
 | *Behind Their Screens* `/choi/doc-sach/behind-their-screens/` | Be Vịt for an evening: three friends write at dinner, at the film and at bedtime. Answer or put the phone down; each time somebody is let down a little. Then be Vịt's mother, who saw only the back of a phone three times, and choose what to say | From outside you only see the back of the phone. To know, ask | The [publisher's description](https://www.penguinrandomhouse.com/books/710573/behind-their-screens-by-emily-weinstein-and-carrie-james/) for silence being read as rude, and [Harvard's article](https://www.gse.harvard.edu/ideas/usable-knowledge/22/08/teens-digital-world) for the survey and for asking. Not the book |
 
+Added 23/12/2026, the book named at the end of the "Ba mẹ" pack. Wording by Yên, approved and released by owner decision the same day, before any test with customers:
+
+| Book | What you do | The idea it leaves | What it rests on |
+|---|---|---|---|
+| *You're Not Listening* `/choi/doc-sach/youre-not-listening/` | Cóc tells a story about a missing sandal, but your own "mình cũng vậy" keeps covering the picture. Say it, and that part of the story is lost. Swallow it, and you hear on by asking one more question. At the end Cóc asks for one of the stories you swallowed | To hear the whole story, ask one more question. Talking is give and take | An [article by Kate Murphy](https://nextbigideaclub.com/magazine/conversational-narcissist-heres-find/23701/) on the two kinds of response described by the sociologist Charles Derber. Not the book |
+
 ## Limits
 
+- *You're Not Listening*: the article says telling your own story is fine and that balance matters, so the page says it too and Cóc asks for yours. It does not use the article's word "narcissism". The "Ba mẹ" pack uses a different idea from the same book.
 - The *Mindwise* study was on couples. Applying it to friends is our step, and the page says so.
 - In the 2006 study, rereading did **better** after 5 minutes; recalling won after 2 days and 1 week. So the page never claims that one minute of play shows which method works. It compares how sure you felt with what you remembered.
 - "Hết ly nước" and "Hết một bài nhạc" are our own stops. Putting the phone away at meals is the author's.

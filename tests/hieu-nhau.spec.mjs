@@ -78,7 +78,7 @@ for (const [width, height] of SIZES) {
       }
       await expect(page.locator("#score"), name).toHaveText("Trúng 4 trên 6 câu");
       await check(page, width, "end-" + at);
-      await expect(page.locator("#try")).toBeVisible({ visible: at < 3 });
+      await expect(page.locator("#try")).toBeVisible();
       await page.locator("summary").click();
       await expect(page.locator("#list li")).toHaveCount(6);
       await check(page, width, "review-" + at);
