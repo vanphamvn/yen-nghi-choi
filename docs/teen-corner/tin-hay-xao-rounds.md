@@ -1,6 +1,6 @@
 # "Tin hay xạo?": first three topics
 
-Status: rounds approved by the owner, 23/12/2026. Prototype built at `/choi/tin-hay-xao/`, not linked or released.
+Status: rounds approved by the owner, 23/12/2026. Released at `/choi/tin-hay-xao/` and linked from Góc chơi by owner decision, 23/12/2026, before any test with customers.
 **No real teenager has checked this wording yet.**
 
 A silly post from a village of animals appears. Everyone shouts "tin" or "xạo", one person taps, and the paper unfolds to show what was hidden.
@@ -94,7 +94,7 @@ If only true posts were doubted: "Chưa chiêu nào gạt được bạn. Có ti
 | After opening | Trúng. / Trật. · Tin kế · Xem kết quả |
 | End | Chơi lại · Chủ đề khác · Xem lại từng tin |
 
-Added while building the prototype, **not yet approved**:
+Added while building the prototype, released with the game:
 
 | Where | Text |
 |---|---|
