@@ -8,7 +8,7 @@ Website: https://yen-nghi-choi.vercel.app/
 
 **Cập nhật 22/12/2026:** chủ quán đã **dừng phát triển game Yên Lab và visual novel** (`/tinh-huong/`). Hướng mới là xây dựng kiến thức qua đọc sách, xây dựng cộng đồng và chánh niệm. Đoạn dưới đây là quyết định cũ, giữ để tham khảo.
 
-Dự án Phaser 2D trong `game/preview-2d/` đã **tạm ngưng theo quyết định chủ quán**. Hướng phát triển tiếp theo là dẫn khách từ website Yên đến trang **Yên Lab Beta**, gồm các mini tool tương tác ngắn, dựa trên những kỹ thuật thư giãn/chánh niệm có nghiên cứu. Phần beta này **chưa được khẳng định đã triển khai**; không mô tả các game tự tạo là được chứng minh lâm sàng.
+Dự án game Phaser 2D đã dừng và **đã xóa khỏi repo ngày 23/12/2026** (còn trong lịch sử Git). Hướng phát triển tiếp theo là dẫn khách từ website Yên đến trang **Yên Lab Beta**, gồm các mini tool tương tác ngắn, dựa trên những kỹ thuật thư giãn/chánh niệm có nghiên cứu. Phần beta này **chưa được khẳng định đã triển khai**; không mô tả các game tự tạo là được chứng minh lâm sàng.
 
 Bộ quy chuẩn dành cho Codex và Claude Code:
 - [DESIGN.md](DESIGN.md): nhận diện thị giác, token, giọng điệu và tương tác.

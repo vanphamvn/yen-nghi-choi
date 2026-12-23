@@ -366,7 +366,7 @@ async function validateSpatialScene(page,incident){
  expect(result.sheets).toHaveLength(2);
  for(const sheet of result.sheets){
   expect(sheet.size).toBe("400% 400%");
-  expect(sheet.image).toContain("/game/preview-2d/assets/sprites/");
+  expect(sheet.image).toContain("/tinh-huong/assets/cafe/sprites/");
  }
  expect(Math.abs(result.machineFoot-result.countertop),incident+" projected countertop contact").toBeLessThanOrEqual(2.5);
  expect(Math.abs(result.paintedMachineBase-result.countertop),

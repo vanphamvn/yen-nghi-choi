@@ -78,7 +78,7 @@ test('provenance: deployed Lab files are byte-identical to this commit, apart fr
 
 test('provenance: the deployed build is the expected commit (only against a deployed site)', async ({ request, browser }) => {
   test.skip(!process.env.LAB_BASE_URL, 'local run: provenance applies to deployed sites only');
-  const res = await request.get('/game/preview-2d/build-info.json', { headers: { 'cache-control': 'no-cache' } });
+  const res = await request.get('/build-info.json', { headers: { 'cache-control': 'no-cache' } });
   expect(res.status()).toBe(200);
   const info = await res.json();
   if (EXPECT_SHA) expect(info.commitSha).toBe(EXPECT_SHA);

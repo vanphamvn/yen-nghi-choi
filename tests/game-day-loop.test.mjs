@@ -5,7 +5,7 @@ import vm from 'node:vm';
 import { readFileSync } from 'node:fs';
 
 const source = readFileSync(new URL('../game/game.js',import.meta.url),'utf8');
-const html = readFileSync(new URL('../game/index.html',import.meta.url),'utf8');
+const html = readFileSync(new URL('../game/3d.html',import.meta.url),'utf8');
 
 function createHarness() {
   const nodes = new Map();

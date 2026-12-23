@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import vm from 'node:vm';
 import {readFileSync} from 'node:fs';
 
-const html=readFileSync(new URL('../game/index.html',import.meta.url),'utf8');
+const html=readFileSync(new URL('../game/3d.html',import.meta.url),'utf8');
 const js=readFileSync(new URL('../game/game.js',import.meta.url),'utf8');
 const world=readFileSync(new URL('../game/world-babylon.js',import.meta.url),'utf8');
 const css=readFileSync(new URL('../game/style.css',import.meta.url),'utf8');

@@ -1,7 +1,7 @@
 // Static visual staging only. The game engine owns choices, effects and day progression.
 // Contact y is the ground/surface touched by the asset's FEET/BASE, not its center.
 // All positions are percentages of the visible upper-half scene, NOT a full-page layout.
-const A="/game/preview-2d/assets/";
+const A="/tinh-huong/assets/cafe/";
 const C="/lab/assets/sprites/collections/assets/coffee-tea/";
 const S="/lab/assets/sprites/shared/";
 const M="/assets/cuc-yen/sprites/";
@@ -14,7 +14,7 @@ export const VISUAL_ASSET_DIMENSIONS=Object.freeze({
 
 export const VISUAL_ASSETS=Object.freeze({
   backdrop:"/lab/assets/room-backdrop.jpg",
-  counter:A+"scene/counter-painted-v1.webp",
+  counter:A+"counter-painted-v1.webp",
   staff:A+"sprites/barista.png",
   guest:A+"sprites/shipper.png", // provisional takeaway customer; no dedicated guest painting yet
   mascot:M+"front.webp",

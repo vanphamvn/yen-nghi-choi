@@ -9,6 +9,6 @@ description: Apply Yên's DESIGN.md and canonical UI skill to build, critique, a
 
 Also load the canonical `references/QA-CHECKLIST.md` and `references/RESEARCH-NOTES.md` when relevant. Follow `AGENTS.md` for repository-wide constraints.
 
-Do **not** start the archived `game/preview-2d/` project automatically. The new active UI priority is Yên Lab beta: lightweight, accessible, optional, evidence-informed calming mini tools, with explicit stop and no personal-data storage.
+Do **not** start the removed Phaser game automatically. The new active UI priority is Yên Lab beta: lightweight, accessible, optional, evidence-informed calming mini tools, with explicit stop and no personal-data storage.
 
 For changed UI, inspect rendered desktop/mobile browsers before claiming visual quality, run Node checks and relevant tests, and verify the exact production revision before claiming deployment.

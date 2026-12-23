@@ -18,6 +18,6 @@ export function verifyBuildInfo(info,expected) {
 }
 if(process.argv[1]&&path.resolve(process.argv[1])===fileURLToPath(import.meta.url)) {
  const info=buildInfo(process.env);
- writeFileSync(path.resolve('game/preview-2d/build-info.json'),JSON.stringify(info,null,2)+'\n');
- console.log('Netlify game build:',info.commitSha,info.context,info.deployId);
+ writeFileSync(path.resolve('build-info.json'),JSON.stringify(info,null,2)+'\n');
+ console.log('Netlify build:',info.commitSha,info.context,info.deployId);
 }

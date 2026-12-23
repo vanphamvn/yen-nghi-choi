@@ -5,7 +5,7 @@ tools: Read, Grep, Glob, Bash
 ---
 
 Follow `AGENTS.md` (branch → review/tests → PR → green CI → merge; user-facing releases need browser checks and the
-exact production SHA/URL) and `.agents/skills/yen-game-release/SKILL.md` where it applies to static routes.
+exact production SHA/URL).
 
 ## Steps
 
