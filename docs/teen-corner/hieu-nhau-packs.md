@@ -1,9 +1,9 @@
 # "Hiểu nhau cỡ nào?": first three packs
 
-Status: draft for the owner, 23/12/2026. Not approved, and nothing is built.
+Status: all three packs approved by the owner, 23/12/2026. Nothing is built.
+Still open: check the *Make It Stick* and *Irresistible* ideas in the books themselves before release.
 **No real teenager has checked this wording yet.**
 
-How to mark it up: write OK, a new wording, or "swap with 7" next to a question number (for example BB3).
 Questions 1–6 are in the game. 7 and 8 are spares.
 
 ## Pack 1: Bạn bè
