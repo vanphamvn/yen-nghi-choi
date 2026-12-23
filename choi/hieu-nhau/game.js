@@ -1,11 +1,12 @@
 import friends from "./packs/ban-be.js";
 import school from "./packs/di-hoc.js";
 import phone from "./packs/dien-thoai.js";
+import parents from "./packs/ba-me.js";
 import { tally, endingIndex, nextToGuess } from "./rules.js";
 import { PICTURES, branch, smallLeaf, leafShadows } from "./art.js";
 
-const PACKS = [friends, school, phone];
-const COVERS = [0, 2, 2]; // the picture that stands for each pack
+const PACKS = [friends, school, phone, parents];
+const COVERS = [0, 2, 2, 2]; // the picture that stands for each pack
 const TOO_FEW = "Bỏ qua hơi nhiều, chưa đoán được gì. Chơi lại không?";
 const PICKED_MS = 220; // long enough to see the choice, and it swallows a double tap
 const HOLD_MS = 350; // after each change, so a double tap cannot also press the button that took its place
@@ -84,8 +85,8 @@ function ask(at) {
   revealed = false;
   const [question, ...choices] = pack.questions[at];
   element("who").textContent = !guessing
-    ? (alone ? "Bạn chọn gì?" : "Bạn chọn gì? Đừng cho người kia thấy.")
-    : (alone ? "Còn đứa bạn thân thì chọn gì? Đoán thử." : "Đoán coi người kia chọn gì?");
+    ? (pack.ask ?? "Bạn chọn gì?") + (alone ? "" : " Đừng cho người kia thấy.")
+    : alone ? pack.guessAlone ?? "Còn đứa bạn thân thì chọn gì? Đoán thử." : pack.guess ?? "Đoán coi người kia chọn gì?";
   element("count").textContent = "Câu " + (at + 1) + "/" + pack.questions.length;
   element("question").textContent = question;
   element("art").innerHTML = PICTURES[pack.id][at];
@@ -174,7 +175,8 @@ function finish() {
   element("idea").hidden = tooFew;
   element("idea-text").textContent = pack.idea;
   element("book").textContent = pack.book;
-  element("try").href = `/choi/doc-sach/${pack.shelf}/`;
+  element("try").hidden = !pack.shelf;
+  if (pack.shelf) element("try").href = `/choi/doc-sach/${pack.shelf}/`;
   element("author").textContent = pack.author;
   element("again").textContent = alone || tooFew ? "Chơi lại" : "Đổi vai";
   element("list").replaceChildren(...pack.questions.flatMap((question, at) => {
@@ -185,7 +187,7 @@ function finish() {
     const first = document.createElement("span");
     first.textContent = (alone ? "Bạn chọn: " : "Đáp án: ") + question[answers[at] + 1];
     const second = document.createElement("span");
-    second.textContent = (alone ? "Đoán đứa bạn chọn: " : "Đoán: ") + question[guesses[at] + 1];
+    second.textContent = (alone ? pack.guessedAlone ?? "Đoán đứa bạn chọn: " : "Đoán: ") + question[guesses[at] + 1];
     row.append(title, first, second);
     return [row];
   }));
