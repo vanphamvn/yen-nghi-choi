@@ -37,7 +37,7 @@ The fourth dare needs paper and a pen on the table.
 - Hết giờ. · Dừng rồi. · Lượt này đứa kia trước.
 - Thứ Hai 4/1 đổi kèo. Trang này không lưu gì hết. (the date changes)
 - Đang xem thử tuần 3. (only in a preview)
-- On the picture: Góc chơi của Yên · Kèo của tuần · (the dare) · 04/01/2027. "Góc chơi của Yên" is new, **not yet approved**.
+- On the picture: Góc chơi của Yên · Kèo của tuần · (the dare) · 04/01/2027. Approved by the owner, 23/12/2026.
 - On the card in Góc chơi: Hai người trở lên, chừng 30 giây. Thứ Hai đổi kèo.
 
 ## Changing the dares
