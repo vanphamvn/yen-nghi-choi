@@ -1,0 +1,76 @@
+/* Còn sớm chán: a bedroom floor to pack a school bag from, and receipts for the seconds.
+   Wall, courtyard, table and papers come from /choi/hieu-nhau/hieu-nhau.css. */
+.rule{font-weight:600;font-size:18px;line-height:1.4}
+.print,.room{border:6px solid var(--paper);box-shadow:-3px 5px 0 rgba(50,22,8,.28),-5px 9px 12px rgba(40,18,6,.28)}
+.print{overflow:hidden}
+.print:empty{display:none}
+.print svg{display:block;width:100%;max-height:36dvh;overflow:visible}
+#guess .wall h2,#play .wall h2,#again-guess .wall h2{font-size:clamp(24px,6.6vw,38px)}
+#guess .wall,#play .wall,#again-guess .wall{padding-bottom:12px}
+
+.things{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin:0;padding:10px 6px;list-style:none;background:var(--paper);box-shadow:-3px 5px 0 rgba(50,22,8,.28)}
+.things li{display:grid;justify-items:center;align-content:end;gap:4px;font-size:14px;line-height:1.2;text-align:center}
+.things span{display:grid;place-items:center;height:56px;width:100%}
+.things svg{width:100%;height:100%}
+.tickets{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.ticket{min-height:52px;padding:6px 10px;border:0;border-left:7px dotted var(--burg);background:var(--paper);box-shadow:-2px 4px 0 rgba(50,22,8,.28);font:600 19px/1.2 var(--serif);cursor:pointer}
+@media (hover:hover){.ticket:hover{background:#fff}}
+
+/* the bedroom floor: every place is a share of the picture, so it scales as one */
+.room{position:relative;justify-self:center;width:min(100%,max(240px,(100dvh - 360px)*1.180));aspect-ratio:320/270;overflow:hidden;background:#d9b183}
+.room > svg{position:absolute;inset:0;width:100%;height:100%}
+.thing{position:absolute;padding:0;border:0;background:none;cursor:pointer;touch-action:manipulation}
+.thing svg{display:block;width:100%;height:100%;overflow:visible;pointer-events:none}
+.thing:active svg{transform:scale(.94)}
+#page .thing:focus-visible{outline:4px solid var(--black);outline-offset:-1px;background:#fffdf6aa}
+.sach{left:3%;top:4%;width:27%;height:25%}
+.tap{left:31%;top:5%;width:29%;height:25%}
+.meo{left:29%;top:2%;width:34%;height:28%}
+.binh{left:63%;top:3%;width:18%;height:30%}
+.ao{left:77%;top:21%;width:22%;height:27%}
+.goi{left:3%;top:35%;width:31%;height:25%}
+.non{left:39%;top:36%;width:27%;height:24%}
+.dep{left:3%;top:68%;width:29%;height:26%}
+.mau{left:34%;top:69%;width:28%;height:26%}
+.cap{left:63%;top:51%;width:35%;height:47%}
+.moved svg{transform:rotate(-16deg) translateY(-5%);opacity:.72}
+.ready{animation:nudge .5s ease-in-out 3}
+@keyframes nudge{25%{transform:rotate(-4deg)}75%{transform:rotate(4deg)}}
+#words{display:grid;align-items:center;min-height:calc(2.8em + 16px);font:600 18px/1.4 var(--serif);color:var(--burg)}
+.need{display:grid;grid-template-columns:repeat(3,auto);justify-content:start;gap:2px 18px;list-style:none;font-size:16px}
+.need .in{text-decoration:line-through;color:var(--soft)}
+.need .in::before{content:"✓ ";color:var(--leaf);font-weight:700}
+
+/* receipts */
+.bar{position:relative;display:flex;justify-content:space-between;gap:10px;margin:0 0 8px;padding:0 0 13px}
+.bar::after{content:"";position:absolute;left:0;bottom:0;height:9px;width:calc(var(--n)*100%);border-radius:0 5px 5px 0;background:var(--amber)}
+.real::after{background:var(--burg)}
+.rows{margin:0;padding:0;list-style:none}
+.rows li{display:flex;justify-content:space-between;gap:12px;padding:5px 0;border-top:1px dashed #857f73;animation:lay .3s ease-out both;animation-delay:calc(var(--i,0)*110ms)}
+#steps-label{margin:0 0 6px;font-weight:600}
+.both{display:grid;gap:14px}
+.both h3{margin:0 0 6px;font:600 19px/1.3 var(--serif);color:var(--burg)}
+#honest{margin:10px 0 0}
+.takeaway #idea{font-weight:600}
+.takeaway .fine a{display:inline-block;padding:12px 0}
+
+@media (min-width:700px){
+  .tickets{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .things span{height:84px}.things li{font-size:16px}
+  .both{grid-template-columns:1fr 1fr;gap:26px}
+  #play .table{padding:16px;gap:12px}#words{min-height:0}
+}
+@media (max-height:760px){#guess .set,#play .set,#again-guess .set{padding:14px 0 26px}#guess .chair,#play .chair,#again-guess .chair{display:none}.rows li{padding:2px 0;line-height:1.4}#again-guess .bill{padding:10px 14px 12px}#again-guess .tickets{gap:8px}#again-guess .ticket{min-height:44px}}
+@media (max-width:359px){.things{gap:3px}.things li{font-size:14px}.things span{height:46px}.ticket{min-height:48px;font-size:17px}}
+/* sideways: the picture on the left, words and buttons on the right */
+@media (max-height:480px){
+  .chair{display:none}.set{padding:8px 0 16px}
+  .wall h2,#guess .wall h2,#play .wall h2,#again-guess .wall h2{font-size:22px}
+  #start .table{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center}#start .print{grid-row:1/span 2}#start noscript{grid-column:2}
+  #play .table{grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto 1fr;padding:10px}
+  #play .room{grid-row:1/span 2;width:min(50vw,calc((100dvh - 132px)*1.185))}
+  #play .slip{align-self:start}
+  .things span{height:52px}
+  #again-guess .table{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}#again-guess .tickets{grid-template-columns:1fr 1fr;align-self:start}
+  #result .table{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto 1fr;padding:10px}#result .bill{grid-row:1/span 2}#result .actions{align-self:start}
+}

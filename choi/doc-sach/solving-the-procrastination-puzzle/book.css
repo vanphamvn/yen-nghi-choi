@@ -1,0 +1,27 @@
+/* Solving the Procrastination Puzzle: a bedroom at night, with something under the blanket */
+#start-title{font-size:clamp(30px,8.6vw,54px)}
+.night{padding:8px 8px 14px}
+.night .art{height:auto;background:#39465a;overflow:hidden}
+.night .art svg,.pair svg{display:block;width:100%;height:auto}
+.night .art svg,.hero svg,.pair svg{overflow:visible}
+.hero,.pair span{display:block;overflow:hidden}
+.night .art svg{max-height:44dvh}
+.night #words{margin:0;padding:0 8px;min-height:4.05em;font:600 clamp(18px,4.9vw,22px)/1.35 var(--serif);color:var(--burg)}
+.lump{animation:breathe 1.6s ease-in-out infinite alternate;transform-origin:0 0}
+@keyframes breathe{to{transform:scaleY(1.035)}}
+.pair{max-width:460px;display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 0 14px}
+.pair figure{margin:0}.pair figcaption{margin-top:4px;font-size:15px;font-weight:600}
+@media (min-width:700px){.night .art svg{max-height:max(150px,calc(100dvh - 440px))}.night #words{min-height:2.700em}}
+@media (max-height:480px){
+  #start-title{font-size:32px}
+  #start .table{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center}#start .hero{grid-row:1/span 2}#start noscript{grid-column:2}
+  .hero svg{height:130px}
+  .chair{display:none}#room .set{padding:8px 0 16px}
+  #room .table{grid-template-columns:minmax(0,1.250fr) minmax(0,1fr);align-items:center}
+  #room h2{font-size:26px}
+  #room .night{display:contents}
+  .night .art{grid-row:1/span 2;border:6px solid var(--paper)}.night .art svg{max-height:calc(100dvh - 160px)}
+  .night #words{align-self:end;min-height:4.05em;padding:8px 12px;background:var(--paper);font-size:18px}
+  #room .options{grid-template-columns:1fr;gap:8px;align-self:start}#page .choice{min-height:48px}
+  .pair{max-width:360px}
+}

@@ -4,7 +4,7 @@ const external = process.env.DOC_SACH_BASE_URL;
 const port = Number(process.env.DOC_SACH_PORT || 4317);
 export default defineConfig({
   testDir: "./tests",
-  testMatch: "doc-sach.spec.mjs",
+  testMatch: ["doc-sach.spec.mjs", "doc-sach-*.spec.mjs"],
   timeout: 60_000,
   retries: 0,
   fullyParallel: true,
