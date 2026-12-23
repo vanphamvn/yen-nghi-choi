@@ -52,7 +52,7 @@ for (const [width, height] of SIZES) {
       await page.goto("/choi/");
       await page.locator('a[href="/choi/doc-sach/"]').click();
       await expectFits(page, width, "shelf");
-      await page.locator("a.book").click();
+      await page.locator(`a.book[href="${BOOK}"]`).click();
       await expectFits(page, width, "cover");
       await expect(page.locator("#unofficial")).toBeVisible();
       await expect(page.locator("#unofficial")).toContainText("không phải ấn phẩm của John Maeda hay MIT Press");
@@ -226,4 +226,159 @@ test("the other shelf stays hidden, and its switch still opens it", async ({ pag
   await expect(page.locator("#card-doc-gi")).toBeVisible();
   await page.goto("/doc-gi/");
   await expect(page.locator("#wait")).toBeHidden();
+});
+
+// The playable books: Mindwise, Make It Stick, Irresistible.
+const SHELF = "/choi/doc-sach/";
+const ready = page => expect(page.locator("section:not([hidden]) button[aria-disabled=true]")).toHaveCount(0);
+
+async function press(page, target) {
+  await ready(page);
+  await target.click();
+}
+
+async function openBook(page, name) {
+  await page.goto(SHELF);
+  await page.locator(`a.book[href="${SHELF}${name}/"]`).click();
+  await expect(page.locator("#unofficial")).toBeVisible();
+}
+
+for (const [width, height] of [...SIZES, [844, 390]]) {
+  test.describe("playable books, " + width + "px", () => {
+    const phone = width < 700 || height < 500;
+    test.use({ viewport: { width, height }, isMobile: phone, hasTouch: phone });
+
+    test("Mindwise: three guesses, three knocks", async ({ page, context }) => {
+      const problems = [];
+      page.on("pageerror", error => problems.push(String(error)));
+      page.on("console", message => { if (message.type() === "error") problems.push(message.text()); });
+      await openBook(page, "mindwise");
+      await expectFits(page, width, "cover");
+      await press(page, page.locator("#begin"));
+      for (const choice of [1, 0, 0]) {
+        await expectFits(page, width, "guess");
+        await press(page, page.locator("#guesses button").nth(choice));
+        await expect(page.locator("#clue")).toHaveText(/^(Trúng|Trật)\. /);
+        await press(page, page.locator("#next"));
+      }
+      await expectFits(page, width, "knock");
+      for (const at of [5, 3, 4]) await press(page, page.locator(".window").nth(at));
+      await expect(page.locator(".window.open")).toHaveCount(6);
+      await press(page, page.locator("#next"));
+      await expect(page.locator("#result")).toContainText("trúng 2 trên 3");
+      await page.locator("summary").click();
+      await expectFits(page, width, "end");
+      await press(page, page.locator("#again"));
+      await expect(page.locator(".window.open")).toHaveCount(0);
+      expect(problems).toEqual([]);
+      expect(await page.evaluate(() => localStorage.length + sessionStorage.length)).toBe(0);
+      expect(await context.cookies()).toEqual([]);
+    });
+
+    test("Make It Stick: bet, recall, and recall again without looking", async ({ page }) => {
+      const problems = [];
+      page.on("pageerror", error => problems.push(String(error)));
+      await openBook(page, "make-it-stick");
+      await press(page, page.locator("#begin"));
+      await expectFits(page, width, "look");
+      const labels = await page.locator("#look-tables .spot").evaluateAll(nodes => nodes.map(node => node.getAttribute("aria-label").replace(/^Bàn \d: /, "")));
+      expect(new Set(labels).size).toBe(6);
+      await press(page, page.locator("#sure"));
+      await expectFits(page, width, "bet");
+      await press(page, page.locator("#back"));
+      await press(page, page.locator("#sure"));
+      await press(page, page.locator("#bets button").nth(6));
+      const recall = async wrong => {
+        for (let turn = 0; turn < 6; turn++) {
+          const at = labels.indexOf(await page.locator("#thing").textContent());
+          await press(page, page.locator("#recall-tables button").nth(turn < wrong ? (at + 1) % 6 : at));
+        }
+      };
+      await expectFits(page, width, "recall");
+      await recall(2);
+      await expect(page.locator("#end-title")).toHaveText("Nhớ đúng 4 trên 6 món.");
+      await expect(page.locator("#result")).toContainText("Đang nhìn thì món nào cũng thấy dễ. Có nhìn lại 1 lần.");
+      await expect(page.locator("#answers .miss")).toHaveCount(2);
+      await page.locator("summary").click();
+      await expectFits(page, width, "end");
+      await press(page, page.locator("#again"));
+      await expect(page.locator("#recall")).toBeVisible();
+      await recall(0);
+      await expect(page.locator("#end-title")).toHaveText("Nhớ đúng 6 trên 6 món.");
+      expect(problems).toEqual([]);
+    });
+
+    test("Irresistible: no last item, then a stop of your own", async ({ page }) => {
+      const problems = [];
+      page.on("pageerror", error => problems.push(String(error)));
+      await openBook(page, "irresistible");
+      await press(page, page.locator("#begin"));
+      await expectFits(page, width, "feed");
+      await expect(page.locator("#stop")).toBeInViewport({ ratio: 1 });
+      const feed = page.locator("#feed");
+      for (let turn = 0; turn < 6; turn++) {
+        await feed.evaluate(node => { node.scrollTop = node.scrollHeight; });
+        await page.waitForTimeout(50);
+        expect(await feed.evaluate(node => node.scrollHeight - node.scrollTop - node.clientHeight)).toBeGreaterThan(1000);
+      }
+      await expect(page.locator(".post")).toHaveCount(8);
+      await expect(page.locator(".post.stop")).toHaveCount(0);
+      await press(page, page.locator("#stop"));
+      await expect(page.locator("#choose-title")).toContainText("Phía dưới vẫn còn");
+      await expectFits(page, width, "choose");
+      await press(page, page.locator("#stops button").nth(2));
+      await feed.evaluate(node => { node.scrollTop = node.scrollHeight; });
+      await expect(page.locator(".post.stop")).toContainText("Tới giờ ăn cơm");
+      expect(await feed.evaluate(node => node.scrollHeight - node.scrollTop - node.clientHeight)).toBeLessThan(2);
+      await press(page, page.locator("#stop"));
+      await expect(page.locator("#result")).toContainText("Tới giờ ăn cơm");
+      await page.locator("summary").click();
+      await expectFits(page, width, "end");
+      expect(problems).toEqual([]);
+    });
+  });
+}
+
+test("the playable books work with the keyboard and reduced motion", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  const enter = async target => { await target.focus(); await page.keyboard.press("Enter"); };
+  await page.goto(SHELF + "mindwise/");
+  await enter(page.locator("#begin"));
+  for (let turn = 0; turn < 3; turn++) {
+    await enter(page.locator("#guesses button").first());
+    await expect(page.locator("#next")).toBeFocused();
+    await page.keyboard.press("Enter");
+  }
+  await expect(page.locator(".window").nth(3)).toBeFocused();
+  for (const at of [3, 4, 5]) await enter(page.locator(".window").nth(at));
+  await expect(page.locator("#next")).toBeFocused();
+  await page.keyboard.press("Enter");
+  await expect(page.locator("#end-title")).toBeFocused();
+
+  await page.goto(SHELF + "irresistible/");
+  await enter(page.locator("#begin"));
+  await page.locator("#feed").focus();
+  for (let turn = 0; turn < 5; turn++) await page.keyboard.press("ArrowDown");
+  expect(await page.locator("#feed").evaluate(node => node.scrollTop)).toBe(1040);
+  await enter(page.locator("#stop"));
+  await expect(page.locator("#choose-title")).toBeFocused();
+});
+
+test("a double tap presses only one button", async ({ page }) => {
+  await page.goto(SHELF + "make-it-stick/");
+  await page.locator("#begin").click();
+  await ready(page);
+  await page.locator("#sure").dblclick();
+  await expect(page.locator("#bet")).toBeVisible();
+});
+
+test.describe("playable books without scripts", () => {
+  test.use({ javaScriptEnabled: false });
+  test("say that they need JavaScript", async ({ page }) => {
+    for (const name of ["mindwise", "make-it-stick", "irresistible"]) {
+      await page.goto(SHELF + name + "/");
+      await expect(page.locator("noscript p", { hasText: "Trang này cần JavaScript để chạy." })).toBeVisible();
+      await expect(page.locator("#begin")).toBeDisabled();
+    }
+  });
 });

@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f2f1ea">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,900;1,9..144,400&display=swap">
+<link rel="stylesheet" href="/choi/choi.css">
+<link rel="stylesheet" href="/choi/hieu-nhau/hieu-nhau.css">
+<link rel="stylesheet" href="/choi/doc-sach/sach.css">
+<title>Mindwise | Đọc sách</title>
+</head>
+<body>
+<main class="page" id="page">
+  <svg class="shade" id="shade" viewBox="0 0 600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
+  <header class="top"><a class="home" href="/" aria-label="Yên Coffee &amp; Tea, về trang chủ"><span class="logo"></span></a><a class="back" href="/choi/doc-sach/">Đọc sách</a></header>
+
+  <section id="start">
+    <div class="wall"><h1 id="start-title" tabindex="-1">Mindwise</h1><p class="by">Nicholas Epley</p></div>
+    <div class="floor"><div class="set"><i class="chair far"></i><i class="chair near"></i><div class="table">
+      <span class="hero" id="hero" aria-hidden="true"></span>
+      <p class="slip big">Bạn mình đang nghĩ gì sau cánh cửa kia?</p>
+      <div class="actions"><button class="go" id="begin" type="button" disabled>Đoán thử</button></div>
+      <noscript><p class="slip">Trang này cần JavaScript để chạy.</p></noscript>
+    </div></div>
+    <p class="note" id="unofficial">Khoảng 1 phút. Yên tự làm từ một ý trong sách, không phải ấn phẩm của tác giả hay nhà xuất bản.</p></div>
+  </section>
+
+  <section id="play" hidden>
+    <div class="wall"><p class="who" id="who" tabindex="-1"></p><div class="steps"><p class="count" id="count"></p><span class="leaves" id="leaves" aria-hidden="true"></span></div></div>
+    <div class="floor"><div class="set"><i class="chair far"></i><i class="chair near"></i><div class="table">
+      <div class="windows" id="windows"></div>
+      <div class="card heard"><h2 id="clue" aria-live="polite"></h2></div>
+      <div class="options" id="guesses" role="group" aria-labelledby="clue"><button class="option choice" type="button"></button><button class="option choice" type="button"></button></div>
+      <div class="actions"><button class="go" id="next" type="button" hidden></button></div>
+    </div></div></div>
+  </section>
+
+  <section id="end" hidden>
+    <div class="wall"><h2 id="end-title" tabindex="-1"></h2></div>
+    <div class="floor"><div class="set"><i class="chair far"></i><i class="chair near"></i><div class="table">
+      <div class="bill">
+        <p id="result"></p>
+        <h3>Muốn biết người ta nghĩ gì, hỏi rồi nghe.</h3>
+        <p>Trong sách có 104 cặp, đa số là vợ chồng, đoán ý nhau. Cố đặt mình vào người kia cũng không đoán giỏi hơn. Được hỏi trước thì sai ít đi gần một nửa.</p>
+        <details><summary>Nguồn, và phần Yên tự thêm</summary><ul><li><a href="https://behavioralscientist.org/be-mindwise-perspective-taking-vs-perspective-getting/" target="_blank" rel="noopener noreferrer">Trích đoạn Mindwise, Behavioral Scientist</a><br>Hỏi chỉ có ích khi người kia muốn nói thật, và mình nghe cho đúng.</li><li>Nghiên cứu làm với các cặp đôi, không phải bạn bè tuổi teen. Áp vào chuyện bạn bè là ý của Yên.</li><li>Sáu ô cửa và câu trả lời là Yên bịa ra, không phải thí nghiệm.</li></ul></details>
+      </div>
+      <div class="idea"><span class="cover" aria-hidden="true"></span><p>Muốn đọc thêm: <cite>Mindwise</cite>, Nicholas Epley</p></div>
+      <div class="actions"><button class="go" id="again" type="button">Đoán lại từ đầu</button><a class="back" href="/choi/doc-sach/">Cuốn khác</a></div>
+    </div></div></div>
+  </section>
+</main>
+<script type="module" src="/choi/doc-sach/mindwise/book.js"></script>
+</body>
+</html>

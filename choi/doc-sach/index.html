@@ -16,16 +16,35 @@
 .cover::before{content:"";width:46%;aspect-ratio:1;border:1px solid currentColor;border-radius:50%;box-shadow:10px 10px 0 -2px var(--burg),10px 10px 0 -1px currentColor}
 .book strong{display:block;font:600 clamp(20px,5vw,33px)/1.12 var(--serif);margin:.2em 0 .45em}
 .book .open{display:block;font-weight:700;color:var(--burg);margin-top:.75em}
+.shelf{display:grid;gap:16px}
+.cover.drawn{background:var(--c);overflow:hidden}
+.cover.drawn::before{content:none}
+.cover.drawn svg{width:100%;height:100%}
+@media (min-width:900px){.page > .shelf{max-width:1000px;grid-template-columns:1fr 1fr}.page > :not(.shelf){max-width:1000px}}
 </style>
 </head>
 <body>
 <main class="page">
   <header class="top"><a class="home" href="/" aria-label="Yên Coffee &amp; Tea, về trang chủ"><span class="logo"></span></a><a class="back" href="/choi/">Góc chơi</a></header>
   <div><h1>Đọc sách</h1><p class="lede">Thử một ý trong sách và xem điều gì xảy ra.</p></div>
+  <div class="shelf">
+  <a class="book" href="/choi/doc-sach/mindwise/">
+    <span class="cover drawn" style="--c:#40561f" aria-hidden="true"><svg viewBox="0 0 100 133" preserveAspectRatio="xMidYMid slice"><path d='M14 24h72v72H14z' fill='#fffdf6'/><path d='M20 30h60v60H20z' fill='#f0c877'/><circle cx='50' cy='56' r='13' fill='#e8b488'/><path d='M30 90q0-18 20-18t20 18z' fill='#6a2028'/><path d='M36 55q-2-17 14-17t14 17q-8-9-28 0z' fill='#2b1a12'/><path d='M8 28h14v66H8zM78 28h14v66H78z' fill='#7d8f3a'/></svg></span>
+    <span><span class="fine">Nicholas Epley</span><strong>Mindwise</strong>Cửa đóng rồi. Đoán được bạn mình đang nghĩ gì không?<span class="open">Đoán thử</span></span>
+  </a>
+  <a class="book" href="/choi/doc-sach/make-it-stick/">
+    <span class="cover drawn" style="--c:#b06a35" aria-hidden="true"><svg viewBox="0 0 100 133" preserveAspectRatio="xMidYMid slice"><circle cx='50' cy='60' r='40' fill='#874b26'/><circle cx='50' cy='60' r='35' fill='#d99058'/><path d='M22 62q7 6 15 0 2-7 11-5-4-18 10-19 12 0 11 12 0 5-4 8 9 5 5 15-5 10-22 10-25-1-26-21z' fill='#f0c14b'/><path d='M69 46l11 3-11 5z' fill='#6a2028'/><circle cx='60' cy='46' r='2.500' fill='#171a1c'/></svg></span>
+    <span><span class="fine">Brown, Roediger, McDaniel</span><strong>Make It Stick</strong>Sáu bàn, sáu món bỏ quên. Nhớ được mấy?<span class="open">Nhìn thử</span></span>
+  </a>
+  <a class="book" href="/choi/doc-sach/irresistible/">
+    <span class="cover drawn" style="--c:#2f5678" aria-hidden="true"><svg viewBox="0 0 100 133" preserveAspectRatio="xMidYMid slice"><path d='M26 0h48v62q0 8-8 8H34q-8 0-8-8z' fill='#171a1c'/><path d='M31 0h38v130H31z' fill='#dfe5e6'/><path d='M34 8h32v20H34zM34 34h32v20H34zM34 60h32v20H34zM34 86h32v20H34zM34 112h32v20H34z' fill='#a3202b'/><path d='M34 22h32v6H34zM34 48h32v6H34zM34 74h32v6H34zM34 100h32v6H34z' fill='#fffdf6'/></svg></span>
+    <span><span class="fine">Adam Alter</span><strong>Irresistible</strong>Lướt tới món cuối cùng rồi nghỉ. Dễ mà.<span class="open">Lướt thử</span></span>
+  </a>
   <a class="book" href="/choi/doc-sach/the-laws-of-simplicity/">
     <span class="cover" aria-hidden="true"></span>
     <span><span class="fine">John Maeda</span><strong>The Laws of Simplicity</strong>10 luật, 3 chìa khóa và các tình huống thực hành bằng tiếng Việt.<span class="open">Mở sách</span></span>
   </a>
+  </div>
 </main>
 </body>
 </html>

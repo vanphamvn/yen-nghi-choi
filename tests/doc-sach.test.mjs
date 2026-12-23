@@ -94,3 +94,22 @@ test("nothing is stored and nothing is sent", () => {
     assert.doesNotMatch(read(path), /localStorage|sessionStorage|document\.cookie|indexedDB|\bcaches\b|fetch\(|XMLHttpRequest|sendBeacon|WebSocket|EventSource|<form/, path);
   }
 });
+
+const PLAYABLE = { "mindwise": ["Mindwise", "Nicholas Epley", "behavioralscientist.org"], "make-it-stick": ["Make It Stick", "Peter C. Brown", "retrievalpractice.org"], "irresistible": ["Irresistible", "Adam Alter", "ted.com"] };
+
+test("each playable book is on the shelf, complete, unofficial, sourced, and stores and sends nothing", () => {
+  const shared = readFileSync(new URL("choi/doc-sach/sach.js", root), "utf8");
+  for (const [name, texts] of Object.entries(PLAYABLE)) {
+    const dir = "choi/doc-sach/" + name + "/";
+    const html = read(dir + "index.html");
+    const code = read(dir + "book.js");
+    assert.ok(read("choi/doc-sach/index.html").includes('href="/' + dir + '"'), name + " on the shelf");
+    assert.ok(html.includes('href="/choi/doc-sach/"'), name + " back to the shelf");
+    for (const text of [...texts, "không phải ấn phẩm của tác giả hay nhà xuất bản", "<noscript>"]) assert.ok(html.includes(text), name + ": " + text);
+    for (const [, id] of (code + shared).matchAll(/element\("([^"]+)"\)/g)) assert.ok(html.includes('id="' + id + '"'), name + " is missing #" + id);
+    for (const [, path] of (html + code).matchAll(/(?:href="|src="|from ")(\/[^"]*\.(?:css|js|svg))"/g)) assert.ok(existsSync(new URL(path.slice(1), root)), name + ": " + path);
+    assert.doesNotMatch(code + shared, /localStorage|sessionStorage|document\.cookie|fetch\(|sendBeacon|XMLHttpRequest/, name);
+    assert.doesNotMatch(html, /<input|<textarea|contenteditable/i, name + " asks for nothing typed");
+    assert.doesNotMatch(html + code, /(?<!\p{L})anh(?!\p{L})|cục yên/iu, name);
+  }
+});
