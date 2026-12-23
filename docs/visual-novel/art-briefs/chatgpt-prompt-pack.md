@@ -18,9 +18,9 @@ recorded, optimised, contact sheet, agent review marked `ownerReviewPending: tru
 
 1. **New chat per asset group** (one location, one character or one prop family). Long chats drift in style.
 2. **Attach the reference images to the first message of every chat.** A text prompt alone does not hold the style.
-   - Always: `game/preview-2d/assets/sprites/barista.png` (crop frames 0, 4 and 12 into one image if the full sheet
+   - Always: `tinh-huong/assets/cafe/sprites/barista.png` (crop frames 0, 4 and 12 into one image if the full sheet
      confuses it) and `lab/assets/room-backdrop.jpg`.
-   - Props: also `game/preview-2d/assets/scene/counter-painted-v1.webp` and
+   - Props: also `tinh-huong/assets/cafe/counter-painted-v1.webp` and
      `lab/assets/sprites/collections/assets/coffee-tea/v2-coffee-grinder.webp`.
    - Characters: also `waiter.png` frame 0 and `shipper.png` frame 0.
    - Cục Yên: `assets/cuc-yen/sprites/front.webp`.

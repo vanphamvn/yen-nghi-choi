@@ -13,7 +13,7 @@ from urllib.error import HTTPError
 ROOT = Path(__file__).resolve().parents[1]
 ORIGIN = "https://yencafeday.com"
 IMAGE_ORIGIN = "https://yencafeday.netlify.app"
-BUILD_INFO = "/game/preview-2d/build-info.json"
+BUILD_INFO = "/build-info.json"
 META = "facebookexternalhit/1.1 (+http://www.facebook.com/externalhit_uatext.php)"
 AGENTS = ("facebookexternalhit", "Facebot")
 PUBLIC = ("/", "/?v=1", "/index.html", "/index.html?v=1", "/og-preview.png", "/og-preview.png?v=1", "/robots.txt")

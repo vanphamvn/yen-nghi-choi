@@ -1,6 +1,6 @@
 name: Yên Lab quick checks
 # Fast Node contract checks for the published Lab (seconds, no browser): catalog, engine, privacy and the /lab/* header
-# rules on both hosts, plus the guard that keeps the archived game runner manual. Browser tests: yen-lab-foundation.yml.
+# rules on both hosts. Browser tests: yen-lab-foundation.yml.
 on:
   pull_request:
     paths:
@@ -15,8 +15,6 @@ on:
       - tests/not-found-offline.test.mjs
       - tools/check-yen-lab-*.mjs
       - tests/yen-lab-engine.test.mjs
-      - .github/codex/game-freeze.test.mjs
-      - .github/workflows/game-2d-coding-runner.yml
       - .github/workflows/yen-lab-checks.yml
   push:
     branches: [main]
@@ -32,8 +30,6 @@ on:
       - tests/not-found-offline.test.mjs
       - tools/check-yen-lab-*.mjs
       - tests/yen-lab-engine.test.mjs
-      - .github/codex/game-freeze.test.mjs
-      - .github/workflows/game-2d-coding-runner.yml
       - .github/workflows/yen-lab-checks.yml
 permissions:
   contents: read
@@ -47,7 +43,6 @@ jobs:
         with:
           node-version: '22'
       - run: node tools/check-yen-lab-catalog.mjs
-      - run: node --test .github/codex/game-freeze.test.mjs
       - run: node --test tests/yen-lab-engine.test.mjs
       - run: node tools/check-yen-lab-privacy.mjs
       - run: node --test tests/not-found-offline.test.mjs

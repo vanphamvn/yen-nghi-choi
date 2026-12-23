@@ -7,7 +7,7 @@ import vm from 'node:vm';
 const asset=readFileSync(new URL('../game/assets/yen-barista-v1.glb',import.meta.url));
 const game=readFileSync(new URL('../game/game.js',import.meta.url),'utf8');
 const scene=readFileSync(new URL('../game/world-babylon.js',import.meta.url),'utf8');
-const page=readFileSync(new URL('../game/index.html',import.meta.url),'utf8');
+const page=readFileSync(new URL('../game/3d.html',import.meta.url),'utf8');
 
 function glb(){
   assert.equal(asset.toString('ascii',0,4),'glTF');

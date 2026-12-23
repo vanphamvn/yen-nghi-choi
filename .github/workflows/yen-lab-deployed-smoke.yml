@@ -45,7 +45,7 @@ jobs:
           # commit that contains it (another merge may land meanwhile); we then test and record what is actually live.
           # Manual run: test whatever production serves now.
           for i in $(seq 1 60); do
-            sha=$(curl -fsS -H 'cache-control: no-cache' "$LAB_BASE_URL/game/preview-2d/build-info.json?t=$i" | node -pe 'JSON.parse(require("fs").readFileSync(0)).commitSha' 2>/dev/null || true)
+            sha=$(curl -fsS -H 'cache-control: no-cache' "$LAB_BASE_URL/build-info.json?t=$i" | node -pe 'JSON.parse(require("fs").readFileSync(0)).commitSha' 2>/dev/null || true)
             echo "attempt $i: $LAB_BASE_URL serves ${sha:-nothing}, expecting $TRIGGER_SHA"
             if [ "$sha" = "$TRIGGER_SHA" ]; then echo "LAB_EXPECT_SHA=$sha" >> "$GITHUB_ENV"; exit 0; fi
             if [ -n "$sha" ] && [ "${{ github.event_name }}" != "pull_request" ]; then

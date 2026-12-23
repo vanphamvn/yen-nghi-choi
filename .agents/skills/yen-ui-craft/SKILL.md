@@ -10,7 +10,7 @@ Use this **before** any work on the homepage, site copy, web interactions, a new
 ## Project boundaries
 
 - Repository: `vanphamvn/yen-nghi-choi`, existing website at root, predominantly static HTML/CSS/JS. Do not convert it to React simply to use a component gallery.
-- **New priority:** link the existing Yên website to a **Yên Lab Beta** page with multiple short, evidence-informed calming exercises. The former `game/preview-2d/` Phaser initiative is **paused**; do not autonomously resume its roadmap or replace the website with that game. Old game skills remain archival and are used only if the owner explicitly reactivates the game.
+- **New priority:** link the existing Yên website to a **Yên Lab Beta** page with multiple short, evidence-informed calming exercises. The former Phaser game initiative (removed from the repository 2026-12-23) is **paused**; do not autonomously resume its roadmap or replace the website with that game. Old game skills remain archival and are used only if the owner explicitly reactivates the game.
 - Do not claim Yên Lab or any custom mini game itself is clinically validated. Underlying breathing, muscle relaxation, mindfulness or emotion-labeling methods have varying evidence strength; reference and qualify claims individually.
 - No account, cookies, data storage, API key, microphone/camera or medical profiling without explicit authorization. No performance scoreboard or mandatory daily use.
 

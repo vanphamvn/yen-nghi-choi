@@ -19,4 +19,4 @@ fonts/*.woff
 node_modules/
 playwright-report/
 test-results/
-game/preview-2d/build-info.json
+/build-info.json
