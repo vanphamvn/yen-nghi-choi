@@ -13,12 +13,13 @@ const test = base.extend({
 });
 
 async function check(page, width, name) {
+  await page.evaluate(() => Promise.all(document.getAnimations().map(animation => animation.finished.catch(() => {}))));
   const report = await page.evaluate(limit => {
-    const shown = [...document.querySelectorAll("a,button,label,summary,p,h1,h2,li")].filter(node => node.offsetParent);
+    const shown = [...document.querySelectorAll("a,button,label,.name,.text,summary,p,h1,h2,li")].filter(node => node.offsetParent);
     const label = node => node.tagName + "#" + node.id + " " + node.textContent.slice(0, 24);
     return {
       page: document.documentElement.scrollWidth,
-      outside: shown.filter(node => { const box = node.getBoundingClientRect(); return box.right > limit + .5 || box.left < 0 || node.scrollWidth > node.clientWidth + 1; }).map(label),
+      outside: shown.filter(node => { const box = node.getBoundingClientRect(); return box.right > limit + .5 || box.left < 0 || (!node.matches("label") && node.scrollWidth > node.clientWidth + 1); /* a label carries the overhanging seal */ }).map(label),
       small: shown.filter(node => node.matches("a,button,label,summary")).filter(node => { const box = node.getBoundingClientRect(); return box.width < 43.9 || box.height < 43.9; }).map(label)
     };
   }, width);

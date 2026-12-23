@@ -6,12 +6,13 @@ import { readFileSync, existsSync } from "node:fs";
 import friends from "../choi/hieu-nhau/packs/ban-be.js";
 import school from "../choi/hieu-nhau/packs/di-hoc.js";
 import phone from "../choi/hieu-nhau/packs/dien-thoai.js";
+import { PICTURES, branch } from "../choi/hieu-nhau/art.js";
 import { tally, endingIndex, nextToGuess } from "../choi/hieu-nhau/rules.js";
 
 const root = new URL("../", import.meta.url);
 const read = path => readFileSync(new URL(path, root), "utf8");
 const dir = "choi/hieu-nhau/";
-const FILES = ["index.html", "game.js", "rules.js", "hieu-nhau.css", "packs/ban-be.js", "packs/di-hoc.js", "packs/dien-thoai.js"].map(name => dir + name);
+const FILES = ["index.html", "game.js", "rules.js", "art.js", "hieu-nhau.css", "packs/ban-be.js", "packs/di-hoc.js", "packs/dien-thoai.js"].map(name => dir + name);
 
 test("every pack says exactly what the owner approved", () => {
   const sections = read("docs/teen-corner/hieu-nhau-packs.md").split(/^## Pack \d: /m).slice(1);
@@ -54,4 +55,14 @@ test("every local file and every element the page looks up exists", () => {
   const html = read(dir + "index.html");
   for (const [, link] of html.matchAll(/(?:href|src)="(\/[^"]*)"/g)) assert.ok(existsSync(new URL(link.slice(1) + (link.endsWith("/") ? "index.html" : ""), root)), link);
   for (const [, id] of read(dir + "game.js").matchAll(/element\("([^"]+)"\)/g)) assert.ok(html.includes('id="' + id + '"'), "missing #" + id);
+});
+
+test("every question has its own picture, and the branch shows matches and misses", () => {
+  for (const pack of [friends, school, phone]) {
+    assert.equal(PICTURES[pack.id].length, 6, pack.title);
+    assert.equal(new Set(PICTURES[pack.id]).size, 6, pack.title);
+  }
+  const drawn = branch(["on", "off", "skip", "on", "on", "off"]);
+  assert.equal(drawn.match(/class="stay"/g).length, 3);
+  assert.equal(drawn.match(/class="fall"/g).length, 2);
 });

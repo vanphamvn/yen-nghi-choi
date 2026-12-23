@@ -1,0 +1,64 @@
+// Paper-cut pictures for the game, drawn in the café's own colours. Decoration only: the words never depend on them.
+const B = "#6a2028", R = "#a3202b", A = "#b3682d", G = "#40561f", g = "#7d8f3a", K = "#171a1c", W = "#644629", S = "#47525a", C = "#efe3c8", P = "#fffdf6", Y = "#f0c877", U = "#8fb3d4";
+const LEAF = "M0 0C14-13 44-13 62 0 44 13 14 13 0 0Z";
+
+const text = (x, y, size, fill, words) => `<text x="${x}" y="${y}" font-size="${size}" fill="${fill}" text-anchor="middle" font-family="Be Vietnam Pro,system-ui,sans-serif" font-weight="700">${words}</text>`;
+const box = (x, y, w, h, r, fill, more = "") => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${fill}" ${more}/>`;
+const dot = (x, y, r, fill) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${fill}"/>`;
+const line = (d, stroke, width) => `<path d="${d}" fill="none" stroke="${stroke}" stroke-width="${width}" stroke-linecap="round" stroke-linejoin="round"/>`;
+const shape = (d, fill) => `<path d="${d}" fill="${fill}"/>`;
+const piece = inner => `<g class="cut">${inner}</g>`;
+const picture = (...pieces) => `<svg viewBox="0 0 160 100" aria-hidden="true">${pieces.map(piece).join("")}</svg>`;
+const cup = (x, y, r, drink) => dot(x, y, r, P) + dot(x, y, r * .74, drink) + dot(x - r * .2, y - r * .2, r * .16, "#ffffff66");
+
+export const PICTURES = {
+  "ban-be": [
+    picture(dot(80, 52, 40, P) + dot(80, 52, 29, C), shape("M58 56C58 40 70 34 82 35 96 36 104 45 102 56 100 66 62 68 58 56Z", A) + line("M68 45 72 57M80 42 83 56M92 44 93 56", "#7c4422", 3), line("M4 20 60 46M2 32 59 51", W, 5), line("M157 84 102 58M151 94 99 64", B, 5)),
+    picture(shape("M28 14H132Q142 14 142 24V60Q142 70 132 70H66L44 90 47 70H28Q18 70 18 60V24Q18 14 28 14Z", B) + text(80, 52, 27, P, "tao ổn"), shape("M112 76Q112 68 120 68 124 58 134 62 144 60 146 70 154 72 151 80 148 84 118 83 112 82 112 76Z", S) + line("M121 89 118 95M132 89 129 95M143 89 140 95", U, 3)),
+    picture(shape("M16 26Q80 44 144 26 140 88 80 90 20 88 16 26Z", R), shape("M27 31Q80 46 133 31 131 58 80 60 29 58 27 31Z", P) + line("M45 36V56M62 39V59M80 40V60M98 39V59M115 36V56", "#d8cfb8", 2.5), shape("M84 40C94 34 108 38 110 48 100 56 86 52 84 40Z", G) + line("M87 42 105 47", g, 2)),
+    picture(dot(66, 50, 43, B) + dot(66, 50, 35, P) + line("M66 21V26M66 74V79M37 50H42M90 50H95", K, 3) + line("M66 50V70", K, 4) + line("M66 50 82 58", R, 5) + dot(66, 50, 4, K), shape("M118 42H150L145 90H123Z", "#dfeaf0") + shape("M120 60H148L145 90H123Z", A) + box(126, 58, 9, 9, 2, "#ffffffaa") + box(136, 64, 9, 9, 2, "#ffffffaa") + line("M140 24 134 58", R, 4)),
+    picture(box(8, 10, 92, 80, 8, A) + line("M31 12V88M54 12V88M77 12V88", "#8d4d24", 2), cup(34, 34, 17, W) + cup(72, 38, 17, g) + cup(50, 68, 17, W), cup(133, 66, 17, W)),
+    picture(shape("M14 12H64Q72 12 72 20V48Q72 56 64 56H34L18 70 21 56H14Q6 56 6 48V20Q6 12 14 12Z", B) + dot(26, 34, 4, P) + dot(39, 34, 4, P) + dot(52, 34, 4, P), shape("M96 36H146Q154 36 154 44V72Q154 80 146 80H139L142 94 126 80H96Q88 80 88 72V44Q88 36 96 36Z", G) + dot(108, 58, 4, P) + dot(121, 58, 4, P) + dot(134, 58, 4, P), shape("M84 4 72 24 82 25 74 42 94 20 84 19 92 6Z", Y))
+  ],
+  "di-hoc": [
+    picture(box(12, 8, 136, 68, 4, W) + box(18, 14, 124, 56, 2, G) + text(60, 60, 48, C, "?") + line("M86 34H128M86 46H120M86 58H124", "#ffffff66", 3), box(46, 78, 26, 5, 2, P) + box(76, 78, 12, 5, 2, Y), `<g transform="rotate(-14 116 90)">` + box(94, 86, 40, 7, 3, B) + shape("M134 86 143 89.5 134 93Z", K) + "</g>"),
+    picture(box(10, 8, 62, 62, 3, W) + box(16, 14, 50, 50, 1, "#1d2a45") + shape("M50 24A14 14 0 1 0 56 46 12 12 0 1 1 50 24Z", Y) + dot(28, 26, 2, P) + dot(26, 50, 1.6, P) + line("M41 14V64M16 39H66", W, 3), shape("M62 52Q88 44 106 54 126 44 152 52V90Q126 82 106 92 88 82 62 90Z", P) + line("M107 55V90", "#cfc4a8", 3) + line("M72 61Q86 57 97 62M72 70Q86 66 97 71M117 62Q130 57 143 61M117 71Q130 66 143 70", S, 2.5)),
+    picture(line("M46 52 34 94M114 52 126 94M46 94 114 62M114 94 46 62", W, 6), shape("M40 28Q32 48 40 70 80 88 120 70 128 48 120 28Z", R) + line("M38 40Q80 56 122 40M39 62Q80 80 121 62", Y, 4), `<ellipse cx="80" cy="27" rx="41" ry="14" fill="${C}"/><ellipse cx="80" cy="27" rx="30" ry="9" fill="#d9c69a"/>`, line("M104 20 146 4", W, 5) + dot(103, 21, 6, B)),
+    picture(box(4, 6, 152, 88, 5, "#d9cfb6") + box(148, 18, 8, 60, 1, U), [0, 1, 2, 3].flatMap(x => [0, 1, 2].map(y => box(16 + x * 33, 16 + y * 26, 24, 15, 2, y === 2 && x < 2 ? B : y === 1 && x === 3 ? G : A))).join(""), dot(28, 76, 5, C) + dot(61, 76, 5, C), dot(127, 50, 5, C)),
+    picture(box(14, 6, 104, 66, 4, K) + box(19, 11, 94, 56, 1, P) + box(29, 44, 12, 16, 1, B) + box(46, 34, 12, 26, 1, A) + box(63, 24, 12, 36, 1, G) + line("M84 26H104M84 36H104M84 46H98", S, 3) + line("M66 72 50 96M66 72 82 96", K, 4), dot(135, 40, 12, S) + line("M126 36H144M125 43H145", "#75828a", 2) + shape("M128 51H142L139 90H131Z", K)),
+    picture(`<g transform="rotate(-7 70 50)">` + box(36, 6, 66, 86, 2, P) + line("M46 38H92M46 49H92M46 60H86M46 71H90", "#b9b19c", 3) + dot(56, 22, 9, "none") + line("M48 24A9 8 0 1 0 58 14", R, 3) + line("M74 20H92", S, 3) + "</g>", `<g transform="rotate(28 124 58)">` + box(118, 16, 12, 56, 2, Y) + box(118, 10, 12, 10, 3, R) + shape("M118 72H130L124 88Z", C) + shape("M121.500 81H126.500L124 88Z", K) + "</g>")
+  ],
+  "dien-thoai": [
+    picture(`<g transform="translate(9 6) scale(.88) rotate(-8 80 50)">` + box(50, 2, 60, 98, 9, K) + box(55, 9, 50, 84, 3, "#26354a") + box(62, 34, 32, 18, 3, P) + box(95, 39, 4, 8, 1, P) + box(65, 37, 4, 12, 1, "#e0473c") + text(80, 76, 17, P, "5%") + "</g>", line("M24 26 34 32M18 48H30M24 72 34 66", R, 5), line("M136 26 126 32M142 48H130M136 72 126 66", R, 5)),
+    picture(shape("M20 22H140Q152 22 152 34V60Q152 72 140 72H52L30 92 33 72H20Q8 72 8 60V34Q8 22 20 22Z", G), dot(32, 47, 15, P) + shape("M27 38 42 47 27 56Z", G), line("M58 42V52M67 34V60M76 40V54M85 30V64M94 38V56M103 43V51", C, 4) + text(129, 52, 15, C, "3:00")),
+    picture(box(14, 8, 88, 24, 10, U) + line("M26 20H78", "#ffffffaa", 5), box(40, 38, 98, 24, 10, B) + line("M54 50H118", "#ffffff88", 5), box(14, 68, 78, 24, 10, U) + line("M26 80H70", "#ffffffaa", 5), dot(127, 28, 23, R) + text(127, 34, 17, P, "99+")),
+    picture(shape("M18 10H112Q122 10 122 20V46Q122 56 112 56H48L28 72 31 56H18Q8 56 8 46V20Q8 10 18 10Z", B) + line("M24 26H100M24 40H76", "#ffffff88", 5), shape("M84 74Q118 44 152 74 118 104 84 74Z", P) + dot(118, 74, 13, A) + dot(118, 74, 6, K) + dot(122, 70, 2.500, P)),
+    picture(shape("M0 74H160V96H0Z", S) + line("M8 85H28M44 85H64M80 85H100M116 85H136", C, 3), box(14, 34, 52, 42, 1, P) + shape("M6 38 40 8 74 38Z", B) + box(24, 48, 15, 28, 1, W) + `<g transform="rotate(10 52 56)">` + box(46, 45, 13, 22, 3, K) + box(48, 48, 9, 15, 1, U) + "</g>", dot(112, 74, 10, K) + dot(144, 74, 10, K) + dot(112, 74, 4, C) + dot(144, 74, 4, C) + shape("M108 62 122 62 128 50H140L148 66 134 70H112Z", R) + line("M124 50 117 36 108 36", K, 4) + box(126, 44, 20, 6, 3, W)),
+    picture(line("M12 88Q34 60 58 66", S, 3) + shape("M56 58 104 14 88 76 74 64Z", P) + shape("M56 58 104 14 74 64Z", C) + shape("M74 64 104 14 78 82Z", "#d3c49f"), dot(122, 58, 10, B) + shape("M104 92Q106 70 122 70 138 70 140 92Z", B), dot(146, 66, 8, G) + shape("M132 92Q134 76 146 76 158 76 159 92Z", G))
+  ]
+};
+
+// The café's branch. Each question is one leaf: "on" stays on the branch, "off" has fallen, "skip" is not drawn.
+const PLACES = [[52, 91, -62], [88, 86, 38], [122, 78, -72], [160, 66, 30], [196, 53, -78], [238, 36, -22]];
+export function branch(states) {
+  const leaves = states.map((state, at) => {
+    const [x, y, turn] = PLACES[at];
+    if (state === "on") return `<g transform="translate(${x} ${y}) rotate(${turn}) scale(.92)"><path class="stay" style="--i:${at}" d="${LEAF}" fill="${B}"/></g>`;
+    if (state === "off") return `<g transform="translate(${22 + at * 45} ${132 + (at % 2) * 5}) rotate(${at % 2 ? -14 : 12}) scale(.62)"><path class="fall" style="--i:${at}" d="${LEAF}" fill="${at % 2 ? "#8a6a2a" : A}"/></g>`;
+    return "";
+  }).join("");
+  return `<svg viewBox="0 0 310 146" aria-hidden="true">${line("M14 97C90 94 170 70 246 32", B, 5)}${leaves}</svg>`;
+}
+export const smallLeaf = `<svg viewBox="-2 -14 66 28" aria-hidden="true"><path d="${LEAF}"/></svg>`;
+
+// Soft leaf shadows falling in from the corners, as on the homepage wall.
+export function leafShadows() {
+  let seed = 7;
+  const random = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  const twig = (ox, oy, angle, length) => Array.from({ length: 13 }, (_, at) => {
+    const reach = (at + 1) / 13 * length, turn = angle * Math.PI / 180;
+    const x = ox + Math.cos(turn) * reach, y = oy + Math.sin(turn) * reach + Math.sin(at / 4) * 16;
+    return `<path transform="translate(${x.toFixed(0)} ${y.toFixed(0)}) rotate(${(angle + (at % 2 ? 58 : -58) + (random() - .5) * 40).toFixed(0)}) scale(${(.8 + random() * .8).toFixed(2)})" d="${LEAF}"/>`;
+  }).join("");
+  return twig(-10, 60, 28, 330) + twig(620, 20, 140, 330) + twig(-20, 640, -18, 300) + twig(620, 760, 200, 360) + twig(610, 360, 170, 220);
+}

@@ -2,8 +2,10 @@ import friends from "./packs/ban-be.js";
 import school from "./packs/di-hoc.js";
 import phone from "./packs/dien-thoai.js";
 import { tally, endingIndex, nextToGuess } from "./rules.js";
+import { PICTURES, branch, smallLeaf, leafShadows } from "./art.js";
 
 const PACKS = [friends, school, phone];
+const COVERS = [0, 2, 2]; // the picture that stands for each pack
 const TOO_FEW = "Bỏ qua hơi nhiều, chưa đoán được gì. Chơi lại không?";
 const PICKED_MS = 220; // long enough to see the choice, and it swallows a double tap
 const HOLD_MS = 350; // after each change, so a double tap cannot also press the button that took its place
@@ -22,10 +24,28 @@ let answers = [];
 let guesses = [];
 let guess = null;
 let revealed = false;
+let swapped = false; // who has the green chair: changes with "Đổi vai"
 let timer = 0;
 let holdTimer = 0;
 
+// The person holding the phone sits on the near side of the table.
+function seat() {
+  element("page").dataset.seat = (guessing && !alone) !== swapped ? "cream" : "green";
+}
+
+function drawLeaves() {
+  element("leaves").innerHTML = answers.map((answer, at) => {
+    const seen = at < index || (at === index && revealed);
+    let state = at === index ? "now" : seen ? "done" : "";
+    if (guessing && answer === null) state = "";
+    else if (seen && (guessing ? guesses : answers)[at] === null) state = "";
+    else if (seen && guessing && !alone) state = answer === guesses[at] ? "on" : "off";
+    return `<span class="${state}">${smallLeaf}</span>`;
+  }).join("");
+}
+
 function show(id, focus) {
+  seat();
   screens.forEach(screen => { screen.hidden = screen.id !== id; });
   element("hub").hidden = id !== "start";
   element("quit").hidden = id === "start";
@@ -45,6 +65,8 @@ function home() {
   timer = 0;
   answers = [];
   guesses = [];
+  guessing = false;
+  swapped = false;
   show("start", "start-title");
 }
 
@@ -66,8 +88,13 @@ function ask(at) {
     : (alone ? "Còn đứa bạn thân thì chọn gì? Đoán thử." : "Đoán coi người kia chọn gì?");
   element("count").textContent = "Câu " + (at + 1) + "/" + pack.questions.length;
   element("question").textContent = question;
+  element("art").innerHTML = PICTURES[pack.id][at];
+  element("envelope").hidden = !guessing || alone;
+  element("envelope").classList.remove("open");
+  drawLeaves();
   options.forEach((option, choice) => {
     option.disabled = false;
+    option.classList.remove("answer");
     option.setAttribute("aria-pressed", "false");
     option.querySelector(".text").textContent = choices[choice];
     option.querySelector(".tag").textContent = "";
@@ -115,9 +142,12 @@ function reveal() {
   const answer = answers[index];
   options.forEach((option, choice) => {
     option.disabled = true;
+    option.classList.toggle("answer", choice === answer);
     option.setAttribute("aria-pressed", String(choice === answer));
     option.querySelector(".tag").textContent = [choice === answer && "Người kia chọn", choice === guess && "Bạn đoán"].filter(Boolean).join(" · ");
   });
+  element("envelope").classList.add("open");
+  drawLeaves();
   const chosen = pack.questions[index][answer + 1];
   const result = element("result");
   result.textContent = answer === guess ? "Trúng rồi!" : "Trật rồi!";
@@ -136,6 +166,9 @@ function finish() {
   element("score").textContent = tooFew ? TOO_FEW : alone ? "Xong rồi." : "Trúng " + total.matched + " trên " + total.asked + " câu";
   element("line").textContent = alone ? "Giờ đi hỏi thật, coi đoán trúng mấy câu." : pack.endings[ending ?? 0];
   element("line").hidden = tooFew;
+  element("bill").hidden = tooFew;
+  element("branch").hidden = alone;
+  element("branch").innerHTML = alone || tooFew ? "" : branch(answers.map((answer, at) => answer === null || guesses[at] === null ? "skip" : answer === guesses[at] ? "on" : "off"));
   element("review").hidden = tooFew;
   element("review").open = alone;
   element("idea").hidden = tooFew;
@@ -168,12 +201,16 @@ PACKS.forEach((item, at) => {
   input.checked = at === 0;
   input.autocomplete = "off";
   input.addEventListener("change", () => { pack = item; element("page").dataset.pack = item.id; });
-  const name = document.createElement("span");
-  name.textContent = item.title;
-  label.append(input, name);
+  const paper = document.createElement("span");
+  paper.className = "paper";
+  paper.innerHTML = `<span class="art">${PICTURES[item.id][COVERS[at]]}</span><span class="name"></span><i class="seal"></i>`;
+  paper.querySelector(".name").textContent = item.title;
+  label.append(input, paper);
   element("packs").append(label);
 });
 element("page").dataset.pack = pack.id;
+element("shade").innerHTML = leafShadows();
+seat();
 
 element("page").addEventListener("click", event => { if (event.detail > 0 && event.target.closest("[aria-disabled=true]")) event.stopPropagation(); }, true);
 options.forEach((option, choice) => option.addEventListener("click", () => choose(choice)));
@@ -185,7 +222,10 @@ element("next").addEventListener("click", () => {
   if (revealed) advance(); else reveal();
 });
 element("ready").addEventListener("click", () => ask(nextToGuess(answers, 0)));
-element("again").addEventListener("click", () => begin(alone));
+element("again").addEventListener("click", event => {
+  if (event.currentTarget.textContent === "Đổi vai") swapped = !swapped;
+  begin(alone);
+});
 element("other").addEventListener("click", home);
 element("quit").addEventListener("click", home);
 // Coming back with the browser's back button must not bring old answers back.
