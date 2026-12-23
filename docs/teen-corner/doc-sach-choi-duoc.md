@@ -35,7 +35,7 @@ Added 23/12/2026, the book named at the end of the "Ba mẹ" pack. Wording by Y�
 |---|---|---|---|
 | *You're Not Listening* `/choi/doc-sach/youre-not-listening/` | Cóc tells a story about a missing sandal, but your own "mình cũng vậy" keeps covering the picture. Say it, and that part of the story is lost. Swallow it, and you hear on by asking one more question. At the end Cóc asks for one of the stories you swallowed | To hear the whole story, ask one more question. Talking is give and take | An [article by Kate Murphy](https://nextbigideaclub.com/magazine/conversational-narcissist-heres-find/23701/) on the two kinds of response described by the sociologist Charles Derber. Not the book |
 
-Added 23/12/2026, the book linked at the end of "Có ai thấy không?". Wording by Yên, **not approved yet, not released**:
+Added 23/12/2026, the book linked at the end of "Có ai thấy không?". Wording by Yên, approved and released by owner decision the same day, before any test with customers:
 
 | Book | What you do | The idea it leaves | What it rests on |
 |---|---|---|---|

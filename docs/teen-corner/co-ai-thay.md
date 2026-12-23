@@ -1,6 +1,6 @@
 # "Có ai thấy không?": feeling watched
 
-Status: built 23/12/2026, **wording not approved yet, not released**. At `/choi/co-ai-thay/`, with a card in Góc chơi.
+Status: wording approved and release decided by the owner, 23/12/2026, before any test with customers. At `/choi/co-ai-thay/`, with a card in Góc chơi.
 
 Topic 1 from [next-topics.md](next-topics.md): "Chắc ai cũng thấy hết rồi!"
 
