@@ -220,6 +220,52 @@ Added while building the prototype, **not yet approved**:
 | Play again alone, or after too many skips | Chơi lại |
 | If JavaScript is off | Trò này cần JavaScript để chạy. |
 
+## Picture to keep ("Giữ làm kỷ niệm")
+
+Built 23/12/2026. Wording approved by the owner, 23/12/2026. After a two-player round, one tap makes a small portrait picture on the phone: the café's
+gate, the game and pack name, the score, the pack's approved ending line, the date and the Yên logo. No names and no answers.
+No button when playing alone or after too many skips, because there is no score.
+
+Before saving they can add a photo, a finger drawing, both or neither (owner decision 23/12/2026, for this picture and "Kèo của tuần" only).
+The photo then becomes the main image.
+
+| Where | Line |
+|---|---|
+| Save | Giữ làm kỷ niệm |
+| Photo | Chụp chung một tấm · Chọn hình có sẵn |
+| With a photo already there | Chụp lại · Chọn hình khác · Bỏ hình chụp |
+| Under those buttons | Hình chụp chỉ ở trong máy bạn, Yên không nhận. |
+| Drawing | Vẽ vô hình · Lùi một nét · Xóa nét vẽ · Vẽ xong |
+| On the picture | Hiểu nhau cỡ nào? · Bạn bè · Trúng 4 trên 6 · (ending line) · 23/12/2026 |
+| Tapped before the picture is ready | Chờ chút, hình đang làm. |
+| After a download | Đã tải hình về. Không thấy thì nhấn giữ hình này để lưu. |
+| No share sheet and no download, for example inside Zalo | Nhấn giữ hình này để lưu. |
+| The picture could not be made | Chưa làm được hình. Bấm lại thử nha. |
+| Opening a photo | Chờ chút, đang mở hình. |
+| The browser cannot open the photo | Máy không mở được hình này. Thử hình khác nha. |
+| More than 110 megapixels | Hình này lớn quá. Thử hình khác nha. |
+| No camera after 2.5 seconds | Không thấy gì mở ra? Mở trang này bằng Chrome hay Safari, hoặc vẽ vô hình cũng vui. |
+| Read aloud only | Màu đỏ · Màu cam · Màu xanh lá · Có hình chụp · Có nét vẽ |
+
+- Order for saving: the phone's share sheet, then a download, then press and hold. Closing the share sheet shows nothing.
+- The photo comes from the phone's own camera app, through a file input. The site's camera block stays as it is.
+- Privacy: only a small copy of the photo's pixels is kept, in memory. It is dropped on replay and on leaving the page. The saved picture
+  has none of the photo's own data (place, time, phone model). No filters, no face detection, and Yên never asks for a copy.
+- Still to test by hand on a real iPhone and Android phone: the camera, the share sheet and "save to photos", and Zalo and Messenger.
+
+**Using it in another game** (`choi/ky-niem.js`, with `choi/choi.css` and `choi/ky-niem.css` on the page):
+
+```js
+import { openSouvenir } from "../ky-niem.js";
+const souvenir = openSouvenir(emptyElement, { name, eyebrow, title, line, date }); // when the end screen opens
+souvenir.close(); // on replay: empties the element, and drops the photo and the drawing
+```
+
+- `name` is the file name without `.jpg`. The other four are short texts on the picture. `title` stays on one line, about 14 characters.
+  `line` may wrap: up to about 90 characters.
+- It fills the element with its own buttons and closes itself when the page is left. If the browser's back button can bring the page back,
+  go to the start screen on `pageshow` with `persisted`, as this game does.
+
 ## Rules for the build
 
 - A question is a plain situation, because both A and B read it. The line above it says whose answer is wanted.

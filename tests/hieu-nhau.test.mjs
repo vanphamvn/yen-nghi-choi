@@ -9,12 +9,13 @@ import phone from "../choi/hieu-nhau/packs/dien-thoai.js";
 import parents from "../choi/hieu-nhau/packs/ba-me.js";
 import tet from "../choi/hieu-nhau/packs/tet.js";
 import { PICTURES, branch } from "../choi/hieu-nhau/art.js";
-import { tally, endingIndex, nextToGuess, onShow } from "../choi/hieu-nhau/rules.js";
+import { tally, endingIndex, nextToGuess, onShow, souvenirText } from "../choi/hieu-nhau/rules.js";
+import { insideAnotherApp } from "../choi/ky-niem.js";
 
 const root = new URL("../", import.meta.url);
 const read = path => readFileSync(new URL(path, root), "utf8");
 const dir = "choi/hieu-nhau/";
-const FILES = ["index.html", "game.js", "rules.js", "art.js", "hieu-nhau.css", "packs/ban-be.js", "packs/di-hoc.js", "packs/dien-thoai.js", "packs/ba-me.js", "packs/tet.js"].map(name => dir + name);
+const FILES = ["index.html", "game.js", "rules.js", "art.js", "hieu-nhau.css", "packs/ban-be.js", "packs/di-hoc.js", "packs/dien-thoai.js", "packs/ba-me.js", "packs/tet.js"].map(name => dir + name).concat("choi/ky-niem.js");
 
 test("every pack says exactly what the document says", () => {
   const sections = read("docs/teen-corner/hieu-nhau-packs.md").split(/^## Pack \d: /m).slice(1);
@@ -110,4 +111,31 @@ test("the Tết pack stays through Rằm tháng Giêng and then leaves by itself
   assert.equal(onShow(tet, new Date(2027, 1, 20, 23, 59)), true);
   assert.equal(onShow(tet, new Date(2027, 1, 21, 0, 0)), false);
   for (const pack of [friends, school, phone, parents]) assert.equal(onShow(pack, new Date(2040, 5, 1)), true, pack.title);
+});
+
+test("the souvenir picture carries the score, the pack, its approved line and the date, for every score", () => {
+  for (const pack of [friends, school, phone, parents, tet]) for (let matched = 0; matched <= 6; matched++) {
+    const text = souvenirText(pack, { asked: 6, matched }, new Date(2026, 0, 5));
+    assert.deepEqual(text, {
+      name: "yen-" + pack.id + "-2026-01-05",
+      eyebrow: "Hiểu nhau cỡ nào? · " + pack.title,
+      title: "Trúng " + matched + " trên 6",
+      line: pack.endings[[0, 0, 1, 1, 2, 2, 3][matched]],
+      date: "05/01/2026"
+    });
+  }
+  assert.equal(souvenirText(friends, { asked: 5, matched: 3 }, new Date()).title, "Trúng 3 trên 5");
+  assert.equal(souvenirText(friends, { asked: 2, matched: 2 }, new Date()), null, "too few questions: nothing to keep");
+});
+
+test("browsers inside other apps are told apart from real ones", () => {
+  const iphone = "Mozilla/5.0 (iPhone; CPU iPhone OS 18_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) ";
+  const android = "Mozilla/5.0 (Linux; Android 15; K) AppleWebKit/537.36 (KHTML, like Gecko) ";
+  for (const agent of [iphone + "Mobile/15E148 Zalo iOS/600", iphone + "Mobile/15E148 [FBAN/FBIOS;FBAV/500.0]", iphone + "Mobile/15E148", "Mozilla/5.0 (Linux; Android 15; SM-A155F; wv) AppleWebKit/537.36 Chrome/140.0 Mobile Safari/537.36"]) assert.ok(insideAnotherApp(agent), agent);
+  for (const agent of [iphone + "Version/18.5 Mobile/15E148 Safari/604.1", iphone + "CriOS/140.0 Mobile/15E148 Safari/604.1", android + "Chrome/140.0.0.0 Mobile Safari/537.36", "Mozilla/5.0 (Android 15; Mobile; rv:140.0) Gecko/140.0 Firefox/140.0"]) assert.ok(!insideAnotherApp(agent), agent);
+});
+
+test("the camera stays blocked for pages: the photo comes from the phone's own camera app", () => {
+  assert.doesNotMatch(read("choi/ky-niem.js"), /getUserMedia|mediaDevices/);
+  for (const host of ["vercel.json", "netlify.toml"]) assert.match(read(host), /camera=\(\)/, host);
 });

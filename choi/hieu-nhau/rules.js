@@ -34,3 +34,17 @@ export function onShow(pack, now) {
   const [year, month, day] = pack.until.split("-").map(Number);
   return now < new Date(year, month - 1, day + 1);
 }
+
+// The words on the "Giữ làm kỷ niệm" picture: no names and no answers. Null when there is no score to keep.
+export function souvenirText(pack, total, day) {
+  const ending = endingIndex(total);
+  if (ending === null) return null;
+  const [date, month, year] = [day.getDate(), day.getMonth() + 1, day.getFullYear()].map(part => String(part).padStart(2, "0"));
+  return {
+    name: ["yen", pack.id, year, month, date].join("-"),
+    eyebrow: "Hiểu nhau cỡ nào? · " + pack.title,
+    title: "Trúng " + total.matched + " trên " + total.asked,
+    line: pack.endings[ending],
+    date: date + "/" + month + "/" + year
+  };
+}

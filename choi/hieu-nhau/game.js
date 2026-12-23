@@ -3,8 +3,9 @@ import school from "./packs/di-hoc.js";
 import phone from "./packs/dien-thoai.js";
 import parents from "./packs/ba-me.js";
 import tet from "./packs/tet.js";
-import { tally, endingIndex, nextToGuess, onShow } from "./rules.js";
+import { tally, endingIndex, nextToGuess, onShow, souvenirText } from "./rules.js";
 import { PICTURES, branch, smallLeaf, leafShadows } from "./art.js";
+import { openSouvenir } from "../ky-niem.js";
 
 const PACKS = [friends, school, phone, parents, tet].filter(item => onShow(item, new Date()));
 const COVERS = [0, 2, 2, 2, 2]; // the picture that stands for each pack
@@ -14,7 +15,7 @@ const HOLD_MS = 350; // after each change, so a double tap cannot also press the
 
 const element = id => document.getElementById(id);
 const screens = ["start", "ask", "pass", "end"].map(element);
-const buttons = [...document.querySelectorAll("section button, section a")];
+const buttons = () => document.querySelectorAll("section button, section a"); // asked each time: the souvenir brings its own
 const options = [...element("options").children];
 
 // Everything lives here, in memory only.
@@ -29,6 +30,7 @@ let revealed = false;
 let swapped = false; // who has the green chair: changes with "Đổi vai"
 let timer = 0;
 let holdTimer = 0;
+let souvenir = null;
 
 // The person holding the phone sits on the near side of the table.
 function seat() {
@@ -58,11 +60,19 @@ function show(id, focus) {
 
 function hold() {
   clearTimeout(holdTimer);
-  buttons.forEach(button => button.setAttribute("aria-disabled", "true"));
-  holdTimer = setTimeout(() => buttons.forEach(button => button.removeAttribute("aria-disabled")), HOLD_MS);
+  buttons().forEach(button => button.setAttribute("aria-disabled", "true"));
+  holdTimer = setTimeout(() => buttons().forEach(button => button.removeAttribute("aria-disabled")), HOLD_MS);
+}
+
+// The picture to keep, with its photo and drawing: only for this round.
+function openKeep(text) {
+  souvenir?.close();
+  souvenir = text && openSouvenir(element("keep"), text);
+  element("keep").hidden = !text;
 }
 
 function home() {
+  openKeep(null);
   clearTimeout(timer);
   timer = 0;
   answers = [];
@@ -73,6 +83,7 @@ function home() {
 }
 
 function begin(playAlone) {
+  openKeep(null);
   alone = playAlone;
   guessing = false;
   answers = Array(pack.questions.length).fill(null);
@@ -192,6 +203,7 @@ function finish() {
     row.append(title, first, second);
     return [row];
   }));
+  openKeep(alone ? null : souvenirText(pack, total, new Date()));
   show("end", "score");
 }
 
