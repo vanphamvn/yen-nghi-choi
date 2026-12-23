@@ -1,7 +1,7 @@
 # "Hiểu nhau cỡ nào?": the packs
 
 Status: packs 1 to 3 approved by the owner, 23/12/2026. Released at `/choi/hieu-nhau/` and linked from Góc chơi by owner decision, 23/12/2026, before the test with customers.
-**Pack 4 (Ba mẹ) was added on 23/12/2026 and its wording is not approved yet.** It is not released.
+Pack 4 (Ba mẹ): wording approved and release decided by the owner, 23/12/2026, before any test with customers.
 Still open: check the *Make It Stick* and *Irresistible* ideas in the books themselves.
 **No real teenager has checked this wording yet.**
 
@@ -93,7 +93,7 @@ Questions 1–6 are in the game. 7 and 8 are spares.
 
 ## Pack 4: Ba mẹ
 
-Not approved yet. Each question is one ordinary sentence that parents and teenagers may hear differently. It asks what the
+Each question is one ordinary sentence that parents and teenagers may hear differently. It asks what the
 sentence means, so a parent can answer or guess too. It also works between two friends.
 
 | No. | Question | Option 1 | Option 2 |

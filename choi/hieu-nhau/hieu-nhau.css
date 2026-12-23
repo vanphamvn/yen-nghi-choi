@@ -126,7 +126,7 @@ summary{display:flex;align-items:center;min-height:44px;font-weight:600;cursor:p
 .cover{display:block;height:76px;border-left:6px solid #0004;background:var(--branch) center/70% no-repeat,var(--burg);box-shadow:-3px 4px 5px var(--shadow)}
 .spoken{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 
-@media (max-height:700px){.set{padding:24px 0 34px}.chair.near{bottom:6px}.chair.far{top:2px}.card .art{height:76px}.pack .art{height:84px}.table{gap:11px;padding:11px}.envelope.small{width:58px}.option{min-height:58px;font-size:17px}.card{padding-bottom:12px}}
+@media (max-height:700px){.set{padding:24px 0 34px}.chair.near{bottom:6px}.chair.far{top:2px}.card .art{height:76px}.pack .art{height:84px}#packs .art{height:80px}.table{gap:11px;padding:11px}.envelope.small{width:58px}.option{min-height:58px;font-size:17px}.card{padding-bottom:12px}}
 @media (max-width:699px){.actions:has(.say:not(:empty)) + .drink{display:none}}
 @media (max-width:419px){#page .go{font-size:17px;padding:.5em 1.05em}}
 @media (max-width:359px){.option .seal{width:42px;height:42px;margin-top:-21px;right:9px}.drink{display:none}h2{font-size:22px}#page .go{padding:.5em 1em;font-size:17px}.option.answer{padding-right:58px}.say:not(:empty){font-size:20px;padding:4px 12px}}

@@ -1,4 +1,4 @@
-// Source of truth: docs/teen-corner/hieu-nhau-packs.md (this pack is not approved yet)
+// Wording approved by the owner on 23.12.2026. Source of truth: docs/teen-corner/hieu-nhau-packs.md
 export default {
   id: "ba-me",
   title: "Ba mẹ",
