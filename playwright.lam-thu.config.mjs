@@ -4,7 +4,7 @@ const external = process.env.LAM_THU_BASE_URL;
 const port = Number(process.env.LAM_THU_PORT || 4542);
 export default defineConfig({
   testDir: "./tests",
-  testMatch: "lam-thu.spec.mjs",
+  testMatch: ["lam-thu.spec.mjs", "doc-sach-range.spec.mjs"], // the game and the book it leads to
   timeout: 60_000,
   retries: 0,
   fullyParallel: true,

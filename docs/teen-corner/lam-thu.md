@@ -32,7 +32,7 @@ things. He mentions research on England and Scotland: students who had to choose
   the right way: two presses within 0.7 seconds make it worse, and any slower press helps.
 - **Every gesture has a second way:** single presses pour, "Quẹt đại" draws a line for you, the slider takes arrow keys.
 - The kitchen copies the drawing; nothing recognises what it shows. The drawing is never stored or sent.
-- The book is only named. It has no page on the shelf yet, so there is no link.
+- The end links to the playable *Range*, which plays another idea from the same interview: see [doc-sach-choi-duoc.md](doc-sach-choi-duoc.md).
 
 ## Still open
 - Owner approval of the wording

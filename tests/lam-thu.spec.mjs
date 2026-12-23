@@ -108,6 +108,7 @@ for (const [width, height] of [[320, 640], [360, 800], [390, 844], [768, 1024], 
       await expect(page.locator("#choices dd")).toHaveText(["Vẽ bảng, Kê bàn", "Rót trà", "Dỗ khách"]);
       await press(page, page.locator("summary"));
       await expect(page.locator("#list li")).toHaveCount(4);
+      await expect(page.locator("#try")).toBeVisible();
       await expectFits(page, width, "end");
       await press(page, page.locator("#again"));
       await expect(page.locator(".job[aria-pressed=true]")).toHaveCount(0);
@@ -123,8 +124,8 @@ for (const [width, height] of [[320, 640], [360, 800], [390, 844], [768, 1024], 
       await job(page, "tea").click();
       await page.locator("#picked").click();
       await ready(page);
-      await page.locator("#do").click();
-      await page.locator("#do").click();
+      // both strokes in one go: on a busy computer two separate clicks can come too far apart to count as fast
+      await page.locator("#do").evaluate(button => { button.click(); button.click(); });
       await expect(page.locator("#note")).toHaveText("Quạt lẹ quá, lửa bốc thêm! Từ từ thôi.");
       await expectFits(page, width, "hen");
       for (let turn = 0; turn < 4; turn++) { await slowly(page); await page.locator("#do").click(); }
