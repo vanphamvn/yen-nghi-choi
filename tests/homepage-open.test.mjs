@@ -1,4 +1,4 @@
-// The homepage after opening day: it says the café is open, shows the way there, and offers the bookshelf.
+// The homepage after opening day: it says the café is open, shows the way there, and offers the play corner.
 // Run: node --test tests/homepage-open.test.mjs
 import test from "node:test";
 import assert from "node:assert/strict";
@@ -17,8 +17,8 @@ test("the map sits in the block that other pages link to as /#yen-ngoai-doi", ()
   assert.ok(block.includes('href="https://maps.app.goo.gl/ikdsGnpXakZt47of8"'));
 });
 
-test("the bookshelf and the invitation are one tap away and exist", () => {
-  for (const path of ["choi/doc-sach/", "soon/"]) {
+test("the play corner and the invitation are one tap away and exist", () => {
+  for (const path of ["choi/", "soon/"]) {
     assert.ok(html.includes('href="/' + path + '"'), path);
     assert.ok(existsSync(new URL(path + "index.html", root)), path);
   }
