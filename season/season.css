@@ -38,3 +38,7 @@ body > .season-btn{position:fixed;z-index:12;left:max(16px,env(safe-area-inset-l
 @media (prefers-reduced-motion:reduce){.season-fall{display:none!important}.season-lights i{animation:none}}
 /* a phone held sideways has no height to spare: a smaller string of lights, so the games keep their last button on screen */
 @media (max-height:480px){[data-season] .page > .top{margin-top:8px}.page > .season-lights,.season-lights{height:20px}.season-lights,.season-lights i{background-size:80px 20px!important}}
+/* the next page on top of the one that keeps the music playing (see music.js) */
+.season-page{position:fixed;inset:0;z-index:2147483647;display:block;width:100%;height:100%;border:0;background:#f2f1ea}
+.season-under,.season-under body{overflow:hidden!important}
+.season-under body > :not(.season-page){visibility:hidden!important}
