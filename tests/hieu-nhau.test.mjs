@@ -47,6 +47,14 @@ test("the guesser never sees a question the first person skipped", () => {
   assert.equal(nextToGuess([null, null], 0), -1);
 });
 
+test("Góc chơi links to the game, the game links back, and no score is promised away", () => {
+  const hub = read("choi/index.html");
+  assert.ok(hub.includes('href="/choi/hieu-nhau/"'));
+  assert.ok(existsSync(new URL(dir + "ban.svg", root)));
+  assert.ok(read(dir + "index.html").includes('href="/choi/"'));
+  assert.doesNotMatch(hub, /Không tính điểm/, "this game shows how many guesses matched");
+});
+
 test("nothing is stored, sent or typed in", () => {
   for (const path of FILES) assert.doesNotMatch(read(path), /localStorage|sessionStorage|document\.cookie|indexedDB|\bcaches\b|fetch\(|XMLHttpRequest|sendBeacon|WebSocket|EventSource|<form|<textarea|type="text"/, path);
 });

@@ -1,7 +1,7 @@
 # "Hiểu nhau cỡ nào?": first three packs
 
-Status: all three packs approved by the owner, 23/12/2026. Prototype built at `/choi/hieu-nhau/`, not linked or released.
-Still open: check the *Make It Stick* and *Irresistible* ideas in the books themselves before release.
+Status: all three packs approved by the owner, 23/12/2026. Released at `/choi/hieu-nhau/` and linked from Góc chơi by owner decision, 23/12/2026, before the test with customers.
+Still open: check the *Make It Stick* and *Irresistible* ideas in the books themselves.
 **No real teenager has checked this wording yet.**
 
 Questions 1–6 are in the game. 7 and 8 are spares.
@@ -148,7 +148,7 @@ Added while building the prototype, **not yet approved**:
 |---|---|---|
 | *Mindwise* (2014) | **The book's own text**, in a published excerpt, not the whole book: [Behavioral Scientist](https://behavioralscientist.org/be-mindwise-perspective-taking-vs-perspective-getting/) | 104 couples, most of them married. Imagining the partner's view did not help. Asking first cut the error nearly in half. |
 | *Make It Stick* (2014) | **Summaries only**: [Washington University news](https://source.washu.edu/2014/04/science-of-learning-book-offers-tips-to-make-it-stick/), which quotes two of the authors, and [retrievalpractice.org](https://www.retrievalpractice.org/make-it-stick) | Recalling from memory works better than rereading. Rereading makes people feel they know it. |
-| *Irresistible* (2017) | **An author quote only, reprinted second-hand. The book itself was not read:** [NYU Stern news](https://www.stern.nyu.edu/experience-stern/news/professor-adam-alter-shares-how-design-social-media-platforms-encourages-excessive-use-his-book.md). Weakest of the three; check it in the book before release. | Endless scrolling removes the signals that tell us to move on. |
+| *Irresistible* (2017) | **An author quote only, reprinted second-hand. The book itself was not read:** [NYU Stern news](https://www.stern.nyu.edu/experience-stern/news/professor-adam-alter-shares-how-design-social-media-platforms-encourages-excessive-use-his-book.md). Weakest of the three; still to be checked in the book. | Endless scrolling removes the signals that tell us to move on. |
 
 - The *Mindwise* study was on couples, not teenage friends. The game line applies the idea to friends; that step is ours.
 - No Vietnamese edition of *Mindwise* or *Irresistible* turned up in a web search. A Vietnamese title, "Bí quyết học đâu nhớ đó",
