@@ -34,7 +34,7 @@ for (const [width, height] of SIZES) {
     const phone = width < 700;
     test.use({ viewport: { width, height }, isMobile: phone, hasTouch: phone });
 
-    test("thirteen books, there and back, with nothing loaded from strangers", async ({ page, baseURL }) => {
+    test("fourteen books, there and back, with nothing loaded from strangers", async ({ page, baseURL }) => {
       const problems = [];
       const hosts = new Set();
       page.on("pageerror", error => problems.push(String(error)));
@@ -42,9 +42,9 @@ for (const [width, height] of SIZES) {
       page.on("request", request => { const { host } = new URL(request.url()); if (host !== new URL(baseURL).host) hosts.add(host); });
       await page.goto("/choi/");
       await page.locator(`a[href="${SHELF}"]`).click();
-      await expect(page.locator("a.book")).toHaveCount(13);
+      await expect(page.locator("a.book")).toHaveCount(14);
       await expectFits(page, width, "shelf");
-      for (let at = 0; at < 13; at++) {
+      for (let at = 0; at < 14; at++) {
         await page.locator("a.book").nth(at).click();
         await expect(page.locator("#begin")).toBeEnabled();
         // one shared stylesheet: a new book must not repaint this notice on the others

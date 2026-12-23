@@ -43,7 +43,7 @@ Two friends, one phone, about 2 minutes.
 
 ## 2. "Tết" pack
 
-**Built 23/12/2026, wording waiting for approval:** see "Pack 5" in [hieu-nhau-packs.md](hieu-nhau-packs.md). The first notes were:
+**Built and approved 23/12/2026:** see "Pack 5" in [hieu-nhau-packs.md](hieu-nhau-packs.md). The first notes were:
 
 Six two-choice questions, no new code. Draft situations: a relative asks about your marks; photo time and you are still in pyjamas;
 the last piece of mứt; a cousin takes your phone; karaoke; who washes up.

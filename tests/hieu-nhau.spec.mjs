@@ -80,7 +80,7 @@ for (const [width, height] of SIZES) {
       }
       await expect(page.locator("#score"), name).toHaveText("Trúng 4 trên 6 câu");
       await check(page, width, "end-" + at);
-      await expect(page.locator("#try")).toBeVisible({ visible: at < 4 }); // the Tết book has no page on the shelf
+      await expect(page.locator("#try")).toBeVisible();
       await page.locator("summary").click();
       await expect(page.locator("#list li")).toHaveCount(6);
       await check(page, width, "review-" + at);
@@ -170,9 +170,12 @@ test("a double tap on start or next does not touch the following question", asyn
     const button = page.locator(selector);
     await expect(button).toBeEnabled();
     const box = await button.boundingBox();
-    await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2);
-    await page.waitForTimeout(120);
-    await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2);
+    await page.evaluate(async ([x, y]) => { // timed inside the page: on a busy computer two real clicks can end up a second apart
+      const tap = detail => document.elementFromPoint(x, y).dispatchEvent(new MouseEvent("click", { bubbles: true, cancelable: true, detail }));
+      tap(1);
+      await new Promise(next => setTimeout(next, 120));
+      tap(2);
+    }, [box.x + box.width / 2, box.y + box.height / 2]);
     await page.waitForTimeout(400);
   };
   await taps("#two");
@@ -263,6 +266,9 @@ test("with the Tết pack, playing alone means guessing someone in the family", 
   await answer(page, [1, 1, 1, 1, 1, 1]);
   await expect(page.locator("#end")).toContainText("Đoán người nhà chọn: Ra chào luôn");
   await expect(page.locator("#end")).not.toContainText("đứa bạn");
+  await page.locator("#try").click();
+  await expect(page).toHaveURL(/doc-sach\/the-ritual-effect\/$/);
+  await expect(page.locator("h1")).toHaveText("The Ritual Effect");
 });
 
 for (const [width, height] of [[320, 640], [390, 844], [844, 390], [1280, 720]]) {

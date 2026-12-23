@@ -1,4 +1,4 @@
-// Wording not approved yet. Source of truth: docs/teen-corner/hieu-nhau-packs.md
+// Wording approved by the owner on 23.12.2026. Source of truth: docs/teen-corner/hieu-nhau-packs.md
 export default {
   id: "tet",
   title: "Tết",
@@ -22,6 +22,7 @@ export default {
     "Trúng hết. Năm sau khỏi hỏi thăm luôn."
   ],
   idea: "Tết nhà mình chắc cũng có vài chuyện chẳng giống ai, làm hoài nên không để ý. Hỏi người nhà thử coi là chuyện gì.",
-  book: "The Ritual Effect", // not in /choi/doc-sach/, so there is no shelf link
+  book: "The Ritual Effect",
+  shelf: "the-ritual-effect", // its page in /choi/doc-sach/
   author: "Michael Norton"
 };

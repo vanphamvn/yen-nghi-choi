@@ -78,7 +78,7 @@ test("every question has its own picture, and the branch shows matches and misse
 });
 
 test("the end screen opens the shelf page of the same book", () => {
-  for (const topic of [friends, school, phone, parents]) {
+  for (const topic of [friends, school, phone, parents, tet]) {
     const page = read("choi/doc-sach/" + topic.shelf + "/index.html");
     assert.ok(page.includes("<title>" + topic.book + " "), topic.book);
     assert.ok(read("choi/doc-sach/index.html").includes('href="/choi/doc-sach/' + topic.shelf + '/"'), topic.book + " on the shelf");
@@ -97,7 +97,6 @@ test("the parents pack fits a parent too: no friend and no sore subjects", () =>
 
 test("the Tết pack fits anyone in the family, and leaves out what relatives should not ask", () => {
   assert.doesNotMatch(JSON.stringify(tet), /đứa bạn|bạn thân|lì xì|tiền|điểm|học giỏi|người yêu|cưới|mập|ốm|cân|kg/i);
-  assert.equal(tet.shelf, undefined, "its book has no page on the shelf");
   const doc = read("docs/teen-corner/hieu-nhau-packs.md");
   for (const line of [tet.guessAlone, tet.guessedAlone + "…"]) assert.ok(doc.includes("| " + line + " |"), line);
   for (const [question, ...choices] of tet.questions) {

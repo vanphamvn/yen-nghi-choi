@@ -2,7 +2,7 @@
 
 Status: packs 1 to 3 approved by the owner, 23/12/2026. Released at `/choi/hieu-nhau/` and linked from Góc chơi by owner decision, 23/12/2026, before the test with customers.
 Pack 4 (Ba mẹ): wording approved and release decided by the owner, 23/12/2026, before any test with customers.
-Pack 5 (Tết): built 23/12/2026, **wording not approved yet, not released**. It should be live by about 20/01/2027.
+Pack 5 (Tết): wording approved and release decided by the owner, 23/12/2026, before any test with customers.
 Still open: check the *Make It Stick* and *Irresistible* ideas in the books themselves.
 **No real teenager has checked this wording yet.**
 
@@ -175,7 +175,7 @@ Small moments every family has at Tết. The other player may be a friend, a cou
 **When it is shown:** from its release until the end of 20/02/2027 (Rằm tháng Giêng), by the clock of the phone. Then it leaves by itself
 and the game has four packs again. For the next Tết, change `until` in `choi/hieu-nhau/packs/tet.js`.
 
-Left out on purpose: lì xì, marks, weight, partners and marriage. The book has no page on the shelf, so there is no "Thử cuốn này" button.
+Left out on purpose: lì xì, marks, weight, partners and marriage. "Thử cuốn này" opens the book, which stays on the shelf all year.
 
 ## Interface lines
 
