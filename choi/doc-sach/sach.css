@@ -165,3 +165,27 @@ button.spot{cursor:pointer}
 .backs span{display:block;padding:5px 5px 7px;background:#fffdf6;box-shadow:-3px 5px 0 rgba(50,22,8,.32);text-align:center;font-size:14px}
 .backs span:nth-child(odd){transform:rotate(-1.500deg)}.backs span:nth-child(2){transform:rotate(1deg)}
 .backs svg{display:block;width:100%;max-height:24dvh}
+
+/* You're Not Listening: your own thought covers the picture of somebody else's story */
+#page .covered{position:relative;overflow:hidden}
+#page .story .art{height:auto}
+#page .story .art svg{display:block;width:100%;height:auto;max-height:30dvh}
+.thought{position:absolute;inset:7% 9%;display:grid;align-content:center;justify-items:center;margin:0;padding:8px 26px;border-radius:46% 54% 50% 50%/56% 48% 52% 44%;background:#f0c14b;color:var(--burg);text-align:center;box-shadow:-3px 5px 0 rgba(50,22,8,.28)}
+.thought small{font-size:14px}
+.thought b{font:600 clamp(20px,5.8vw,27px)/1.2 var(--serif);text-wrap:balance}
+.thought.gone{transform:translateY(120%) scale(.12);opacity:0;visibility:hidden;transition:transform .45s ease-in,opacity .2s .3s,visibility 0s .5s}
+.thought.loud{transform:scale(1.5);transition:transform .45s ease-in} /* no transition back: a new thought covers the picture at once */
+.thought.loud b{transform:scale(.8)}
+.thought.loud small{visibility:hidden}
+.gut{display:grid;grid-template-columns:64px minmax(0,1fr);align-items:center;gap:12px}
+.belly svg{display:block;width:64px;height:64px;filter:drop-shadow(-2px 4px 0 rgba(50,22,8,.32))}
+.gut .slip{font-weight:600}
+.gut .slip:empty{visibility:hidden}
+#missed:empty{display:none}
+#missed{margin-bottom:12px}
+@media (prefers-reduced-motion:reduce){.thought{transition:none!important}}
+@media (max-height:480px){
+  #page .story{grid-template-columns:250px minmax(0,1fr)}
+  .thought{padding:4px 18px}
+  .thought b{font-size:18px}
+}

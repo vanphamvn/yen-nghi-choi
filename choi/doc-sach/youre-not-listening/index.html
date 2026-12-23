@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f2f1ea">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,900;1,9..144,400&display=swap">
+<link rel="stylesheet" href="/choi/choi.css">
+<link rel="stylesheet" href="/choi/hieu-nhau/hieu-nhau.css">
+<link rel="stylesheet" href="/choi/doc-sach/sach.css">
+<title>You're Not Listening | Sách này chơi được</title>
+<link rel="stylesheet" href="/season/season.css">
+<script src="/season/season.js"></script>
+</head>
+<body>
+<main class="page" id="page" data-pack="ba-me">
+  <svg class="shade" id="shade" viewBox="0 0 600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
+  <header class="top"><a class="home" href="/" aria-label="Yên Coffee &amp; Tea, về trang chủ"><span class="logo"></span></a><a class="back" href="/choi/doc-sach/">Kệ sách</a></header>
+
+  <section id="start">
+    <div class="wall"><h1 id="start-title" tabindex="-1">You're Not Listening</h1><p class="by">Kate Murphy</p></div>
+    <div class="floor"><div class="set"><i class="chair far"></i><i class="chair near"></i><div class="table">
+      <span class="hero" id="hero" aria-hidden="true"></span>
+      <p class="slip big">Cóc đang kể chuyện. Mà trong đầu bạn cũng có chuyện.</p>
+      <div class="actions"><button class="go" id="begin" type="button" disabled>Ngồi nghe Cóc</button></div>
+      <noscript><p class="slip">Trang này cần JavaScript để chạy.</p></noscript>
+    </div></div>
+    <p class="note" id="unofficial">Khoảng 1 phút. Yên tự làm từ một ý trong sách, không phải ấn phẩm của tác giả hay nhà xuất bản.</p></div>
+  </section>
+
+  <section id="talk" hidden>
+    <div class="wall"><p class="who">Cóc đang kể.</p><div class="steps"><p class="count" id="count"></p><span class="leaves" id="leaves" aria-hidden="true"></span></div></div>
+    <div class="floor"><div class="set"><i class="chair far"></i><i class="chair near"></i><div class="table">
+      <article class="card story"><div class="covered"><span class="art" id="art" aria-hidden="true"></span><p class="thought" id="thought"><small>Trong đầu bạn:</small><b id="mine"></b></p></div><div class="buzz"><span class="face" id="toad" aria-hidden="true"></span><h2 id="words" tabindex="-1"></h2></div></article>
+      <div class="options two" id="choices" role="group" aria-labelledby="mine"><button class="option" id="say" type="button">Nói liền</button><button class="option" id="swallow" type="button">Nuốt vô</button></div>
+      <div class="gut"><span class="belly" id="belly" aria-hidden="true"></span><p class="slip" id="note" role="status"></p></div>
+      <div class="actions"><button class="go" id="next" type="button" hidden></button></div>
+    </div></div></div>
+  </section>
+
+  <section id="ask" hidden>
+    <div class="wall"><p class="who" id="ask-title" tabindex="-1">Kể xong rồi. Tới Cóc hỏi bạn.</p></div>
+    <div class="floor"><div class="set"><i class="chair far"></i><i class="chair near"></i><div class="table">
+      <div class="voices" id="voices" role="status"></div>
+      <div class="options" id="answers" role="group" aria-label="Trả lời Cóc"></div>
+      <div class="actions"><button class="go" id="done" type="button" hidden>Hết chuyện</button></div>
+    </div></div></div>
+  </section>
+
+  <section id="end" hidden>
+    <div class="wall"><h2 id="end-title" tabindex="-1"></h2></div>
+    <div class="floor"><div class="set"><i class="chair far"></i><i class="chair near"></i><div class="table">
+      <div class="bill">
+        <p id="result"></p>
+        <ul id="missed"></ul>
+        <h3>Muốn nghe hết chuyện thì hỏi thêm một câu.</h3>
+        <p>Kate Murphy viết về hai kiểu đáp lời. Một kiểu kéo câu chuyện về phía mình. Kiểu kia hỏi thêm, để người ta kể tiếp. Kể chuyện mình đâu có gì xấu. Nói chuyện là có qua có lại mà.</p>
+        <details><summary>Nguồn, và phần Yên tự thêm</summary><ul><li><a href="https://nextbigideaclub.com/magazine/conversational-narcissist-heres-find/23701/" target="_blank" rel="noopener noreferrer">Bài viết của Kate Murphy, Next Big Idea Club</a><br>Hai kiểu đáp lời là của nhà xã hội học Charles Derber, bà kể lại.</li><li>Yên chưa đọc cuốn sách. Cóc, chiếc dép và chuyện nuốt vô bụng là Yên bịa.</li></ul></details>
+      </div>
+      <div class="idea"><span class="cover" aria-hidden="true"></span><p>Muốn đọc thêm: <cite>You're Not Listening</cite>, Kate Murphy</p></div>
+      <div class="actions"><button class="go" id="again" type="button">Nghe lại từ đầu</button><a class="back" href="/choi/doc-sach/">Cuốn khác</a></div>
+    </div></div></div>
+  </section>
+</main>
+<script type="module" src="/choi/doc-sach/youre-not-listening/book.js"></script>
+</body>
+</html>

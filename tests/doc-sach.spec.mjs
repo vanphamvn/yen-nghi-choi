@@ -34,7 +34,7 @@ for (const [width, height] of SIZES) {
     const phone = width < 700;
     test.use({ viewport: { width, height }, isMobile: phone, hasTouch: phone });
 
-    test("eight books, there and back, with nothing loaded from strangers", async ({ page, baseURL }) => {
+    test("nine books, there and back, with nothing loaded from strangers", async ({ page, baseURL }) => {
       const problems = [];
       const hosts = new Set();
       page.on("pageerror", error => problems.push(String(error)));
@@ -42,9 +42,9 @@ for (const [width, height] of SIZES) {
       page.on("request", request => { const { host } = new URL(request.url()); if (host !== new URL(baseURL).host) hosts.add(host); });
       await page.goto("/choi/");
       await page.locator(`a[href="${SHELF}"]`).click();
-      await expect(page.locator("a.book")).toHaveCount(8);
+      await expect(page.locator("a.book")).toHaveCount(9);
       await expectFits(page, width, "shelf");
-      for (let at = 0; at < 8; at++) {
+      for (let at = 0; at < 9; at++) {
         await page.locator("a.book").nth(at).click();
         await expect(page.locator("#begin")).toBeEnabled();
         // one shared stylesheet: a new book must not repaint this notice on the others
@@ -516,4 +516,78 @@ test.describe("playable books without scripts", () => {
       await expect(page.locator("#begin")).toBeDisabled();
     }
   });
+});
+
+for (const [width, height] of [...SIZES, [844, 390], [1280, 720]]) {
+  test.describe("You're Not Listening, " + width + "px", () => {
+    const phone = width < 700 || height < 500;
+    test.use({ viewport: { width, height }, isMobile: phone, hasTouch: phone });
+    test("swallow three, say one, then tell yours", async ({ page, context }) => {
+      const problems = [];
+      page.on("pageerror", error => problems.push(String(error)));
+      await openBook(page, "youre-not-listening");
+      await expectFits(page, width, "cover");
+      await press(page, page.locator("#begin"));
+      for (const [turn, choice] of ["swallow", "say", "swallow", "swallow"].entries()) {
+        await expect(page.locator("#count")).toHaveText(`Khúc ${turn + 1}/4`);
+        await expect(page.locator("#words")).toHaveText(/…$/);
+        // it covers the next picture at once, without gliding back over it
+        expect(await page.locator("#thought").evaluate(node => node.getAnimations().length)).toBe(0);
+        // the thought must be readable: its words stay inside the picture they cover
+        expect(await page.locator(".covered").evaluate(node => { const outer = node.getBoundingClientRect(), inner = node.querySelector("#mine").getBoundingClientRect(); return inner.top >= outer.top && inner.bottom <= outer.bottom && inner.left >= outer.left && inner.right <= outer.right; })).toBe(true);
+        await expect(page.locator("#" + choice)).toBeInViewport({ ratio: .99 });
+        await expectFits(page, width, "thought " + turn);
+        await press(page, page.locator("#" + choice));
+        if (choice === "swallow") await expect(page.locator("#thought")).toBeHidden(); else await expect(page.locator("#words")).toHaveText("À… ừ.");
+        await expect(page.locator("#next")).toBeInViewport({ ratio: .99 });
+        await expectFits(page, width, "heard " + turn);
+        await press(page, page.locator("#next"));
+      }
+      await expectFits(page, width, "question");
+      await press(page, page.locator("#answers button", { hasText: "khóa dép" }));
+      await expect(page.locator("#voices")).toContainText("Khóa rồi tụi chim non ngủ ở đâu?");
+      await expect(page.locator("#answers button")).toHaveCount(3); // only the stories that were swallowed
+      await expectFits(page, width, "your turn");
+      await press(page, page.locator("#answers button", { hasText: "có chim" }));
+      await expect(page.locator("#voices")).toHaveText(/Thiệt hả\? Rồi sao nữa\?$/);
+      await press(page, page.locator("#done"));
+      await expect(page.locator("#end-title")).toHaveText("Nghe được 3 trên 4 khúc.");
+      await expect(page.locator("#missed li")).toHaveText(["Mình thấy dưới đất có dấu chân, nhỏ xíu, đi ra bờ ao."]);
+      await page.locator("summary").click();
+      await expectFits(page, width, "end");
+      await press(page, page.locator("#again"));
+      await expect(page.locator("#count")).toHaveText("Khúc 1/4");
+      await expect(page.locator("#belly circle")).toHaveCount(0);
+      expect(problems).toEqual([]);
+      expect(await page.evaluate(() => localStorage.length + sessionStorage.length)).toBe(0);
+      expect(await context.cookies()).toEqual([]);
+    });
+  });
+}
+
+test("You're Not Listening: all heard, nothing heard, and the keyboard", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  const enter = async target => { await target.focus(); await page.keyboard.press("Enter"); };
+  await page.goto(SHELF + "youre-not-listening/");
+  await enter(page.locator("#begin"));
+  for (const [choice, title, missed] of [["#swallow", "Nghe trọn câu chuyện.", 0], ["#say", "Cả bàn nghe chuyện của bạn.", 4]]) {
+    for (let turn = 0; turn < 4; turn++) {
+      await expect(page.locator("#words")).toBeFocused();
+      await enter(page.locator(choice));
+      await expect(page.locator("#next")).toBeFocused();
+      await page.keyboard.press("Enter");
+    }
+    await expect(page.locator("#ask-title")).toBeFocused();
+    await enter(page.locator("#answers button", { hasText: "thêm rơm" }));
+    if (choice === "#swallow") {
+      await expect(page.locator("#answers button")).toHaveCount(4);
+      await expect(page.locator("#answers button").first()).toBeFocused();
+      await page.keyboard.press("Enter");
+    } else await expect(page.locator("#voices")).toContainText("Mà mình kể tới đâu rồi ta?");
+    await expect(page.locator("#done")).toBeFocused();
+    await page.keyboard.press("Enter");
+    await expect(page.locator("#end-title")).toHaveText(title);
+    await expect(page.locator("#missed li")).toHaveCount(missed);
+    await enter(page.locator("#again"));
+  }
 });

@@ -23,6 +23,7 @@ export default {
     "Trúng hết. Khỏi nói cũng hiểu, mà thôi, cứ nói."
   ],
   idea: "Càng thân, mình càng dễ tưởng người kia hiểu ý. Nên \"lát nữa\" thì nói luôn là mấy giờ.",
-  book: "You're Not Listening", // no page in /choi/doc-sach/ yet, so no "shelf"
+  book: "You're Not Listening",
+  shelf: "youre-not-listening", // its page in /choi/doc-sach/
   author: "Kate Murphy"
 };
