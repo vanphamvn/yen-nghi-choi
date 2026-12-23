@@ -104,6 +104,7 @@ h2{margin:0;font:600 clamp(24px,6.8vw,36px)/1.2 var(--serif);text-wrap:balance;c
 .slip{margin:0;padding:8px 12px}
 
 /* the end: what stayed on the branch, then the book */
+.idea .back{margin-top:10px}
 .bill{padding:14px 16px 20px;transform:rotate(-.5deg);animation:lay .34s ease-out;clip-path:none;border-bottom:3px dashed #d8ceb4}
 .branch svg{display:block;width:min(100%,330px);margin:0 auto;overflow:visible}
 .stay,.fall{transform-box:fill-box}

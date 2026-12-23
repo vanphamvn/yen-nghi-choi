@@ -11,7 +11,7 @@ let timer = 0;
 // A double tap must not also press the button that took the first one's place. Keyboard presses are never blocked.
 export function hold() {
   clearTimeout(timer);
-  const buttons = [...document.querySelectorAll("section button")];
+  const buttons = [...document.querySelectorAll("section button, section a")];
   buttons.forEach(button => button.setAttribute("aria-disabled", "true"));
   timer = setTimeout(() => buttons.forEach(button => button.removeAttribute("aria-disabled")), HOLD_MS);
 }

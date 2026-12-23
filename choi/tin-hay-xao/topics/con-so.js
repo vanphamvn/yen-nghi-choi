@@ -18,5 +18,6 @@ export default {
   ],
   idea: "Biểu đồ cũng đang nói một ý. Coi nó bắt đầu từ số mấy, và bỏ bớt cái gì.",
   book: "How Charts Lie",
+  shelf: "how-charts-lie", // its page in /choi/doc-sach/
   author: "Alberto Cairo"
 };

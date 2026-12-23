@@ -19,5 +19,6 @@ export default {
   ],
   idea: "Đọc đi đọc lại dễ thấy như thuộc rồi. Gấp tập lại, tự hỏi mình vài câu thì nhớ lâu hơn.",
   book: "Make It Stick",
+  shelf: "make-it-stick", // its page in /choi/doc-sach/
   author: "Peter C. Brown, Henry L. Roediger III, Mark A. McDaniel"
 };
