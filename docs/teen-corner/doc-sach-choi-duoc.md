@@ -47,6 +47,12 @@ Added 23/12/2026, the book linked at the end of "Có ai thấy không?". Wording
 |---|---|---|---|
 | *The Wisest One in the Room* `/choi/doc-sach/wisest-one-in-the-room/` | Choose the speed that feels right on your bicycle and call four neighbours "Rề rề!" or "Chạy ẩu!". Then sit on their bicycles: every label changes, though nobody changed speed, and now they call you names | Before saying "quá", ask: compared with whom? | The [free sample of chapter 1](https://www.simonandschuster.net/books/The-Wisest-One-in-the-Room/Thomas-Gilovich/9781451677553) on the publisher's site: the objectivity illusion, George Carlin's joke about slow and fast drivers, "too loud" and "too spicy". Not the rest of the book |
 
+Added 23/12/2026, the book named at the end of "Nhờ máy làm giùm". Wording by Yên, approved and released by owner decision the same day, before any test with customers:
+
+| Book | What you do | The idea it leaves | What it rests on |
+|---|---|---|---|
+| *Co-Intelligence* `/choi/doc-sach/co-intelligence/` | Five jobs stand on a staircase, from easy to hard for a person. Drag one straight line to where you think the machine gives up. Then it tries each job, equally sure of itself every time, and a jagged wall grows past your line | Easy for you is not always easy for the machine. Try it, then check | The author's own [article on the "jagged frontier"](https://www.oneusefulthing.org/p/centaurs-and-cyborgs-on-the-jagged), 2023. Readers' summaries say the book covers it too. Not the book |
+
 Added 23/12/2026, the book named at the end of "Làm thử một ca". Wording by Yên, approved and released by owner decision the same day, before any test with customers:
 
 | Book | What you do | The idea it leaves | What it rests on |
@@ -56,6 +62,7 @@ Added 23/12/2026, the book named at the end of "Làm thử một ca". Wording by
 ## Limits
 
 - *Range*: the interview is about careers and wide learning, not about hammocks. The page says that not every trick works everywhere, and that a minute of play proves nothing. After three straight pulls it reminds you of the hammock, and the end says so.
+- *Co-Intelligence*: the machine, its five jobs and its answers are ours. The fortress wall is the author's picture, and so is the example of a good poem but the wrong number of words. Real AI has changed since 2023 and keeps changing, and the page says so. The idea is about where AI fails; the game "Nhờ máy làm giùm" is about hints or finished answers.
 - *The Wisest One in the Room*: the sample does not mention the spotlight effect, so neither page says the book covers it. The link between the two is that Gilovich, Medvec and Savitsky (2000) name naive realism, the book's first theme, as related to feeling watched.
 - "Quá so với ai?" is Yên's question, not the authors' advice. The page also says that real traffic has real limits, so that nobody learns "too fast is only an opinion".
 - *Solving the Procrastination Puzzle*: the article says that starting is not the whole answer to putting things off, and the page repeats that. It also says that some homework really is hard. The article gives no numbers. It compares a task before and after starting; that it grows scarier every night is Yên's, and so are the blanket and writing your name. Nobody is called lazy, and starting on Monday or on Thursday both reach the end.

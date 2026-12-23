@@ -1,0 +1,72 @@
+/* Nhờ máy làm giùm: a glass, a tray and a machine; then the same by candlelight.
+   Wall, courtyard, table and papers come from /choi/hieu-nhau/hieu-nhau.css. */
+.rule{font-weight:600;font-size:18px;line-height:1.4}
+.cover-art{display:flex;align-items:flex-end;justify-content:center;gap:18px;height:clamp(120px,24dvh,200px);padding:12px;background:var(--tint);box-shadow:-3px 5px 0 rgba(50,22,8,.28)}
+.cover-art svg{height:100%;min-width:0}.cover-art svg + svg{height:88%}
+#play .wall{padding-bottom:12px}#play .steps{margin:0}
+.guest{display:flex;align-items:center;gap:12px;padding:6px 12px}
+.guest h2{font-size:clamp(19px,5.2vw,27px)}
+.face{flex:none;display:block;width:44px;height:44px;border-radius:50%;background:#eed6b2;overflow:hidden}
+.face svg{display:block;width:100%;height:100%}
+.counter{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);align-items:stretch;background:var(--paper);box-shadow:-3px 5px 0 rgba(50,22,8,.28),-5px 9px 12px rgba(40,18,6,.28)}
+.glass{display:grid;place-items:center;padding:6px;background:var(--tint)}
+.glass svg{display:block;height:clamp(116px,21dvh,190px);max-width:100%}
+.glass.over{box-shadow:inset 0 0 0 4px var(--burg)}
+.robot{display:grid;align-content:center;justify-items:center;gap:6px;padding:8px}
+.robot svg{display:block;height:clamp(52px,9.5dvh,110px)}
+.robot p{margin:0;font-weight:600}
+.helps{display:grid;gap:6px;width:100%}
+.helps .back{width:100%;padding:0 .4em}
+.busy .robot svg{animation:shake .16s linear infinite}
+@keyframes shake{25%{transform:translateX(-3px) rotate(-1.500deg)}75%{transform:translateX(3px) rotate(1.500deg)}}
+#note{display:grid;align-content:center;grid-template-columns:minmax(0,1fr);min-height:62px;font-size:16px;line-height:1.4}
+#note:has(b){display:block;align-content:center}
+#note b{color:var(--burg)}
+.tray{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+.tray button{position:relative;display:grid;justify-items:center;align-content:center;gap:1px;min-height:64px;padding:4px 1px;border:0;border-radius:4px;background:var(--paper);box-shadow:-2px 4px 0 rgba(50,22,8,.3);font-size:14px;font-weight:600;line-height:1.15;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}
+.tray svg{display:block;height:clamp(30px,5dvh,46px);max-width:100%;pointer-events:none}
+.tray .held{z-index:5;cursor:grabbing;box-shadow:-6px 12px 10px rgba(50,22,8,.35)}
+.tray .used{opacity:.45;cursor:default}
+.candle svg{display:block;height:clamp(120px,26dvh,220px);margin:0 auto}
+.served{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:0;padding:0;list-style:none}
+.served li{display:flex;align-items:center;gap:10px}
+.served span{flex:none;width:52px}.served svg{display:block;width:100%}
+.served p{margin:0;font-size:15px;line-height:1.4}
+#end details ul{padding-left:1.2em}
+.wash{display:flex;align-items:center;gap:12px}.wash p{margin:0}.wash span{flex:none;width:52px}.wash svg{display:block}
+
+/* the power is out: only the candle on the table is left */
+.dark{color:#f6ecd2}
+.dark::before{background:#1c191c}
+.dark .logo{background:#f0d9a8}
+.dark .wall h2{color:#f3d58e}
+.dark .count{color:#e9dcbc}
+.dark .shade,.dark .season-lights i{display:none} /* the fairy lights go out too */
+.dark .leaves .now svg{stroke:#f0c14b}.dark .leaves .done svg{fill:#a9bd63}
+.dark .floor{border-top-color:#3a3230;background-blend-mode:multiply;background-color:#1a1d24;box-shadow:inset 0 0 0 100vmax rgba(12,13,18,.62)}
+.dark .floor::before,.dark .floor::after{opacity:.18}
+.dark .chair{filter:brightness(.35)}
+.dark .table{color:var(--black);border-color:#3d2212;box-shadow:inset 0 0 0 100vmax rgba(16,9,8,.5),0 0 90px 10px rgba(240,170,70,.24)}
+.dark .slip,.dark .tray button,.dark .robot,.dark .counter{background-color:#f4dfae}
+.dark .glass{background:radial-gradient(circle at 50% 45%,#f6cf83,#c98f45 85%)}
+#page.dark .top .back{border-color:#e9dcbc}
+#page.dark .table .back{background:#f4dfae}
+#page.dark .table .back:hover{background:var(--black);color:#f4dfae}
+.dark :focus-visible{outline-color:#f0c14b}
+
+@media (max-height:700px){#play .set{padding:10px 0 20px}#play .chair{display:none}#play .table{gap:9px;padding:9px}.guest{padding:3px 10px}#note{min-height:56px;padding:5px 12px}.robot{padding:5px}.tray button{min-height:58px}}
+@media (min-width:700px){.guest h2{font-size:26px}.served{grid-template-columns:repeat(3,minmax(0,1fr))}.served li{flex-direction:column;align-items:flex-start;gap:4px}.helps{grid-template-columns:1fr 1fr}#play .table{padding:18px;gap:13px}}
+/* laptops: all eight things in one row */
+@media (min-width:700px) and (max-height:820px){.tray{grid-template-columns:repeat(8,minmax(0,1fr))}.tray button{font-size:14px}}
+/* sideways: glass and machine on the left, words and tray on the right */
+@media (max-height:480px){
+  .set{padding:8px 0 16px}.chair{display:none}
+  #play .table{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);grid-template-rows:auto auto 1fr;gap:7px 12px;padding:9px}
+  #play .counter{grid-column:1;grid-row:1/span 4}
+  #play .table > :not(.counter){grid-column:2;align-self:start}
+  #play .helps{grid-template-columns:1fr}
+  .guest h2{font-size:19px}#note{min-height:52px}
+  .tray{grid-template-columns:repeat(4,minmax(0,1fr))}.tray button{min-height:52px}.tray svg{height:26px}
+  #start .table,#cut .table{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center}
+  #start .cover-art,#cut .candle{grid-row:1/span 2}#start noscript{grid-column:2}
+}

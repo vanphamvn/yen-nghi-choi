@@ -50,12 +50,14 @@ the last piece of mứt; a cousin takes your phone; karaoke; who washes up.
 
 ## 3. "Nhờ máy làm giùm"
 
+Built and released 23/12/2026: [nho-may.md](nho-may.md), at `/choi/nho-may/`.
+
 You work at the counter and learn to make drinks by dragging things in the right order. A machine offers to do it: one tap and the drink is
 done. Then the power goes out with a queue at the counter. How many can you still make?
 - **Idea it leaves:** let it give you a hint, not the answer.
 - **Source to check:** Bastani and others, "Generative AI without guardrails can harm learning" (PNAS, 2025), with nearly 1,000 high-school
   maths students in Turkey. After losing a plain chatbot, they did 17% worse in the exam than students who never had it. A version that
-  gave guidance instead mostly avoided this.
+  gave hints avoided this, but its students did no better than those without AI either. Paper read; see [nho-may.md](nho-may.md).
 - **Book after it (candidate):** *Co-Intelligence*, Ethan Mollick.
 - **Risks:** no product names, no scolding. The machine must also be useful, because the study shows that too.
   It must feel different from *Make It Stick*, which is also about remembering.
