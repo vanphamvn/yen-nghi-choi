@@ -2,11 +2,12 @@ import friends from "./packs/ban-be.js";
 import school from "./packs/di-hoc.js";
 import phone from "./packs/dien-thoai.js";
 import parents from "./packs/ba-me.js";
-import { tally, endingIndex, nextToGuess } from "./rules.js";
+import tet from "./packs/tet.js";
+import { tally, endingIndex, nextToGuess, onShow } from "./rules.js";
 import { PICTURES, branch, smallLeaf, leafShadows } from "./art.js";
 
-const PACKS = [friends, school, phone, parents];
-const COVERS = [0, 2, 2, 2]; // the picture that stands for each pack
+const PACKS = [friends, school, phone, parents, tet].filter(item => onShow(item, new Date()));
+const COVERS = [0, 2, 2, 2, 2]; // the picture that stands for each pack
 const TOO_FEW = "Bỏ qua hơi nhiều, chưa đoán được gì. Chơi lại không?";
 const PICKED_MS = 220; // long enough to see the choice, and it swallows a double tap
 const HOLD_MS = 350; // after each change, so a double tap cannot also press the button that took its place

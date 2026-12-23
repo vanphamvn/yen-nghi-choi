@@ -4,10 +4,12 @@ import { test as base, expect } from "@playwright/test";
 const URL_PATH = "/choi/hieu-nhau/";
 const SIZES = [[320, 640], [360, 800], [390, 844], [768, 1024], [844, 390], [1280, 720], [1440, 900]];
 
+// The clock says 5 January 2027: the Tết pack is on show and the New Year decorations take their room at the top.
 // The brand fonts come from Google. SHOTS=1 lets them load, for real screenshots.
 const test = base.extend({
   context: async ({ context }, use) => {
     if (!process.env.SHOTS) await context.route(/^https:\/\/fonts\./, route => route.fulfill({ contentType: "text/css", body: "" }));
+    await context.clock.setFixedTime(new Date("2027-01-05T10:00:00"));
     await use(context);
   }
 });
@@ -51,7 +53,7 @@ for (const [width, height] of SIZES) {
   test.describe(width + "px", () => {
     const touch = width < 900;
     test.use({ viewport: { width, height }, isMobile: touch, hasTouch: touch });
-    for (const [at, name] of ["Bạn bè", "Đi học", "Điện thoại", "Ba mẹ"].entries()) test(name + ": two people play, and every screen fits", async ({ page }) => {
+    for (const [at, name] of ["Bạn bè", "Đi học", "Điện thoại", "Ba mẹ", "Tết"].entries()) test(name + ": two people play, and every screen fits", async ({ page }) => {
       const problems = [];
       page.on("console", message => { if (["error", "warning"].includes(message.type())) problems.push(message.text()); });
       page.on("pageerror", error => problems.push(String(error)));
@@ -168,9 +170,12 @@ test("a double tap on start or next does not touch the following question", asyn
     const button = page.locator(selector);
     await expect(button).toBeEnabled();
     const box = await button.boundingBox();
-    await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2);
-    await page.waitForTimeout(120);
-    await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2);
+    await page.evaluate(async ([x, y]) => { // timed inside the page: on a busy computer two real clicks can end up a second apart
+      const tap = detail => document.elementFromPoint(x, y).dispatchEvent(new MouseEvent("click", { bubbles: true, cancelable: true, detail }));
+      tap(1);
+      await new Promise(next => setTimeout(next, 120));
+      tap(2);
+    }, [box.x + box.width / 2, box.y + box.height / 2]);
     await page.waitForTimeout(400);
   };
   await taps("#two");
@@ -251,3 +256,34 @@ test("with the parents pack, no line calls the other player a friend", async ({ 
   await page.locator("#two").click();
   await expect(page.locator("#who")).toHaveText("Câu này nghĩa là sao? Đừng cho người kia thấy.");
 });
+
+test("with the Tết pack, playing alone means guessing someone in the family", async ({ page }) => {
+  await page.goto(URL_PATH);
+  await page.locator(".pack").nth(4).click();
+  await page.locator("#one").click();
+  await answer(page, [0, 0, 0, 0, 0, 0]);
+  await expect(page.locator("#who")).toHaveText("Còn một người trong nhà thì chọn gì? Đoán thử.");
+  await answer(page, [1, 1, 1, 1, 1, 1]);
+  await expect(page.locator("#end")).toContainText("Đoán người nhà chọn: Ra chào luôn");
+  await expect(page.locator("#end")).not.toContainText("đứa bạn");
+  await page.locator("#try").click();
+  await expect(page).toHaveURL(/doc-sach\/the-ritual-effect\/$/);
+  await expect(page.locator("h1")).toHaveText("The Ritual Effect");
+});
+
+for (const [width, height] of [[320, 640], [390, 844], [844, 390], [1280, 720]]) {
+  test("Tết comes and goes by itself, " + width + "px", async ({ page }) => {
+    await page.setViewportSize({ width, height });
+    for (const [day, packs] of [["2027-02-06T09:00:00", 5], ["2027-02-20T23:00:00", 5], ["2027-02-21T00:01:00", 4]]) {
+      await page.clock.setFixedTime(new Date(day));
+      await page.goto(URL_PATH);
+      await expect(page.locator(".pack")).toHaveCount(packs);
+      await expect(page.locator(".pack", { hasText: "Tết" })).toHaveCount(packs - 4);
+      await check(page, width, "start " + day);
+      await expect(page.locator("#two")).toBeInViewport({ ratio: 1 });
+      // two rows on a phone, one on anything wider; no pack alone on a row
+      const rows = await page.locator(".pack").evaluateAll(all => { const tops = all.map(node => Math.round(node.getBoundingClientRect().top)); return [...new Set(tops)].map(top => tops.filter(other => other === top).length); });
+      expect(rows).toEqual(width >= 700 ? [packs] : packs === 5 ? [3, 2] : [2, 2]);
+    }
+  });
+}

@@ -2,6 +2,7 @@
 
 Status: packs 1 to 3 approved by the owner, 23/12/2026. Released at `/choi/hieu-nhau/` and linked from Góc chơi by owner decision, 23/12/2026, before the test with customers.
 Pack 4 (Ba mẹ): wording approved and release decided by the owner, 23/12/2026, before any test with customers.
+Pack 5 (Tết): wording approved and release decided by the owner, 23/12/2026, before any test with customers.
 Still open: check the *Make It Stick* and *Irresistible* ideas in the books themselves.
 **No real teenager has checked this wording yet.**
 
@@ -134,6 +135,48 @@ sentence means, so a parent can answer or guess too. It also works between two f
 
 Left out on purpose: money, marks, punishment, quarrels and dating. Nothing says who is right.
 
+## Pack 5: Tết
+
+Small moments every family has at Tết. The other player may be a friend, a cousin or a parent.
+
+| No. | Question | Option 1 | Option 2 |
+|---|---|---|---|
+| TE1 | Đang mặc đồ ngủ thì khách tới. | Trốn vô phòng | Ra chào luôn |
+| TE2 | Năm nào cũng bị hỏi: "Lớp mấy rồi?" | Trả lời lần thứ mười | Đố lại: "Đoán coi?" |
+| TE3 | Khay mứt chỉ còn lại mứt gừng. | Ăn luôn, có sao đâu | Đậy nắp lại |
+| TE4 | Đứa em họ đòi mượn điện thoại. | Cho mượn 5 phút | "Hết pin rồi em ơi" |
+| TE5 | Hát karaoke, micro tới tay mình. | Hát liền hai bài | Đưa qua người kế bên |
+| TE6 | Bánh tét ăn tới ngày thứ năm. | Chiên lên ăn tiếp | Xin tô mì gói |
+| TE7 (spare) | Chụp hình cả nhà, mình nhắm mắt. | Đòi chụp lại liền | Thôi kệ, cũng vui |
+| TE8 (spare) | Ăn xong, chén dĩa đầy bồn. | Rửa liền cho xong | Tự nhiên buồn ngủ |
+
+**Endings**
+
+| Matches | Line |
+|---|---|
+| 0–1 | Trật gần hết. Còn mấy ngày Tết để hỏi cho ra. |
+| 2–3 | Trúng vài câu. Vừa cắn hột dưa vừa cãi tiếp. |
+| 4–5 | Trúng gần hết. Chắc ăn Tết chung mấy năm rồi. |
+| 6 | Trúng hết. Năm sau khỏi hỏi thăm luôn. |
+
+**Idea**
+
+> Tết nhà mình chắc cũng có vài chuyện chẳng giống ai, làm hoài nên không để ý. Hỏi người nhà thử coi là chuyện gì.
+>
+> Muốn đọc thêm: *The Ritual Effect*, Michael Norton
+
+**Lines that replace the usual ones in this pack**
+
+| Where | Line |
+|---|---|
+| Playing alone, round 2 | Còn một người trong nhà thì chọn gì? Đoán thử. |
+| Playing alone, list at the end | Đoán người nhà chọn: … |
+
+**When it is shown:** from its release until the end of 20/02/2027 (Rằm tháng Giêng), by the clock of the phone. Then it leaves by itself
+and the game has four packs again. For the next Tết, change `until` in `choi/hieu-nhau/packs/tet.js`.
+
+Left out on purpose: lì xì, marks, weight, partners and marriage. "Thử cuốn này" opens the book, which stays on the shelf all year.
+
 ## Interface lines
 
 | Where | Line |
@@ -194,7 +237,10 @@ Added while building the prototype, **not yet approved**:
 | *Make It Stick* (2014) | **Summaries only**: [Washington University news](https://source.washu.edu/2014/04/science-of-learning-book-offers-tips-to-make-it-stick/), which quotes two of the authors, and [retrievalpractice.org](https://www.retrievalpractice.org/make-it-stick) | Recalling from memory works better than rereading. Rereading makes people feel they know it. |
 | *Irresistible* (2017) | **The author's own talk**, not the book: [TED, 2017](https://www.ted.com/talks/adam_alter_why_our_screens_make_us_less_happy/transcript), transcript read on 23/12/2026. Also an author quote in [NYU Stern news](https://www.stern.nyu.edu/experience-stern/news/professor-adam-alter-shares-how-design-social-media-platforms-encourages-excessive-use-his-book.md). Still to be checked in the book. | Endless scrolling removes the signals that tell us to move on. |
 | *You're Not Listening* (2020) | **Not the book.** An [interview-based article](https://experiencelife.lifetime.life/article/5-tips-to-become-a-better-listener/) says the book covers this study. The study was read in the [University of Chicago's report](https://news.uchicago.edu/story/couples-sometimes-communicate-no-better-strangers-study-finds). | People expected a husband, wife or friend to understand their everyday two-way sentences better than a stranger would. Husbands and wives did no better than strangers. |
+| *The Ritual Effect* (2024) | **An interview with the author**, not the book: [Greater Good Magazine](https://greatergood.berkeley.edu/article/item/how_everyday_rituals_can_add_meaning_to_your_life). Also the abstract, not the paper, of a [study he co-wrote](https://ideas.repec.org/a/ucp/jacres/doi10.1086-688495.html) on family rituals at Christmas and New Year's Eve. | Look at what you already do instead of inventing new rituals. If you think you have none, ask your family. |
 
+- *The Ritual Effect*: the author says they do not know whether rituals make families close, or close families make rituals. So the
+  game does not promise a happier Tết. Neither source is about Tết; that step is ours.
 - The *You're Not Listening* study was on 24 married couples and 60 students in the United States, not on parents and teenagers.
   Applying it to families, and the advice to say the exact time, are ours.
 - The *Mindwise* study was on couples, not teenage friends. The game line applies the idea to friends; that step is ours.
@@ -210,6 +256,8 @@ Added while building the prototype, **not yet approved**:
 5. **BB6** ("hình chế"): teenagers may simply say "meme".
 6. **BM2** (cả tiếng): coming home late can be a sore point in some families. BM7 is the safe swap.
 7. **BM4** ("thiệt", "đoán đi"): southern speech, as in the café. Check that it sounds natural written down.
+8. **TE2** ("Lớp mấy rồi?"): checks nothing about marks, but some pupils may still hear school in it. TE7 is the safe swap.
+9. **TE5** (karaoke) and **TE6** (bánh tét): southern Tết. A northern family says "bánh chưng".
 
 From the plan's four samples: "tao ổn" and "quên rủ" stayed with small changes, "mai kiểm tra" now has a time, and
 "5% pin" lost "nhắn cho ai đó" because it was vague.

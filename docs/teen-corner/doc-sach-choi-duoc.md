@@ -59,8 +59,15 @@ Added 23/12/2026, the book named at the end of "Làm thử một ca". Wording by
 |---|---|---|---|
 | *Range* `/choi/doc-sach/range/` | Rock a hammock until the duckling sleeps. Then a radish, a cart in the mud and a drawer are stuck, and nobody says how to free them. Pulling fails; the rocking you already know works | What you learn in one place sometimes helps in another | An [interview with David Epstein](https://knowledge.wharton.upenn.edu/article/generalists-vs-specialists/): "take what you learned in one domain and bring it to the other". Not the book |
 
+Added 23/12/2026, the book named at the end of the "Tết" pack. Wording by Yên, approved and released by owner decision the same day, before any test with customers. It has nothing about Tết, so it stays when the pack leaves:
+
+| Book | What you do | The idea it leaves | What it rests on |
+|---|---|---|---|
+| *The Ritual Effect* `/choi/doc-sach/the-ritual-effect/` | Drink tea with Mèo in black and white. Choose two silly moves to do before drinking, and repeat them the next morning; the table slowly gets its colours. Then Vịt comes and simply drinks. Teach Vịt, or let it be | An everyday thing becomes different once you add something of your own | The author's [summary of his book](https://nextbigideaclub.com/magazine/transform-daily-habits-life-changing-rituals-bookbite/49037/bb_michaelnorton_mix/amp/), read in part (the first two of five ideas and the start of the third), for black and white, colour and the forks, and an [interview with him](https://greatergood.berkeley.edu/article/item/how_everyday_rituals_can_add_meaning_to_your_life). Not the book |
+
 ## Limits
 
+- *The Ritual Effect*: the author says rituals do not always help and too many get in the way, so the page says it too. In his summary about half of people do not care about the order of their morning; so "Kệ, uống luôn" is as good an answer as teaching Vịt. The colour is a picture of his comparison, not a measured effect.
 - *Range*: the interview is about careers and wide learning, not about hammocks. The page says that not every trick works everywhere, and that a minute of play proves nothing. After three straight pulls it reminds you of the hammock, and the end says so.
 - *Co-Intelligence*: the machine, its five jobs and its answers are ours. The fortress wall is the author's picture, and so is the example of a good poem but the wrong number of words. Real AI has changed since 2023 and keeps changing, and the page says so. The idea is about where AI fails; the game "Nhờ máy làm giùm" is about hints or finished answers.
 - *The Wisest One in the Room*: the sample does not mention the spotlight effect, so neither page says the book covers it. The link between the two is that Gilovich, Medvec and Savitsky (2000) name naive realism, the book's first theme, as related to feeling watched.

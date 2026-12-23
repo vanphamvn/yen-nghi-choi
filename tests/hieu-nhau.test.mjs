@@ -7,18 +7,19 @@ import friends from "../choi/hieu-nhau/packs/ban-be.js";
 import school from "../choi/hieu-nhau/packs/di-hoc.js";
 import phone from "../choi/hieu-nhau/packs/dien-thoai.js";
 import parents from "../choi/hieu-nhau/packs/ba-me.js";
+import tet from "../choi/hieu-nhau/packs/tet.js";
 import { PICTURES, branch } from "../choi/hieu-nhau/art.js";
-import { tally, endingIndex, nextToGuess } from "../choi/hieu-nhau/rules.js";
+import { tally, endingIndex, nextToGuess, onShow } from "../choi/hieu-nhau/rules.js";
 
 const root = new URL("../", import.meta.url);
 const read = path => readFileSync(new URL(path, root), "utf8");
 const dir = "choi/hieu-nhau/";
-const FILES = ["index.html", "game.js", "rules.js", "art.js", "hieu-nhau.css", "packs/ban-be.js", "packs/di-hoc.js", "packs/dien-thoai.js", "packs/ba-me.js"].map(name => dir + name);
+const FILES = ["index.html", "game.js", "rules.js", "art.js", "hieu-nhau.css", "packs/ban-be.js", "packs/di-hoc.js", "packs/dien-thoai.js", "packs/ba-me.js", "packs/tet.js"].map(name => dir + name);
 
 test("every pack says exactly what the document says", () => {
   const sections = read("docs/teen-corner/hieu-nhau-packs.md").split(/^## Pack \d: /m).slice(1);
-  assert.equal(sections.length, 4);
-  [friends, school, phone, parents].forEach((pack, at) => {
+  assert.equal(sections.length, 5);
+  [friends, school, phone, parents, tet].forEach((pack, at) => {
     const text = sections[at].split(/^## /m)[0];
     const rows = [...text.matchAll(/^\| [A-Z]{2}\d \| (.+?) \| (.+?) \| (.+?) \|$/gm)].map(row => row.slice(1));
     const endings = [...text.matchAll(/^\| (?:0–1|2–3|4–5|6) \| (.+?) \|$/gm)].map(row => row[1]);
@@ -67,7 +68,7 @@ test("every local file and every element the page looks up exists", () => {
 });
 
 test("every question has its own picture, and the branch shows matches and misses", () => {
-  for (const pack of [friends, school, phone, parents]) {
+  for (const pack of [friends, school, phone, parents, tet]) {
     assert.equal(PICTURES[pack.id].length, 6, pack.title);
     assert.equal(new Set(PICTURES[pack.id]).size, 6, pack.title);
   }
@@ -77,7 +78,7 @@ test("every question has its own picture, and the branch shows matches and misse
 });
 
 test("the end screen opens the shelf page of the same book", () => {
-  for (const topic of [friends, school, phone, parents]) {
+  for (const topic of [friends, school, phone, parents, tet]) {
     const page = read("choi/doc-sach/" + topic.shelf + "/index.html");
     assert.ok(page.includes("<title>" + topic.book + " "), topic.book);
     assert.ok(read("choi/doc-sach/index.html").includes('href="/choi/doc-sach/' + topic.shelf + '/"'), topic.book + " on the shelf");
@@ -92,4 +93,21 @@ test("the parents pack fits a parent too: no friend and no sore subjects", () =>
     assert.ok(question.length <= 40, question);
     for (const choice of choices) assert.ok(choice.length <= 25, choice);
   }
+});
+
+test("the Tết pack fits anyone in the family, and leaves out what relatives should not ask", () => {
+  assert.doesNotMatch(JSON.stringify(tet), /đứa bạn|bạn thân|lì xì|tiền|điểm|học giỏi|người yêu|cưới|mập|ốm|cân|kg/i);
+  const doc = read("docs/teen-corner/hieu-nhau-packs.md");
+  for (const line of [tet.guessAlone, tet.guessedAlone + "…"]) assert.ok(doc.includes("| " + line + " |"), line);
+  for (const [question, ...choices] of tet.questions) {
+    assert.ok(question.length <= 40, question);
+    for (const choice of choices) assert.ok(choice.length <= 25, choice);
+  }
+});
+
+test("the Tết pack stays through Rằm tháng Giêng and then leaves by itself; the others always stay", () => {
+  assert.equal(onShow(tet, new Date(2027, 0, 5)), true);
+  assert.equal(onShow(tet, new Date(2027, 1, 20, 23, 59)), true);
+  assert.equal(onShow(tet, new Date(2027, 1, 21, 0, 0)), false);
+  for (const pack of [friends, school, phone, parents]) assert.equal(onShow(pack, new Date(2040, 5, 1)), true, pack.title);
 });
