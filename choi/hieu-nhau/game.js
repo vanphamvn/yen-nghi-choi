@@ -3,12 +3,13 @@ import school from "./packs/di-hoc.js";
 import phone from "./packs/dien-thoai.js";
 import parents from "./packs/ba-me.js";
 import tet from "./packs/tet.js";
+import othersChild from "./packs/con-nha-nguoi-ta.js";
 import { tally, endingIndex, nextToGuess, onShow, souvenirText } from "./rules.js";
 import { PICTURES, branch, smallLeaf, leafShadows } from "./art.js";
 import { openSouvenir } from "../ky-niem.js";
 
-const PACKS = [friends, school, phone, parents, tet].filter(item => onShow(item, new Date()));
-const COVERS = [0, 2, 2, 2, 2]; // the picture that stands for each pack
+const PACKS = [friends, school, phone, parents, tet, othersChild].filter(item => onShow(item, new Date()));
+const COVERS = [0, 2, 2, 2, 2, 2]; // the picture that stands for each pack
 const TOO_FEW = "Bỏ qua hơi nhiều, chưa đoán được gì. Chơi lại không?";
 const PICKED_MS = 220; // long enough to see the choice, and it swallows a double tap
 const HOLD_MS = 350; // after each change, so a double tap cannot also press the button that took its place
