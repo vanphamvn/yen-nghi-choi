@@ -9,7 +9,7 @@ The three books are the ones named at the end of "Hiểu nhau cỡ nào?". The w
 | *Make It Stick* `/choi/doc-sach/make-it-stick/` | Look at six forgotten things, bet how many you will remember, then answer without looking | Close the notebook and ask yourself | A [chapter summary](https://www.retrievalpractice.org/make-it-stick), and the abstract of Roediger and Karpicke, 2006 (PMID 16507066). Not the book |
 | *Irresistible* `/choi/doc-sach/irresistible/` | Scroll to the last item of a feed that has none, then place a stop yourself | Where there is no last page, choose your own stop | The author's [TED talk](https://www.ted.com/talks/adam_alter_why_our_screens_make_us_less_happy/transcript). Not the book |
 
-Added 23/12/2026, the three books named at the end of "Tin hay xạo?". Wording also by Yên and **not yet approved**:
+Added 23/12/2026, the three books named at the end of "Tin hay xạo?". Wording also by Yên; released by owner decision the same day, before any test with customers:
 
 | Book | What you do | The idea it leaves | What it rests on |
 |---|---|---|---|
