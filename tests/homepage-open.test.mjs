@@ -44,3 +44,14 @@ test("every photo exists, has reserved space, and carries no camera metadata", (
     assert.ok(!file.includes("EXIF") && !file.includes("Exif") && !file.includes("XMP "), path + " has no location or camera data");
   }
 });
+
+test("the season follows the date: Noel to 25 December, New Year from 26 December to 6 January, then nothing", () => {
+  const seasonOf = new Function("return " + html.match(/const seasonOf = (\(d\) => \{.*\});/)[1])();
+  const days = { "2026-11-30T23:59": "", "2026-12-01T00:01": "noel", "2026-12-23T12:00": "noel", "2026-12-25T23:59": "noel", "2026-12-26T00:00": "ny", "2026-12-31T23:59": "ny", "2027-01-01T00:00": "ny", "2027-01-06T23:59": "ny", "2027-01-07T00:01": "", "2027-06-15T12:00": "" };
+  for (const [day, theme] of Object.entries(days)) assert.equal(seasonOf(new Date(day)), theme, day);
+});
+
+test("the seasonal button is hidden without script, and falling paper stops with reduced motion", () => {
+  assert.match(html, /<button class="noel-btn" id="season" type="button" aria-pressed="false" hidden>/);
+  assert.match(html, /prefers-reduced-motion:reduce\)\{[^@]*\.snow\{display:none!important\}/);
+});
