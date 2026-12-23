@@ -9,6 +9,11 @@
   const now = new Date(), asked = new URLSearchParams(location.search).get('theme');
   const theme = ['noel', 'nam-moi'].includes(asked) ? asked : seasonOf(now), page = document.currentScript.dataset.page || '';
   window.YenSeason = { theme, year: now.getFullYear() + (now.getMonth() > 5 ? 1 : 0) };
+  // music.js can show another page on top of this one; after a reload there, "back" must load the right page again
+  const own = location.pathname;
+  addEventListener('popstate', () => { if (!(window.YenMusic && window.YenMusic.moved && window.YenMusic.moved()) && location.pathname !== own) location.reload(); });
+  if (page === 'soon') { try { if (window.parent !== window) window.parent.YenMusic.player.quiet(true); } catch { /* not opened from a page with music */ } }
+
   // the invitation has its own sound; everywhere else the music button joins the season button once that exists
   const music = () => { const s = document.createElement('script'); s.src = '/season/music.js'; document.head.append(s); };
   if (theme && page === 'home') document.addEventListener('DOMContentLoaded', music);

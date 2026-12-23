@@ -1,5 +1,5 @@
 // A small music box for the season, played by the browser itself: no audio files, nothing downloaded or stored.
-// It is silent until the visitor taps the button. All three tunes are in the public domain:
+// It is silent until the visitor taps the button, and then goes on from page to page (see "from page to page"). All three tunes are in the public domain:
 // Silent Night (Gruber, 1818), Jingle Bells (Pierpont, 1857), Auld Lang Syne (traditional Scottish).
 (() => {
   'use strict';
@@ -43,11 +43,13 @@
       o.frequency.value = s.hz * times; g.gain.setValueAtTime(level, at); if (short < 1) g.gain.exponentialRampToValueAtTime(.0005, at + s.long * short); o.connect(g).connect(env); o.start(at); o.stop(end); } };
 
   window.YenMusic = { SONGS, score, room, sound };
+  // opened on top of a page that is already playing? then that page keeps the music, and this one only has the button
+  let below = null; try { below = window.parent && window.parent !== window && window.parent.YenMusic && window.parent.YenMusic.player || null; } catch { /* framed by another site */ }
   const theme = window.YenSeason && window.YenSeason.theme, list = SONGS[theme], beside = document.querySelector('.season-btn, #season');
   const Ctx = window.AudioContext || window.webkitAudioContext;
   if (!list || !beside || !Ctx) return;
 
-  let now = null, on = false;
+  let now = null, on = false, hush = false;
   const start = () => { if (navigator.audioSession) navigator.audioSession.type = 'ambient'; // plays along with the visitor's own music and obeys the silent switch
     const ctx = new Ctx(), r = room(ctx), me = { ctx, r }; now = me; ctx.resume();
     r.main.gain.setValueAtTime(0, ctx.currentTime); r.main.gain.linearRampToValueAtTime(1, ctx.currentTime + 1.2);
@@ -60,10 +62,38 @@
 
   const btn = document.createElement('button'); btn.type = 'button'; btn.className = 'season-music';
   btn.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 17.500V5l10-2v12.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><ellipse cx="6.3" cy="17.8" rx="3" ry="2.4" fill="currentColor"/><ellipse cx="16.3" cy="15.8" rx="3" ry="2.4" fill="currentColor"/><path class="off" d="M3 3l18 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span></span>';
-  const set = (want) => { if (want === on && btn.lastChild.textContent) return; on = want; if (on) start(); else stop(); btn.setAttribute('aria-pressed', on); btn.lastChild.textContent = on ? 'Tắt nhạc' : 'Bật nhạc'; };
-  set(false); beside.after(btn); btn.addEventListener('click', () => set(!on));
-  // no music without the decorations, on a hidden tab, or after leaving the page
+  const show = (is) => { btn.setAttribute('aria-pressed', is); btn.lastChild.textContent = is ? 'Tắt nhạc' : 'Bật nhạc'; };
+  const set = (want) => { if (below) below.set(want); else if (want !== on) { on = want; if (on) start(); else stop(); } show(want); };
+  const playing = () => below ? below.playing() : on;
+  const breathe = () => { if (now) document.hidden || hush ? now.ctx.suspend() : now.ctx.resume(); };
+  show(playing()); beside.after(btn); btn.addEventListener('click', () => set(!playing()));
+  // no music without the decorations
   beside.addEventListener('click', () => setTimeout(() => { btn.hidden = beside.getAttribute('aria-pressed') !== 'true'; if (btn.hidden) set(false); }, 60));
-  document.addEventListener('visibilitychange', () => { if (now) document.hidden ? now.ctx.suspend() : now.ctx.resume(); });
+
+  // From page to page: a browser ends a page's sound with the page, and a phone keeps the next one silent until it is touched.
+  // So while the music plays, a link opens the next page in a full-screen frame on top of this one, which stays and plays on.
+  // The address bar, the title, back and forward follow the frame. With the music off, links work as they always did.
+  const ours = (url) => url.origin === location.origin && !/^\/(sop|admin|lab|tinh-huong)(\/|$)/.test(url.pathname) && /(\/|\.html)$/.test(url.pathname);
+  document.addEventListener('click', (e) => { const a = e.target.closest && e.target.closest('a[href]');
+    if (!a || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || a.hasAttribute('download') || (a.target && a.target !== '_self' && a.target !== '_top')) return;
+    const url = new URL(a.href);
+    if (!/^http/.test(url.protocol) || (url.pathname === location.pathname && url.origin === location.origin && url.hash)) return;
+    if (below) a.target = playing() && ours(url) ? '_self' : '_top'; // music off, or a page that must not be framed: leave the frame
+    else if (on && ours(url)) { e.preventDefault(); e.stopPropagation(); open(url.href, true); } }, true);
+  if (below) return;
+
+  let frame = null; const own = location.pathname, title = document.title, root = document.documentElement;
+  const open = (href, add) => { if (!frame) { frame = document.createElement('iframe'); frame.className = 'season-page'; frame.title = 'Yên Coffee & Tea'; frame.allow = 'fullscreen; autoplay';
+      frame.addEventListener('load', () => { let w; try { w = frame.contentWindow; if (w.location.href === 'about:blank') return; document.title = w.document.title; } catch { return; }
+        history.replaceState(null, '', w.location.href); quiet(/^\/soon\//.test(w.location.pathname)); w.focus(); }); }
+    if (add) history.pushState(null, '', href);
+    frame.src = href; document.body.append(frame); root.classList.add('season-under'); };
+  const close = () => { if (!frame) return; frame.remove(); frame = null; root.classList.remove('season-under'); document.title = title; quiet(false); show(on); };
+  const quiet = (is) => { hush = is; breathe(); }; // the invitation has its own sound
+  window.YenMusic.player = { set, playing: () => on, quiet };
+  // back to where the music started, or forward again; true when handled here (season.js reloads otherwise)
+  window.YenMusic.moved = () => { if (location.pathname === own) { close(); return true; } if (!on) return false; open(location.href, false); return true; };
+
+  document.addEventListener('visibilitychange', breathe);
   addEventListener('pagehide', () => set(false));
 })();

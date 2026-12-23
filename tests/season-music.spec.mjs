@@ -1,0 +1,83 @@
+// The season music goes on from page to page: node_modules/.bin/playwright test -c playwright.season-music.config.mjs
+import { test, expect } from "@playwright/test";
+
+test.use({ viewport: { width: 390, height: 780 } });
+const top = page => page.frameLocator("iframe.season-page");
+// not page.goBack(): that waits for the whole page to load, and here only the frame on top changes
+const back = page => page.evaluate(() => { setTimeout(() => history.back()); });
+const path = page => new URL(page.url()).pathname;
+// how long the one player has been running; a second player, or a restart, would show here
+const player = page => page.evaluate(() => window.made.map(ctx => [ctx.state, ctx.currentTime]));
+
+test.beforeEach(async ({ page }) => {
+  await page.route(/^https:\/\/fonts\./, route => route.fulfill({ contentType: "text/css", body: "" }));
+  await page.addInitScript(() => { const Real = window.AudioContext; window.made = []; window.AudioContext = class extends Real { constructor(...all) { super(...all); window.made.push(this); } }; });
+  page.problems = []; page.on("pageerror", error => page.problems.push(String(error)));
+});
+test.afterEach(({ page }) => { expect(page.problems).toEqual([]); });
+
+test("the same music plays on over three pages, and back again", async ({ page }) => {
+  await page.goto("/choi/?theme=noel");
+  await page.locator(".season-music").click();
+  await page.locator('a[href="/choi/hieu-nhau/"]').first().click();
+  await expect(top(page).locator(".season-music")).toHaveText("Tắt nhạc");
+  await expect.poll(() => path(page)).toBe("/choi/hieu-nhau/");
+  await expect(page).toHaveTitle(/Hiểu nhau/);
+  await top(page).locator("#hub").click();
+  await expect.poll(() => path(page)).toBe("/choi/");
+  await top(page).locator('a[href="/choi/doc-sach/"]').first().click();
+  await expect.poll(() => path(page)).toBe("/choi/doc-sach/");
+  const [[state, time], ...more] = await player(page);
+  expect([state, more]).toEqual(["running", []]);
+  await page.waitForTimeout(300);
+  expect((await player(page))[0][1]).toBeGreaterThan(time);
+  for (const at of ["/choi/", "/choi/hieu-nhau/"]) { await back(page); await expect.poll(() => path(page)).toBe(at); await expect(top(page).locator(".season-music")).toHaveText("Tắt nhạc"); }
+  await back(page);
+  await expect(page.locator("iframe.season-page")).toHaveCount(0);
+  await expect(page.locator(".season-music")).toHaveText("Tắt nhạc");
+  await expect(page.locator("h1")).toBeVisible();
+  await page.evaluate(() => history.forward());
+  await expect(top(page).locator(".season-music")).toHaveText("Tắt nhạc");
+  expect((await player(page)).map(([is]) => is)).toEqual(["running"]);
+  expect(await page.evaluate(() => localStorage.length + sessionStorage.length + document.cookie.length)).toBe(0);
+});
+
+test("turned off on a later page, it stops, and links go back to normal", async ({ page }) => {
+  await page.goto("/?theme=nam-moi");
+  await page.locator(".season-music").click();
+  await page.locator('a[href="/choi/"]').first().click();
+  await top(page).locator(".season-music").click();
+  await expect(top(page).locator(".season-music")).toHaveText("Bật nhạc");
+  await expect.poll(async () => (await player(page))[0][0]).toBe("closed");
+  await top(page).locator('a[href="/choi/mot-tuan/"]').first().click();
+  await expect(page).toHaveURL(/mot-tuan/);
+  await expect(page.locator("iframe.season-page")).toHaveCount(0);
+  await expect(page.locator("#page")).toBeVisible();
+});
+
+test("reloading a page on top shows that page, and back still works", async ({ page }) => {
+  await page.goto("/choi/?theme=noel");
+  await page.locator(".season-music").click();
+  await page.locator('a[href="/choi/mot-tuan/"]').first().click();
+  await expect.poll(() => path(page)).toBe("/choi/mot-tuan/");
+  await expect(page).toHaveTitle(/tuần/);
+  await page.reload();
+  await expect(page.locator("iframe.season-page")).toHaveCount(0);
+  await expect(page.locator("h1")).toContainText("tuần");
+  await back(page);
+  await expect.poll(() => path(page)).toBe("/choi/");
+  await expect(page.locator("h1")).toHaveAttribute("aria-label", "Góc chơi");
+});
+
+test("the music rests during the invitation, and links work as before without music", async ({ page }) => {
+  await page.goto("/choi/?theme=noel");
+  await page.locator(".season-music").click();
+  await page.locator('a[href="/soon/"]').first().click();
+  await expect.poll(async () => (await player(page))[0][0], { timeout: 30_000 /* a 3 MB page */ }).toBe("suspended");
+  await back(page);
+  await expect.poll(async () => (await player(page))[0][0]).toBe("running");
+  await page.locator(".season-music").click();
+  await page.locator('a[href="/choi/tin-hay-xao/"]').first().click();
+  await expect(page).toHaveURL(/tin-hay-xao/);
+  await expect(page.locator("iframe.season-page")).toHaveCount(0);
+});
