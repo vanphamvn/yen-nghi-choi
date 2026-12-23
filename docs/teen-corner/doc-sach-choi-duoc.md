@@ -41,7 +41,7 @@ Added 23/12/2026, the book named at the end of "Còn sớm chán". Wording by Y�
 |---|---|---|---|
 | *Solving the Procrastination Puzzle* `/choi/doc-sach/solving-the-procrastination-puzzle/` | Homework lies under a blanket, due on Friday. Every "Để mai" gives it one more scary part: horns, a tail, teeth. Every pull shows what a part really was: pencils, a cable, a comb. Underneath is always the same single sheet. Then you write your name on it | Don't feel like doing it? Just write your name first | [Timothy Pychyl's article "Just Get Started"](https://www.psychologytoday.com/us/blog/dont-delay/200803/just-get-started): people paged during the week found an avoided task very stressful on Monday, and less so on Thursday once they had started. That the book holds this idea: [the author's introduction to its first edition](https://www.psychologytoday.com/us/blog/dont-delay/201007/the-procrastinators-digest-my-new-book-is-now-available), and the [contents list](https://www.schweitzer-online.de/en/buch/Pychyl/Solving-Procrastination-Puzzle/9780399168123/A1772403/) (chapter 6, "The power of getting started"; chapter 7, "Why getting started isn't the whole solution"). Not the book |
 
-Added 23/12/2026, the book named at the end of "Làm thử một ca". Wording by Yên, **not approved yet, not released**:
+Added 23/12/2026, the book named at the end of "Làm thử một ca". Wording by Yên, approved and released by owner decision the same day, before any test with customers:
 
 | Book | What you do | The idea it leaves | What it rests on |
 |---|---|---|---|

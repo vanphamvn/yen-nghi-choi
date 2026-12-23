@@ -1,6 +1,6 @@
 # "Làm thử một ca"
 
-`/choi/lam-thu/`, topic 5 in [next-topics.md](next-topics.md). Built 23/12/2026. **Wording not approved yet, not released.**
+`/choi/lam-thu/`, topic 5 in [next-topics.md](next-topics.md). Built 23/12/2026. Wording approved and released by owner decision the same day, before any test with customers.
 
 ## How it plays
 About 2 minutes, alone.
@@ -35,7 +35,6 @@ things. He mentions research on England and Scotland: students who had to choose
 - The end links to the playable *Range*, which plays another idea from the same interview: see [doc-sach-choi-duoc.md](doc-sach-choi-duoc.md).
 
 ## Still open
-- Owner approval of the wording
 - Real phones: holding the button to pour, and drawing with a finger
 - Customers aged 12–18: do they laugh at the second joke, or are four turns one too many?
 
