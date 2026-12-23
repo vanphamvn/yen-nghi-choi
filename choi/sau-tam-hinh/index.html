@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f2f1ea">
+<meta name="description" content="Phía sau tấm hình. Kéo khung, chụp khúc đẹp thôi.">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,900;1,9..144,400&display=swap">
+<link rel="stylesheet" href="/choi/choi.css">
+<link rel="stylesheet" href="/choi/hieu-nhau/hieu-nhau.css">
+<link rel="stylesheet" href="/choi/sau-tam-hinh/sau-tam-hinh.css">
+<title>Phía sau tấm hình | Góc chơi</title>
+</head>
+<body>
+<main class="page" id="page">
+  <svg class="shade" id="shade" viewBox="0 0 600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
+  <header class="top"><a class="home" href="/" aria-label="Yên Coffee &amp; Tea, về trang chủ"><span class="logo"></span></a><a class="back" href="/choi/">Góc chơi</a></header>
+
+  <section id="start">
+    <div class="wall"><h1 id="start-title" tabindex="-1">Phía sau tấm hình</h1><p class="lede">Sao ai cũng hơn mình vậy ta?</p></div>
+    <div class="floor"><div class="set"><i class="chair far"></i><i class="chair near"></i><div class="table">
+      <div class="snaps" id="cover" aria-hidden="true"></div>
+      <p class="slip rule">Nhà đang bừa. Kéo khung, chụp khúc đẹp thôi.</p>
+      <div class="actions"><button class="go" id="begin" type="button" disabled>Chụp liền</button></div>
+      <noscript><p class="slip">Trò này cần JavaScript để chạy.</p></noscript>
+    </div></div>
+    <p class="fine">Không mở máy ảnh. Hình là Yên vẽ.</p></div>
+  </section>
+
+  <section id="shoot" hidden>
+    <div class="wall"><div class="steps"><p class="count" id="count"></p><span class="leaves" id="leaves" aria-hidden="true"></span></div></div>
+    <div class="floor"><div class="set"><i class="chair far"></i><i class="chair near"></i><div class="table">
+      <h2 class="slip" id="ask" tabindex="-1"></h2>
+      <div class="scene" id="scene"><div id="view"></div><button class="frame" id="frame" type="button" aria-label="Khung hình, dời bằng phím mũi tên" aria-describedby="inframe"></button></div>
+      <p class="slip" id="inframe" role="status"></p>
+      <div class="actions"><button class="go" id="snap" type="button">Chụp</button></div>
+    </div></div></div>
+  </section>
+
+  <section id="posted" hidden>
+    <div class="wall"><h2 id="posted-title" tabindex="-1">Đăng rồi!</h2></div>
+    <div class="floor"><div class="set"><i class="chair far"></i><i class="chair near"></i><div class="table">
+      <article class="card photo"><span id="mine" aria-hidden="true"></span><div class="says" id="says"></div></article>
+      <div class="actions"><button class="go" id="next" type="button"></button><button class="back" id="redo" type="button">Chụp lại</button></div>
+    </div></div></div>
+  </section>
+
+  <section id="look" hidden>
+    <div class="wall"><div class="steps"><p class="count" id="seen-count"></p><span class="leaves" id="seen-leaves" aria-hidden="true"></span></div></div>
+    <div class="floor"><div class="set"><i class="chair far"></i><i class="chair near"></i><div class="table">
+      <div class="slip post-by"><span class="face" id="by-face" aria-hidden="true"></span><h2 id="post" tabindex="-1"></h2></div>
+      <div class="scene dark" id="dark"><div id="dark-view"></div><button class="frame" id="torch" type="button" aria-label="Khung hình, dời bằng phím mũi tên" aria-describedby="truth"></button></div>
+      <p class="slip" id="truth" role="status"></p>
+      <div class="actions"><button class="go" id="on" type="button" hidden></button><button class="back" id="all" type="button">Mở hết ra</button></div>
+    </div></div></div>
+  </section>
+
+  <section id="end" hidden>
+    <div class="wall"><h2 id="score" tabindex="-1"></h2></div>
+    <div class="floor"><div class="set"><i class="chair far"></i><i class="chair near"></i><div class="table">
+      <div class="snaps" id="album" aria-hidden="true"></div>
+      <div class="bill">
+        <p class="line" id="line"></p>
+        <details><summary>Mấy thứ đó là gì?</summary><ol id="list"></ol></details>
+      </div>
+      <div class="idea"><span class="cover" aria-hidden="true"></span><div><p id="idea"></p><p class="fine">Muốn đọc thêm: <cite id="book"></cite>, <span id="author"></span></p></div></div>
+      <div class="actions"><button class="go" id="again" type="button">Chụp lại từ đầu</button></div>
+    </div></div></div>
+  </section>
+</main>
+<script type="module" src="/choi/sau-tam-hinh/game.js"></script>
+</body>
+</html>
