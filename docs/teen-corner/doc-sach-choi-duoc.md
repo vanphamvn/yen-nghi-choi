@@ -17,6 +17,12 @@ Added 23/12/2026, the three books named at the end of "Tin hay xạo?". Wording 
 | *Verified* `/choi/doc-sach/verified/` | Inspect a shiny site that only praises itself, then leave it and ask others. An ugly site turns out to be honest | To know a page, leave the page | The authors' [article in American Educator](https://www.aft.org/ae/spring2025/caulfield_wineburg). Not the book |
 | *Foolproof* `/choi/doc-sach/foolproof/` | Turn "Mèo uống nước" into clickbait with three tricks, then recognise the same tricks in other posts | Knowing a trick makes it easier to spot | Abstracts of the author's studies, [2021](https://doi.org/10.1037/xap0000315) and [2022](https://doi.org/10.1126/sciadv.abo6254). Not the book |
 
+Added 23/12/2026, the book named at the end of "Một tuần 200.000đ". Wording by Yên; released by owner decision the same day, before any test with customers:
+
+| Book | What you do | The idea it leaves | What it rests on |
+|---|---|---|---|
+| *Dollars and Sense* `/choi/doc-sach/dollars-and-sense/` | Buy four things with paper money, note by note, then four with one "Tít!" each. Guess what each round cost | The quicker you pay, the less you notice | An [interview with Jeff Kreisler](https://www.successpodcast.com/show-notes/2018/2/7/why-your-brain-struggles-to-understand-money-with-jeff-kreisler), one of the authors, and the abstract of [an independent review of 71 papers](https://doi.org/10.1016/j.jretai.2024.05.003). Not the book |
+
 ## Limits
 
 - The *Mindwise* study was on couples. Applying it to friends is our step, and the page says so.
@@ -24,4 +30,6 @@ Added 23/12/2026, the three books named at the end of "Tin hay xạo?". Wording 
 - "Hết ly nước" and "Hết một bài nhạc" are our own stops. Putting the phone away at meals is the author's.
 - *Foolproof*: in one experiment the effect was no longer clear after two months, and the page says so. The studies tested other games, never ours. "Hối cho gấp" and "Mượn chuyên gia" are our own additions.
 - *Verified* shows one ugly and honest site on purpose, so that nobody learns "pretty means fake".
+- *Dollars and Sense*: the review found a small effect on **spending**. It did not test memory or this game, so the page gives an honest line when the "Tít" round was remembered better, and says one round proves nothing.
+- Two studies co-authored by Dan Ariely have been retracted ([2021](https://retractionwatch.com/2021/09/14/highly-criticized-paper-on-dishonesty-retracted), [2026](https://retractionwatch.com/2026/09/03/procrastination-study-duke-dan-ariely-psychological-science-data-colada-tampering-retraction/)). Neither is used here, and the page rests on other sources.
 - Nothing is stored or sent, and nobody is asked to type anything.

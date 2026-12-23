@@ -34,7 +34,7 @@ for (const [width, height] of SIZES) {
     const phone = width < 700;
     test.use({ viewport: { width, height }, isMobile: phone, hasTouch: phone });
 
-    test("six books, there and back, with nothing loaded from strangers", async ({ page, baseURL }) => {
+    test("seven books, there and back, with nothing loaded from strangers", async ({ page, baseURL }) => {
       const problems = [];
       const hosts = new Set();
       page.on("pageerror", error => problems.push(String(error)));
@@ -42,11 +42,14 @@ for (const [width, height] of SIZES) {
       page.on("request", request => { const { host } = new URL(request.url()); if (host !== new URL(baseURL).host) hosts.add(host); });
       await page.goto("/choi/");
       await page.locator(`a[href="${SHELF}"]`).click();
-      await expect(page.locator("a.book")).toHaveCount(6);
+      await expect(page.locator("a.book")).toHaveCount(7);
       await expectFits(page, width, "shelf");
-      for (let at = 0; at < 6; at++) {
+      for (let at = 0; at < 7; at++) {
         await page.locator("a.book").nth(at).click();
         await expect(page.locator("#begin")).toBeEnabled();
+        // one shared stylesheet: a new book must not repaint this notice on the others
+        const [ink, paper] = await page.locator("#unofficial").evaluate(node => [getComputedStyle(node).color, getComputedStyle(node).backgroundColor].map(color => { const [r, g, b] = color.match(/[\d.]+/g).map(Number); return (r + g + b) / 3; }));
+        expect(paper - ink, "notice is dark on light").toBeGreaterThan(120);
         await page.locator(".top .back").click();
         await expect(page).toHaveURL(/\/choi\/doc-sach\/$/);
       }
@@ -292,6 +295,87 @@ for (const [width, height] of [...SIZES, [844, 390]]) {
   });
 }
 
+for (const [width, height] of [...SIZES, [844, 390]]) {
+  test.describe("Dollars and Sense, " + width + "px", () => {
+    const phone = width < 700 || height < 500;
+    test.use({ viewport: { width, height }, isMobile: phone, hasTouch: phone });
+    test("pay note by note, then beep, then guess", async ({ page, context }) => {
+      const problems = [];
+      page.on("pageerror", error => problems.push(String(error)));
+      await openBook(page, "dollars-and-sense");
+      await expectFits(page, width, "cover");
+      await press(page, page.locator("#begin"));
+      const totals = [0, 0];
+      const things = new Set();
+      for (let turn = 0; turn < 8; turn++) {
+        const cost = parseInt(await page.locator("#cost").textContent());
+        totals[turn < 4 ? 0 : 1] += cost;
+        things.add(await page.locator("#thing").textContent());
+        await expect(page.locator("#count")).toHaveText(`Món ${turn % 4 + 1}/4`);
+        if (turn < 4) {
+          await expect(page.locator("#beep")).toBeHidden();
+          let due = cost;
+          for (const value of [20, 10, 5]) while (due >= value) {
+            await expect(page.locator("#hand")).toBeHidden();
+            await page.locator(`.piles .n${value}`).click();
+            due -= value;
+          }
+          await page.locator(".piles .n5").click(); // already paid: nothing more is taken
+          await expect(page.locator("#given")).toContainText("Đủ rồi.");
+          await expect(page.locator("#hand")).toBeInViewport({ ratio: .99 });
+          await expectFits(page, width, "notes");
+          await press(page, page.locator("#hand"));
+        } else {
+          await expect(page.locator("#cash")).toBeHidden();
+          await expect(page.locator("#beep")).toBeInViewport({ ratio: .99 });
+          if (turn === 4) await expectFits(page, width, "beep");
+          await press(page, page.locator("#beep"));
+        }
+      }
+      expect(things.size).toBe(8);
+      await page.locator("#paper").fill(String(totals[0]));
+      await page.locator("#phone").fill(String(totals[1] > 75 ? totals[1] - 10 : totals[1] + 10));
+      await expect(page.locator("#paper-out")).toHaveText(totals[0] + ".000đ");
+      await expectFits(page, width, "guess");
+      await press(page, page.locator("#count-up"));
+      await expect(page.locator("#end-title")).toHaveText(`Xài hết ${totals[0] + totals[1]}.000đ.`);
+      await expect(page.locator(".receipt").first()).toContainText("Trúng phóc.");
+      await expect(page.locator(".receipt").last()).toContainText("Lệch 10.000đ.");
+      await expect(page.locator("#result")).toHaveText("Lần này lượt “tít” khó nhớ hơn.");
+      await page.locator("summary").click();
+      await expectFits(page, width, "end");
+      expect(problems).toEqual([]);
+      expect(await page.evaluate(() => localStorage.length + sessionStorage.length)).toBe(0);
+      expect(await context.cookies()).toEqual([]);
+    });
+  });
+}
+
+test("Dollars and Sense: too big a note, the other result, and the keyboard", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  const enter = async target => { await target.focus(); await page.keyboard.press("Enter"); };
+  await page.goto(SHELF + "dollars-and-sense/");
+  await enter(page.locator("#begin"));
+  const totals = [0, 0];
+  for (let turn = 0; turn < 8; turn++) {
+    await expect(page.locator("#thing")).toBeFocused();
+    const cost = parseInt(await page.locator("#cost").textContent());
+    totals[turn < 4 ? 0 : 1] += cost;
+    if (turn >= 4) { await enter(page.locator("#beep")); continue; }
+    for (let due = cost; due > 0; due -= 5) {
+      if (due === 5) { await enter(page.locator(".piles .n20")); await expect(page.locator("#given")).toContainText("Dư rồi."); }
+      await enter(page.locator(".piles .n5"));
+    }
+    await enter(page.locator("#hand"));
+  }
+  await expect(page.locator("#guess-title")).toBeFocused();
+  await page.locator("#paper").fill(String(totals[0] > 75 ? totals[0] - 10 : totals[0] + 10));
+  await page.locator("#phone").fill(String(totals[1]));
+  await enter(page.locator("#count-up"));
+  await expect(page.locator("#result")).toHaveText("Lần này bạn nhớ lượt “tít” rõ hơn. Ngược với sách, mà vui.");
+  await expect(page.locator("#end-title")).toBeFocused();
+});
+
 test("the books on being fooled work with the keyboard and reduced motion", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   const enter = async target => { await target.focus(); await page.keyboard.press("Enter"); };
@@ -355,7 +439,7 @@ test("a double tap presses only one button", async ({ page }) => {
 test.describe("playable books without scripts", () => {
   test.use({ javaScriptEnabled: false });
   test("say that they need JavaScript", async ({ page }) => {
-    for (const name of ["mindwise", "make-it-stick", "irresistible", "how-charts-lie", "verified", "foolproof"]) {
+    for (const name of ["mindwise", "make-it-stick", "irresistible", "how-charts-lie", "verified", "foolproof", "dollars-and-sense"]) {
       await page.goto(SHELF + name + "/");
       await expect(page.locator("noscript p", { hasText: "Trang này cần JavaScript để chạy." })).toBeVisible();
       await expect(page.locator("#begin")).toBeDisabled();
