@@ -7,7 +7,7 @@ The owner **stopped Yên Lab game development and the visual novel** (`/tinh-huo
 - Any background or scheduled coordinator for these games, including “Điều phối Yên Lab”, must stop. It is no longer authorized.
 - `/lab/` and `/tinh-huong/` are **offline** (owner decision 2026-12-23). The source stays in Git, but both hosts answer 404: `.vercelignore` for Vercel, forced rules in `netlify.toml` for Netlify. Do not link to them or bring them back unless the owner asks.
 - "Mindfulness" is a focus area, not permission to resume these games. Its format, and the community plan, are not decided yet: ask the owner before starting work on them.
-- The Phaser 2D game was **removed from the repository** (owner decision 2026-12-23), with its tests, workflows and skills; it survives only in Git history. Do not restore it unless the owner asks. The older 3D game (`game/3d.html`) remains stopped.
+- The Phaser 2D game and the older 3D game were **removed from the repository** (owner decision 2026-12-23), with their tests, workflows and skills; they survive only in Git history. Do not restore them unless the owner asks.
 - **Cục Yên is retired (owner decision 2026-12-23).** Do not use the mascot, his name, voice or artwork in anything new: pages, features, copy, illustrations, social images. Write as the café instead ("Yên" or "quán"). This overrides every older mention of Cục Yên in this file, `DESIGN.md`, the skills and the docs. Do not design a replacement mascot unless the owner asks. The old homepage `trang-chu.html` still shows him, but nothing links to it.
 
 ---
