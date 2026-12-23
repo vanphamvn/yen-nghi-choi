@@ -151,7 +151,7 @@ function finish() {
     const first = document.createElement("span");
     first.textContent = (alone ? "Bạn chọn: " : "Đáp án: ") + question[answers[at] + 1];
     const second = document.createElement("span");
-    second.textContent = (alone ? "Đoán bạn mình chọn: " : "Đoán: ") + question[guesses[at] + 1];
+    second.textContent = (alone ? "Đoán đứa bạn chọn: " : "Đoán: ") + question[guesses[at] + 1];
     row.append(title, first, second);
     return [row];
   }));

@@ -129,7 +129,7 @@ Added while building the prototype, **not yet approved**:
 | After a reveal | Câu tiếp · Xem kết quả |
 | Labels on a reveal | Người kia chọn · Bạn đoán |
 | End, list of answers | Xem lại từng câu · Đáp án: … · Đoán: … |
-| Same list, playing alone | Bạn chọn: … · Đoán bạn mình chọn: … |
+| Same list, playing alone | Bạn chọn: … · Đoán đứa bạn chọn: … |
 | Play again alone, or after too many skips | Chơi lại |
 | If JavaScript is off | Trò này cần JavaScript để chạy. |
 
