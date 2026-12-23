@@ -1,7 +1,7 @@
 import { defineConfig } from "@playwright/test";
 
 const external = process.env.HIEU_NHAU_BASE_URL;
-const port = Number(process.env.HIEU_NHAU_PORT || 4318);
+const port = Number(process.env.HIEU_NHAU_PORT || 4320);
 export default defineConfig({
   testDir: "./tests",
   testMatch: "hieu-nhau.spec.mjs",
