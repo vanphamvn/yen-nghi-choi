@@ -57,11 +57,16 @@ test("the cat's hiding places are on the picture and big enough to tap", () => {
   assert.ok(html.includes("max(44px"), "the cat is a button at least 44px across");
 });
 
-// Owner decision (28.11.2026): visitors find the play corner after they have seen the invitation, not on the homepage.
-test("the play corner is offered on the homepage and at the end of the invitation", () => {
+// The invitation offers the play corner from scene 03 on (#280); the homepage links to it too (#316).
+test("the play corner is offered on the homepage and from scene 03 of the invitation", () => {
   const soon = read("soon/index.html");
   assert.ok(soon.includes('<a class="e-more" href="/choi/">'), "the invitation links to the play corner");
-  assert.ok(/\.e-more\{[^}]*visibility:hidden[^}]*pointer-events:none/.test(soon), "the link is hidden and untouchable by default");
-  assert.ok(soon.includes("#env.eleven .e-more{opacity:1;visibility:visible;pointer-events:auto"), "it appears only on the invitation's very last step");
+  assert.ok(/\.e-more\{[^}]*display:none/.test(soon), "the link is hidden by default");
+  assert.ok(soon.includes("#app.play-corner-open + .e-more{display:inline-flex}"), "it shows once the play corner is open");
+  const start = soon.match(/playCornerStart = SLIDES\.findIndex\(\(?\w+\)? => \w+\.id === '(\w+)'\)/);
+  assert.ok(start, "the opening scene is looked up by its id");
+  const scene = soon.slice(soon.indexOf("{ id: '" + start[1] + "'"));
+  assert.equal(scene.match(/stamp: \{[^}]*no: '(\d+)'/)[1], "03", "it opens at scene 03");
+  assert.ok(soon.includes("classList.toggle('play-corner-open', i >= playCornerStart)"), "it stays from there on");
   assert.ok(read("index.html").includes('<a class="play" href="/choi/">'), "the homepage links to the play corner"); // owner, 2026-12-23
 });
