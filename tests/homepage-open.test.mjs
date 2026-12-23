@@ -46,12 +46,22 @@ test("every photo exists, has reserved space, and carries no camera metadata", (
 });
 
 test("the season follows the date: Noel to 25 December, New Year from 26 December to 6 January, then nothing", () => {
-  const seasonOf = new Function("return " + html.match(/const seasonOf = (\(d\) => \{.*\});/)[1])();
-  const days = { "2026-11-30T23:59": "", "2026-12-01T00:01": "noel", "2026-12-23T12:00": "noel", "2026-12-25T23:59": "noel", "2026-12-26T00:00": "ny", "2026-12-31T23:59": "ny", "2027-01-01T00:00": "ny", "2027-01-06T23:59": "ny", "2027-01-07T00:01": "", "2027-06-15T12:00": "" };
+  const seasonOf = new Function("return " + readFileSync(new URL("season/season.js", root), "utf8").match(/const seasonOf = (\(d\) => \{.*\});/)[1])();
+  const days = { "2026-11-30T23:59": "", "2026-12-01T00:01": "noel", "2026-12-23T12:00": "noel", "2026-12-25T23:59": "noel", "2026-12-26T00:00": "nam-moi", "2026-12-31T23:59": "nam-moi", "2027-01-01T00:00": "nam-moi", "2027-01-06T23:59": "nam-moi", "2027-01-07T00:01": "", "2027-06-15T12:00": "" };
   for (const [day, theme] of Object.entries(days)) assert.equal(seasonOf(new Date(day)), theme, day);
 });
 
 test("the seasonal button is hidden without script, and falling paper stops with reduced motion", () => {
   assert.match(html, /<button class="noel-btn" id="season" type="button" aria-pressed="false" hidden>/);
   assert.match(html, /prefers-reduced-motion:reduce\)\{[^@]*\.snow\{display:none!important\}/);
+});
+
+test("every visitor page loads the season, in the head, and staff pages do not", () => {
+  const pages = ["choi/", "choi/doc-sach/", "choi/doc-sach/foolproof/", "choi/doc-sach/how-charts-lie/", "choi/doc-sach/irresistible/", "choi/doc-sach/make-it-stick/", "choi/doc-sach/mindwise/", "choi/doc-sach/verified/", "choi/hieu-nhau/", "choi/tin-hay-xao/", "doc-gi/", "meo-ngu/", "quet-la/", "tim-khac/", "ve-mai/", "soon/"];
+  const head = (p) => { const s = readFileSync(new URL(p + "index.html", root), "utf8"); return s.slice(0, s.indexOf("</head>")); };
+  for (const p of ["", ...pages]) assert.match(head(p), /<script src="\/season\/season\.js"(?! defer| async)/, p);
+  for (const p of pages) assert.ok(head(p).includes('href="/season/season.css"'), p);
+  for (const p of ["sop/", "admin/hr/"]) assert.ok(!head(p).includes("/season/"), p);
+  const css = readFileSync(new URL("season/season.css", root), "utf8");
+  for (const [, file] of css.matchAll(/url\(\/(season\/[^)]+)\)/g)) assert.ok(existsSync(new URL(file, root)), file);
 });
