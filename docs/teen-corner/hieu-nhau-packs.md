@@ -3,6 +3,7 @@
 Status: packs 1 to 3 approved by the owner, 23/12/2026. Released at `/choi/hieu-nhau/` and linked from Góc chơi by owner decision, 23/12/2026, before the test with customers.
 Pack 4 (Ba mẹ): wording approved and release decided by the owner, 23/12/2026, before any test with customers.
 Pack 5 (Tết): wording approved and release decided by the owner, 23/12/2026, before any test with customers.
+Pack 6 (Than thở): built 23/12/2026. **Wording not approved by the owner yet**, not released, not tested with teenagers.
 Still open: check the *Make It Stick* and *Irresistible* ideas in the books themselves.
 **No real teenager has checked this wording yet.**
 
@@ -176,6 +177,42 @@ Small moments every family has at Tết. The other player may be a friend, a cou
 and the game has four packs again. For the next Tết, change `until` in `choi/hieu-nhau/packs/tet.js`.
 
 Left out on purpose: lì xì, marks, weight, partners and marriage. "Thử cuốn này" opens the book, which stays on the shelf all year.
+
+## Pack 6: Than thở
+
+Small everyday complaints between two friends: who listens, who gives advice, who wants what.
+
+| No. | Question | Option 1 | Option 2 |
+|---|---|---|---|
+| TT1 | Đứa bạn than: "Nay xui dễ sợ." | "Kể nghe coi!" | "Tao còn xui hơn!" |
+| TT2 | Cả tuần bạn than đúng một chuyện. | Nghe tiếp | "Rồi giờ tính sao?" |
+| TT3 | Mình đang bực, bạn kể chuyện cười. | Cười luôn | "Khoan, để bực xong đã" |
+| TT4 | Mình than xong thì muốn nghe câu gì? | "Ừ, mệt thiệt." | "Hay là làm vầy đi." |
+| TT5 | Mình đang kể, bạn ngó điện thoại. | Ngưng, coi có hay không | Kể to hơn |
+| TT6 | Có chuyện muốn than. Than ở đâu? | Nhóm chat, ai cũng nghe | Nhắn riêng một đứa |
+| TT7 (spare) | Mình than dài, bạn gửi hình con mèo. | Tự nhiên thấy đỡ | "Rồi có đọc không?" |
+| TT8 (spare) | Nửa đêm bạn nhắn: "Ngủ chưa?" | "Chưa, sao vậy?" | Sáng mai trả lời |
+
+**Endings**
+
+| Matches | Line |
+|---|---|
+| 0–1 | Trật gần hết. Được cái giờ có chuyện để than. |
+| 2–3 | Trúng vài câu. Ngồi than thêm vài bữa là rành. |
+| 4–5 | Trúng gần hết. Mới thở dài là đoán ra rồi. |
+| 6 | Trúng hết. Vậy mà vẫn chịu nghe kể lại từ đầu. |
+
+**Idea**
+
+> Có khi bạn mình chỉ muốn kể thôi. Chưa biết bạn muốn gì thì hỏi thêm một câu.
+>
+> Muốn đọc thêm: *You're Not Listening*, Kate Murphy
+
+**Source:** an [article by Kate Murphy](https://nextbigideaclub.com/magazine/conversational-narcissist-heres-find/23701/), not the book. It is already used for the
+playable book: ask one more question instead of turning the talk to yourself. The first sentence of the idea is ours.
+The "Ba mẹ" pack ends with the same book and another idea; that is intended.
+
+Left out on purpose: marks, dating, looks, family money, violence and any serious trouble. Only small complaints: this is not counselling. Nothing says who is right.
 
 ## Interface lines
 

@@ -54,7 +54,7 @@ for (const [width, height] of SIZES) {
   test.describe(width + "px", () => {
     const touch = width < 900;
     test.use({ viewport: { width, height }, isMobile: touch, hasTouch: touch });
-    for (const [at, name] of ["Bạn bè", "Đi học", "Điện thoại", "Ba mẹ", "Tết"].entries()) test(name + ": two people play, and every screen fits", async ({ page }) => {
+    for (const [at, name] of ["Bạn bè", "Đi học", "Điện thoại", "Ba mẹ", "Tết", "Than thở"].entries()) test(name + ": two people play, and every screen fits", async ({ page }) => {
       const problems = [];
       await phone(page, null, { noDownload: true });
       page.on("console", message => { if (["error", "warning"].includes(message.type())) problems.push(message.text()); });
@@ -277,19 +277,32 @@ test("with the Tết pack, playing alone means guessing someone in the family", 
   await expect(page.locator("h1")).toHaveText("The Ritual Effect");
 });
 
+test("with the Than thở pack, playing alone means guessing a close friend, and the end opens its book", async ({ page }) => {
+  await page.goto(URL_PATH);
+  await page.locator(".pack", { hasText: "Than thở" }).click();
+  await page.locator("#one").click();
+  await answer(page, [0, 0, 0, 0, 0, 0]);
+  await expect(page.locator("#who")).toHaveText("Còn đứa bạn thân thì chọn gì? Đoán thử.");
+  await answer(page, [1, 1, 1, 1, 1, 1]);
+  await expect(page.locator("#end")).toContainText('Đoán đứa bạn chọn: "Tao còn xui hơn!"');
+  await page.locator("#try").click();
+  await expect(page).toHaveURL(/doc-sach\/youre-not-listening\/$/);
+  await expect(page.locator("h1")).toHaveText("You're Not Listening");
+});
+
 for (const [width, height] of [[320, 640], [390, 844], [844, 390], [1280, 720]]) {
   test("Tết comes and goes by itself, " + width + "px", async ({ page }) => {
     await page.setViewportSize({ width, height });
-    for (const [day, packs] of [["2027-02-06T09:00:00", 5], ["2027-02-20T23:00:00", 5], ["2027-02-21T00:01:00", 4]]) {
+    for (const [day, packs] of [["2027-02-06T09:00:00", 6], ["2027-02-20T23:00:00", 6], ["2027-02-21T00:01:00", 5]]) {
       await page.clock.setFixedTime(new Date(day));
       await page.goto(URL_PATH);
       await expect(page.locator(".pack")).toHaveCount(packs);
-      await expect(page.locator(".pack", { hasText: "Tết" })).toHaveCount(packs - 4);
+      await expect(page.locator(".pack", { hasText: "Tết" })).toHaveCount(packs - 5);
       await check(page, width, "start " + day);
       await expect(page.locator("#two")).toBeInViewport({ ratio: 1 });
       // two rows on a phone, one on anything wider; no pack alone on a row
       const rows = await page.locator(".pack").evaluateAll(all => { const tops = all.map(node => Math.round(node.getBoundingClientRect().top)); return [...new Set(tops)].map(top => tops.filter(other => other === top).length); });
-      expect(rows).toEqual(width >= 700 ? [packs] : packs === 5 ? [3, 2] : [2, 2]);
+      expect(rows).toEqual(width >= 700 ? [packs] : packs === 6 ? [3, 3] : [3, 2]);
     }
   });
 }
