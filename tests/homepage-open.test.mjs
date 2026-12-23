@@ -29,7 +29,18 @@ test("the stopped games are not promoted", () => {
 });
 
 test("opening hours and a phone link that dials the number shown", () => {
-  assert.ok(html.includes("6:00 – 22:00"));
+  assert.ok(html.includes("6:00 – 22:00 mỗi ngày"));
   const [, dial, shown] = html.match(/href="tel:\+84(\d+)"[^>]*>([\d ]+)</);
   assert.equal("0" + dial, shown.replaceAll(" ", ""));
+});
+
+test("every photo exists, has reserved space, and carries no camera metadata", () => {
+  const photos = [...html.matchAll(/<img[^>]*src="\/(assets\/quan\/[^"]+)"[^>]*>/g)];
+  assert.equal(photos.length, 5);
+  for (const [tag, path] of photos) {
+    assert.ok(/width="\d+" height="\d+"/.test(tag) && /alt="/.test(tag), path);
+    const file = readFileSync(new URL(path, root));
+    assert.ok(file.length < 200_000, path + " is small enough for phones");
+    assert.ok(!file.includes("EXIF") && !file.includes("Exif") && !file.includes("XMP "), path + " has no location or camera data");
+  }
 });
