@@ -1,0 +1,45 @@
+/* Phía sau tấm hình: one square frame, first to hide things, then to find them.
+   Wall, courtyard, table and papers come from /choi/hieu-nhau/hieu-nhau.css. */
+#shoot .wall,#look .wall{padding-bottom:12px}
+#shoot .steps,#look .steps{margin:0}
+.rule{font-weight:600;font-size:18px;line-height:1.4}
+h2.slip{padding:10px 14px;font-size:clamp(20px,5.6vw,28px)}
+
+/* the whole scene; the frame's shadow dims what will not be in the photo */
+.scene{position:relative;justify-self:center;width:min(100%,max(250px,(100dvh - 395px)*1.52));aspect-ratio:320/210;overflow:hidden;border:6px solid var(--paper);box-shadow:-3px 5px 0 rgba(50,22,8,.28),-5px 9px 12px rgba(40,18,6,.28);touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+.scene:active{cursor:grabbing}
+.scene svg{display:block;width:100%;height:100%}
+.frame{position:absolute;width:37.500%;height:57.143%;padding:0;border:0;background:none;cursor:inherit;outline:3px solid #fffdf6;outline-offset:-3px;box-shadow:0 0 0 900px rgba(23,26,28,.5)}
+.frame::before{content:"";position:absolute;inset:9px;background:linear-gradient(#fffdf6 0 0) 0 0/18px 3px,linear-gradient(#fffdf6 0 0) 0 0/3px 18px,linear-gradient(#fffdf6 0 0) 100% 0/18px 3px,linear-gradient(#fffdf6 0 0) 100% 0/3px 18px,linear-gradient(#fffdf6 0 0) 0 100%/18px 3px,linear-gradient(#fffdf6 0 0) 0 100%/3px 18px,linear-gradient(#fffdf6 0 0) 100% 100%/18px 3px,linear-gradient(#fffdf6 0 0) 100% 100%/3px 18px;background-repeat:no-repeat}
+#page .frame:focus-visible{outline:5px solid #f0c14b;outline-offset:-5px}
+.dark .frame{box-shadow:0 0 0 900px #171a1c;transition:box-shadow .5s ease-out}
+.dark.open .frame{box-shadow:0 0 0 900px rgba(23,26,28,0)}
+.dark.open{cursor:default}
+#inframe{min-height:calc(2.9em + 16px);line-height:1.45}
+#truth{min-height:calc(2.8em + 16px);font:600 19px/1.4 var(--serif);color:var(--burg)}
+.post-by{display:flex;align-items:center;gap:12px}
+.post-by h2{font-size:clamp(20px,5.4vw,27px)}
+.face{flex:none;display:block;width:44px;height:44px;border-radius:50%;background:#eed6b2;overflow:hidden}
+.face svg{display:block;width:100%;height:100%}
+
+.photo > span svg{display:block;width:min(100%,38dvh,340px);margin:0 auto}
+.says{display:grid;gap:10px;padding:0 4px}
+.says p{display:flex;align-items:center;gap:10px;margin:0;font-size:17px;line-height:1.4}
+.says b{display:block;font-size:14px;color:var(--burg)}
+.snaps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;padding:4px 2px}
+.snaps span{display:block;padding:5px 5px 16px;background:#fffdf6;box-shadow:-3px 5px 0 rgba(50,22,8,.32)}
+.snaps span:nth-child(1){transform:rotate(-3deg)}.snaps span:nth-child(2){transform:rotate(1.500deg)}.snaps span:nth-child(3){transform:rotate(-1deg)}
+.snaps svg{display:block;width:100%}
+@media (min-width:700px){#inframe,#truth{min-height:0}.scene{width:min(100%,max(250px,(100dvh - 425px)*1.52))}#shoot .table,#look .table{padding:18px;gap:14px}}
+@media (max-height:700px){#shoot .set,#look .set{padding:14px 0 26px}#shoot .chair,#look .chair{display:none}}
+/* sideways: the scene on the left, words and buttons on the right */
+@media (max-height:480px){
+  .set{padding:8px 0 16px}.chair{display:none}
+  #shoot .table,#look .table{grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto auto 1fr;gap:8px 14px;padding:10px}
+  #shoot .scene,#look .scene{grid-column:1;grid-row:1/span 3;width:min(52vw,calc((100dvh - 150px)*1.5))}
+  #shoot .table > :not(.scene),#look .table > :not(.scene){grid-column:2;align-self:start}
+  h2.slip,.post-by h2{font-size:20px}#truth{font-size:17px}
+  #posted .table{grid-template-columns:minmax(0,1fr) auto;align-items:center}#posted .photo{grid-template-columns:auto minmax(0,1fr)}#posted .actions{flex-direction:column;align-items:flex-start}.photo > span svg{width:calc(100dvh - 190px)}
+  #start .table{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center}#start .snaps{grid-row:1/span 2}#start noscript{grid-column:2}
+  #end .snaps{width:min(100%,380px)}
+}
