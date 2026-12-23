@@ -14,7 +14,7 @@ test("no text or script from before opening day is left", () => {
 
 test("the map sits in the block that other pages link to as /#yen-ngoai-doi", () => {
   const block = html.slice(html.indexOf('id="yen-ngoai-doi"'), html.indexOf('class="tape"'));
-  assert.ok(block.includes('href="https://maps.app.goo.gl/'));
+  assert.ok(block.includes('href="https://maps.app.goo.gl/ikdsGnpXakZt47of8"'));
 });
 
 test("the bookshelf and the invitation are one tap away and exist", () => {
