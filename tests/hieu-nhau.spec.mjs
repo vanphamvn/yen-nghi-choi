@@ -2,7 +2,7 @@
 import { test as base, expect } from "@playwright/test";
 
 const URL_PATH = "/choi/hieu-nhau/";
-const SIZES = [[320, 640], [360, 800], [390, 844], [768, 1024], [844, 390], [1440, 900]];
+const SIZES = [[320, 640], [360, 800], [390, 844], [768, 1024], [844, 390], [1280, 720], [1440, 900]];
 
 // The brand fonts come from Google. SHOTS=1 lets them load, for real screenshots.
 const test = base.extend({
@@ -51,13 +51,14 @@ for (const [width, height] of SIZES) {
   test.describe(width + "px", () => {
     const touch = width < 900;
     test.use({ viewport: { width, height }, isMobile: touch, hasTouch: touch });
-    for (const [at, name] of ["Bạn bè", "Đi học", "Điện thoại"].entries()) test(name + ": two people play, and every screen fits", async ({ page }) => {
+    for (const [at, name] of ["Bạn bè", "Đi học", "Điện thoại", "Ba mẹ"].entries()) test(name + ": two people play, and every screen fits", async ({ page }) => {
       const problems = [];
       page.on("console", message => { if (["error", "warning"].includes(message.type())) problems.push(message.text()); });
       page.on("pageerror", error => problems.push(String(error)));
       page.on("response", response => { if (response.status() >= 400) problems.push(response.status() + " " + response.url()); });
       await page.goto(URL_PATH);
       await check(page, width, "start");
+      await expect(page.locator("#two")).toBeInViewport({ ratio: 1 });
       await page.locator(".pack").nth(at).click();
       await page.locator("#two").click();
       for (let question = 0; question < 6; question++) {
@@ -77,6 +78,7 @@ for (const [width, height] of SIZES) {
       }
       await expect(page.locator("#score"), name).toHaveText("Trúng 4 trên 6 câu");
       await check(page, width, "end-" + at);
+      await expect(page.locator("#try")).toBeVisible({ visible: at < 3 });
       await page.locator("summary").click();
       await expect(page.locator("#list li")).toHaveCount(6);
       await check(page, width, "review-" + at);
@@ -233,4 +235,19 @@ test("the end screen opens its book, but never through a double tap", async ({ p
   await page.locator("#try").click();
   await expect(page).toHaveURL(/doc-sach\/make-it-stick\/$/);
   await expect(page.locator("h1")).toHaveText("Make It Stick");
+});
+
+test("with the parents pack, no line calls the other player a friend", async ({ page }) => {
+  await page.goto(URL_PATH);
+  await page.locator(".pack").nth(3).click();
+  await page.locator("#one").click();
+  await expect(page.locator("#who")).toHaveText("Câu này nghĩa là sao?");
+  await answer(page, [0, 0, 0, 0, 0, 0]);
+  await expect(page.locator("#who")).toHaveText("Còn ba hay mẹ thì hiểu sao? Đoán thử.");
+  await answer(page, [1, 1, 1, 1, 1, 1]);
+  await expect(page.locator("#end")).toContainText("Đoán ba hay mẹ chọn: Trước khi ngủ");
+  await expect(page.locator("#end")).not.toContainText("đứa bạn");
+  await page.locator("#other").click();
+  await page.locator("#two").click();
+  await expect(page.locator("#who")).toHaveText("Câu này nghĩa là sao? Đừng cho người kia thấy.");
 });

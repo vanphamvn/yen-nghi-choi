@@ -6,18 +6,19 @@ import { readFileSync, existsSync } from "node:fs";
 import friends from "../choi/hieu-nhau/packs/ban-be.js";
 import school from "../choi/hieu-nhau/packs/di-hoc.js";
 import phone from "../choi/hieu-nhau/packs/dien-thoai.js";
+import parents from "../choi/hieu-nhau/packs/ba-me.js";
 import { PICTURES, branch } from "../choi/hieu-nhau/art.js";
 import { tally, endingIndex, nextToGuess } from "../choi/hieu-nhau/rules.js";
 
 const root = new URL("../", import.meta.url);
 const read = path => readFileSync(new URL(path, root), "utf8");
 const dir = "choi/hieu-nhau/";
-const FILES = ["index.html", "game.js", "rules.js", "art.js", "hieu-nhau.css", "packs/ban-be.js", "packs/di-hoc.js", "packs/dien-thoai.js"].map(name => dir + name);
+const FILES = ["index.html", "game.js", "rules.js", "art.js", "hieu-nhau.css", "packs/ban-be.js", "packs/di-hoc.js", "packs/dien-thoai.js", "packs/ba-me.js"].map(name => dir + name);
 
-test("every pack says exactly what the owner approved", () => {
+test("every pack says exactly what the document says", () => {
   const sections = read("docs/teen-corner/hieu-nhau-packs.md").split(/^## Pack \d: /m).slice(1);
-  assert.equal(sections.length, 3);
-  [friends, school, phone].forEach((pack, at) => {
+  assert.equal(sections.length, 4);
+  [friends, school, phone, parents].forEach((pack, at) => {
     const text = sections[at].split(/^## /m)[0];
     const rows = [...text.matchAll(/^\| [A-Z]{2}\d \| (.+?) \| (.+?) \| (.+?) \|$/gm)].map(row => row.slice(1));
     const endings = [...text.matchAll(/^\| (?:0–1|2–3|4–5|6) \| (.+?) \|$/gm)].map(row => row[1]);
@@ -66,7 +67,7 @@ test("every local file and every element the page looks up exists", () => {
 });
 
 test("every question has its own picture, and the branch shows matches and misses", () => {
-  for (const pack of [friends, school, phone]) {
+  for (const pack of [friends, school, phone, parents]) {
     assert.equal(PICTURES[pack.id].length, 6, pack.title);
     assert.equal(new Set(PICTURES[pack.id]).size, 6, pack.title);
   }
@@ -80,5 +81,16 @@ test("the end screen opens the shelf page of the same book", () => {
     const page = read("choi/doc-sach/" + topic.shelf + "/index.html");
     assert.ok(page.includes("<title>" + topic.book + " "), topic.book);
     assert.ok(read("choi/doc-sach/index.html").includes('href="/choi/doc-sach/' + topic.shelf + '/"'), topic.book + " on the shelf");
+  }
+});
+
+test("the parents pack fits a parent too: no friend, no sore subjects, and no link to a missing shelf page", () => {
+  assert.equal(parents.shelf, undefined);
+  assert.doesNotMatch(JSON.stringify(parents), /đứa|tiền|điểm|phạt|đánh|la mắng|người yêu/i);
+  const doc = read("docs/teen-corner/hieu-nhau-packs.md");
+  for (const line of [parents.ask + " Đừng cho người kia thấy.", parents.guess, parents.guessAlone, parents.guessedAlone + "…"]) assert.ok(doc.includes("| " + line + " |"), line);
+  for (const [question, ...choices] of parents.questions) {
+    assert.ok(question.length <= 40, question);
+    for (const choice of choices) assert.ok(choice.length <= 25, choice);
   }
 });

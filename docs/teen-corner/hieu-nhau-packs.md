@@ -1,6 +1,7 @@
-# "Hiểu nhau cỡ nào?": first three packs
+# "Hiểu nhau cỡ nào?": the packs
 
-Status: all three packs approved by the owner, 23/12/2026. Released at `/choi/hieu-nhau/` and linked from Góc chơi by owner decision, 23/12/2026, before the test with customers.
+Status: packs 1 to 3 approved by the owner, 23/12/2026. Released at `/choi/hieu-nhau/` and linked from Góc chơi by owner decision, 23/12/2026, before the test with customers.
+Pack 4 (Ba mẹ): wording approved and release decided by the owner, 23/12/2026, before any test with customers.
 Still open: check the *Make It Stick* and *Irresistible* ideas in the books themselves.
 **No real teenager has checked this wording yet.**
 
@@ -90,6 +91,49 @@ Questions 1–6 are in the game. 7 and 8 are spares.
 >
 > Muốn đọc thêm: *Irresistible*, Adam Alter
 
+## Pack 4: Ba mẹ
+
+Each question is one ordinary sentence that parents and teenagers may hear differently. It asks what the
+sentence means, so a parent can answer or guess too. It also works between two friends.
+
+| No. | Question | Option 1 | Option 2 |
+|---|---|---|---|
+| BM1 | "Lát con làm." Lát là khi nào? | Trong 10 phút | Trước khi ngủ |
+| BM2 | "Con về trễ chút." Chút là bao lâu? | 15 phút | Cả tiếng |
+| BM3 | "Phòng con dọn rồi." Rồi là sao? | Sạch bóng | Có lối đi |
+| BM4 | "Ăn gì cũng được." Thiệt không? | Thiệt, gì cũng ăn | Không, đoán đi |
+| BM5 | Tin nhắn trả lời chỉ có: "Ok." | Ok thôi mà | Giận rồi đó |
+| BM6 | "Con đi với bạn." Kể vậy đủ chưa? | Đủ rồi | Thiếu, bạn nào? |
+| BM7 (spare) | "Coi nốt tập này thôi." Mấy tập? | Một tập thiệt | Còn tập nữa |
+| BM8 (spare) | "Hôm nay bình thường." Là sao? | Bình thường thiệt | Có chuyện để hỏi |
+
+**Endings**
+
+| Matches | Line |
+|---|---|
+| 0–1 | Trật gần hết. Nói một câu mà nghe ra hai chuyện. |
+| 2–3 | Trúng vài câu. Mấy câu trật chắc nghe quen lắm. |
+| 4–5 | Trúng gần hết. Nói nửa câu là hiểu rồi. |
+| 6 | Trúng hết. Khỏi nói cũng hiểu, mà thôi, cứ nói. |
+
+**Idea**
+
+> Càng thân, mình càng dễ tưởng người kia hiểu ý. Nên "lát nữa" thì nói luôn là mấy giờ.
+>
+> Muốn đọc thêm: *You're Not Listening*, Kate Murphy
+
+**Lines that replace the usual ones in this pack**, because the other player may be a parent, not a friend
+
+| Where | Line |
+|---|---|
+| Above A's questions | Câu này nghĩa là sao? Đừng cho người kia thấy. |
+| Above B's questions | Đoán coi người kia hiểu sao? |
+| Playing alone, round 1 | Câu này nghĩa là sao? |
+| Playing alone, round 2 | Còn ba hay mẹ thì hiểu sao? Đoán thử. |
+| Playing alone, list at the end | Đoán ba hay mẹ chọn: … |
+
+Left out on purpose: money, marks, punishment, quarrels and dating. Nothing says who is right.
+
 ## Interface lines
 
 | Where | Line |
@@ -149,7 +193,10 @@ Added while building the prototype, **not yet approved**:
 | *Mindwise* (2014) | **The book's own text**, in a published excerpt, not the whole book: [Behavioral Scientist](https://behavioralscientist.org/be-mindwise-perspective-taking-vs-perspective-getting/) | 104 couples, most of them married. Imagining the partner's view did not help. Asking first cut the error nearly in half. |
 | *Make It Stick* (2014) | **Summaries only**: [Washington University news](https://source.washu.edu/2014/04/science-of-learning-book-offers-tips-to-make-it-stick/), which quotes two of the authors, and [retrievalpractice.org](https://www.retrievalpractice.org/make-it-stick) | Recalling from memory works better than rereading. Rereading makes people feel they know it. |
 | *Irresistible* (2017) | **The author's own talk**, not the book: [TED, 2017](https://www.ted.com/talks/adam_alter_why_our_screens_make_us_less_happy/transcript), transcript read on 23/12/2026. Also an author quote in [NYU Stern news](https://www.stern.nyu.edu/experience-stern/news/professor-adam-alter-shares-how-design-social-media-platforms-encourages-excessive-use-his-book.md). Still to be checked in the book. | Endless scrolling removes the signals that tell us to move on. |
+| *You're Not Listening* (2020) | **Not the book.** An [interview-based article](https://experiencelife.lifetime.life/article/5-tips-to-become-a-better-listener/) says the book covers this study. The study was read in the [University of Chicago's report](https://news.uchicago.edu/story/couples-sometimes-communicate-no-better-strangers-study-finds). | People expected a husband, wife or friend to understand their everyday two-way sentences better than a stranger would. Husbands and wives did no better than strangers. |
 
+- The *You're Not Listening* study was on 24 married couples and 60 students in the United States, not on parents and teenagers.
+  Applying it to families, and the advice to say the exact time, are ours.
 - The *Mindwise* study was on couples, not teenage friends. The game line applies the idea to friends; that step is ours.
 - No Vietnamese edition of *Mindwise* or *Irresistible* turned up in a web search. A Vietnamese title, "Bí quyết học đâu nhớ đó",
   may be *Make It Stick*, but this is not confirmed. For now "muốn đọc thêm" points to English books.
@@ -161,6 +208,8 @@ Added while building the prototype, **not yet approved**:
 3. **DH5** (slide): only works if pupils here really make slides. Otherwise use "Viết bài phía sau".
 4. **BB5** (quên rủ): the one question that can sting, if it just happened between the two players. "Bỏ qua" helps; BB8 is the safe swap.
 5. **BB6** ("hình chế"): teenagers may simply say "meme".
+6. **BM2** (cả tiếng): coming home late can be a sore point in some families. BM7 is the safe swap.
+7. **BM4** ("thiệt", "đoán đi"): southern speech, as in the café. Check that it sounds natural written down.
 
 From the plan's four samples: "tao ổn" and "quên rủ" stayed with small changes, "mai kiểm tra" now has a time, and
 "5% pin" lost "nhắn cho ai đó" because it was vague.
