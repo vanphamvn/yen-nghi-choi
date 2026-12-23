@@ -1,0 +1,54 @@
+/* The menu: one paper sheet on the café's sunlit wall. Same colours and type as / and /choi/. Nothing moves:
+   people come here to read a price. */
+:root{--stucco:#f2f1ea;--paper:#fbfaf5;--burg:#6a2028;--leaf:#40561f;--black:#171a1c;--soft:#4b4f50;
+  --serif:'Fraunces',Georgia,'Times New Roman',serif;--sans:'Be Vietnam Pro',system-ui,-apple-system,'Segoe UI',sans-serif}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{background:var(--stucco);-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;min-height:100dvh;color:var(--black);font:400 16px/1.5 var(--sans);-webkit-tap-highlight-color:transparent}
+a,button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid #a64b1d;outline-offset:3px;border-radius:6px}
+.page{position:relative;isolation:isolate;min-height:100dvh;padding:max(12px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) calc(48px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));display:grid;grid-template-columns:minmax(0,1fr);align-content:start;justify-items:center;gap:20px}
+.page > *{width:100%;max-width:980px;min-width:0}
+.page::before{content:'';position:fixed;inset:0;max-width:none;z-index:-2;background:radial-gradient(120vmax 90vmax at 72% 2%,rgba(255,250,232,.96),rgba(255,250,232,0) 60%),linear-gradient(180deg,rgba(203,214,224,.32),rgba(203,214,224,0) 44%)}
+
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.home{display:inline-flex;align-items:center;min-height:44px;padding:0 4px;border-radius:8px}
+.logo{display:block;width:96px;aspect-ratio:1450/585;background:var(--burg);-webkit-mask:url(/yen-logo.svg) center/contain no-repeat;mask:url(/yen-logo.svg) center/contain no-repeat}
+.back{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 1em;border:1.5px solid currentColor;border-radius:999px;text-decoration:none;font-size:15px;font-weight:600;white-space:nowrap}
+.back:hover{background:var(--black);color:var(--stucco)}
+
+h1{margin:0;font:900 clamp(44px,13vw,84px)/1.05 var(--serif);font-variation-settings:'opsz' 144;letter-spacing:-.015em;color:var(--burg);
+  filter:drop-shadow(-2px 4px 0 rgba(45,16,20,.14)) drop-shadow(-5px 10px 9px rgba(45,16,20,.16))}
+.when{margin:10px 0 0;font:400 18px/1.45 var(--serif)}
+.when b{font-weight:600}
+.jump{display:flex;flex-wrap:wrap;gap:0 20px}
+.jump a{display:inline-flex;align-items:center;min-width:44px;min-height:44px;font-weight:600;text-underline-offset:.3em;overflow-wrap:anywhere}
+
+/* snow and confetti pass behind the page: small text keeps a clear patch of wall, or a white dot reads as a stray accent mark */
+[data-season] :is(.when,.fine,.jump a,.call){background:var(--stucco);box-shadow:0 0 6px 5px var(--stucco)}
+[data-season] .when{width:fit-content}
+
+.sheet,.empty{padding:clamp(20px,4vw,44px) clamp(16px,4.4vw,48px);background:var(--paper);border-radius:4px;box-shadow:0 2px 0 #e4dfd0,0 16px 30px rgba(30,22,16,.18)}
+.empty p{margin:0;font:400 20px/1.45 var(--serif);text-wrap:pretty}
+.group + .group{margin-top:36px}
+h2{margin:0 0 6px;font:600 28px/1.2 var(--serif);color:var(--burg);overflow-wrap:anywhere;scroll-margin-top:16px}
+ul{list-style:none;margin:0;padding:0}
+.drink{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;padding:12px 0;break-inside:avoid}
+.drink p{margin:0}
+.line{grid-column:1/-1;display:flex;align-items:baseline;gap:8px}
+.name{flex:0 1 auto;min-width:0;font-size:17px;font-weight:600;line-height:1.35;overflow-wrap:anywhere}
+.dots{flex:1 1 12px;min-width:12px;border-bottom:2px dotted #a89f8d}
+.price{flex:none;font-size:17px;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.words{grid-column:1;min-width:0}
+.about{color:var(--soft);line-height:1.45;overflow-wrap:anywhere;text-wrap:pretty}
+.mark{margin-top:2px!important;font-size:15px;font-weight:600;color:var(--leaf)}
+.photo{grid-column:2;display:block;width:96px;height:96px;margin-top:4px;object-fit:cover;border-radius:3px}
+.fine{margin:0;font-size:15px;color:var(--soft)}
+
+.visit{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px}
+.go{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:.5em 1.5em;border-radius:999px;background:var(--burg);color:#f8efe0;font-size:18px;font-weight:700;text-decoration:none}
+.go:hover{background:#7f2832}
+.call{display:inline-flex;align-items:center;min-height:44px;font-size:18px;font-weight:600;text-underline-offset:.3em;white-space:nowrap}
+@media (min-width:860px){.sheet.wide{columns:2;column-gap:64px}.sheet .group{break-inside:avoid;margin:0;padding-bottom:36px}.sheet.wide{padding-bottom:12px}}
+@media print{.top,.jump,.go,.season-lights,.season-fall{display:none!important}.sheet{box-shadow:none;padding:0}}
