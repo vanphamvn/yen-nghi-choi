@@ -1,5 +1,6 @@
 // Kèo của tuần in real browsers: node_modules/.bin/playwright test -c playwright.keo-tuan.config.mjs
 import { test as base, expect } from "@playwright/test";
+import { testPhoto } from "./ky-niem-photo.mjs";
 
 const PAGE = "/choi/keo-tuan/";
 const PAUSE = 60_000;
@@ -79,6 +80,7 @@ for (const [width, height] of [[320, 640], [360, 800], [390, 844], [768, 1024], 
     await expect(page.locator("#clock")).toHaveText("0 giây");
     await expect(page.locator("#other")).toBeInViewport({ ratio: .99 });
     await expectFits(page, width, "over");
+    await expect(page.locator(".kn-save")).toBeVisible();
     expect(await page.locator("#card").evaluate(node => node.offsetHeight)).toBe(tall); // nothing jumps
     await wait(page, 1);
 
@@ -225,7 +227,7 @@ test("the page never asks for the camera or microphone", async ({ page }) => {
   await page.locator("#begin").click();
   await wait(page, 31);
   expect(await page.evaluate(() => window.asked)).toBe(0);
-  await expect(page.locator("input,textarea,form,video,audio")).toHaveCount(0);
+  await expect(page.locator("input:not([type=file]),textarea,form,video,audio")).toHaveCount(0);
 });
 
 test("it works inside a frame of the same site, as the season music needs", async ({ page }) => {
@@ -243,4 +245,81 @@ test.describe("without scripts", () => {
     await expect(page.locator("noscript p")).toBeVisible();
     await expect(page.locator("#card")).toBeHidden();
   });
+});
+
+// ── the picture to keep. How it is made and saved is tested with "Hiểu nhau cỡ nào?"; here only what is different.
+const pressAndHold = page => page.addInitScript(() => { for (const key of ["share", "canShare"]) Object.defineProperty(navigator, key, { configurable: true, value: undefined }); delete HTMLAnchorElement.prototype.download; });
+async function finish(page, search = "") {
+  await pressAndHold(page);
+  await open(page, WEEK3, search);
+  await expect(page.locator("#keep")).toBeHidden();
+  await page.locator("#begin").click();
+  await expect(page.locator("#keep")).toBeHidden();
+  await wait(page, 31);
+  await expect(page.locator(".kn-save")).toBeVisible();
+  await wait(page, 1);
+}
+const addPhoto = async (page, shape) => { await page.locator(".kn-choose-input").setInputFiles(await testPhoto(page, shape)); await expect(page.locator(".kn-canvas")).toBeVisible(); };
+
+for (const [name, photo] of [["without a photo", null], ["with an upright photo", {}], ["with a wide photo", { width: 1600, height: 1200 }]]) test("one tap keeps the dare as a picture, " + name, async ({ page }) => {
+  await finish(page);
+  if (photo) await addPhoto(page, photo);
+  await page.locator(".kn-save").click();
+  const picture = page.locator(".kn-image");
+  await expect(picture).toBeVisible();
+  await expect(picture).toHaveAttribute("alt", ["Góc chơi của Yên", "Kèo của tuần", STORY, "13/01/2027", photo && "Có hình chụp"].filter(Boolean).join(". "));
+  const [size, corner] = await picture.evaluate(async image => { await image.decode(); const canvas = document.createElement("canvas"); canvas.width = 900; canvas.height = 1200; const pen = canvas.getContext("2d"); pen.drawImage(image, 0, 0); const [r, g, b] = pen.getImageData(60, 60, 1, 1).data; return [[image.naturalWidth, image.naturalHeight], r > 200 && g < 60 && b < 60]; });
+  expect(size).toEqual([900, 1200]);
+  expect(corner).toBe(Boolean(photo)); // the test photo has a red corner
+});
+
+for (const [button, dare] of [["#swap", STORY], ["#other", TALK]]) test("the photo is gone after " + button, async ({ page }) => {
+  await finish(page);
+  await addPhoto(page);
+  await page.locator(button).click();
+  await expect(page.locator("#dare")).toHaveText(dare);
+  await expect(page.locator("#keep")).toBeHidden();
+  await expect(page.locator("#keep > *")).toHaveCount(0);
+  await wait(page, 1);
+  await page.locator("#begin").click();
+  await wait(page, 31);
+  await expect(page.locator(".kn-camera")).toHaveText("Chụp chung một tấm");
+  await expect(page.locator(".kn-look")).toBeHidden();
+});
+
+test("a photo survives a short trip to the camera over midnight on Sunday, but not a week", async ({ page }) => {
+  await pressAndHold(page);
+  await open(page, new Date("2027-01-10T23:58:00+07:00"));
+  await page.locator("#begin").click();
+  await wait(page, 31);
+  await addPhoto(page);
+  await visible(page, false);
+  await page.clock.fastForward(120_000);
+  await visible(page, true);
+  await expect(page.locator("#dare")).toHaveText(TALK);
+  await expect(page.locator(".kn-canvas")).toBeVisible();
+  await visible(page, false);
+  await page.clock.fastForward(7 * 86_400_000);
+  await visible(page, true);
+  await expect(page.locator("#dare")).not.toHaveText(TALK);
+  await expect(page.locator("#keep > *")).toHaveCount(0);
+});
+
+test("coming back with the back button starts fresh, without the photo", async ({ page }) => {
+  await finish(page);
+  await addPhoto(page);
+  await page.evaluate(() => { dispatchEvent(new PageTransitionEvent("pagehide", { persisted: true })); dispatchEvent(new PageTransitionEvent("pageshow", { persisted: true })); });
+  await expect(page.locator("#keep > *")).toHaveCount(0);
+  await expect(page.locator("#begin")).toBeVisible();
+});
+
+for (const [width, height] of [[320, 640], [390, 844], [1440, 900]]) test("the picture step fits, " + width + "px", async ({ page }) => {
+  await page.setViewportSize({ width, height });
+  await finish(page);
+  await expectFits(page, width, "step");
+  await addPhoto(page);
+  await expectFits(page, width, "photo");
+  await page.locator(".kn-draw").click();
+  await wait(page, 1);
+  await expectFits(page, width, "drawing");
 });

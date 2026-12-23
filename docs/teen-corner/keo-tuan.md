@@ -1,6 +1,6 @@
 # "Kèo của tuần": one dare a week
 
-Status: built 23/12/2026, not released. At `/choi/keo-tuan/`. A printed QR code will point there, so the address must not change.
+Status: released 23/12/2026. The picture to keep was added after that. At `/choi/keo-tuan/`. A printed QR code will point there, so the address must not change.
 
 Piece B from [COVERAGE-PLAN.md](COVERAGE-PLAN.md). The owner approved the four dares. The other words on the page are not approved yet.
 
@@ -8,11 +8,16 @@ Piece B from [COVERAGE-PLAN.md](COVERAGE-PLAN.md). The owner approved the four d
 1. The page opens on this week's dare. No introduction.
 2. "Chơi" starts a quiet countdown: a drink goes down until the glass is empty. "Dừng" ends it at any time.
 3. The end offers "Đổi vai" (same dare, the other one starts) and "Kèo khác" (older dares, the latest first, then back to this week's).
+4. Below that, "Giữ làm kỷ niệm" saves a small picture of the dare. They can add a photo or a finger drawing first, or neither.
 
 - In the first week there is no older dare, so "Kèo khác" is not shown yet.
 - The countdown follows the real clock, also when the page is in the background. A group may switch to their own camera.
 - Where the browser allows it, the screen stays on during the countdown, because many phones go dark after 30 seconds.
-- No sound, no score. The page never opens the camera or microphone, asks for nothing, and stores and sends nothing.
+- No sound, no score. The page stores and sends nothing, and never uses the camera or microphone itself.
+  "Chụp chung một tấm" opens the phone's own camera app, only when tapped. The photo stays in memory on the phone and is dropped
+  after "Đổi vai", "Kèo khác" or leaving the page.
+- If the week changes while they are taking the photo, their dare and photo stay for up to 10 minutes away from the page.
+- How the picture works, and its approved wording: [hieu-nhau-packs.md](hieu-nhau-packs.md), "Picture to keep".
 
 ## The dares
 
@@ -32,6 +37,7 @@ The fourth dare needs paper and a pen on the table.
 - Hết giờ. · Dừng rồi. · Lượt này đứa kia trước.
 - Thứ Hai 4/1 đổi kèo. Trang này không lưu gì hết. (the date changes)
 - Đang xem thử tuần 3. (only in a preview)
+- On the picture: Góc chơi của Yên · Kèo của tuần · (the dare) · 04/01/2027. "Góc chơi của Yên" is new, **not yet approved**.
 - On the card in Góc chơi: Hai người trở lên, chừng 30 giây. Thứ Hai đổi kèo.
 
 ## Changing the dares
