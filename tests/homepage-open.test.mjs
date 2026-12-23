@@ -65,3 +65,17 @@ test("every visitor page loads the season, in the head, and staff pages do not",
   const css = readFileSync(new URL("season/season.css", root), "utf8");
   for (const [, file] of css.matchAll(/url\(\/(season\/[^)]+)\)/g)) assert.ok(existsSync(new URL(file, root)), file);
 });
+
+test("the season music waits for a tap, uses no files, and every bar adds up", () => {
+  const code = readFileSync(new URL("season/music.js", root), "utf8"), window = {};
+  new Function("window", "document", code)(window, { querySelector: () => null });
+  const { SONGS, score } = window.YenMusic;
+  assert.deepEqual(Object.keys(SONGS), ["noel", "nam-moi"]);
+  for (const song of Object.values(SONGS).flat()) {
+    const bars = song.tune.split("|");
+    assert.equal(bars.length, song.chords.split(" ").length, song.name);
+    bars.forEach((bar, n) => assert.equal(bar.split(" ").reduce((sum, word) => sum + Number(word.slice(1)), 0), song.beats, song.name + " bar " + (n + 1)));
+    for (const s of score(song).out) assert.ok(s.at >= 0 && s.long > 0 && (!s.hz || (s.hz > 60 && s.hz < 2000)), song.name);
+  }
+  assert.doesNotMatch(code, /localStorage|sessionStorage|fetch\(|\.mp3|\.ogg|<audio/);
+});

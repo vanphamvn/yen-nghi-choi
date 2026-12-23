@@ -9,6 +9,9 @@
   const now = new Date(), asked = new URLSearchParams(location.search).get('theme');
   const theme = ['noel', 'nam-moi'].includes(asked) ? asked : seasonOf(now), page = document.currentScript.dataset.page || '';
   window.YenSeason = { theme, year: now.getFullYear() + (now.getMonth() > 5 ? 1 : 0) };
+  // the invitation has its own sound; everywhere else the music button joins the season button once that exists
+  const music = () => { const s = document.createElement('script'); s.src = '/season/music.js'; document.head.append(s); };
+  if (theme && page === 'home') document.addEventListener('DOMContentLoaded', music);
   if (!theme || page === 'home') return;
 
   const root = document.documentElement, still = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -38,6 +41,7 @@
     if (home) { home.after(btn); if (noel) { const orn = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); orn.setAttribute('viewBox', '0 0 64 52'); orn.setAttribute('aria-hidden', 'true'); orn.setAttribute('class', 'season-orn'); orn.innerHTML = baubles; home.append(orn); } }
     else document.body.append(btn);
 
+    if (page !== 'soon') music();
     // the invitation is its own little film: the season is only on the envelope, and leaves when it opens
     if (env) { const seen = new MutationObserver(() => { if (env.classList.contains('closed')) return; seen.disconnect(); [fall, lights, btn].forEach((el) => el.remove()); delete root.dataset.season; }); seen.observe(env, { attributes: true, attributeFilter: ['class'] }); }
   };

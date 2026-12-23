@@ -22,7 +22,13 @@
 [data-season=nam-moi] .season-btn{background:#e9b44c;color:#2b1013}[data-season=nam-moi] .season-btn:hover{background:#f4c768}
 @media (max-width:519px){.season-btn span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
 @media (min-width:520px){.season-btn{width:auto;padding:.4em 1.1em .4em .8em}}
-@media (max-width:374px){[data-season] .page > .top{gap:6px}}
+/* the music button: an outline while silent, filled while it plays */
+.season-music{display:inline-flex;align-items:center;justify-content:center;gap:.5em;flex:none;width:44px;min-height:44px;padding:0;border:1.5px solid currentColor;border-radius:999px;background:transparent;color:inherit;font:600 14px/1.2 var(--sans,system-ui,sans-serif);cursor:pointer}
+.season-music[hidden]{display:none}.season-music svg{width:22px;height:22px;flex:none}
+.season-music[aria-pressed=true]{background:#8c1219;border-color:#8c1219;color:#fff}.season-music[aria-pressed=true] .off{display:none}
+@media (max-width:519px){.season-music span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
+@media (min-width:520px){.season-music{width:auto;padding:.4em 1.1em .4em .8em}}
+@media (max-width:374px){[data-season] .page > .top{gap:5px}[data-season] .page > .top .back{padding:0 .65em;font-size:14px;white-space:nowrap}[data-season] .page > .top .logo{width:70px}body > .season-btn{margin-top:46px}}
 .top > .home{position:relative}
 .season-orn{display:none;position:absolute;left:-9px;top:-7px;width:36px;height:auto;pointer-events:none}
 [data-season=noel] .season-orn{display:block}
