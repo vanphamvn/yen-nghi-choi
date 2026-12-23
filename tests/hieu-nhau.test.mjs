@@ -134,3 +134,8 @@ test("browsers inside other apps are told apart from real ones", () => {
   for (const agent of [iphone + "Mobile/15E148 Zalo iOS/600", iphone + "Mobile/15E148 [FBAN/FBIOS;FBAV/500.0]", iphone + "Mobile/15E148", "Mozilla/5.0 (Linux; Android 15; SM-A155F; wv) AppleWebKit/537.36 Chrome/140.0 Mobile Safari/537.36"]) assert.ok(insideAnotherApp(agent), agent);
   for (const agent of [iphone + "Version/18.5 Mobile/15E148 Safari/604.1", iphone + "CriOS/140.0 Mobile/15E148 Safari/604.1", android + "Chrome/140.0.0.0 Mobile Safari/537.36", "Mozilla/5.0 (Android 15; Mobile; rv:140.0) Gecko/140.0 Firefox/140.0"]) assert.ok(!insideAnotherApp(agent), agent);
 });
+
+test("the camera stays blocked for pages: the photo comes from the phone's own camera app", () => {
+  assert.doesNotMatch(read("choi/ky-niem.js"), /getUserMedia|mediaDevices/);
+  for (const host of ["vercel.json", "netlify.toml"]) assert.match(read(host), /camera=\(\)/, host);
+});

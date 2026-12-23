@@ -1,0 +1,16 @@
+/* "Giữ làm kỷ niệm": the picture to keep, with a photo and a drawing if they like. Used with choi.css; the parts come from ky-niem.js. */
+.kn-tools,.kn-extras{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.kn-tools{margin:14px 0 6px}
+.kn-extras{margin:14px 0 6px;gap:8px 10px}
+.kn-extras .back,.kn-tools .back{padding:0 .8em}
+.kn-link{min-height:44px;padding:0 2px;border:0;background:none;color:inherit;font-size:15px;font-weight:600;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+.kn-extras .fine{flex-basis:100%;text-wrap:balance}
+.kn-say{margin:8px 0 0;text-wrap:balance}
+.kn-say:empty{display:none}
+.kn-look{width:min(100%,380px);margin:10px 0 14px;scroll-margin:12px}
+.kn-canvas,.kn-image{display:block;width:100%;height:auto;box-shadow:-3px 5px 0 rgba(50,22,8,.28),-5px 9px 12px rgba(40,18,6,.28)}
+/* only while drawing: otherwise a finger on the picture must still scroll the page */
+.drawing .kn-canvas{touch-action:none;cursor:crosshair;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;outline:2px dashed var(--burg);outline-offset:4px}
+.kn-colour{display:grid;place-items:center;width:44px;height:44px;padding:0;border:2px solid transparent;border-radius:50%;background:transparent;cursor:pointer}
+.kn-colour i{width:28px;height:28px;border-radius:50%}
+.kn-colour[aria-pressed=true]{border-color:var(--black)}

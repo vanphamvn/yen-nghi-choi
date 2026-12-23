@@ -1,5 +1,6 @@
 // Hiểu nhau cỡ nào? in a real browser: node_modules/.bin/playwright test -c playwright.hieu-nhau.config.mjs
 import { test as base, expect } from "@playwright/test";
+import { testPhoto, MODEL } from "./ky-niem-photo.mjs";
 
 const URL_PATH = "/choi/hieu-nhau/";
 const SIZES = [[320, 640], [360, 800], [390, 844], [768, 1024], [844, 390], [1280, 720], [1440, 900]];
@@ -81,8 +82,8 @@ for (const [width, height] of SIZES) {
       }
       await expect(page.locator("#score"), name).toHaveText("Trúng 4 trên 6 câu");
       await check(page, width, "end-" + at);
-      await page.locator("#save").click();
-      await expect(page.locator("#souvenir")).toBeVisible();
+      await page.locator(".kn-save").click();
+      await expect(page.locator(".kn-image")).toBeVisible();
       await check(page, width, "souvenir-" + at);
       await expect(page.locator("#try")).toBeVisible();
       await page.locator("summary").click();
@@ -315,21 +316,20 @@ async function play(page, matched, start = "/choi/hieu-nhau/") {
   await guessAll(page, [0, 1, 2, 3, 4, 5].map(at => at < matched ? 0 : 1));
   await expect(page.locator("#score")).toHaveText("Trúng " + matched + " trên 6 câu");
 }
-const today = () => { const now = new Date(); return [now.getDate(), now.getMonth() + 1, now.getFullYear()].map(part => String(part).padStart(2, "0")).join("/"); };
-const drawn = page => page.locator("#souvenir").evaluate(async image => { await image.decode(); return [image.naturalWidth, image.naturalHeight]; });
+const drawn = page => page.locator(".kn-image").evaluate(async image => { await image.decode(); return [image.naturalWidth, image.naturalHeight]; });
 
 test("the share sheet gets the picture and nothing else", async ({ page }) => {
   await phone(page, "ok");
   await play(page, 4);
-  await page.locator("#save").click();
+  await page.locator(".kn-save").click();
   await expect.poll(() => page.evaluate(() => window.shared.length)).toBe(1);
   const [sent] = await page.evaluate(() => window.shared);
   expect(sent.keys).toEqual(["files"]);
   expect(sent.name).toMatch(/^yen-ban-be-\d{4}-\d\d-\d\d\.jpg$/);
   expect(sent.size).toBeGreaterThan(50_000);
   expect(sent.active).not.toBe(false);
-  await expect(page.locator("#save-say")).toBeEmpty();
-  await expect(page.locator("#souvenir")).toBeHidden();
+  await expect(page.locator(".kn-say")).toBeEmpty();
+  await expect(page.locator(".kn-image")).toBeHidden();
 });
 
 test("closing the share sheet is not an error, and it opens again", async ({ page }) => {
@@ -338,10 +338,10 @@ test("closing the share sheet is not an error, and it opens again", async ({ pag
   page.on("download", download => downloads.push(download));
   await play(page, 2);
   for (const times of [1, 2]) {
-    await page.locator("#save").click();
+    await page.locator(".kn-save").click();
     await expect.poll(() => page.evaluate(() => window.shared.length)).toBe(times);
-    await expect(page.locator("#save-say")).toBeEmpty();
-    await expect(page.locator("#souvenir")).toBeHidden();
+    await expect(page.locator(".kn-say")).toBeEmpty();
+    await expect(page.locator(".kn-image")).toBeHidden();
   }
   expect(downloads).toEqual([]);
 });
@@ -349,11 +349,11 @@ test("closing the share sheet is not an error, and it opens again", async ({ pag
 for (const [name, sheet] of [["no share sheet for pictures", null], ["a share sheet that refuses", "NotAllowedError"]]) test(name + ": the picture is downloaded, and shown in case that failed", async ({ page }) => {
   await phone(page, sheet);
   await play(page, 6);
-  const [download] = await Promise.all([page.waitForEvent("download"), page.locator("#save").click()]);
+  const [download] = await Promise.all([page.waitForEvent("download"), page.locator(".kn-save").click()]);
   expect(download.suggestedFilename()).toMatch(/^yen-ban-be-.*\.jpg$/);
   expect(await download.failure()).toBeNull();
-  await expect(page.locator("#save-say")).toHaveText("Đã tải hình về. Không thấy thì nhấn giữ hình này để lưu.");
-  await expect(page.locator("#souvenir")).toBeVisible();
+  await expect(page.locator(".kn-say")).toHaveText("Đã tải hình về. Không thấy thì nhấn giữ hình này để lưu.");
+  await expect(page.locator(".kn-image")).toBeVisible();
   await expect(page).toHaveURL(/hieu-nhau/);
 });
 
@@ -362,36 +362,36 @@ for (const [name, extra] of [["inside another app", { agent: "Mozilla/5.0 (iPhon
   const downloads = [];
   page.on("download", download => downloads.push(download));
   await play(page, 0);
-  await page.locator("#save").click();
-  await expect(page.locator("#save-say")).toHaveText("Nhấn giữ hình này để lưu.");
-  await expect(page.locator("#souvenir")).toBeVisible();
+  await page.locator(".kn-save").click();
+  await expect(page.locator(".kn-say")).toHaveText("Nhấn giữ hình này để lưu.");
+  await expect(page.locator(".kn-image")).toBeVisible();
   expect(await drawn(page)).toEqual([900, 1200]);
-  expect(await page.locator("#souvenir").evaluate(image => [getComputedStyle(image).webkitUserSelect, getComputedStyle(image).pointerEvents])).not.toContain("none");
+  expect(await page.locator(".kn-image").evaluate(image => [getComputedStyle(image).webkitUserSelect, getComputedStyle(image).pointerEvents])).not.toContain("none");
   expect(downloads).toEqual([]);
 });
 
 for (const [matched, line] of ["Trật gần hết.", "Trật gần hết.", "Trúng vài câu.", "Trúng vài câu.", "Trúng gần hết.", "Trúng gần hết.", "Trúng hết."].entries()) test("a score of " + matched + " has its own picture", async ({ page }) => {
   await phone(page, null, { noDownload: true });
   await play(page, matched);
-  await page.locator("#save").click();
-  await expect(page.locator("#souvenir")).toBeVisible();
-  const alt = await page.locator("#souvenir").getAttribute("alt");
+  await page.locator(".kn-save").click();
+  await expect(page.locator(".kn-image")).toBeVisible();
+  const alt = await page.locator(".kn-image").getAttribute("alt");
   expect(alt).toContain("Hiểu nhau cỡ nào? · Bạn bè. Trúng " + matched + " trên 6. " + line);
-  expect(alt).toContain(today());
+  expect(alt).toContain("05/01/2027");
   expect(await drawn(page)).toEqual([900, 1200]);
 });
 
 test("a new round forgets the old picture", async ({ page }) => {
   await phone(page, null, { noDownload: true });
   await play(page, 1);
-  await page.locator("#save").click();
-  await expect(page.locator("#souvenir")).toBeVisible();
+  await page.locator(".kn-save").click();
+  await expect(page.locator(".kn-image")).toBeVisible();
   await page.locator("#other").click();
   await play(page, 6, null);
-  await expect(page.locator("#souvenir")).toBeHidden();
-  await expect(page.locator("#save-say")).toBeEmpty();
-  await page.locator("#save").click();
-  await expect(page.locator("#souvenir")).toHaveAttribute("alt", /Trúng 6 trên 6/);
+  await expect(page.locator(".kn-image")).toBeHidden();
+  await expect(page.locator(".kn-say")).toBeEmpty();
+  await page.locator(".kn-save").click();
+  await expect(page.locator(".kn-image")).toHaveAttribute("alt", /Trúng 6 trên 6/);
 });
 
 test("alone, or after too many skips, there is no score and so no picture", async ({ page }) => {
@@ -400,26 +400,26 @@ test("alone, or after too many skips, there is no score and so no picture", asyn
   await answer(page, [0, 0, 0, 0, 0, 0]);
   await answer(page, [1, 1, 1, 1, 1, 1]);
   await expect(page.locator("#score")).toHaveText("Xong rồi.");
-  await expect(page.locator("#save")).toBeHidden();
+  await expect(page.locator(".kn-save")).toBeHidden();
   await page.locator("#other").click();
   await page.locator("#two").click();
   await answer(page, [0, 0, null, null, null, null]);
   await page.locator("#ready").click();
   await guessAll(page, [0, 0]);
   await expect(page.locator("#score")).toHaveText(/Bỏ qua hơi nhiều/);
-  await expect(page.locator("#save")).toBeHidden();
+  await expect(page.locator(".kn-save")).toBeHidden();
 });
 
 test("a photo that does not load says so, and the next tap works", async ({ page }) => {
   await phone(page, null, { noDownload: true });
   await page.route("**/cong-quan.webp", route => route.abort());
   await play(page, 3);
-  await page.locator("#save").click();
-  await expect(page.locator("#save-say")).toHaveText("Chưa làm được hình. Bấm lại thử nha.");
+  await page.locator(".kn-save").click();
+  await expect(page.locator(".kn-say")).toHaveText("Chưa làm được hình. Bấm lại thử nha.");
   await page.unroute("**/cong-quan.webp");
   await expect(async () => {
-    await page.locator("#save").click();
-    await expect(page.locator("#souvenir")).toBeVisible({ timeout: 1000 });
+    await page.locator(".kn-save").click();
+    await expect(page.locator(".kn-image")).toBeVisible({ timeout: 1000 });
   }).toPass();
 });
 
@@ -428,7 +428,7 @@ test("nothing leaves the phone while the picture is made", async ({ page }) => {
   const calls = [];
   page.on("request", request => { if (!/^(blob|data):/.test(request.url())) calls.push(request.method() + " " + new URL(request.url()).host); });
   await play(page, 5);
-  await page.locator("#save").click();
+  await page.locator(".kn-save").click();
   await expect.poll(() => page.evaluate(() => window.shared.length)).toBe(1);
   expect(calls.filter(call => !/^GET (127\.0\.0\.1|fonts\.googleapis\.com|fonts\.gstatic\.com)/.test(call))).toEqual([]);
   expect(await page.evaluate(() => localStorage.length + sessionStorage.length + document.cookie.length)).toBe(0);
@@ -444,13 +444,260 @@ for (const sheet of ["ok", null]) test("in the full-screen frame of the season m
   await inside.waitForURL(/hieu-nhau/);
   await play(inside, 4, null);
   const download = sheet ? null : page.waitForEvent("download");
-  await inside.locator("#save").click();
+  await inside.locator(".kn-save").click();
   if (sheet) {
     await expect.poll(() => inside.evaluate(() => window.shared.length)).toBe(1);
   } else {
     expect(await (await download).failure()).toBeNull();
-    await expect(inside.locator("#souvenir")).toBeVisible();
+    await expect(inside.locator(".kn-image")).toBeVisible();
   }
   await expect(page.locator("iframe.season-page")).toBeVisible();
   await expect(inside.locator("#score")).toHaveText("Trúng 4 trên 6 câu");
+});
+
+// ── a photo and a drawing on the picture. Every photo here is drawn by the test: never a real person.
+const HOLD = { noDownload: true };
+const add = (page, photo, way = "choose") => page.locator(".kn-" + way + "-input").setInputFiles(photo);
+const seen = page => expect(page.locator(".kn-canvas")).toBeVisible();
+async function scribble(page, points) {
+  const canvas = page.locator(".kn-canvas");
+  await canvas.scrollIntoViewIfNeeded();
+  const box = await canvas.boundingBox();
+  const at = ([x, y]) => [box.x + box.width * x, box.y + box.height * y];
+  await page.mouse.move(...at(points[0]));
+  await page.mouse.down();
+  for (const point of points.slice(1)) await page.mouse.move(...at(point), { steps: 3 });
+  await page.mouse.up();
+}
+// Saves by press and hold, then gives the file's own bytes and some of its pixels, as "red", "blue" or numbers.
+async function saved(page, spots = []) {
+  await page.locator(".kn-save").click();
+  await expect(page.locator(".kn-image")).toBeVisible();
+  const { base64, colours } = await page.locator(".kn-image").evaluate(async (image, spots) => {
+    await image.decode();
+    const canvas = document.createElement("canvas");
+    [canvas.width, canvas.height] = [image.naturalWidth, image.naturalHeight];
+    const pen = canvas.getContext("2d");
+    pen.drawImage(image, 0, 0);
+    const colours = spots.map(([x, y]) => { const [r, g, b] = pen.getImageData(x, y, 1, 1).data; return r > 200 && g < 60 && b < 60 ? "red" : b > 200 && r < 60 && g < 60 ? "blue" : [r, g, b]; });
+    const bytes = new Uint8Array(await (await fetch(image.src)).arrayBuffer());
+    canvas.width = canvas.height = 0;
+    let text = ""; for (const byte of bytes) text += String.fromCharCode(byte);
+    return { base64: btoa(text), colours };
+  }, spots);
+  return { bytes: Buffer.from(base64, "base64"), colours };
+}
+const near = (colour, wanted) => colour.every((part, at) => Math.abs(part - wanted[at]) < 24);
+
+test("the picture leaves out the place, the phone and everything else the photo's file carries", async ({ page }) => {
+  await phone(page, null, HOLD);
+  await play(page, 4);
+  // Safari writes a short Exif block of its own, with the size and the colours. It must be the same as without a photo.
+  const notes = bytes => { const all = []; for (let at = 2; bytes[at] === 0xff && bytes[at + 1] !== 0xda; at += 2 + bytes.readUInt16BE(at + 2)) if (bytes[at + 1] >= 0xe0 && bytes[at + 1] <= 0xef || bytes[at + 1] === 0xfe) all.push(bytes.subarray(at, at + 2 + bytes.readUInt16BE(at + 2)).toString("latin1")); return all; };
+  const plain = notes((await saved(page)).bytes);
+  const photo = await testPhoto(page);
+  for (const mark of ["Exif", MODEL]) expect(photo.buffer.includes(mark), "the test photo has " + mark).toBe(true);
+  await add(page, photo);
+  await seen(page);
+  const { bytes, colours } = await saved(page, [[60, 60], [530, 60]]);
+  expect(colours).toEqual(["red", "blue"]);
+  for (const mark of [MODEL, "IMG_0042", "http://ns.adobe.com"]) expect(bytes.includes(mark), mark).toBe(false);
+  expect(notes(bytes)).toEqual(plain);
+});
+
+for (const [name, shape, spots] of [
+  ["sideways", { orientation: 6 }, [[60, 60], [530, 60]]],
+  ["sideways the other way", { orientation: 8 }, [[60, 60], [530, 60]]],
+  ["upside down", { orientation: 3 }, [[60, 60], [530, 60]]],
+  ["wide", { width: 1600, height: 1200 }, [[60, 60], [840, 60]]],
+  ["square", { width: 1000, height: 1000 }, [[60, 60], [840, 60]]],
+  ["very large", { width: 8000, height: 6000 }, [[60, 60], [840, 60]]]
+]) test("a photo that is " + name + " comes out the right way up, with both faces", async ({ page }) => {
+  await phone(page, null, HOLD);
+  await play(page, 4);
+  await add(page, await testPhoto(page, shape));
+  await seen(page);
+  const { colours } = await saved(page, spots);
+  expect(colours).toEqual(["red", "blue"]);
+  await expect(page.locator(".kn-image")).toHaveAttribute("alt", /Có hình chụp$/);
+});
+
+test("a photo that is too large, or that the browser cannot open, says so and keeps what was there", async ({ page }) => {
+  await phone(page, null, HOLD);
+  await play(page, 4);
+  const good = await testPhoto(page);
+  await add(page, { name: "a.heic", mimeType: "image/heic", buffer: Buffer.from("no browser opens this") });
+  await expect(page.locator(".kn-say")).toHaveText("Máy không mở được hình này. Thử hình khác nha.");
+  await expect(page.locator(".kn-look")).toBeHidden();
+  await add(page, good);
+  await seen(page);
+  await expect(page.locator(".kn-say")).toBeEmpty();
+  await add(page, { name: "a.svg", mimeType: "image/svg+xml", buffer: Buffer.from('<svg xmlns="http://www.w3.org/2000/svg" width="9" height="9"/>') });
+  await expect(page.locator(".kn-say")).toHaveText("Máy không mở được hình này. Thử hình khác nha.");
+  await page.evaluate(() => Object.defineProperty(HTMLImageElement.prototype, "naturalWidth", { configurable: true, get: () => 100_000 }));
+  await add(page, good);
+  await expect(page.locator(".kn-say")).toHaveText("Hình này lớn quá. Thử hình khác nha.");
+  await page.evaluate(() => { delete HTMLImageElement.prototype.naturalWidth; });
+  await expect(page.locator(".kn-remove")).toBeVisible();
+});
+
+test("the camera button asks the phone's own camera for a selfie; the other one opens the photos", async ({ page }) => {
+  await phone(page, null, HOLD);
+  await page.addInitScript(() => { window.asked = 0; if (navigator.mediaDevices) navigator.mediaDevices.getUserMedia = () => { window.asked++; return Promise.reject(); }; });
+  await play(page, 4);
+  const pick = async selector => { const [chooser] = await Promise.all([page.waitForEvent("filechooser"), page.locator(selector).click()]); return chooser; };
+  const camera = await pick(".kn-camera");
+  expect(await camera.element().evaluate(input => [input.accept, input.getAttribute("capture"), input.multiple])).toEqual(["image/*", "user", false]);
+  await camera.setFiles(await testPhoto(page));
+  await seen(page);
+  await expect(page.locator(".kn-camera")).toHaveText("Chụp lại");
+  const album = await pick(".kn-choose");
+  expect(await album.element().evaluate(input => input.hasAttribute("capture"))).toBe(false);
+  await album.setFiles(await testPhoto(page, { width: 1600, height: 1200 }));
+  await expect.poll(() => page.locator(".kn-canvas").evaluate(canvas => [...canvas.getContext("2d").getImageData(840, 60, 1, 1).data].slice(0, 3).map(part => part > 200))).toEqual([false, false, true]);
+  await page.locator(".kn-remove").click();
+  await expect(page.locator(".kn-look")).toBeHidden();
+  await expect(page.locator(".kn-camera")).toHaveText("Chụp chung một tấm");
+  expect(await page.evaluate(() => window.asked)).toBe(0);
+});
+
+test("cancelling the camera changes nothing, and a camera that never opens gets a hint", async ({ page }) => {
+  await phone(page, null, HOLD);
+  await play(page, 4);
+  await add(page, await testPhoto(page), "camera");
+  await seen(page);
+  page.on("filechooser", () => {}); // it opens and nobody answers
+  await page.locator(".kn-camera").click();
+  await page.locator(".kn-camera-input").dispatchEvent("cancel");
+  await page.waitForTimeout(2700);
+  await expect(page.locator(".kn-say")).toBeEmpty();
+  await page.locator(".kn-camera").click();
+  await page.locator(".kn-camera-input").dispatchEvent("change"); // how older browsers cancel: a change without a file
+  await page.waitForTimeout(2700);
+  await expect(page.locator(".kn-say")).toBeEmpty();
+  await expect(page.locator(".kn-remove")).toBeVisible();
+  await page.locator(".kn-camera").click();
+  await expect(page.locator(".kn-say")).toHaveText("Không thấy gì mở ra? Mở trang này bằng Chrome hay Safari, hoặc vẽ vô hình cũng vui.");
+  expect((await saved(page, [[60, 60]])).colours).toEqual(["red"]);
+});
+
+test("drawing without a photo: two colours, undo, clear, and it lands where the finger was", async ({ page }) => {
+  await phone(page, null, HOLD);
+  await play(page, 4);
+  await page.locator(".kn-draw").click();
+  await expect(page.locator(".kn-undo")).toBeDisabled();
+  await expect(page.locator(".kn-save")).toBeHidden();
+  await scribble(page, [[.1, .8], [.5, .8]]);
+  await page.locator(".kn-colour").nth(2).click();
+  await expect(page.locator(".kn-colour").nth(2)).toHaveAttribute("aria-pressed", "true");
+  await scribble(page, [[.1, .85], [.5, .85]]);
+  await scribble(page, [[.7, .7], [.7, .8]]);
+  await page.locator(".kn-undo").click();
+  await page.locator(".kn-done").click();
+  const { colours: [first, second, undone] } = await saved(page, [[270, 960], [270, 1020], [630, 900]]);
+  expect(near(first, [106, 32, 40]), String(first)).toBe(true);
+  expect(near(second, [92, 122, 44]), String(second)).toBe(true);
+  expect(near(undone, [251, 250, 245]), String(undone)).toBe(true);
+  await expect(page.locator(".kn-image")).toHaveAttribute("alt", /Có nét vẽ$/);
+  await page.locator(".kn-draw").click();
+  await page.locator(".kn-clear").click();
+  await expect(page.locator(".kn-clear")).toBeDisabled();
+  await page.locator(".kn-done").click();
+  await expect(page.locator(".kn-look")).toBeHidden();
+});
+
+test("a drawing stays when a photo is added, taken again or removed", async ({ page }) => {
+  await phone(page, null, HOLD);
+  await play(page, 4);
+  await page.locator(".kn-draw").click();
+  await scribble(page, [[.1, .9], [.5, .9]]);
+  await page.locator(".kn-done").click();
+  await add(page, await testPhoto(page));
+  await expect(page.locator(".kn-remove")).toBeVisible();
+  const { colours: [corner, line] } = await saved(page, [[60, 60], [270, 1080]]);
+  expect(corner).toBe("red");
+  expect(near(line, [106, 32, 40]), String(line)).toBe(true);
+  await expect(page.locator(".kn-image")).toHaveAttribute("alt", /Có hình chụp\. Có nét vẽ$/);
+  await page.locator(".kn-remove").click();
+  const after = await saved(page, [[60, 60], [270, 1080]]);
+  expect(after.colours[0]).not.toBe("red");
+  expect(near(after.colours[1], [106, 32, 40])).toBe(true);
+});
+
+test("the picture with a photo goes to the share sheet right from the tap", async ({ page }) => {
+  await phone(page, "ok");
+  await play(page, 4);
+  await add(page, await testPhoto(page));
+  await seen(page);
+  await page.locator(".kn-save").click();
+  await expect.poll(() => page.evaluate(() => window.shared.length)).toBe(1);
+  const [sent] = await page.evaluate(() => window.shared);
+  expect([sent.keys, sent.active]).not.toContain(false);
+  expect(sent.name).toBe("yen-ban-be-2027-01-05.jpg");
+});
+
+for (const [name, leave] of [
+  ["Đổi vai", page => page.locator("#again").click()],
+  ["Chọn chủ đề khác", page => page.locator("#other").click()],
+  ["Thoát", page => page.locator("#quit").click()],
+  ["leaving the page", page => page.evaluate(() => { window.dispatchEvent(new PageTransitionEvent("pagehide", { persisted: true })); })]
+]) test(name + " drops the photo and the drawing, and nothing was sent or stored", async ({ page }) => {
+  await phone(page, null, HOLD);
+  const calls = [];
+  page.on("request", request => { if (request.method() !== "GET") calls.push(request.url()); });
+  await page.addInitScript(() => { window.sheets = []; const real = Document.prototype.createElement; Document.prototype.createElement = function (tag, ...rest) { const made = real.call(this, tag, ...rest); if (tag === "canvas") window.sheets.push(made); return made; }; });
+  await play(page, 4);
+  await add(page, await testPhoto(page));
+  await seen(page);
+  await saved(page);
+  const address = await page.locator(".kn-image").getAttribute("src");
+  await leave(page);
+  await expect(page.locator("#keep > *")).toHaveCount(0);
+  // the copy of the photo (1050 x 1400) and the picture are emptied, not only hidden
+  expect(await page.evaluate(() => window.sheets.filter(sheet => sheet.width === 900 || sheet.height === 1400).length)).toBe(0);
+  await expect.poll(() => page.evaluate(url => fetch(url).then(() => "still there", () => "gone"), address)).toBe("gone");
+  expect(calls).toEqual([]);
+  expect(await page.evaluate(() => localStorage.length + sessionStorage.length + document.cookie.length)).toBe(0);
+});
+
+for (const [width, height] of [[320, 640], [390, 844], [1440, 900]]) test("the photo and drawing step fits, " + width + "px", async ({ page }) => {
+  await page.setViewportSize({ width, height });
+  await phone(page, null, HOLD);
+  await play(page, 4);
+  await check(page, width, "step-start");
+  await add(page, await testPhoto(page));
+  await seen(page);
+  await check(page, width, "step-photo");
+  await page.locator(".kn-draw").click();
+  await scribble(page, [[.1, .2], [.2, .1], [.3, .2]]);
+  await check(page, width, "step-drawing");
+  await page.locator(".kn-done").click();
+  await expect(page.locator(".kn-save")).toBeFocused();
+});
+
+test("with a finger: drawing does not scroll the page, and the page scrolls again afterwards", async ({ page }) => {
+  await phone(page, null, HOLD);
+  await play(page, 4);
+  const touch = () => page.locator(".kn-canvas").evaluate(canvas => getComputedStyle(canvas).touchAction);
+  await page.locator(".kn-draw").click();
+  expect(await touch()).toBe("none");
+  await scribble(page, [[.2, .2], [.4, .4]]);
+  await page.locator(".kn-done").click();
+  expect(await touch()).toBe("auto");
+});
+
+test("in the full-screen frame of the season music, a photo and a drawing work too", async ({ page }) => {
+  await phone(page, null, HOLD);
+  await page.goto("/choi/?theme=noel");
+  await page.locator(".season-music").click();
+  await page.locator('a[href="/choi/hieu-nhau/"]').first().click();
+  await expect(page.locator("iframe.season-page")).toBeVisible();
+  const inside = page.frames().find(frame => frame !== page.mainFrame());
+  await inside.waitForURL(/hieu-nhau/);
+  await play(inside, 4, null);
+  const [chooser] = await Promise.all([page.waitForEvent("filechooser"), inside.locator(".kn-camera").click()]);
+  await chooser.setFiles(await testPhoto(page));
+  await seen(inside);
+  expect((await saved(inside, [[60, 60], [530, 60]])).colours).toEqual(["red", "blue"]);
+  await expect(page.locator("iframe.season-page")).toBeVisible();
 });
