@@ -14,6 +14,7 @@ ROOT = Path(__file__).resolve().parents[1]
 ORIGIN = "https://yencafeday.com"
 IMAGE_ORIGIN = "https://yencafeday.netlify.app"
 BUILD_INFO = "/build-info.json"
+OLD_BUILD_INFO = "/game/preview-2d/build-info.json"  # production until the first deploy after the game is removed
 META = "facebookexternalhit/1.1 (+http://www.facebook.com/externalhit_uatext.php)"
 AGENTS = ("facebookexternalhit", "Facebot")
 PUBLIC = ("/", "/?v=1", "/index.html", "/index.html?v=1", "/og-preview.png", "/og-preview.png?v=1", "/robots.txt")
@@ -115,7 +116,13 @@ def main():
                 checks += ((BUILD_INFO, lambda data: print("Build info:", json.loads(data))),)
             for path, check in checks:
                 try:
-                    check(fetch(origin, path, agent))
+                    try:
+                        data = fetch(origin, path, agent)
+                    except HTTPError:
+                        if path != BUILD_INFO:
+                            raise
+                        data = fetch(origin, OLD_BUILD_INFO, agent)
+                    check(data)
                 except Exception as exc:
                     print(f"FAIL {origin}{path}: {exc}")
                     if origin == ORIGIN or (origin == IMAGE_ORIGIN and path in ("/og-preview.png", BUILD_INFO)):
