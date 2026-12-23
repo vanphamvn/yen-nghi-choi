@@ -1,6 +1,6 @@
 # "Nhờ máy làm giùm": AI and homework
 
-Status: built 23/12/2026, **wording not approved yet, not released**. At `/choi/nho-may/`.
+Status: built 23/12/2026, wording approved and released by owner decision the same day, before any test with customers. At `/choi/nho-may/`.
 
 Topic 3 from [next-topics.md](next-topics.md): "Nhờ AI làm cho lẹ được không?"
 
@@ -108,7 +108,7 @@ All compared with students who never had AI. Students did not notice that they h
 - **Hints did not make anyone better at the exam than no AI.** The page says "ngang", and must never say that hints teach you more.
 - The first half of the idea, "xong cho lẹ thì nhờ máy làm luôn", is Yên's own view, not a finding.
 - The counter's rules are common sense from making drinks, not checked with a barista. Please check them at Yên, above all "Tắc vô giờ này dễ đắng" and the cacao order.
-- *Co-Intelligence* was not read. Its publisher says it treats AI as co-worker, co-teacher and coach. It is named without a link, because it is not on the shelf.
+- *Co-Intelligence* was not read. Its publisher says it treats AI as co-worker, co-teacher and coach. "Thử cuốn này" opens its playable page, which uses another idea from the same author.
 
 ## Least sure
 - Whether "Lúc máy làm thì thấy dễ ợt…" sounds like a joke about the dark or like a telling-off.
