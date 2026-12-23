@@ -17,7 +17,7 @@ Added 23/12/2026, the three books named at the end of "Tin hay xạo?". Wording 
 | *Verified* `/choi/doc-sach/verified/` | Inspect a shiny site that only praises itself, then leave it and ask others. An ugly site turns out to be honest | To know a page, leave the page | The authors' [article in American Educator](https://www.aft.org/ae/spring2025/caulfield_wineburg). Not the book |
 | *Foolproof* `/choi/doc-sach/foolproof/` | Turn "Mèo uống nước" into clickbait with three tricks, then recognise the same tricks in other posts | Knowing a trick makes it easier to spot | Abstracts of the author's studies, [2021](https://doi.org/10.1037/xap0000315) and [2022](https://doi.org/10.1126/sciadv.abo6254). Not the book |
 
-Added 23/12/2026, the book named at the end of "Một tuần 200.000đ". Wording by Yên, **not yet approved**:
+Added 23/12/2026, the book named at the end of "Một tuần 200.000đ". Wording by Yên; released by owner decision the same day, before any test with customers:
 
 | Book | What you do | The idea it leaves | What it rests on |
 |---|---|---|---|
