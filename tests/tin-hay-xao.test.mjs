@@ -73,3 +73,11 @@ test("nothing is stored, sent or typed, and every local file exists", () => {
   assert.ok(read("choi/index.html").includes('href="/choi/tin-hay-xao/"'));
   assert.ok(existsSync(new URL(dir + "to-giay.svg", root)));
 });
+
+test("the end screen opens the shelf page of the same book", () => {
+  for (const topic of topics) {
+    const page = read("choi/doc-sach/" + topic.shelf + "/index.html");
+    assert.ok(page.includes("<title>" + topic.book + " "), topic.book);
+    assert.ok(read("choi/doc-sach/index.html").includes('href="/choi/doc-sach/' + topic.shelf + '/"'), topic.book + " on the shelf");
+  }
+});

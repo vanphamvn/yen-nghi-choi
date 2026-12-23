@@ -217,3 +217,20 @@ test("leaving in the middle forgets the answers", async ({ page }) => {
   await page.locator("#two").click();
   await expect(page.locator("#count")).toHaveText("Câu 1/6");
 });
+
+test("the end screen opens its book, but never through a double tap", async ({ page }) => {
+  await page.goto(URL_PATH);
+  await page.locator(".pack").nth(1).click();
+  await page.locator("#two").click();
+  await answer(page, [0, 0, 0, 0, 0, 0]);
+  await page.locator("#ready").click();
+  // the second tap of a double tap, on the link that has just appeared
+  await page.evaluate(() => document.getElementById("next").addEventListener("click", () => setTimeout(() => document.getElementById("try").dispatchEvent(new MouseEvent("click", { bubbles: true, cancelable: true, detail: 2 })))));
+  await guessAll(page, [0, 0, 0, 0, 0, 0]);
+  await expect(page.locator("#end")).toBeVisible();
+  await page.waitForTimeout(500);
+  await expect(page).toHaveURL(/hieu-nhau/);
+  await page.locator("#try").click();
+  await expect(page).toHaveURL(/doc-sach\/make-it-stick\/$/);
+  await expect(page.locator("h1")).toHaveText("Make It Stick");
+});

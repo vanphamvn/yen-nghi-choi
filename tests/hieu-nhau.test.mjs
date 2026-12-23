@@ -74,3 +74,11 @@ test("every question has its own picture, and the branch shows matches and misse
   assert.equal(drawn.match(/class="stay"/g).length, 3);
   assert.equal(drawn.match(/class="fall"/g).length, 2);
 });
+
+test("the end screen opens the shelf page of the same book", () => {
+  for (const topic of [friends, school, phone]) {
+    const page = read("choi/doc-sach/" + topic.shelf + "/index.html");
+    assert.ok(page.includes("<title>" + topic.book + " "), topic.book);
+    assert.ok(read("choi/doc-sach/index.html").includes('href="/choi/doc-sach/' + topic.shelf + '/"'), topic.book + " on the shelf");
+  }
+});

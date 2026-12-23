@@ -74,6 +74,7 @@ function finish() {
   document.querySelector("#end details").open = false;
   element("idea").textContent = topic.idea;
   element("book").textContent = topic.book;
+  element("try").href = `/choi/doc-sach/${topic.shelf}/`;
   element("author").textContent = topic.author;
   show("end", "score");
 }

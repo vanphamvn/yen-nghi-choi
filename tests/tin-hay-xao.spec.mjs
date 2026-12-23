@@ -62,6 +62,7 @@ for (const [width, height] of [[320, 640], [360, 800], [390, 844], [768, 1024], 
       await expect(page.locator("#score")).toHaveText("Trúng 3 trên 6 tin");
       await expect(page.locator("#trick")).toHaveText(`Chiêu gạt được bạn: ${topic.rounds.find(round => !round.real).trick}.`);
       await expect(page.locator("#book")).toHaveText(topic.book);
+      await expect(page.locator("#try")).toHaveAttribute("href", `/choi/doc-sach/${topic.shelf}/`);
       await page.locator("summary").click();
       await expect(page.locator("#list li")).toHaveCount(6);
       await expectFits(page, width, "end");
@@ -128,4 +129,22 @@ test.describe("scripts off", () => {
     await expect(page.locator("noscript p")).toBeVisible();
     await expect(page.locator("#begin")).toBeDisabled();
   });
+});
+
+test("the end screen opens its book, but never through a double tap", async ({ page }) => {
+  await page.goto(GAME);
+  await page.locator(".pack").nth(2).click();
+  await press(page, page.locator("#begin"));
+  // the second tap of a double tap, on the link that has just appeared
+  await page.evaluate(() => document.getElementById("next").addEventListener("click", () => setTimeout(() => document.getElementById("try").dispatchEvent(new MouseEvent("click", { bubbles: true, cancelable: true, detail: 2 })))));
+  for (let turn = 0; turn < 6; turn++) {
+    await press(page, page.locator("#fake"));
+    await press(page, page.locator("#next"));
+  }
+  await expect(page.locator("#end")).toBeVisible();
+  await page.waitForTimeout(500);
+  await expect(page).toHaveURL(/tin-hay-xao/);
+  await page.locator("#try").click();
+  await expect(page).toHaveURL(/doc-sach\/foolproof\/$/);
+  await expect(page.locator("h1")).toHaveText("Foolproof");
 });

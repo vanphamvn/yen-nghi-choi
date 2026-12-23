@@ -19,5 +19,6 @@ export default {
   ],
   idea: "Ráng tưởng tượng bạn mình nghĩ gì cũng chưa chắc đoán trúng hơn. Hỏi thẳng thì trúng hơn nhiều.",
   book: "Mindwise",
+  shelf: "mindwise", // its page in /choi/doc-sach/
   author: "Nicholas Epley"
 };
