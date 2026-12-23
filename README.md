@@ -1,6 +1,6 @@
 # Yên · Coffee & Tea
 
-Một góc website tương tác của quán **Yên Coffee & Tea**, với nhân vật Cục Yên và 20 hoạt cảnh SVG. Đây không phải website đặt hàng.
+Một góc website tương tác của quán **Yên Coffee & Tea**. Nhân vật Cục Yên đã ngừng dùng từ 23/12/2026; hình cũ chỉ còn để lưu trữ. Đây không phải website đặt hàng.
 
 Website: https://yen-nghi-choi.vercel.app/
 

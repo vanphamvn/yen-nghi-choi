@@ -8,6 +8,7 @@ The owner **stopped Yên Lab game development and the visual novel** (`/tinh-huo
 - The `/lab/` and `/tinh-huong/` pages already published stay as they are. Fixing something broken on them is fine; removing them needs an owner decision.
 - "Mindfulness" is a focus area, not permission to resume these games. Its format, and the community plan, are not decided yet: ask the owner before starting work on them.
 - The Phaser and 3D games remain stopped.
+- **Cục Yên is retired (owner decision 2026-12-23).** Do not use the mascot, his name, voice or artwork in anything new: pages, features, copy, illustrations, social images. Write as the café instead ("Yên" or "quán"). This overrides every older mention of Cục Yên in this file, `DESIGN.md`, the skills and the docs. Do not design a replacement mascot unless the owner asks. Pages that still show him stay as they are until the owner decides on removal.
 
 ---
 

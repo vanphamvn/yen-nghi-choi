@@ -71,7 +71,9 @@ components:
 
 ## Product and tone
 
-Yên Coffee & Tea is a real café. The website offers a playful encounter with Cục Yên, then invites an optional offline visit. Yên Lab is a **beta** collection of short, evidence-informed interactive exercises for feeling a little calmer. It is not a medical device, diagnosis, treatment, leaderboard or compulsory wellness habit.
+**Cục Yên is retired (owner decision 2026-12-23).** Do not use the mascot in new work; the café speaks for itself.
+
+Yên Coffee & Tea is a real café. The website offers something playful, then invites an optional offline visit. Yên Lab is a **beta** collection of short, evidence-informed interactive exercises for feeling a little calmer. It is not a medical device, diagnosis, treatment, leaderboard or compulsory wellness habit.
 
 Keywords: *warm paper, quiet humor, tactile interaction, friendly clarity, playful restraint*. Avoid generic corporate SaaS cards, neon-glass dashboards, gamified performance pressure, casino-like rewards or laboratory impersonation.
 
@@ -87,7 +89,7 @@ Never rely on color alone. Check text contrast at actual rendered sizes: WCAG AA
 
 Keep Noto Sans for interface text and Noto Serif for selective editorial headlines, with system fallbacks. Respect Vietnamese accents at 320–390px widths and browser font substitution. Body is normally 16px or larger; captions not smaller than 14px for touch-first flows. Avoid tiny uppercase tracking, ambiguous Gen Z slang, decorative rotated labels covering text, and walls of instructional copy. One direct action and one short sentence per step.
 
-The Cục Yên voice may be dry, unexpected and lightly absurd, but the action must always be obvious. A joke never replaces the name of a button, error or safety instruction.
+The café's voice may be dry, unexpected and lightly absurd, but the action must always be obvious. A joke never replaces the name of a button, error or safety instruction.
 
 ## Layout and composition
 
@@ -103,7 +105,7 @@ A timed breathing guide must use unambiguous pacing and stop controls, never pre
 
 ## Visual assets
 
-Reuse approved Yên branding and Cục Yên's established web identity; do not confuse it with the archived Phaser sprite-art policy. For *new* illustrations, define composition, palette, material and style up front. Visual polish needs real browser inspection at actual runtime scale; successful tests alone do not certify aesthetics. Avoid stock-looking placeholder imagery and copying competitors' assets.
+Reuse approved Yên branding; do not confuse it with the archived Phaser sprite-art policy. For *new* illustrations, define composition, palette, material and style up front. Visual polish needs real browser inspection at actual runtime scale; successful tests alone do not certify aesthetics. Avoid stock-looking placeholder imagery and copying competitors' assets.
 
 ## Interaction patterns
 

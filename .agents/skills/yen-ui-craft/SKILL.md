@@ -5,7 +5,7 @@ description: Design, build, review and visually QA Yên Coffee & Tea's static we
 
 # Yên UI Craft — Codex / Claude
 
-Use this **before** any work on the homepage, site copy, Cục Yên web interactions, a new `lab/` mini tool, CSS, animation, mobile UX or visual QA. This is the active web-interface skill from 2026-11-19.
+Use this **before** any work on the homepage, site copy, web interactions, a new `lab/` mini tool, CSS, animation, mobile UX or visual QA. This is the active web-interface skill from 2026-11-19.
 
 ## Project boundaries
 
@@ -29,7 +29,7 @@ Open the current page in an actual browser where available. Capture desktop (144
 
 ### 2. Design with a persistent identity
 
-Use `DESIGN.md` as the authority for palette, typography, geometry, voice and motion. Derive a page-specific style brief: primary action, single visual focal point, layout, major states, touch affordances, stop/exit, and fallback. Reuse the **existing** Yên mark and Cục Yên web personality. Do not borrow a brand from Awesome DESIGN.md or generate random "premium" gradients. New visual direction needs a reason tied to Yên.
+Use `DESIGN.md` as the authority for palette, typography, geometry, voice and motion. Derive a page-specific style brief: primary action, single visual focal point, layout, major states, touch affordances, stop/exit, and fallback. Reuse the **existing** Yên mark (the Cục Yên mascot is retired, do not use him). Do not borrow a brand from Awesome DESIGN.md or generate random "premium" gradients. New visual direction needs a reason tied to Yên.
 
 ### 3. Build the smallest complete interaction
 
