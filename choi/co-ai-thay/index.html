@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f2f1ea">
+<meta name="description" content="Có ai thấy không? Một người giấu, một người đếm mèo.">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,900;1,9..144,400&display=swap">
+<link rel="stylesheet" href="/choi/choi.css">
+<link rel="stylesheet" href="/choi/hieu-nhau/hieu-nhau.css">
+<link rel="stylesheet" href="/choi/co-ai-thay/co-ai-thay.css">
+<title>Có ai thấy không? | Góc chơi</title>
+<link rel="canonical" href="https://yencafeday.com/choi/co-ai-thay/">
+<link rel="stylesheet" href="/season/season.css">
+<script src="/season/season.js"></script>
+</head>
+<body>
+<main class="page" id="page">
+  <svg class="shade" id="shade" viewBox="0 0 600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
+  <header class="top"><a class="home" href="/" aria-label="Yên Coffee &amp; Tea, về trang chủ"><span class="logo"></span></a><a class="back" href="/choi/">Góc chơi</a></header>
+
+  <section id="start">
+    <div class="wall"><h1 id="start-title" tabindex="-1">Có ai thấy không?</h1></div>
+    <div class="floor"><div class="set"><i class="chair far"></i><i class="chair near"></i><div class="table">
+      <div class="print stage" id="cover" aria-hidden="true"></div>
+      <p class="slip rule">Hai người, một điện thoại. Một người giấu, một người đếm mèo.</p>
+      <div class="actions"><button class="go" id="begin" type="button" disabled>Chơi hai người</button><button class="back" id="solo" type="button" disabled>Chơi một mình</button></div>
+      <noscript><p class="slip">Trò này cần JavaScript để chạy.</p></noscript>
+    </div></div></div>
+  </section>
+
+  <section id="dress" hidden>
+    <div class="wall"><p class="count" id="dress-count"></p><h2 id="dress-title" tabindex="-1"></h2></div>
+    <div class="floor"><div class="set"><i class="chair far"></i><i class="chair near"></i><div class="table">
+      <p class="slip rule">Người kia quay mặt đi nha. Chọn một thứ:</p>
+      <div class="things" id="things"></div>
+    </div></div></div>
+  </section>
+
+  <section id="guess" hidden>
+    <div class="wall"><h2 id="panic" tabindex="-1"></h2></div>
+    <div class="floor"><div class="set"><i class="chair far"></i><i class="chair near"></i><div class="table">
+      <div class="print stage" id="stage" aria-hidden="true"></div>
+      <p class="slip rule" id="guess-ask"></p>
+      <div class="options"><button class="option" id="yes" type="button"></button><button class="option" id="no" type="button"></button></div>
+      <div class="actions"><button class="back" id="other" type="button">Chọn thứ khác</button></div>
+    </div></div></div>
+  </section>
+
+  <section id="pass" hidden>
+    <div class="wall"><p class="count" id="pass-count"></p><h2 id="pass-title" tabindex="-1"></h2></div>
+    <div class="floor"><div class="set"><i class="chair far"></i><i class="chair near"></i><div class="table">
+      <p class="slip rule" id="job"></p>
+      <label class="slip slow"><input type="checkbox" id="slow"> Cho mình 10 giây</label>
+      <div class="actions"><button class="go" id="light" type="button">Bật đèn</button></div>
+    </div></div></div>
+  </section>
+
+  <section id="look" hidden>
+    <div class="wall"><h2 id="look-title" tabindex="-1">Đếm mèo!</h2></div>
+    <div class="floor"><div class="set"><div class="table">
+      <div class="print room" id="room" role="img" aria-label="Quán đông khách, có mấy con mèo"></div>
+      <span class="time" id="time" aria-hidden="true"><i></i></span>
+    </div></div></div>
+  </section>
+
+  <section id="cats" hidden>
+    <div class="wall"><h2 id="cats-title" tabindex="-1">Tắt đèn! Mấy con mèo?</h2></div>
+    <div class="floor"><div class="set"><i class="chair far"></i><i class="chair near"></i><div class="table"><div class="numbers" id="numbers"></div></div></div></div>
+  </section>
+
+  <section id="odd" hidden>
+    <div class="wall"><h2 id="odd-title" tabindex="-1">Mà nãy trong quán có ai bị gì không?</h2></div>
+    <div class="floor"><div class="set"><i class="chair far"></i><i class="chair near"></i><div class="table">
+      <button class="option" id="none" type="button"></button>
+      <div class="things" id="seen"></div>
+    </div></div></div>
+  </section>
+
+  <section id="reveal" hidden>
+    <div class="wall"><h2 id="reveal-title" tabindex="-1"></h2></div>
+    <div class="floor"><div class="set"><i class="chair far"></i><i class="chair near"></i><div class="table">
+      <div class="print room" id="truth" role="img"></div>
+      <div class="slip said"><p id="who-hid"></p><p id="who-counted"></p><p id="cat-count"></p></div>
+      <p class="slip rule" id="reveal-line"></p>
+      <div class="actions"><button class="go" id="next" type="button"></button></div>
+    </div></div></div>
+  </section>
+
+  <section id="end" hidden>
+    <div class="wall"><h2 id="score" tabindex="-1"></h2></div>
+    <div class="floor"><div class="set"><i class="chair far"></i><i class="chair near"></i><div class="table">
+      <div class="pair">
+        <figure><div class="print" id="felt" aria-hidden="true"></div><figcaption>Mình tưởng</figcaption></figure>
+        <figure><div class="print" id="was" aria-hidden="true"></div><figcaption>Thiệt ra</figcaption></figure>
+      </div>
+      <div class="bill">
+        <p class="line" id="line"></p>
+        <p id="idea"></p>
+        <details><summary>Thiệt không?</summary><p id="study"></p><p id="cheat"></p></details>
+      </div>
+      <div class="idea"><span class="cover" aria-hidden="true"></span><div><p>Còn chê người ta thì sao? <cite>The Wisest One in the Room</cite>, Thomas Gilovich và Lee Ross</p><a class="back" id="try" href="/choi/doc-sach/wisest-one-in-the-room/">Thử cuốn này</a></div></div>
+      <div class="actions"><button class="go" id="again" type="button">Chơi lại</button><a class="back" href="/choi/">Trò khác</a></div>
+    </div></div></div>
+  </section>
+</main>
+<script type="module" src="/choi/co-ai-thay/game.js"></script>
+</body>
+</html>
