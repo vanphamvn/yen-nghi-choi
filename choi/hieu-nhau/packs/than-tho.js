@@ -1,4 +1,4 @@
-// Wording NOT yet approved by the owner (built 23.12.2026). Source of truth: docs/teen-corner/hieu-nhau-packs.md
+// Wording approved by the owner on 23.12.2026. Source of truth: docs/teen-corner/hieu-nhau-packs.md
 export default {
   id: "than-tho",
   title: "Than thở",

@@ -3,7 +3,7 @@
 Status: packs 1 to 3 approved by the owner, 23/12/2026. Released at `/choi/hieu-nhau/` and linked from Góc chơi by owner decision, 23/12/2026, before the test with customers.
 Pack 4 (Ba mẹ): wording approved and release decided by the owner, 23/12/2026, before any test with customers.
 Pack 5 (Tết): wording approved and release decided by the owner, 23/12/2026, before any test with customers.
-Pack 6 (Than thở): built 23/12/2026. **Wording not approved by the owner yet**, not released, not tested with teenagers.
+Pack 6 (Than thở): built 23/12/2026, wording approved by the owner, 23/12/2026. Not released, not tested with teenagers.
 Still open: check the *Make It Stick* and *Irresistible* ideas in the books themselves.
 **No real teenager has checked this wording yet.**
 
