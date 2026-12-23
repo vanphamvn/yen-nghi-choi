@@ -151,3 +151,17 @@ button.spot{cursor:pointer}
 .receipt li{display:flex;justify-content:space-between;gap:8px;padding:4px 0;border-top:1px dashed #857f73}
 .receipt p{margin:0}
 .receipt .total{padding:6px 0 2px;border-top:2px solid var(--black);color:var(--burg);font:900 22px/1.2 var(--serif)}
+
+/* Behind Their Screens: a message, two choices, and the back of a phone */
+.buzz{display:flex;align-items:center;gap:12px;padding:2px 6px}
+.buzz b{font-size:14px;color:var(--burg)}
+#page .buzz h2{padding:0;font-size:clamp(20px,5.6vw,28px)}
+#page .evening .art{height:auto}
+#page .evening .art svg{display:block;width:100%;height:auto;max-height:28dvh}
+.options.two{grid-template-columns:1fr 1fr}
+.voices:empty,#lines:empty{display:none}
+#next,#done,#duck-says{scroll-margin:14px}
+.backs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.backs span{display:block;padding:5px 5px 7px;background:#fffdf6;box-shadow:-3px 5px 0 rgba(50,22,8,.32);text-align:center;font-size:14px}
+.backs span:nth-child(odd){transform:rotate(-1.500deg)}.backs span:nth-child(2){transform:rotate(1deg)}
+.backs svg{display:block;width:100%;max-height:24dvh}

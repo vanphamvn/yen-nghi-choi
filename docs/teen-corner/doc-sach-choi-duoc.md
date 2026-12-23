@@ -23,6 +23,12 @@ Added 23/12/2026, the book named at the end of "Một tuần 200.000đ". Wording
 |---|---|---|---|
 | *Dollars and Sense* `/choi/doc-sach/dollars-and-sense/` | Buy four things with paper money, note by note, then four with one "Tít!" each. Guess what each round cost | The quicker you pay, the less you notice | An [interview with Jeff Kreisler](https://www.successpodcast.com/show-notes/2018/2/7/why-your-brain-struggles-to-understand-money-with-jeff-kreisler), one of the authors, and the abstract of [an independent review of 71 papers](https://doi.org/10.1016/j.jretai.2024.05.003). Not the book |
 
+Added 23/12/2026, the book named at the end of "Phía sau tấm hình". Wording by Yên, released by owner decision the same day, before any test with customers:
+
+| Book | What you do | The idea it leaves | What it rests on |
+|---|---|---|---|
+| *Behind Their Screens* `/choi/doc-sach/behind-their-screens/` | Be Vịt for an evening: three friends write at dinner, at the film and at bedtime. Answer or put the phone down; each time somebody is let down a little. Then be Vịt's mother, who saw only the back of a phone three times, and choose what to say | From outside you only see the back of the phone. To know, ask | The [publisher's description](https://www.penguinrandomhouse.com/books/710573/behind-their-screens-by-emily-weinstein-and-carrie-james/) for silence being read as rude, and [Harvard's article](https://www.gse.harvard.edu/ideas/usable-knowledge/22/08/teens-digital-world) for the survey and for asking. Not the book |
+
 ## Limits
 
 - The *Mindwise* study was on couples. Applying it to friends is our step, and the page says so.
@@ -32,4 +38,5 @@ Added 23/12/2026, the book named at the end of "Một tuần 200.000đ". Wording
 - *Verified* shows one ugly and honest site on purpose, so that nobody learns "pretty means fake".
 - *Dollars and Sense*: the review found a small effect on **spending**. It did not test memory or this game, so the page gives an honest line when the "Tít" round was remembered better, and says one round proves nothing.
 - Two studies co-authored by Dan Ariely have been retracted ([2021](https://retractionwatch.com/2021/09/14/highly-criticized-paper-on-dishonesty-retracted), [2026](https://retractionwatch.com/2026/09/03/procrastination-study-duke-dan-ariely-psychological-science-data-colada-tampering-retraction/)). Neither is used here, and the page rests on other sources.
+- *Behind Their Screens*: the survey was of teenagers in the United States. Neither choice is shown as the right one, and the page gives no rule about screen time. The mother asks; nobody opens the phone for her.
 - Nothing is stored or sent, and nobody is asked to type anything.

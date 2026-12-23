@@ -60,3 +60,9 @@ test("no camera, nothing stored, sent or typed, and every local file exists", ()
   const art = read(dir + "art.js");
   for (const scene of [...MINE, ...THEIRS]) assert.match(art, new RegExp(`^  ${scene.id}: `, "m"));
 });
+
+test("the end screen opens the shelf page of the book it names", () => {
+  assert.ok(read("choi/sau-tam-hinh/index.html").includes('href="/choi/doc-sach/behind-their-screens/"'));
+  assert.ok(read("choi/doc-sach/behind-their-screens/index.html").includes("<title>Behind Their Screens "));
+  assert.ok(read("choi/sau-tam-hinh/scenes.js").includes('BOOK = "Behind Their Screens"'));
+});
