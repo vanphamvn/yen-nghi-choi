@@ -117,6 +117,7 @@ h1{margin:0;font-family:var(--serif);font-weight:900;font-variation-settings:'op
 .book{display:inline-flex;align-items:center;gap:.7em;min-height:52px;padding:.55em 1.4em;border:1.5px solid currentColor;border-radius:999px;text-decoration:none;font-weight:700;font-size:17px;transition:background-color .2s,color .2s}
 .book svg{width:22px;height:22px;flex:none}
 .book:hover{background:var(--ink);color:var(--wall)}
+.more{display:flex;flex-wrap:wrap;justify-content:center;gap:0 20px}
 .letter{display:inline-flex;align-items:center;min-height:44px;padding:0 .4em;font-size:16px;font-weight:600;text-underline-offset:.3em}
 .cta i{font-style:normal;transition:transform .2s}.cta:hover i{transform:translateX(4px)}
 .soft{margin:0;font:italic 400 clamp(15px,2vh,18px)/1.35 var(--serif);text-wrap:balance}
@@ -138,7 +139,7 @@ h1{margin:0;font-family:var(--serif);font-weight:900;font-variation-settings:'op
   h1{font-size:clamp(60px,min(12.8vw,21vh),280px);text-align:left;grid-row:1;margin-bottom:4vh}
   h1{white-space:nowrap}.ln:nth-child(-n+2){display:inline-block}.ln:first-child{margin-right:.2em}
   .sign{width:clamp(160px,26vh,300px)}
-  .info{min-width:0}.soft{max-width:30ch}.ways{justify-items:start}.letter{padding-left:0}
+  .info{min-width:0}.soft{max-width:30ch}.ways{justify-items:start}.more{justify-content:flex-start}.letter{padding-left:0}
   .info{grid-row:1;grid-column:2;justify-items:start;text-align:left}
   .tape{position:absolute;left:0;bottom:calc(74px + env(safe-area-inset-bottom));margin:0 0 0 -9vw;z-index:-1}
   .top{grid-template-columns:auto 1fr;}.front{grid-column:1}.sun{grid-column:2}
@@ -176,7 +177,7 @@ h1{margin:0;font-family:var(--serif);font-weight:900;font-variation-settings:'op
     </h1>
 
     <div class="info" id="yen-ngoai-doi">
-      <p class="when"><b>Láng Dài, Đất Đỏ</b></p>
+      <p class="when"><b>Láng Dài, Đất Đỏ</b><br><b>6:00 – 22:00</b></p>
       <p class="soft">Ghé uống cà phê, trà<br>và ngồi nghỉ một chút.</p>
       <div class="ways">
         <a class="cta" href="https://maps.app.goo.gl/CxPWLPyZMRsHRYa46" target="_blank" rel="noopener noreferrer">
@@ -187,7 +188,10 @@ h1{margin:0;font-family:var(--serif);font-weight:900;font-variation-settings:'op
           <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 6C9.5 4.3 6 4 2.5 4.5v14C6 18 9.5 18.3 12 20c2.5-1.7 6-2 9.5-1.5v-14C18 4 14.5 4.3 12 6Zm0 0v14"/></svg>
           Đọc sách
         </a>
-        <a class="letter" id="letter" href="/soon/">Mở thư mời</a>
+        <div class="more">
+          <a class="letter" href="tel:+84775722586" aria-label="Gọi quán: 0775 722 586">0775 722 586</a>
+          <a class="letter" id="letter" href="/soon/">Mở thư mời</a>
+        </div>
       </div>
     </div>
   </div>

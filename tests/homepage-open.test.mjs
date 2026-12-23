@@ -27,3 +27,9 @@ test("the bookshelf and the invitation are one tap away and exist", () => {
 test("the stopped games are not promoted", () => {
   for (const path of ["/lab/", "/tinh-huong/", "/game/"]) assert.ok(!html.includes('href="' + path), path);
 });
+
+test("opening hours and a phone link that dials the number shown", () => {
+  assert.ok(html.includes("6:00 – 22:00"));
+  const [, dial, shown] = html.match(/href="tel:\+84(\d+)"[^>]*>([\d ]+)</);
+  assert.equal("0" + dial, shown.replaceAll(" ", ""));
+});
