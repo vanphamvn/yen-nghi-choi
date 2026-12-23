@@ -59,13 +59,14 @@ done. Then the power goes out with a queue at the counter. How many can you stil
 
 ## 4. "Còn sớm chán"
 
+Built, wording not approved yet: [con-som-chan.md](con-som-chan.md), at `/choi/con-som-chan/`.
+
 Guess how many seconds you need to pack a school bag. Then do it, with a cat on the notebook and a missing pen. Guess again, this time after
-seeing the steps one by one. Was the second guess closer?
-- **Idea it leaves:** list the steps before you guess the time.
-- **Sources to check:** Buehler and others (1994): 37 students expected 33.9 days for a thesis and took 55.5. Kruger and Evans (2004):
-  listing the parts gave more realistic guesses, but not for every kind of task.
-- **Book after it:** none found yet.
-- **Risk:** the cat makes everyone late, so the game must admit that it cheats.
+seeing the steps one by one, with your own times from the first round. Then compare both guesses.
+- **Idea it leaves:** list the steps, and remember how long it took last time.
+- **Sources:** Buehler, Griffin and Ross (1994), read. Kruger and Evans (2004), only through later papers. **Corrected after reading:** what
+  removed the bias in 1994 was linking the guess to past experience, not listing steps. Listing steps has mixed results.
+- **Risk:** the cat makes everyone late, so the game admits that it cheats.
 
 ## 5. "Làm thử một ca"
 

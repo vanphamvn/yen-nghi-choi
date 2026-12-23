@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f2f1ea">
+<meta name="description" content="Còn sớm chán. Đoán coi soạn cặp mất mấy giây, rồi soạn thử với một con mèo.">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,900;1,9..144,400&display=swap">
+<link rel="stylesheet" href="/choi/choi.css">
+<link rel="stylesheet" href="/choi/hieu-nhau/hieu-nhau.css">
+<link rel="stylesheet" href="/choi/con-som-chan/con-som-chan.css">
+<title>Còn sớm chán | Góc chơi</title>
+<link rel="stylesheet" href="/season/season.css">
+<script src="/season/season.js"></script>
+</head>
+<body>
+<main class="page" id="page">
+  <svg class="shade" id="shade" viewBox="0 0 600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
+  <header class="top"><a class="home" href="/" aria-label="Yên Coffee &amp; Tea, về trang chủ"><span class="logo"></span></a><a class="back" href="/choi/">Góc chơi</a></header>
+
+  <section id="start">
+    <div class="wall"><h1 id="start-title" tabindex="-1">Còn sớm chán</h1><p class="lede">Soạn cặp thôi mà, mấy giây?</p></div>
+    <div class="floor"><div class="set"><i class="chair far"></i><i class="chair near"></i><div class="table">
+      <div class="print" id="cover" aria-hidden="true"></div>
+      <p class="slip rule">Đoán trước mất bao lâu. Rồi soạn thử.</p>
+      <div class="actions"><button class="go" id="begin" type="button" disabled>Soạn cặp</button></div>
+      <noscript><p class="slip">Trò này cần JavaScript để chạy.</p></noscript>
+    </div></div>
+    <p class="fine">Không ai hối. Chậm cũng không thua.</p></div>
+  </section>
+
+  <section id="guess" hidden>
+    <div class="wall"><h2 id="guess-title" tabindex="-1">Có năm món. Mấy giây xong?</h2></div>
+    <div class="floor"><div class="set"><i class="chair far"></i><i class="chair near"></i><div class="table">
+      <ul class="things" id="things"></ul>
+      <div class="tickets" id="tickets-1" role="group" aria-labelledby="guess-title"></div>
+    </div></div></div>
+  </section>
+
+  <section id="play" hidden>
+    <div class="wall"><h2 id="play-title" tabindex="-1">Bỏ đồ vô cặp</h2></div>
+    <div class="floor"><div class="set"><i class="chair far"></i><i class="chair near"></i><div class="table">
+      <div class="room" id="room"></div>
+      <p class="slip" id="words" role="status"></p>
+      <ul class="need slip" id="need" aria-label="Đồ cần mang"></ul>
+    </div></div></div>
+  </section>
+
+  <section id="result" hidden>
+    <div class="wall"><h2 id="result-title" tabindex="-1"></h2></div>
+    <div class="floor"><div class="set"><i class="chair far"></i><i class="chair near"></i><div class="table">
+      <div class="bill"><div id="bars"></div><p class="line" id="joke"></p></div>
+      <p class="slip" id="cheat"></p>
+      <div class="actions"><button class="go" id="tomorrow" type="button">Mai soạn nữa</button></div>
+    </div></div></div>
+  </section>
+
+  <section id="again-guess" hidden>
+    <div class="wall"><h2 id="steps-title" tabindex="-1">Mai thêm hộp màu. Đoán lại coi?</h2></div>
+    <div class="floor"><div class="set"><i class="chair far"></i><i class="chair near"></i><div class="table">
+      <div class="bill"><p id="steps-label">Từng bước, lần trước mất:</p><ol class="rows" id="steps" aria-labelledby="steps-label"></ol></div>
+      <div class="tickets" id="tickets-2" role="group" aria-labelledby="steps-title"></div>
+    </div></div></div>
+  </section>
+
+  <section id="end" hidden>
+    <div class="wall"><h2 id="score" tabindex="-1"></h2></div>
+    <div class="floor"><div class="set"><i class="chair far"></i><i class="chair near"></i><div class="table">
+      <div class="bill">
+        <div class="both" id="both"></div>
+        <p id="honest"></p>
+        <details><summary>Lần hai từng bước mất bao lâu?</summary><ol class="rows" id="receipt"></ol></details>
+      </div>
+      <div class="slip takeaway"><p id="idea"></p><p class="fine">Dựa vào <a href="https://doi.org/10.1037/0022-3514.67.3.366" rel="noreferrer">một nghiên cứu năm 1994</a> về chuyện đoán giờ.</p></div>
+      <div class="actions"><button class="go" id="again" type="button">Soạn lại từ đầu</button></div>
+    </div></div></div>
+  </section>
+</main>
+<script type="module" src="/choi/con-som-chan/game.js"></script>
+</body>
+</html>
