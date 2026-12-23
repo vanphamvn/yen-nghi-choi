@@ -51,7 +51,7 @@
   .stage{width:300px}#truth{width:270px}
   #start .stage,#guess .stage,#reveal .room{grid-column:1;grid-row:1/span 5;align-self:start}
   #start .table > :not(.print),#guess .table > :not(.print),#reveal .table > :not(.print){grid-column:2}
-  #end .table{grid-template-columns:200px minmax(0,1fr)}#end .pair{grid-template-columns:1fr;grid-row:1/span 2}#end .pair figcaption{padding:2px}
+  #end .table{grid-template-columns:200px minmax(0,1fr)}#end .pair{grid-template-columns:1fr;grid-row:1/span 3;align-self:start}#end .pair figcaption{padding:2px}
   #look .wall{position:absolute;opacity:0}#look .room{width:calc((100dvh - 140px)*1.333)}
   .things{grid-template-columns:repeat(6,minmax(0,1fr))}.thing{font-size:14px}
   .numbers{grid-template-columns:repeat(4,1fr)}.rule{font-size:16px}

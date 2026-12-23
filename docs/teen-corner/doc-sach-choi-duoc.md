@@ -35,8 +35,16 @@ Added 23/12/2026, the book named at the end of the "Ba mẹ" pack. Wording by Y�
 |---|---|---|---|
 | *You're Not Listening* `/choi/doc-sach/youre-not-listening/` | Cóc tells a story about a missing sandal, but your own "mình cũng vậy" keeps covering the picture. Say it, and that part of the story is lost. Swallow it, and you hear on by asking one more question. At the end Cóc asks for one of the stories you swallowed | To hear the whole story, ask one more question. Talking is give and take | An [article by Kate Murphy](https://nextbigideaclub.com/magazine/conversational-narcissist-heres-find/23701/) on the two kinds of response described by the sociologist Charles Derber. Not the book |
 
+Added 23/12/2026, the book linked at the end of "Có ai thấy không?". Wording by Yên, **not approved yet, not released**:
+
+| Book | What you do | The idea it leaves | What it rests on |
+|---|---|---|---|
+| *The Wisest One in the Room* `/choi/doc-sach/wisest-one-in-the-room/` | Choose the speed that feels right on your bicycle and call four neighbours "Rề rề!" or "Chạy ẩu!". Then sit on their bicycles: every label changes, though nobody changed speed, and now they call you names | Before saying "quá", ask: compared with whom? | The [free sample of chapter 1](https://www.simonandschuster.net/books/The-Wisest-One-in-the-Room/Thomas-Gilovich/9781451677553) on the publisher's site: the objectivity illusion, George Carlin's joke about slow and fast drivers, "too loud" and "too spicy". Not the rest of the book |
+
 ## Limits
 
+- *The Wisest One in the Room*: the sample does not mention the spotlight effect, so neither page says the book covers it. The link between the two is that Gilovich, Medvec and Savitsky (2000) name naive realism, the book's first theme, as related to feeling watched.
+- "Quá so với ai?" is Yên's question, not the authors' advice. The page also says that real traffic has real limits, so that nobody learns "too fast is only an opinion".
 - *You're Not Listening*: the article says telling your own story is fine and that balance matters, so the page says it too and Cóc asks for yours. It does not use the article's word "narcissism". The "Ba mẹ" pack uses a different idea from the same book.
 - The *Mindwise* study was on couples. Applying it to friends is our step, and the page says so.
 - In the 2006 study, rereading did **better** after 5 minutes; recalling won after 2 days and 1 week. So the page never claims that one minute of play shows which method works. It compares how sure you felt with what you remembered.

@@ -33,8 +33,8 @@ Two friends, one phone, about 2 minutes.
 - **Idea it leaves:** people notice you less than you think. They are busy counting their own cats.
 - **Source, read in full on 23/12/2026:** Gilovich, Medvec and Savitsky, "The spotlight effect in social judgment" (2000). People wearing an
   embarrassing T-shirt guessed that 46% of the room could name the face on it; 23% could. Details and limits: [co-ai-thay.md](co-ai-thay.md).
-- **Book after it (candidate):** *The Wisest One in the Room*, Thomas Gilovich and Lee Ross. Only one
-  second-hand mention says it covers this idea, so the game does not name the book.
+- **Book after it (candidate):** *The Wisest One in the Room*, Thomas Gilovich and Lee Ross. Its
+  sample does not cover this idea, so the playable book uses another one: we judge others from our own seat.
 - **Risks:** only clothes and objects, never bodies or looks. Sometimes B *will* notice: say so honestly, and make that funny too.
   The cat job distracts B on purpose, so the page must not present the result as proof.
 - **First thing to test:** how long the picture stays. Too short feels unfair, too long and everyone notices.

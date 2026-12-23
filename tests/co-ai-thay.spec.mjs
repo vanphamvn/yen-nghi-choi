@@ -85,6 +85,7 @@ for (const [width, height] of [[320, 640], [360, 800], [390, 844], [768, 1024], 
       await page.locator("summary").click();
       await expect(page.locator("#study")).toBeVisible();
       await expectFits(page, width, "end");
+      await expect(page.locator("#try")).toHaveAttribute("href", "/choi/doc-sach/wisest-one-in-the-room/");
       await tap(page.locator("#again"));
       await expect(page.locator("#start")).toBeVisible();
       expect(problems).toEqual([]);

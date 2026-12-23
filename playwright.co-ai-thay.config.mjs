@@ -4,7 +4,7 @@ const external = process.env.CO_AI_THAY_BASE_URL;
 const port = Number(process.env.CO_AI_THAY_PORT || 4502);
 export default defineConfig({
   testDir: "./tests",
-  testMatch: "co-ai-thay.spec.mjs",
+  testMatch: ["co-ai-thay.spec.mjs", "doc-sach-wisest-one-in-the-room.spec.mjs"], // the game, and the book it leads to
   timeout: 60_000,
   retries: 0,
   fullyParallel: true,

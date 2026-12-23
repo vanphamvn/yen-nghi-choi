@@ -72,4 +72,5 @@ test("nothing stored, sent or typed, and every local file exists", () => {
   for (const [, id] of read(dir + "game.js").matchAll(/element\("([^"]+)"\)/g)) assert.ok(html.includes(`id="${id}"`), "missing #" + id);
   assert.ok(read("choi/index.html").includes('href="/choi/co-ai-thay/"'));
   assert.ok(existsSync(new URL(dir + "den.svg", root)));
+  assert.ok(html.includes('id="try" href="/choi/doc-sach/wisest-one-in-the-room/"') && existsSync(new URL("choi/doc-sach/wisest-one-in-the-room/index.html", root)));
 });

@@ -79,8 +79,9 @@ Gilovich, Medvec and Savitsky, "The Spotlight Effect in Social Judgment", *Journ
 - People were not simply wrong: in study 1, those who guessed higher were in fact noticed more. And people can also *under*estimate how much they stand out.
 - It measured whether others could name the face on a shirt, not whether they laughed or minded.
 
-**The book:** *The Wisest One in the Room* (Thomas Gilovich and Lee Ross) was the candidate. The publisher's pages do not mention this topic, and the
-only sign found is a passing mention in another author's book. So the page names the study and no book. Check a copy before building a shelf page.
+**The book:** *The Wisest One in the Room* (Thomas Gilovich and Lee Ross) was the candidate. Its free
+sample (chapter 1) does not mention this topic, and the only sign found is a passing mention in another author's book. So the game rests on the study alone.
+The end screen links to the book for its own first idea, how we judge others from our own seat: "Còn chê người ta thì sao?". See [doc-sach-choi-duoc.md](doc-sach-choi-duoc.md).
 
 ## Limits
 - It is a game about looking, so blind players cannot play it. The result is described in words.
