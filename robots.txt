@@ -1,5 +1,23 @@
-# Public link-preview resources only. Separate groups for crawler compatibility.
-# All other crawlers remain blocked. robots.txt is not an access-control mechanism.
+# Google may read the visitor pages (owner decision 2026-12-23). Staff, HR and archived pages stay closed.
+# Facebook may read the link preview only. All other crawlers remain blocked.
+# robots.txt is not an access-control mechanism.
+User-agent: Googlebot
+Allow: /$
+Allow: /choi/
+Allow: /soon/
+Allow: /doc-gi/
+Allow: /meo-ngu/
+Allow: /tim-khac/
+Allow: /ve-mai/
+Allow: /season/
+Allow: /assets/quan/
+Allow: /favicon.svg$
+Allow: /yen-logo.svg$
+Allow: /og-preview.png$
+Allow: /robots.txt$
+Allow: /sitemap.xml$
+Disallow: /
+
 User-agent: facebookexternalhit
 Allow: /$
 Allow: /?
@@ -22,3 +40,5 @@ Disallow: /
 
 User-agent: *
 Disallow: /
+
+Sitemap: https://yencafeday.com/sitemap.xml

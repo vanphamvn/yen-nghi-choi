@@ -17,6 +17,7 @@ BUILD_INFO = "/build-info.json"
 META = "facebookexternalhit/1.1 (+http://www.facebook.com/externalhit_uatext.php)"
 AGENTS = ("facebookexternalhit", "Facebot")
 PUBLIC = ("/", "/?v=1", "/index.html", "/index.html?v=1", "/og-preview.png", "/og-preview.png?v=1", "/robots.txt")
+GOOGLE = ("/", "/choi/", "/choi/doc-sach/", "/choi/hieu-nhau/", "/soon/", "/doc-gi/", "/sitemap.xml")
 PRIVATE = ("/admin", "/admin/hr/", "/sop", "/sop/cafe/", "/lab/", "/og-preview.png/other", "/index.html/other")
 
 def allowed(policy, agent, path):
@@ -54,9 +55,16 @@ def policy_check(policy):
             assert allowed(policy, agent, path), (agent, path, "must allow")
         for path in PRIVATE:
             assert not allowed(policy, agent, path), (agent, path, "must disallow")
-    for agent in ("Googlebot", "meta-externalagent", "other"):
+    for agent in ("meta-externalagent", "other"):
         for path in PUBLIC + PRIVATE:
             assert not allowed(policy, agent, path), (agent, path, "must disallow")
+
+def google_check(policy):
+    # Checked on the repository file only: on a pull request the live robots.txt is still the old one.
+    for path in GOOGLE:
+        assert allowed(policy, "Googlebot", path), ("Googlebot", path, "must allow")
+    for path in PRIVATE + ("/trang-chu.html", "/quet-la/", "/admin/hr-shared/", "/sop/checklist/"):
+        assert not allowed(policy, "Googlebot", path), ("Googlebot", path, "must disallow")
 
 class Tags(HTMLParser):
     def __init__(self):
@@ -101,6 +109,7 @@ def main():
     parser.add_argument("--live", action="store_true")
     args = parser.parse_args()
     policy_check((ROOT / "robots.txt").read_text())
+    google_check((ROOT / "robots.txt").read_text())
     html_check((ROOT / "index.html").read_bytes())
     png_check((ROOT / "og-preview.png").read_bytes())
     print("Static checks passed")

@@ -5,6 +5,10 @@ on:
     branches: [main, fix/facebook-preview-diagnostics]
     paths:
       - robots.txt
+      - sitemap.xml
+      - vercel.json
+      - choi/**
+      - tests/search-pages.test.mjs
       - index.html
       - og-preview.png
       - tools/check-facebook-preview.py
@@ -12,6 +16,10 @@ on:
   pull_request:
     paths:
       - robots.txt
+      - sitemap.xml
+      - vercel.json
+      - choi/**
+      - tests/search-pages.test.mjs
       - index.html
       - og-preview.png
       - tools/check-facebook-preview.py
@@ -25,6 +33,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: python3 tools/check-facebook-preview.py
+      - run: node --test tests/search-pages.test.mjs
   production-diagnostics:
     runs-on: ubuntu-latest
     timeout-minutes: 6
