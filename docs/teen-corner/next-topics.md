@@ -27,13 +27,14 @@ Two friends, one phone, about 2 minutes.
 2. A guesses: will my friend notice?
 3. B gets the phone and a job: count the cats in the café. The picture stays for a few seconds, then the lights go out.
 4. "Mấy con mèo?" Then: "Có ai trong quán bị gì không?" B picks from pictures.
-5. Reveal both: what A feared, and what B saw. Swap. After three turns each: how often you were afraid, how often anyone noticed.
+5. Reveal both: what A feared, and what B saw. Swap. After two turns each: how often you were afraid, how often anyone noticed.
 
 - **Alone:** you count the cats, and then learn what you missed.
 - **Idea it leaves:** people notice you less than you think. They are busy counting their own cats.
-- **Source to check:** Gilovich, Medvec and Savitsky, "The spotlight effect in social judgment" (2000). People wearing an embarrassing
-  T-shirt overestimated how many others would remember it.
-- **Book after it (candidate):** *The Wisest One in the Room*, Thomas Gilovich and Lee Ross. Not checked yet whether it covers this study.
+- **Source, read in full on 23/12/2026:** Gilovich, Medvec and Savitsky, "The spotlight effect in social judgment" (2000). People wearing an
+  embarrassing T-shirt guessed that 46% of the room could name the face on it; 23% could. Details and limits: [co-ai-thay.md](co-ai-thay.md).
+- **Book after it (candidate):** *The Wisest One in the Room*, Thomas Gilovich and Lee Ross. Only one
+  second-hand mention says it covers this idea, so the game does not name the book.
 - **Risks:** only clothes and objects, never bodies or looks. Sometimes B *will* notice: say so honestly, and make that funny too.
   The cat job distracts B on purpose, so the page must not present the result as proof.
 - **First thing to test:** how long the picture stays. Too short feels unfair, too long and everyone notices.
