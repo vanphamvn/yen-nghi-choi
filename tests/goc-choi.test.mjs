@@ -58,10 +58,10 @@ test("the cat's hiding places are on the picture and big enough to tap", () => {
 });
 
 // Owner decision (28.11.2026): visitors find the play corner after they have seen the invitation, not on the homepage.
-test("the play corner is offered at the end of the invitation, and not on the homepage", () => {
+test("the play corner is offered on the homepage and at the end of the invitation", () => {
   const soon = read("soon/index.html");
   assert.ok(soon.includes('<a class="e-more" href="/choi/">'), "the invitation links to the play corner");
   assert.ok(/\.e-more\{[^}]*visibility:hidden[^}]*pointer-events:none/.test(soon), "the link is hidden and untouchable by default");
   assert.ok(soon.includes("#env.eleven .e-more{opacity:1;visibility:visible;pointer-events:auto"), "it appears only on the invitation's very last step");
-  assert.ok(!read("index.html").includes('href="/choi/"'), "the homepage carries only the opening notice and the invitation");
+  assert.ok(read("index.html").includes('<a class="play" href="/choi/">'), "the homepage links to the play corner"); // owner, 2026-12-23
 });

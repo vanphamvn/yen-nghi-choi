@@ -18,5 +18,6 @@ export default {
   ],
   idea: "Biết trước chiêu thì dễ nhận ra hơn. Mà lâu không gặp lại cũng dễ quên.",
   book: "Foolproof",
+  shelf: "foolproof", // its page in /choi/doc-sach/
   author: "Sander van der Linden"
 };

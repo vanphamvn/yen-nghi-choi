@@ -19,5 +19,6 @@ export default {
   ],
   idea: "Lướt hoài không dứt, một phần vì bảng tin không có chỗ hết. Không có gì báo là tới lúc ngừng.",
   book: "Irresistible",
+  shelf: "irresistible", // its page in /choi/doc-sach/
   author: "Adam Alter"
 };

@@ -18,5 +18,6 @@ export default {
   ],
   idea: "Đừng ngồi soi hoài một trang. Ra ngoài coi chỗ khác nói gì về nó.",
   book: "Verified",
+  shelf: "verified", // its page in /choi/doc-sach/
   author: "Mike Caulfield và Sam Wineburg"
 };

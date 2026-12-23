@@ -12,7 +12,7 @@ const HOLD_MS = 350; // after each change, so a double tap cannot also press the
 
 const element = id => document.getElementById(id);
 const screens = ["start", "ask", "pass", "end"].map(element);
-const buttons = [...document.querySelectorAll("section button")];
+const buttons = [...document.querySelectorAll("section button, section a")];
 const options = [...element("options").children];
 
 // Everything lives here, in memory only.
@@ -174,6 +174,7 @@ function finish() {
   element("idea").hidden = tooFew;
   element("idea-text").textContent = pack.idea;
   element("book").textContent = pack.book;
+  element("try").href = `/choi/doc-sach/${pack.shelf}/`;
   element("author").textContent = pack.author;
   element("again").textContent = alone || tooFew ? "Chơi lại" : "Đổi vai";
   element("list").replaceChildren(...pack.questions.flatMap((question, at) => {
@@ -212,7 +213,7 @@ element("page").dataset.pack = pack.id;
 element("shade").innerHTML = leafShadows();
 seat();
 
-element("page").addEventListener("click", event => { if (event.detail > 0 && event.target.closest("[aria-disabled=true]")) event.stopPropagation(); }, true);
+element("page").addEventListener("click", event => { if (event.detail > 0 && event.target.closest("[aria-disabled=true]")) { event.stopPropagation(); event.preventDefault(); } }, true);
 options.forEach((option, choice) => option.addEventListener("click", () => choose(choice)));
 element("two").addEventListener("click", () => begin(false));
 element("one").addEventListener("click", () => begin(true));
