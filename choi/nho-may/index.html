@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f2f1ea">
+<meta name="description" content="Nhờ máy làm giùm. Pha nước cho khách, có cái máy giúp.">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,900;1,9..144,400&display=swap">
+<link rel="stylesheet" href="/choi/choi.css">
+<link rel="stylesheet" href="/choi/hieu-nhau/hieu-nhau.css">
+<link rel="stylesheet" href="/choi/nho-may/nho-may.css">
+<title>Nhờ máy làm giùm | Góc chơi</title>
+<link rel="canonical" href="https://yencafeday.com/choi/nho-may/">
+<link rel="stylesheet" href="/season/season.css">
+<script src="/season/season.js"></script>
+</head>
+<body>
+<main class="page" id="page">
+  <svg class="shade" id="shade" viewBox="0 0 600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
+  <header class="top"><a class="home" href="/" aria-label="Yên Coffee &amp; Tea, về trang chủ"><span class="logo"></span></a><a class="back" href="/choi/">Góc chơi</a></header>
+
+  <section id="start">
+    <div class="wall"><h1 id="start-title" tabindex="-1">Nhờ máy làm giùm</h1><p class="lede">Có máy rồi, học chi nữa ta?</p></div>
+    <div class="floor"><div class="set"><i class="chair far"></i><i class="chair near"></i><div class="table">
+      <div class="cover-art" id="cover" aria-hidden="true"></div>
+      <p class="slip rule">Khách gọi nước, bạn pha. Bí thì nhờ cái máy kế bên.</p>
+      <div class="actions"><button class="go" id="begin" type="button" disabled>Mở quầy</button></div>
+      <noscript><p class="slip">Trò này cần JavaScript để chạy.</p></noscript>
+    </div></div>
+    <p class="fine">Khoảng 2 phút. Máy là Yên vẽ, không phải AI thật.</p></div>
+  </section>
+
+  <section id="play" hidden>
+    <div class="wall"><div class="steps"><p class="count" id="count"></p><span class="leaves" id="leaves" aria-hidden="true"></span></div></div>
+    <div class="floor"><div class="set"><i class="chair far"></i><i class="chair near"></i><div class="table">
+      <div class="slip guest"><span class="face" id="who" aria-hidden="true"></span><h2 id="order" tabindex="-1"></h2></div>
+      <div class="counter"><div class="glass" id="glass" aria-hidden="true"></div><div class="robot"><span id="robot" aria-hidden="true"></span><div class="helps" id="helps"><button class="back" id="hint" type="button">Gợi ý</button><button class="back" id="make" type="button">Làm luôn</button></div><p id="off" hidden>Máy tắt ngúm.</p><button class="back" id="water" type="button" hidden>Mời nước lọc</button></div></div>
+      <p class="spoken" id="inside"></p>
+      <p class="slip" id="note" role="status"></p>
+      <div class="tray" id="tray"></div>
+      <div class="actions"><button class="go" id="next" type="button" hidden></button></div>
+    </div></div></div>
+  </section>
+
+  <section id="cut" hidden>
+    <div class="wall"><h2 id="cut-title" tabindex="-1">Phụt. Cúp điện!</h2></div>
+    <div class="floor"><div class="set"><i class="chair far"></i><i class="chair near"></i><div class="table">
+      <div class="candle" id="candle" aria-hidden="true"></div>
+      <p class="slip rule">Máy tắt ngúm. Mà ngoài cửa còn ba khách.</p>
+      <div class="actions"><button class="go" id="light" type="button">Tự pha thôi</button></div>
+    </div></div></div>
+  </section>
+
+  <section id="end" hidden>
+    <div class="wall"><h2 id="score" tabindex="-1"></h2></div>
+    <div class="floor"><div class="set"><i class="chair far"></i><i class="chair near"></i><div class="table">
+      <div class="bill">
+        <ul class="served" id="list"></ul>
+        <p class="line" id="line"></p>
+        <details><summary>Chuyện thật trong lớp toán</summary><p>Gần một ngàn học sinh cấp ba ở Thổ Nhĩ Kỳ luyện toán, có nhóm được dùng AI.</p><ul><li>AI hỏi gì đáp nấy: điểm luyện tập cao hơn 48%. Tới lúc thi không có AI, điểm thấp hơn 17% so với nhóm chưa từng dùng.</li><li>AI chỉ gợi ý: điểm luyện tập cao hơn 127%. Lúc thi thì ngang nhóm chưa từng dùng.</li></ul><p><a href="https://doi.org/10.1073/pnas.2422633122" target="_blank" rel="noopener noreferrer">Bastani và cộng sự, 2025</a>. Đó là toán, không phải pha nước. Chơi trò này không đo được gì về bạn.</p></details>
+      </div>
+      <div class="slip wash"><span id="washer" aria-hidden="true"></span><p><b>Máy:</b> Có điện rồi! Đống ly dơ để máy rửa cho.</p></div>
+      <div class="idea"><span class="cover" aria-hidden="true"></span><div><p id="idea"></p><p class="fine">Muốn đọc thêm: <cite id="book"></cite>, <span id="author"></span></p><a class="back" id="try" href="/choi/doc-sach/co-intelligence/">Thử cuốn này</a></div></div>
+      <div class="actions"><button class="go" id="again" type="button">Mở quầy lại</button><a class="back" href="/choi/">Trò khác</a></div>
+    </div></div></div>
+  </section>
+</main>
+<script type="module" src="/choi/nho-may/game.js"></script>
+</body>
+</html>
