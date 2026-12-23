@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f2f1ea">
+<meta name="description" content="Làm thử một ca ở quán. Bốn việc nhỏ, giữ một, đổi một.">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,900;1,9..144,400&display=swap">
+<link rel="stylesheet" href="/choi/choi.css">
+<link rel="stylesheet" href="/choi/hieu-nhau/hieu-nhau.css">
+<link rel="stylesheet" href="/choi/lam-thu/lam-thu.css">
+<title>Làm thử một ca | Góc chơi</title>
+<link rel="stylesheet" href="/season/season.css">
+<script src="/season/season.js"></script>
+</head>
+<body>
+<main class="page" id="page">
+  <svg class="shade" id="shade" viewBox="0 0 600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
+  <header class="top"><a class="home" href="/" aria-label="Yên Coffee &amp; Tea, về trang chủ"><span class="logo"></span></a><a class="back" href="/choi/">Góc chơi</a></header>
+
+  <section id="start">
+    <div class="wall"><h1 id="start-title" tabindex="-1">Làm thử một ca</h1><p class="lede">Lớn lên làm gì? Chưa biết. Vô làm thử coi.</p></div>
+    <div class="floor"><div class="set"><i class="chair far"></i><i class="chair near"></i><div class="table">
+      <div class="card" aria-hidden="true"><div class="art" id="cover"></div></div>
+      <div class="slip deal"><p>Quán đông quá. Bạn làm giùm bốn lượt nha.</p></div>
+      <div class="actions"><button class="go" id="begin" type="button" disabled>Đeo tạp dề</button></div>
+      <noscript><p class="slip">Trò này cần JavaScript để chạy.</p></noscript>
+    </div></div>
+    <p class="fine">Khoảng 2 phút. Không bấm giờ, làm chậm cũng được.</p></div>
+  </section>
+
+  <section id="pick" hidden>
+    <div class="wall"><h2 id="ask" tabindex="-1"></h2><p class="lede" id="ask-more"></p></div>
+    <div class="floor"><div class="set"><i class="chair far"></i><i class="chair near"></i><div class="table">
+      <div class="jobs" id="jobs" role="group" aria-labelledby="ask"></div>
+      <div class="actions"><button class="go" id="picked" type="button">Vô ca</button></div>
+    </div></div></div>
+  </section>
+
+  <section id="job" hidden>
+    <div class="wall"><h2 id="job-name"></h2><div class="steps"><p class="count" id="count"></p><span class="leaves" id="leaves" aria-hidden="true"></span></div></div>
+    <div class="floor"><div class="set"><i class="chair far"></i><i class="chair near"></i><div class="table">
+      <article class="card work"><div class="art" id="art" aria-hidden="true"></div><div aria-live="polite"><h2 id="words" tabindex="-1"></h2><p id="note"></p></div></article>
+      <div class="slip dial" id="dial" hidden><label for="lift">Kê chân bàn</label><input id="lift" type="range" min="0" max="20" step="1"></div>
+      <div class="actions"><button class="go" id="do" type="button"></button><button class="back" id="other" type="button"></button><button class="go" id="next" type="button" hidden></button></div>
+    </div></div></div>
+  </section>
+
+  <section id="end" hidden>
+    <div class="wall"><h2 id="end-title" tabindex="-1"></h2></div>
+    <div class="floor"><div class="set"><i class="chair far"></i><i class="chair near"></i><div class="table">
+      <div class="bill">
+        <p class="line" id="line"></p>
+        <dl id="choices"></dl>
+        <details><summary>Bữa nay có gì?</summary><ol id="list"></ol></details>
+      </div>
+      <div class="idea"><span class="cover" aria-hidden="true"></span><div><p>Muốn biết mình thích gì thì làm thử cái đã.</p><p class="fine">Muốn đọc thêm: <cite>Range</cite>, David Epstein</p></div></div>
+      <div class="actions"><button class="go" id="again" type="button">Làm ca khác</button></div>
+    </div></div></div>
+  </section>
+</main>
+<script type="module" src="/choi/lam-thu/game.js"></script>
+</body>
+</html>

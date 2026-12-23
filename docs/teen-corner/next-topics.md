@@ -71,7 +71,8 @@ seeing the steps one by one, with your own times from the first round. Then comp
 ## 5. "Làm thử một ca"
 
 Four 20-second jobs at the café: making drinks, drawing the menu, fixing a wobbly table, calming a guest. Keep one, swap one, try again.
-- **Idea it leaves:** try things before you choose.
+- **Built, not released:** [lam-thu.md](lam-thu.md). No clock: a job ends when its joke lands.
+- **Idea it leaves:** you find out what you like by trying it.
 - **Book after it (candidate):** *Range*, David Epstein. The author's site also lists an edition for young readers.
 - **Risk:** never tell anyone which job suits them. It needs four small games, so it is the most work.
 
