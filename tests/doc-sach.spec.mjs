@@ -34,7 +34,7 @@ for (const [width, height] of SIZES) {
     const phone = width < 700;
     test.use({ viewport: { width, height }, isMobile: phone, hasTouch: phone });
 
-    test("seven books, there and back, with nothing loaded from strangers", async ({ page, baseURL }) => {
+    test("eight books, there and back, with nothing loaded from strangers", async ({ page, baseURL }) => {
       const problems = [];
       const hosts = new Set();
       page.on("pageerror", error => problems.push(String(error)));
@@ -42,9 +42,9 @@ for (const [width, height] of SIZES) {
       page.on("request", request => { const { host } = new URL(request.url()); if (host !== new URL(baseURL).host) hosts.add(host); });
       await page.goto("/choi/");
       await page.locator(`a[href="${SHELF}"]`).click();
-      await expect(page.locator("a.book")).toHaveCount(7);
+      await expect(page.locator("a.book")).toHaveCount(8);
       await expectFits(page, width, "shelf");
-      for (let at = 0; at < 7; at++) {
+      for (let at = 0; at < 8; at++) {
         await page.locator("a.book").nth(at).click();
         await expect(page.locator("#begin")).toBeEnabled();
         // one shared stylesheet: a new book must not repaint this notice on the others
@@ -351,6 +351,77 @@ for (const [width, height] of [...SIZES, [844, 390]]) {
   });
 }
 
+for (const [width, height] of [...SIZES, [844, 390]]) {
+  test.describe("Behind Their Screens, " + width + "px", () => {
+    const phone = width < 700 || height < 500;
+    test.use({ viewport: { width, height }, isMobile: phone, hasTouch: phone });
+    test("an evening as Vịt, then as the mother", async ({ page, context }) => {
+      const problems = [];
+      page.on("pageerror", error => problems.push(String(error)));
+      await openBook(page, "behind-their-screens");
+      await expectFits(page, width, "cover");
+      await press(page, page.locator("#begin"));
+      for (const [turn, choice] of ["answer", "down", "answer"].entries()) {
+        await expect(page.locator("#count")).toHaveText(`Tin nhắn ${turn + 1}/3`);
+        await expectFits(page, width, "message " + turn);
+        await press(page, page.locator("#" + choice));
+        await expect(page.locator("#voices .voice")).toHaveCount(2); // a friend and the mother, whatever was chosen
+        await expect(page.locator("#next")).toBeInViewport({ ratio: .99 });
+        await expectFits(page, width, "voices " + turn);
+        await press(page, page.locator("#next"));
+      }
+      await expect(page.locator("#backs rect[width='42']")).toHaveCount(2); // held up twice, lying face down once
+      await expectFits(page, width, "mother");
+      await press(page, page.locator("#lines button", { hasText: "Suốt ngày" }));
+      await expect(page.locator("#duck-says")).toContainText("Dạ.");
+      await expect(page.locator("#duck-says")).toBeInViewport({ ratio: .99 });
+      await expect(page.locator("#done")).toBeHidden();
+      await expectFits(page, width, "one line said");
+      await press(page, page.locator("#lines button", { hasText: "Ai nhắn" }));
+      await expect(page.locator("#duck-says")).toContainText("Chuyện dài lắm mẹ ơi!");
+      await expect(page.locator("#done")).toBeInViewport({ ratio: .99 });
+      await press(page, page.locator("#done"));
+      await expect(page.locator("#result")).toHaveText("Bạn trả lời 2 tin, úp máy 1 lần. Lần nào cũng có người hụt một chút. Còn mẹ thì tới câu thứ hai mới biết.");
+      await page.locator("summary").click();
+      await expectFits(page, width, "end");
+      await press(page, page.locator("#again"));
+      await expect(page.locator("#count")).toHaveText("Tin nhắn 1/3");
+      expect(problems).toEqual([]);
+      expect(await page.evaluate(() => localStorage.length + sessionStorage.length)).toBe(0);
+      expect(await context.cookies()).toEqual([]);
+    });
+  });
+}
+
+test("Behind Their Screens: always answering, always quiet, and the keyboard", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  const enter = async target => { await target.focus(); await page.keyboard.press("Enter"); };
+  await page.goto(SHELF + "behind-their-screens/");
+  await enter(page.locator("#begin"));
+  for (const [choice, lines, result] of [
+    ["#answer", ["Ai nhắn"], "Bạn trả lời cả ba tin. Lần nào mẹ cũng hụt một chút. Còn mẹ thì hỏi một câu là ra hết."],
+    ["#down", ["Đứng nhìn", "Suốt ngày", "Ai nhắn"], "Bạn úp máy cả ba lần. Lần nào cũng có đứa bạn ngồi chờ. Còn mẹ thì tới câu thứ ba mới biết."]
+  ]) {
+    for (let turn = 0; turn < 3; turn++) {
+      await expect(page.locator("#message")).toBeFocused();
+      await enter(page.locator(choice));
+      await expect(page.locator("#next")).toBeFocused();
+      await page.keyboard.press("Enter");
+    }
+    await expect(page.locator("#mum-title")).toBeFocused();
+    await expect(page.locator("#backs rect[width='42']")).toHaveCount(choice === "#answer" ? 3 : 0);
+    for (const line of lines) {
+      await enter(page.locator("#lines button", { hasText: line }));
+      if (line !== "Ai nhắn") await expect(page.locator("#lines button:focus")).toHaveCount(1);
+    }
+    await expect(page.locator("#done")).toBeFocused();
+    await page.keyboard.press("Enter");
+    await expect(page.locator("#result")).toHaveText(result);
+    await expect(page.locator("#end-title")).toBeFocused();
+    await enter(page.locator("#again"));
+  }
+});
+
 test("Dollars and Sense: too big a note, the other result, and the keyboard", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   const enter = async target => { await target.focus(); await page.keyboard.press("Enter"); };
@@ -439,7 +510,7 @@ test("a double tap presses only one button", async ({ page }) => {
 test.describe("playable books without scripts", () => {
   test.use({ javaScriptEnabled: false });
   test("say that they need JavaScript", async ({ page }) => {
-    for (const name of ["mindwise", "make-it-stick", "irresistible", "how-charts-lie", "verified", "foolproof", "dollars-and-sense"]) {
+    for (const name of ["mindwise", "make-it-stick", "irresistible", "how-charts-lie", "verified", "foolproof", "dollars-and-sense", "behind-their-screens"]) {
       await page.goto(SHELF + name + "/");
       await expect(page.locator("noscript p", { hasText: "Trang này cần JavaScript để chạy." })).toBeVisible();
       await expect(page.locator("#begin")).toBeDisabled();
