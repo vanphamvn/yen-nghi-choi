@@ -2,7 +2,7 @@
 // Run: node --test tests/homepage-open.test.mjs
 import test from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync, existsSync } from "node:fs";
+import { readFileSync, existsSync, readdirSync } from "node:fs";
 
 const root = new URL("../", import.meta.url);
 const html = readFileSync(new URL("index.html", root), "utf8");
@@ -57,7 +57,10 @@ test("the seasonal button is hidden without script, and falling paper stops with
 });
 
 test("every visitor page loads the season, in the head, and staff pages do not", () => {
-  const pages = ["choi/", "choi/doc-sach/", "choi/doc-sach/foolproof/", "choi/doc-sach/how-charts-lie/", "choi/doc-sach/irresistible/", "choi/doc-sach/make-it-stick/", "choi/doc-sach/mindwise/", "choi/doc-sach/verified/", "choi/hieu-nhau/", "choi/mot-tuan/", "choi/tin-hay-xao/", "doc-gi/", "meo-ngu/", "quet-la/", "tim-khac/", "ve-mai/", "soon/"];
+  // every page under choi/ is found by itself, so a new game cannot be released without the season
+  const games = readdirSync(new URL("choi/", root), { recursive: true }).filter((f) => f.endsWith("index.html")).map((f) => "choi/" + f.replace(/index\.html$/, ""));
+  assert.ok(games.length >= 13);
+  const pages = [...games, "doc-gi/", "meo-ngu/", "quet-la/", "tim-khac/", "ve-mai/", "soon/"];
   const head = (p) => { const s = readFileSync(new URL(p + "index.html", root), "utf8"); return s.slice(0, s.indexOf("</head>")); };
   for (const p of ["", ...pages]) assert.match(head(p), /<script src="\/season\/season\.js"(?! defer| async)/, p);
   for (const p of pages) assert.ok(head(p).includes('href="/season/season.css"'), p);

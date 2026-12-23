@@ -36,3 +36,5 @@
 /* /soon: on the closed envelope, behind its words */
 body > .season-btn{position:fixed;z-index:12;left:max(16px,env(safe-area-inset-left));top:calc(42px + env(safe-area-inset-top))}
 @media (prefers-reduced-motion:reduce){.season-fall{display:none!important}.season-lights i{animation:none}}
+/* a phone held sideways has no height to spare: a smaller string of lights, so the games keep their last button on screen */
+@media (max-height:480px){[data-season] .page > .top{margin-top:8px}.page > .season-lights,.season-lights{height:20px}.season-lights,.season-lights i{background-size:80px 20px!important}}
