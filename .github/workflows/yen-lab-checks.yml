@@ -9,6 +9,10 @@ on:
       - trang-chu.html
       - netlify.toml
       - vercel.json
+      - .vercelignore
+      - 404.html
+      - assets/quan/404.css
+      - tests/not-found-offline.test.mjs
       - tools/check-yen-lab-*.mjs
       - tests/yen-lab-engine.test.mjs
       - .github/codex/game-freeze.test.mjs
@@ -22,6 +26,10 @@ on:
       - trang-chu.html
       - netlify.toml
       - vercel.json
+      - .vercelignore
+      - 404.html
+      - assets/quan/404.css
+      - tests/not-found-offline.test.mjs
       - tools/check-yen-lab-*.mjs
       - tests/yen-lab-engine.test.mjs
       - .github/codex/game-freeze.test.mjs
@@ -42,3 +50,4 @@ jobs:
       - run: node --test .github/codex/game-freeze.test.mjs
       - run: node --test tests/yen-lab-engine.test.mjs
       - run: node tools/check-yen-lab-privacy.mjs
+      - run: node --test tests/not-found-offline.test.mjs

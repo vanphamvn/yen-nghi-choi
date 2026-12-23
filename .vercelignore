@@ -1,0 +1,4 @@
+# Offline by owner decision 2026-12-23: Yên Lab and the visual novel stay in Git but are not published on Vercel.
+# Netlify does the same with the forced 404 rules in netlify.toml. To bring a section back, remove it from both files.
+/lab
+/tinh-huong

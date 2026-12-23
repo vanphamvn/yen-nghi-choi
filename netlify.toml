@@ -30,12 +30,19 @@
     X-Frame-Options = "DENY"
     Cache-Control = "no-store"
 
-# Yên Lab catalog (LAB-F14, #138): any /lab/ address with no file (a planned game's reserved route, a typo) gets the
-# Lab's own 404 page with a way back to /lab/. Not forced, so every real file and folder index still wins.
+# Offline by owner decision 2026-12-23: Yên Lab and the visual novel stay in Git but are not published.
+# Forced, so the files still in the deploy are never served. Vercel does the same with .vercelignore.
 [[redirects]]
   from = "/lab/*"
-  to = "/lab/404.html"
+  to = "/404.html"
   status = 404
+  force = true
+
+[[redirects]]
+  from = "/tinh-huong/*"
+  to = "/404.html"
+  status = 404
+  force = true
 
 [[headers]]
   for = "/admin/hr-shared/*"

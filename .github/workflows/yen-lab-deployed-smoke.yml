@@ -4,30 +4,8 @@ name: Yên Lab deployed smoke
 #  - push to main  → production https://yencafeday.netlify.app (release evidence).
 # It first waits until the site's build-info.json reports exactly this commit, so a stale deploy can never pass.
 # Writes a release record (URL, commit, deploy id, browser, pass/fail) to the job summary and artifacts.
+# Manual only since 2026-12-23: the Lab is offline, so there is no deployed Lab to test.
 on:
-  pull_request:
-    paths:
-      - lab/**
-      - docs/yen-lab/game-kit.*
-      - netlify.toml
-      - yen-logo.svg
-      - favicon.svg
-      - game/preview-2d/tools/write-build-info.mjs
-      - tests/yen-lab-smoke.spec.mjs
-      - playwright.lab-smoke.config.mjs
-      - .github/workflows/yen-lab-deployed-smoke.yml
-  push:
-    branches: [main]
-    paths:
-      - lab/**
-      - docs/yen-lab/game-kit.*
-      - netlify.toml
-      - yen-logo.svg
-      - favicon.svg
-      - game/preview-2d/tools/write-build-info.mjs
-      - tests/yen-lab-smoke.spec.mjs
-      - playwright.lab-smoke.config.mjs
-      - .github/workflows/yen-lab-deployed-smoke.yml
   workflow_dispatch:
 permissions:
   contents: read

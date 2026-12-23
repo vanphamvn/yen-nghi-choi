@@ -124,9 +124,9 @@ export function checkCatalog() {
   const home = read('trang-chu.html'); // the Cục Yên homepage, kept at this address while / shows the opening notice
   check(!/catalog\.json|\.mjs["']/.test(home), 'homepage must not load the catalog or any game module');
 
-  // Fallback: unknown /lab/ addresses (planned routes included) get the Lab 404 page with a way back.
+  // Offline since 2026-12-23 (owner decision): every /lab/ address gets the site's own 404 page. lab/404.html is kept for a return.
   const rule = read('netlify.toml').split('[[redirects]]').slice(1).find(b => /from\s*=\s*"\/lab\/\*"/.test(b)) || '';
-  check(/to\s*=\s*"\/lab\/404\.html"/.test(rule) && /status\s*=\s*404\b/.test(rule) && !/force\s*=\s*true/.test(rule), 'netlify.toml needs an unforced /lab/* → /lab/404.html status 404 rule');
+  check(/to\s*=\s*"\/404\.html"/.test(rule) && /status\s*=\s*404\b/.test(rule) && /force\s*=\s*true/.test(rule), 'the Lab is offline: netlify.toml needs a forced /lab/* → /404.html status 404 rule');
   const notFound = read('lab/404.html');
   check(/href="\/lab\/"/.test(notFound) && !/<script/.test(notFound), 'lab/404.html needs a link to /lab/ and no script');
   const fallbackCopy = notFound.replace(/không thay thế tư vấn hoặc điều trị chuyên môn/g, '') + open.map(g => (read(`${g.route}index.html`).match(/class="game-note game-wait">([^<]*)</) || [])[1]).join(' ');

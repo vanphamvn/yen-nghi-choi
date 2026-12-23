@@ -5,10 +5,10 @@ The owner **stopped Yên Lab game development and the visual novel** (`/tinh-huo
 - Do **not** build, extend or release Yên Lab games, and do not pick up open Lab tickets (epic #124, #139–#141, #151–#154, #156–#161), unless the owner explicitly reactivates the Lab.
 - Do **not** write, illustrate, build or release further visual-novel days, art or engine work, and do not pick up its tickets (epic #218, #223–#229, #244–#247), unless the owner explicitly reactivates it. Do not run the `vn-coordinator` skill, the `vn-day` workflow or the `vn-*` agents.
 - Any background or scheduled coordinator for these games, including “Điều phối Yên Lab”, must stop. It is no longer authorized.
-- The `/lab/` and `/tinh-huong/` pages already published stay as they are. Fixing something broken on them is fine; removing them needs an owner decision.
+- `/lab/` and `/tinh-huong/` are **offline** (owner decision 2026-12-23). The source stays in Git, but both hosts answer 404: `.vercelignore` for Vercel, forced rules in `netlify.toml` for Netlify. Do not link to them or bring them back unless the owner asks.
 - "Mindfulness" is a focus area, not permission to resume these games. Its format, and the community plan, are not decided yet: ask the owner before starting work on them.
 - The Phaser and 3D games remain stopped.
-- **Cục Yên is retired (owner decision 2026-12-23).** Do not use the mascot, his name, voice or artwork in anything new: pages, features, copy, illustrations, social images. Write as the café instead ("Yên" or "quán"). This overrides every older mention of Cục Yên in this file, `DESIGN.md`, the skills and the docs. Do not design a replacement mascot unless the owner asks. Pages that still show him stay as they are until the owner decides on removal.
+- **Cục Yên is retired (owner decision 2026-12-23).** Do not use the mascot, his name, voice or artwork in anything new: pages, features, copy, illustrations, social images. Write as the café instead ("Yên" or "quán"). This overrides every older mention of Cục Yên in this file, `DESIGN.md`, the skills and the docs. Do not design a replacement mascot unless the owner asks. The old homepage `trang-chu.html` still shows him, but nothing links to it.
 
 ---
 
