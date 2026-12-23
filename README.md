@@ -30,7 +30,7 @@ Sau đó mở http://localhost:8000/ . Tránh mở bằng `file://` vì một s�
 
 1. Import repository GitHub này vào Vercel.
 2. Chọn **Framework Preset: Other** và **Root Directory: /**.
-3. Giữ `vercel.json` và `robots.txt` như cấu hình hiện tại.
+3. Giữ `vercel.json` và `robots.txt` như cấu hình hiện tại (xem **Bảo mật & SEO**).
 
 Dự án Vercel hiện tại đã liên kết với GitHub. Push lên nhánh `main` sẽ kích hoạt deploy tự động trên cùng domain, không cần tạo dự án mới.
 
@@ -44,7 +44,7 @@ Repository này đã có `netlify.toml`, nên Netlify có thể phục vụ nguy
 4. Chọn **Deploy / Publish**. Netlify sẽ tự động triển khai những commit tiếp theo của `main`.
 5. Kiểm tra `/`, `/assets/cuc-yen/mascot.svg`, `/assets/cuc-yen/preview.html` và các hoạt cảnh qua `/assets/cuc-yen/stories-preview.html`.
 
-Tương tự Vercel, các header trong `netlify.toml` đang giữ website ở trạng thái `noindex` đến khi chủ quán cho phép lập chỉ mục. Không xóa `netlify.toml` khi chuyển hosting.
+Bản Netlify luôn ở trạng thái `noindex`, để Google chỉ hiện yencafeday.com. Không xóa `netlify.toml` khi chuyển hosting.
 
 ## Font tiếng Việt
 
@@ -52,7 +52,9 @@ Bản GitHub-ready sử dụng Google Fonts Noto Sans, Noto Serif và Noto Sans 
 
 ## Bảo mật & SEO
 
-`vercel.json` và `robots.txt` vẫn đang ngăn lập chỉ mục. Nội dung website hiện viết theo trạng thái quán đã mở, nhưng chỉ gỡ `noindex` sau khi chủ quán xác nhận ngày mở thực tế và duyệt SEO/ảnh chia sẻ/thông tin vận hành.
+Từ 23/12/2026 chủ quán cho Google hiện các trang dành cho khách trên yencafeday.com. Trang nhân viên, HR, SOP và trang cũ vẫn bị chặn.
+
+Thêm trang khách mới: bỏ thẻ `noindex`, thêm `canonical`, thêm địa chỉ vào `sitemap.xml`. Nếu trang nằm ngoài `/choi/`, thêm cả vào `robots.txt` và `vercel.json`. `tests/search-pages.test.mjs` kiểm tra các chỗ này khớp nhau.
 
 ## Mã nguồn
 

@@ -5,7 +5,8 @@
   command = "node tools/write-build-info.mjs"
 
 # Keep the same privacy/security behavior as vercel.json.
-# The café has not approved SEO indexing yet.
+# This copy stays out of search on purpose: Google should list yencafeday.com (Vercel) only.
+# Owner decision 2026-12-23: visitor pages are open to Google there; see robots.txt and vercel.json.
 [[headers]]
   for = "/*"
   [headers.values]
