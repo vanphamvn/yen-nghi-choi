@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f2f1ea">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,900;1,9..144,400&display=swap">
+<link rel="stylesheet" href="/choi/choi.css">
+<link rel="stylesheet" href="/choi/hieu-nhau/hieu-nhau.css">
+<link rel="stylesheet" href="/choi/doc-sach/sach.css">
+<title>How Charts Lie | Đọc sách</title>
+</head>
+<body>
+<main class="page" id="page">
+  <svg class="shade" id="shade" viewBox="0 0 600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
+  <header class="top"><a class="home" href="/" aria-label="Yên Coffee &amp; Tea, về trang chủ"><span class="logo"></span></a><a class="back" href="/choi/doc-sach/">Đọc sách</a></header>
+
+  <section id="start">
+    <div class="wall"><h1 id="start-title" tabindex="-1">How Charts Lie</h1><p class="by">Alberto Cairo</p></div>
+    <div class="floor"><div class="set"><i class="chair far"></i><i class="chair near"></i><div class="table">
+      <span class="hero" id="hero" aria-hidden="true"></span>
+      <p class="slip big">Cóc bán 98 ly trà chanh, 100 ly trà đào. Làm sao cho nhìn như gấp đôi?</p>
+      <div class="actions"><button class="go" id="begin" type="button" disabled>Giúp cóc</button></div>
+      <noscript><p class="slip">Trang này cần JavaScript để chạy.</p></noscript>
+    </div></div>
+    <p class="note" id="unofficial">Khoảng 1 phút. Yên tự làm từ một ý trong sách, không phải ấn phẩm của tác giả hay nhà xuất bản.</p></div>
+  </section>
+
+  <section id="cups" hidden>
+    <div class="wall"><p class="who" id="cups-title" tabindex="-1">Kéo cho trà đào nhìn gấp đôi trà chanh.</p></div>
+    <div class="floor"><div class="set"><i class="chair far"></i><i class="chair near"></i><div class="table">
+      <div class="card plot"><svg id="cups-chart" viewBox="0 0 320 178" role="img" aria-label="Biểu đồ cột: trà chanh 98 ly, trà đào 100 ly"></svg></div>
+      <div class="slip pull"><label for="base">Cột bắt đầu từ số <output id="base-out" for="base">0</output></label><input id="base" type="range" min="0" max="97" step="1" value="0"></div>
+      <p class="says" role="status"><span class="face" id="toad" aria-hidden="true"></span><span id="toad-says"></span></p>
+      <div class="actions"><button class="go" id="post-cups" type="button" hidden>Đăng liền</button></div>
+    </div></div></div>
+  </section>
+
+  <section id="marks" hidden>
+    <div class="wall"><p class="who" id="marks-title" tabindex="-1">Tới vịt. Gấp bớt tháng nào cho điểm chỉ có lên.</p></div>
+    <div class="floor"><div class="set"><i class="chair far"></i><i class="chair near"></i><div class="table">
+      <div class="card plot"><div class="months" id="months"></div></div>
+      <p class="says" role="status"><span class="face" id="duck" aria-hidden="true"></span><span id="duck-says"></span></p>
+      <div class="actions"><button class="go" id="post-marks" type="button" hidden>Đăng luôn</button></div>
+    </div></div></div>
+  </section>
+
+  <section id="end" hidden>
+    <div class="wall"><h2 id="end-title" tabindex="-1"></h2></div>
+    <div class="floor"><div class="set"><i class="chair far"></i><i class="chair near"></i><div class="table">
+      <div class="card plot truth" id="truth" role="img" aria-label="Hai biểu đồ mở hết ra: 98 và 100 ly, điểm 8, 9, 4, 6, 7"></div>
+      <div class="bill">
+        <p id="result"></p>
+        <h3>Biểu đồ nói một ý. Coi nó bỏ bớt cái gì.</h3>
+        <p>Alberto Cairo coi biểu đồ là một lời lập luận, không phải hình minh họa. Vậy nên phải kiểm như kiểm một câu nói: số lấy ở đâu, có bỏ sót gì không.</p>
+        <details><summary>Nguồn, và phần Yên tự thêm</summary><ul><li><a href="https://ijnet.org/en/story/data-visualizations-can-be-misleading-heres-what-you-can-do" target="_blank" rel="noopener noreferrer">Alberto Cairo trả lời phỏng vấn IJNet</a><br>Ý này Yên lấy từ bài phỏng vấn tác giả, chưa đối chiếu với từng trang sách.</li><li><a href="https://callingbullshit.org/tools/tools_misleading_axes.html" target="_blank" rel="noopener noreferrer">Bergstrom và West: cột nên bắt đầu từ số 0</a><br>Phần này của hai tác giả khác, không phải của Cairo.</li><li>Cóc, vịt và mấy con số là Yên bịa.</li></ul></details>
+      </div>
+      <div class="idea"><span class="cover" aria-hidden="true"></span><p>Muốn đọc thêm: <cite>How Charts Lie</cite>, Alberto Cairo</p></div>
+      <div class="actions"><button class="go" id="again" type="button">Làm lại từ đầu</button><a class="back" href="/choi/doc-sach/">Cuốn khác</a></div>
+    </div></div></div>
+  </section>
+</main>
+<script type="module" src="/choi/doc-sach/how-charts-lie/book.js"></script>
+</body>
+</html>

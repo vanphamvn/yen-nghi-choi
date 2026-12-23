@@ -9,9 +9,19 @@ The three books are the ones named at the end of "Hiểu nhau cỡ nào?". The w
 | *Make It Stick* `/choi/doc-sach/make-it-stick/` | Look at six forgotten things, bet how many you will remember, then answer without looking | Close the notebook and ask yourself | A [chapter summary](https://www.retrievalpractice.org/make-it-stick), and the abstract of Roediger and Karpicke, 2006 (PMID 16507066). Not the book |
 | *Irresistible* `/choi/doc-sach/irresistible/` | Scroll to the last item of a feed that has none, then place a stop yourself | Where there is no last page, choose your own stop | The author's [TED talk](https://www.ted.com/talks/adam_alter_why_our_screens_make_us_less_happy/transcript). Not the book |
 
+Added 23/12/2026, the three books named at the end of "Tin hay xạo?". Wording also by Yên and **not yet approved**:
+
+| Book | What you do | The idea it leaves | What it rests on |
+|---|---|---|---|
+| *How Charts Lie* `/choi/doc-sach/how-charts-lie/` | Make 100 cups look like double 98, then hide a duck's bad months. No number is changed | A chart makes an argument: look for what it leaves out | An [interview with the author](https://ijnet.org/en/story/data-visualizations-can-be-misleading-heres-what-you-can-do). The zero baseline is from [Bergstrom and West](https://callingbullshit.org/tools/tools_misleading_axes.html). Not the book |
+| *Verified* `/choi/doc-sach/verified/` | Inspect a shiny site that only praises itself, then leave it and ask others. An ugly site turns out to be honest | To know a page, leave the page | The authors' [article in American Educator](https://www.aft.org/ae/spring2025/caulfield_wineburg). Not the book |
+| *Foolproof* `/choi/doc-sach/foolproof/` | Turn "Mèo uống nước" into clickbait with three tricks, then recognise the same tricks in other posts | Knowing a trick makes it easier to spot | Abstracts of the author's studies, [2021](https://doi.org/10.1037/xap0000315) and [2022](https://doi.org/10.1126/sciadv.abo6254). Not the book |
+
 ## Limits
 
 - The *Mindwise* study was on couples. Applying it to friends is our step, and the page says so.
 - In the 2006 study, rereading did **better** after 5 minutes; recalling won after 2 days and 1 week. So the page never claims that one minute of play shows which method works. It compares how sure you felt with what you remembered.
 - "Hết ly nước" and "Hết một bài nhạc" are our own stops. Putting the phone away at meals is the author's.
+- *Foolproof*: in one experiment the effect was no longer clear after two months, and the page says so. The studies tested other games, never ours. "Hối cho gấp" and "Mượn chuyên gia" are our own additions.
+- *Verified* shows one ugly and honest site on purpose, so that nobody learns "pretty means fake".
 - Nothing is stored or sent, and nobody is asked to type anything.
