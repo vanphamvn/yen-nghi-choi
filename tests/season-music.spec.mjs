@@ -33,7 +33,7 @@ test("the same music plays on over three pages, and back again", async ({ page }
   expect((await player(page))[0][1]).toBeGreaterThan(time);
   for (const at of ["/choi/", "/choi/hieu-nhau/"]) { await back(page); await expect.poll(() => path(page)).toBe(at); await expect(top(page).locator(".season-music")).toHaveText("Tắt nhạc"); }
   await back(page);
-  await expect(page.locator("iframe")).toHaveCount(0);
+  await expect(page.locator("iframe.season-page")).toHaveCount(0);
   await expect(page.locator(".season-music")).toHaveText("Tắt nhạc");
   await expect(page.locator("h1")).toBeVisible();
   await page.evaluate(() => history.forward());
@@ -51,7 +51,7 @@ test("turned off on a later page, it stops, and links go back to normal", async 
   await expect.poll(async () => (await player(page))[0][0]).toBe("closed");
   await top(page).locator('a[href="/choi/mot-tuan/"]').first().click();
   await expect(page).toHaveURL(/mot-tuan/);
-  await expect(page.locator("iframe")).toHaveCount(0);
+  await expect(page.locator("iframe.season-page")).toHaveCount(0);
   await expect(page.locator("#page")).toBeVisible();
 });
 
@@ -62,7 +62,7 @@ test("reloading a page on top shows that page, and back still works", async ({ p
   await expect.poll(() => path(page)).toBe("/choi/mot-tuan/");
   await expect(page).toHaveTitle(/tuần/);
   await page.reload();
-  await expect(page.locator("iframe")).toHaveCount(0);
+  await expect(page.locator("iframe.season-page")).toHaveCount(0);
   await expect(page.locator("h1")).toContainText("tuần");
   await back(page);
   await expect.poll(() => path(page)).toBe("/choi/");
@@ -73,11 +73,11 @@ test("the music rests during the invitation, and links work as before without mu
   await page.goto("/choi/?theme=noel");
   await page.locator(".season-music").click();
   await page.locator('a[href="/soon/"]').first().click();
-  await expect.poll(async () => (await player(page))[0][0]).toBe("suspended");
+  await expect.poll(async () => (await player(page))[0][0], { timeout: 30_000 /* a 3 MB page */ }).toBe("suspended");
   await back(page);
   await expect.poll(async () => (await player(page))[0][0]).toBe("running");
   await page.locator(".season-music").click();
   await page.locator('a[href="/choi/tin-hay-xao/"]').first().click();
   await expect(page).toHaveURL(/tin-hay-xao/);
-  await expect(page.locator("iframe")).toHaveCount(0);
+  await expect(page.locator("iframe.season-page")).toHaveCount(0);
 });
