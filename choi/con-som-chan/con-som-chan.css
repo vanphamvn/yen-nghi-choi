@@ -51,8 +51,8 @@
 .both{display:grid;gap:14px}
 .both h3{margin:0 0 6px;font:600 19px/1.3 var(--serif);color:var(--burg)}
 #honest{margin:10px 0 0}
-.takeaway p{margin:0}.takeaway #idea{font-weight:600}.takeaway p + p{margin-top:8px}
-.takeaway a{display:inline-block;padding:12px 0}
+.takeaway #idea{font-weight:600}
+.takeaway .fine a{display:inline-block;padding:12px 0}
 
 @media (min-width:700px){
   .tickets{grid-template-columns:repeat(4,minmax(0,1fr))}

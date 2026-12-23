@@ -59,7 +59,7 @@ done. Then the power goes out with a queue at the counter. How many can you stil
 
 ## 4. "Còn sớm chán"
 
-Built, wording not approved yet: [con-som-chan.md](con-som-chan.md), at `/choi/con-som-chan/`.
+Built and released 23/12/2026: [con-som-chan.md](con-som-chan.md), at `/choi/con-som-chan/`.
 
 Guess how many seconds you need to pack a school bag. Then do it, with a cat on the notebook and a missing pen. Guess again, this time after
 seeing the steps one by one, with your own times from the first round. Then compare both guesses.

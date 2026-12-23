@@ -65,6 +65,11 @@ test("both guesses are compared honestly, also when the second was worse", () =>
   assert.equal(compare(run(20, 25), run(45, 40)), "Hai lần lệch y như nhau.");
 });
 
+test("the end screen opens the shelf page of the book it names", () => {
+  assert.ok(html.includes('<cite>Solving the Procrastination Puzzle</cite>') && html.includes('href="/choi/doc-sach/solving-the-procrastination-puzzle/"'));
+  assert.ok(read("choi/doc-sach/solving-the-procrastination-puzzle/index.html").includes("<title>Solving the Procrastination Puzzle "));
+});
+
 test("slow players get tickets that fit", () => {
   assert.equal(Math.max(...tickets(0)), 180);
   assert.equal(Math.max(...tickets(400)), 600);

@@ -1,6 +1,6 @@
 # "Còn sớm chán": deadlines
 
-Status: built 23/12/2026 at `/choi/con-som-chan/`. **Wording not approved yet, not released.** Topic 4 in [next-topics.md](next-topics.md).
+Status: built 23/12/2026 at `/choi/con-som-chan/`. Wording approved and released by owner decision the same day, before any test with customers. Topic 4 in [next-topics.md](next-topics.md).
 
 ## How it plays
 1. You see five things and guess how long it takes to pack them, by picking a ticket from 10 seconds to 3 minutes.
@@ -31,8 +31,9 @@ idea now says both, and the list shows the player's own earlier times.
 - Packing five things takes seconds; the studies were about days. The participants were university students abroad.
 - We don't know yet how long real players take. If most of them guess too high, the tricks need to take longer.
 
-**Book after it (candidate):** *Thinking, Fast and Slow*, Daniel Kahneman. Chapter 23, "The Outside View", is about asking how long similar things took.
-Checked in summaries only, not in the book. The page does not name it.
+**Book after it:** *Solving the Procrastination Puzzle*, Timothy A. Pychyl, playable on the shelf ([doc-sach-choi-duoc.md](doc-sach-choi-duoc.md)). It answers
+the other half of "còn sớm chán, mai làm": how to start. *Thinking, Fast and Slow* was considered, but its chapter on time holds the same idea as this
+game, and we found only summaries of it.
 
 ## Words
 
@@ -65,4 +66,5 @@ Checked in summaries only, not in the book. The page does not name it.
 | End, not closer | Biết trước từng bước mà vẫn lệch. Chuyện đó cũng thường. |
 | End, receipt | Lần hai từng bước mất bao lâu? · Tổng cộng · Soạn lại từ đầu |
 | Idea | Trước khi nói “còn sớm chán”, kể từng bước ra, rồi nhớ coi lần trước mất bao lâu. Bài nộp thứ Sáu cũng có con mèo của nó. |
-| Source line | Dựa vào một nghiên cứu năm 1994 về chuyện đoán giờ. |
+| Book | Muốn đọc thêm: Solving the Procrastination Puzzle, Timothy A. Pychyl · Thử cuốn này |
+| Source line | Ý trên dựa vào một nghiên cứu năm 1994 về chuyện đoán giờ. |
