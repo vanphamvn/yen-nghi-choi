@@ -222,7 +222,7 @@ Added while building the prototype, **not yet approved**:
 
 ## Picture to keep ("Giữ làm kỷ niệm")
 
-Built 23/12/2026, **new lines not yet approved**. After a two-player round, one tap makes a small portrait picture on the phone: the café's
+Built 23/12/2026. Wording approved by the owner, 23/12/2026. After a two-player round, one tap makes a small portrait picture on the phone: the café's
 gate, the game and pack name, the score, the pack's approved ending line, the date and the Yên logo. No names and no answers.
 No button when playing alone or after too many skips, because there is no score.
 
