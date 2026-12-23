@@ -16,7 +16,7 @@ test("play corner and shelf link to each other, and the shelf holds only books t
   for (const path of books) assert.ok(existsSync(new URL(path + "index.html", root)), path);
 });
 
-const PLAYABLE = { "mindwise": ["Mindwise", "Nicholas Epley", "behavioralscientist.org"], "make-it-stick": ["Make It Stick", "Peter C. Brown", "retrievalpractice.org"], "irresistible": ["Irresistible", "Adam Alter", "ted.com"], "how-charts-lie": ["How Charts Lie", "Alberto Cairo", "ijnet.org"], "verified": ["Verified", "Mike Caulfield", "aft.org"], "foolproof": ["Foolproof", "Sander van der Linden", "xap0000315"] };
+const PLAYABLE = { "mindwise": ["Mindwise", "Nicholas Epley", "behavioralscientist.org"], "make-it-stick": ["Make It Stick", "Peter C. Brown", "retrievalpractice.org"], "irresistible": ["Irresistible", "Adam Alter", "ted.com"], "how-charts-lie": ["How Charts Lie", "Alberto Cairo", "ijnet.org"], "verified": ["Verified", "Mike Caulfield", "aft.org"], "foolproof": ["Foolproof", "Sander van der Linden", "xap0000315"], "dollars-and-sense": ["Dollars and Sense", "Jeff Kreisler", "j.jretai.2024.05.003"] };
 
 test("each playable book is on the shelf, complete, unofficial, sourced, and stores and sends nothing", () => {
   const shared = readFileSync(new URL("choi/doc-sach/sach.js", root), "utf8");

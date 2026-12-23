@@ -62,3 +62,8 @@ test("nothing is stored, sent or typed, and every local file exists", () => {
   const art = read(dir + "art.js");
   for (const scene of SCENES) assert.match(art, new RegExp(`^  ${scene.id}: picture`, "m"));
 });
+
+test("the end screen opens the shelf page of the book it names", () => {
+  assert.ok(read("choi/mot-tuan/index.html").includes('href="/choi/doc-sach/dollars-and-sense/"'));
+  assert.ok(read("choi/doc-sach/dollars-and-sense/index.html").includes("<title>" + BOOK + " "));
+});
