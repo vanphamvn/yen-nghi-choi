@@ -23,7 +23,7 @@ Added 23/12/2026, the book named at the end of "Một tuần 200.000đ". Wording
 |---|---|---|---|
 | *Dollars and Sense* `/choi/doc-sach/dollars-and-sense/` | Buy four things with paper money, note by note, then four with one "Tít!" each. Guess what each round cost | The quicker you pay, the less you notice | An [interview with Jeff Kreisler](https://www.successpodcast.com/show-notes/2018/2/7/why-your-brain-struggles-to-understand-money-with-jeff-kreisler), one of the authors, and the abstract of [an independent review of 71 papers](https://doi.org/10.1016/j.jretai.2024.05.003). Not the book |
 
-Added 23/12/2026, the book named at the end of "Phía sau tấm hình". Wording by Yên, **not yet approved**:
+Added 23/12/2026, the book named at the end of "Phía sau tấm hình". Wording by Yên, released by owner decision the same day, before any test with customers:
 
 | Book | What you do | The idea it leaves | What it rests on |
 |---|---|---|---|
