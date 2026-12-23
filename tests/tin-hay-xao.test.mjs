@@ -1,0 +1,73 @@
+// Tin hay xạo? (/choi/tin-hay-xao/): the approved wording, fair rounds, and nothing stored or sent.
+// Run without dependencies: node --test tests/tin-hay-xao.test.mjs
+import test from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync, readdirSync, existsSync } from "node:fs";
+import { outcome, ENDINGS, ALL_SKIPPED, NO_MISS } from "../choi/tin-hay-xao/rules.js";
+import { SHEETS, FACES } from "../choi/tin-hay-xao/art.js";
+import numbers from "../choi/tin-hay-xao/topics/con-so.js";
+import sources from "../choi/tin-hay-xao/topics/ai-noi.js";
+import tricks from "../choi/tin-hay-xao/topics/chieu-tro.js";
+
+const root = new URL("../", import.meta.url);
+const read = path => readFileSync(new URL(path, root), "utf8");
+const dir = "choi/tin-hay-xao/";
+const topics = [numbers, sources, tricks];
+const doc = read("docs/teen-corner/tin-hay-xao-rounds.md");
+
+test("every round is word for word the approved one", () => {
+  const approved = new Map(doc.split("\n").filter(row => /^\| (CS|AN|CT)\d \|/.test(row)).map(row => { const cells = row.split("|").map(cell => cell.trim()); return [cells[1], cells]; }));
+  const rounds = topics.flatMap(topic => topic.rounds);
+  assert.equal(rounds.length, 18);
+  assert.equal(approved.size, 18);
+  for (const round of rounds) {
+    const [, , post, answer, hidden, line, trick] = approved.get(round.id);
+    assert.ok(post.includes(round.claim), round.id + " claim");
+    assert.equal(round.real, answer === "Tin", round.id + " answer");
+    assert.equal(round.hidden, hidden, round.id);
+    assert.equal(round.line, line, round.id);
+    assert.equal(round.trick ?? "", trick, round.id);
+  }
+  for (const topic of topics) {
+    assert.ok(doc.includes("> " + topic.idea), topic.id + " idea");
+    assert.ok(doc.includes(`> Muốn đọc thêm: *${topic.book}*, ${topic.author}`), topic.id + " book");
+  }
+  for (const line of [...ENDINGS, ALL_SKIPPED, NO_MISS]) assert.ok(doc.includes(line), line);
+});
+
+test("half the posts are true, in a different order per topic, so one answer never wins", () => {
+  const orders = topics.map(topic => topic.rounds.map(round => round.real));
+  for (const order of orders) assert.equal(order.filter(Boolean).length, 3);
+  assert.equal(new Set(orders.map(String)).size, 3);
+  for (const topic of topics) assert.equal(outcome(topic.rounds, Array(6).fill(false)).right, 3);
+});
+
+test("the endings follow the answers", () => {
+  const { rounds } = numbers;
+  const truth = rounds.map(round => round.real);
+  const miss = (...at) => truth.map((real, index) => at.includes(index) ? !real : real);
+  assert.deepEqual([miss(), miss(0), miss(0, 1), miss(0, 1, 2, 3)].map(answers => outcome(rounds, answers).line), [ENDINGS[3], ENDINGS[2], ENDINGS[1], ENDINGS[0]]);
+  assert.equal(outcome(rounds, truth).trick, "");
+  assert.equal(outcome(rounds, miss(3)).trick, "Chiêu gạt được bạn: Giấu khúc đầu.");
+  assert.equal(outcome(rounds, miss(1)).trick, "Chưa chiêu nào gạt được bạn. Có tin thiệt mà bạn ngờ oan.");
+  assert.equal(outcome(rounds, Array(6).fill(null)).line, ALL_SKIPPED);
+  assert.equal(outcome(rounds, [truth[0], ...Array(5).fill(null)]).line, NO_MISS);
+});
+
+test("every round has both halves of its sheet and a face", () => {
+  for (const round of topics.flatMap(topic => topic.rounds)) {
+    assert.equal(SHEETS[round.id].length, 2, round.id);
+    assert.ok(FACES[round.face], round.id);
+  }
+});
+
+test("nothing is stored, sent or typed, and every local file exists", () => {
+  const files = [...readdirSync(new URL(dir, root)).filter(name => /\.(js|html|css)$/.test(name)), ...readdirSync(new URL(dir + "topics/", root)).map(name => "topics/" + name)];
+  const all = files.map(name => read(dir + name)).join("\n");
+  assert.doesNotMatch(all, /localStorage|sessionStorage|document\.cookie|indexedDB|fetch\(|XMLHttpRequest|sendBeacon|WebSocket|<form|<textarea|type="text"/);
+  assert.doesNotMatch(all, /(?<!\p{L})anh(?!\p{L})|cục yên/iu);
+  const html = read(dir + "index.html");
+  for (const [, path] of html.matchAll(/(?:href|src)="(\/[^"]+\.\w+)"/g)) assert.ok(existsSync(new URL(path.slice(1), root)), path);
+  for (const [, id] of read(dir + "game.js").matchAll(/element\("([^"]+)"\)/g)) assert.ok(html.includes(`id="${id}"`), "missing #" + id);
+  assert.ok(html.includes('href="/choi/"'));
+});

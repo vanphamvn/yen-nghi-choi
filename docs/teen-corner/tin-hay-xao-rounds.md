@@ -1,6 +1,6 @@
 # "Tin hay xạo?": first three topics
 
-Status: draft for the owner, 23/12/2026. Nothing is built.
+Status: rounds approved by the owner, 23/12/2026. Prototype built at `/choi/tin-hay-xao/`, not linked or released.
 **No real teenager has checked this wording yet.**
 
 A silly post from a village of animals appears. Everyone shouts "tin" or "xạo", one person taps, and the paper unfolds to show what was hidden.
@@ -93,6 +93,17 @@ If only true posts were doubted: "Chưa chiêu nào gạt được bạn. Có ti
 | Buttons | Tin · Xạo · Bỏ qua |
 | After opening | Trúng. / Trật. · Tin kế · Xem kết quả |
 | End | Chơi lại · Chủ đề khác · Xem lại từng tin |
+
+Added while building the prototype, **not yet approved**:
+
+| Where | Text |
+|---|---|
+| Who posts | Quán cóc, Ốc sên, Vịt, Chó nhà bên, Tiệm kẹo, Bảng tin xóm, Thỏ, Báo Làng, Gà, Rùa |
+| While playing | Tin 1/6 · after "Bỏ qua": Tin thiệt. / Xạo. · Chiêu: Cắt chân cột |
+| The end | Trúng 4 trên 6 tin · Bạn đoán: tin / xạo / bỏ qua |
+| When rounds were skipped | Chưa đoán tờ nào hết. Chơi lại không? · Đoán tờ nào trúng tờ đó. |
+| In the pictures | Short labels such as "Chín con cóc, một con gà", "Bị gấp lại", "Vịt đăng", "Dép nè" |
+| Without JavaScript | Trò này cần JavaScript để chạy. |
 
 ## Sources, and how strong they are
 
