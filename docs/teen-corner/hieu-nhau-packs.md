@@ -1,0 +1,151 @@
+# "Hiểu nhau cỡ nào?": first three packs
+
+Status: draft for the owner, 23/12/2026. Not approved, and nothing is built.
+**No real teenager has checked this wording yet.**
+
+How to mark it up: write OK, a new wording, or "swap with 7" next to a question number (for example BB3).
+Questions 1–6 are in the game. 7 and 8 are spares.
+
+## Pack 1: Bạn bè
+
+| No. | Question | Option 1 | Option 2 |
+|---|---|---|---|
+| BB1 | Món ngon còn đúng miếng cuối. | Gắp liền | Mời cho có lệ |
+| BB2 | Bạn thân nhắn "tao ổn". | Hỏi tới luôn | Để yên, mai hỏi |
+| BB3 | Đứa bạn dính rau trên răng mà không hay. | Nói liền | Im, coi khi nào nó biết |
+| BB4 | Hẹn 3 giờ, 3 rưỡi đứa bạn chưa tới. | Gọi cháy máy | Ngồi chờ, lát tính sổ |
+| BB5 | Cả nhóm đi chơi mà quên rủ mình. | Nhắn hỏi liền | Giả bộ không biết |
+| BB6 | Mới cãi nhau, giờ hai đứa im re. | Gửi hình chế làm hòa | Chờ bên kia nhắn trước |
+| BB7 (spare) | Đứa bạn kể lại chuyện cười đã nghe rồi. | Cười như mới nghe | "Kể rồi mà!" |
+| BB8 (spare) | Cả nhóm đi chơi xa một ngày. | Lên lịch trước | Tới đâu hay tới đó |
+
+**Endings**
+
+| Matches | Line |
+|---|---|
+| 0–1 | Trật gần hết. Bù lại, hai đứa còn khối chuyện để nói. |
+| 2–3 | Trúng vài câu. Mấy câu trật để dành cãi tiếp. |
+| 4–5 | Trúng gần hết. Mấy câu trật chắc tại đứa kia đổi ý. |
+| 6 | Trúng hết. Đứa kia hết đường giữ bí mật. |
+
+**Idea**
+
+> Ráng tưởng tượng bạn mình nghĩ gì cũng chưa chắc đoán trúng hơn. Hỏi thẳng thì trúng hơn nhiều.
+>
+> Muốn đọc thêm: *Mindwise*, Nicholas Epley
+
+## Pack 2: Đi học
+
+| No. | Question | Option 1 | Option 2 |
+|---|---|---|---|
+| DH1 | Thầy cô hỏi: "Ai xung phong?" | Cúi xuống tìm cây viết | Nhìn thẳng, giả bộ tự tin |
+| DH2 | Mai kiểm tra, giờ đã 9 giờ tối. | Học cho xong rồi ngủ | Ngủ, sáng dậy học |
+| DH3 | Tự nhiên được trống một tiết. | Xuống căn tin | Nằm dài ra bàn |
+| DH4 | Được tự chọn chỗ ngồi. | Bàn cuối với tụi bạn | Cạnh cửa sổ, một mình |
+| DH5 | Làm bài nhóm, chia việc. | Làm slide phía sau | Đứng lên thuyết trình |
+| DH6 | Thi xong, vừa ra khỏi phòng. | Dò đáp án liền | Cấm ai nhắc tới bài |
+| DH7 (spare) | Tan học, trời mưa lớn. | Đội mưa về luôn | Ở lại chờ tạnh |
+| DH8 (spare) | Mai bất ngờ được nghỉ học. | Ngủ tới trưa | Rủ cả nhóm đi chơi |
+
+**Endings**
+
+| Matches | Line |
+|---|---|
+| 0–1 | Trật gần hết. May là bài này không vô sổ điểm. |
+| 2–3 | Trúng vài câu. Phần còn lại chắc chưa ôn tới. |
+| 4–5 | Gần trọn bài. Ai nhắc bài đó? |
+| 6 | Trúng hết! Giờ lên bảng giải thích cách làm đi. |
+
+**Idea**
+
+> Đọc đi đọc lại dễ thấy như thuộc rồi. Gấp tập lại, tự hỏi mình vài câu thì nhớ lâu hơn.
+>
+> Muốn đọc thêm: *Make It Stick*, Peter C. Brown, Henry L. Roediger III, Mark A. McDaniel
+
+## Pack 3: Điện thoại
+
+| No. | Question | Option 1 | Option 2 |
+|---|---|---|---|
+| DT1 | Còn 5% pin, chưa về tới nhà. | Xài tới khi sập | Tắt máy để dành |
+| DT2 | Đứa bạn gửi tin nhắn thoại 3 phút. | Nghe hết | Nhắn lại: "Tóm tắt đi" |
+| DT3 | Nhóm chat có 99+ tin chưa đọc. | Kéo lên đọc hết | Hỏi: "Có gì vậy?" |
+| DT4 | Đứa bạn "đã xem" mà không trả lời. | Gửi thêm dấu "?" | Im luôn, coi ai lì hơn |
+| DT5 | Đi nửa đường mới biết quên điện thoại. | Quay về lấy | Kệ, đi luôn |
+| DT6 | Lỡ gửi nhầm tin vào nhóm lớp. | Thu hồi liền | Làm như cố ý |
+| DT7 (spare) | Đứa bạn gọi mà không nhắn trước. | Bắt máy liền | Để reo xong rồi nhắn lại |
+| DT8 (spare) | Mất mạng cả buổi tối. | Ngồi chờ có lại | Qua nhà bạn chơi |
+
+**Endings**
+
+| Matches | Line |
+|---|---|
+| 0–1 | Sóng yếu quá. Đổi vai thử coi ai bắt sóng hơn. |
+| 2–3 | Được hai vạch sóng. Vẫn gọi được. |
+| 4–5 | Sóng mạnh đó. Có coi lén màn hình không vậy? |
+| 6 | Đầy vạch sóng. Khỏi nhắn cũng biết bên kia nói gì. |
+
+**Idea**
+
+> Lướt hoài không dứt, một phần vì bảng tin không có chỗ hết. Không có gì báo là tới lúc ngừng.
+>
+> Muốn đọc thêm: *Irresistible*, Adam Alter
+
+## Interface lines
+
+| Where | Line |
+|---|---|
+| Title | Hiểu nhau cỡ nào? |
+| Intro | Hai người, một điện thoại, khoảng 2 phút. |
+| Choose a pack | Chọn chủ đề |
+| Start buttons | Chơi hai người · Chơi một mình |
+| Above A's questions | Bạn chọn gì? Đừng cho người kia thấy. |
+| Pass the phone | Xong rồi. Đưa máy cho người kia. |
+| Button on that screen | Cầm máy rồi, đoán thôi |
+| Above B's questions | Đoán coi người kia chọn gì? |
+| Reveal button | Mở đáp án |
+| Reveal | Trúng rồi! · Trật rồi! |
+| Skip button | Bỏ qua |
+| Score | Trúng 4 trên 6 câu |
+| After the end | Đổi vai · Chọn chủ đề khác |
+
+Playing alone:
+
+| Where | Line |
+|---|---|
+| Round 1 | Bạn chọn gì? |
+| Round 2 | Còn đứa bạn thân thì chọn gì? Đoán thử. |
+| End | Xong rồi. Giờ đi hỏi thật, coi đoán trúng mấy câu. |
+
+The end screen for one player lists the guesses, so there is something to check with the friend. It has no score. The book idea still comes last.
+
+## Rules for the build
+
+- A question is a plain situation, because both A and B read it. The line above it says whose answer is wanted.
+- "Bạn" in the interface means the player. Questions say "đứa bạn" or "bạn thân" for the friend, so the two do not get mixed up.
+- Longest question: 40 characters. Longest option: 25. This is a writing limit; it has not been seen on a 320 px screen.
+- If either person skips a question, it leaves the total ("Trúng 3 trên 5 câu"). Suggested endings then: all matched uses
+  the "6" line, one or none uses "0–1", half or fewer uses "2–3", anything else "4–5".
+- If fewer than 3 questions are left, show only: "Bỏ qua hơi nhiều, chưa đoán được gì. Chơi lại không?"
+
+## Where the ideas come from
+
+| Book | What was read | What it supports |
+|---|---|---|
+| *Mindwise* (2014) | **The book's own text**, in a published excerpt, not the whole book: [Behavioral Scientist](https://behavioralscientist.org/be-mindwise-perspective-taking-vs-perspective-getting/) | 104 couples, most of them married. Imagining the partner's view did not help. Asking first cut the error nearly in half. |
+| *Make It Stick* (2014) | **Summaries only**: [Washington University news](https://source.washu.edu/2014/04/science-of-learning-book-offers-tips-to-make-it-stick/), which quotes two of the authors, and [retrievalpractice.org](https://www.retrievalpractice.org/make-it-stick) | Recalling from memory works better than rereading. Rereading makes people feel they know it. |
+| *Irresistible* (2017) | **An author quote only, reprinted second-hand. The book itself was not read:** [NYU Stern news](https://www.stern.nyu.edu/experience-stern/news/professor-adam-alter-shares-how-design-social-media-platforms-encourages-excessive-use-his-book.md). Weakest of the three; check it in the book before release. | Endless scrolling removes the signals that tell us to move on. |
+
+- The *Mindwise* study was on couples, not teenage friends. The game line applies the idea to friends; that step is ours.
+- No Vietnamese edition of *Mindwise* or *Irresistible* turned up in a web search. A Vietnamese title, "Bí quyết học đâu nhớ đó",
+  may be *Make It Stick*, but this is not confirmed. For now "muốn đọc thêm" points to English books.
+
+## Questions I am least sure about
+
+1. **DH2** (9 giờ tối): 12-year-olds and 18-year-olds may have very different bedtimes. It could also feel like homework talk.
+2. **DH4** (chỗ ngồi): many classes have fixed seats, so it may feel made up.
+3. **DH5** (slide): only works if pupils here really make slides. Otherwise use "Viết bài phía sau".
+4. **BB5** (quên rủ): the one question that can sting, if it just happened between the two players. "Bỏ qua" helps; BB8 is the safe swap.
+5. **BB6** ("hình chế"): teenagers may simply say "meme".
+
+From the plan's four samples: "tao ổn" and "quên rủ" stayed with small changes, "mai kiểm tra" now has a time, and
+"5% pin" lost "nhắn cho ai đó" because it was vague.
