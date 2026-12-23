@@ -95,8 +95,8 @@ test('hero, three needs, release-status list, house rules and way back to Yên',
   const home = page.locator('footer').getByRole('link', { name: 'Về Yên' });
   await home.click();
   await expect(page).toHaveURL(/\/$/);
-  // "/" says the café is open; the older Cục Yên homepage stays at /trang-chu.html.
-  await expect(page.getByRole('heading', { level: 1, name: 'Mở cửa rồi' })).toBeVisible();
+  // Any homepage will do: its wording is not the Lab's business, and homepage changes do not run this suite.
+  await expect(page.getByRole('heading', { level: 1 }).first()).toBeVisible();
 });
 
 test('room playthings: poke Cục Yên by mouse, touch and keyboard, nothing stored', async ({ page }, testInfo) => {

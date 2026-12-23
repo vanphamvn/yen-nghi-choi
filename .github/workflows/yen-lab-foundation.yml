@@ -1,76 +1,30 @@
 name: Yên Lab foundation contract
+# Browser tests for the published Lab pages (about 2.5 minutes, 7 browser jobs). They run only when something these
+# tests load changes. The fast contract checks, including the Netlify/Vercel header rules, are in yen-lab-checks.yml.
+# No push trigger: the PR already ran these. After a merge, yen-lab-deployed-smoke.yml tests the live Lab.
 on:
+  workflow_dispatch:
   pull_request:
     paths:
-      - docs/yen-lab/**
-      - tools/check-yen-lab-foundation.mjs
-      - tools/check-yen-lab-catalog.mjs
-      - tests/yen-lab-catalog.spec.mjs
-      - tools/serve-lab-ux.mjs
-      - tests/yen-lab-ux.spec.mjs
-      - tests/yen-lab-route.spec.mjs
-      - tests/yen-lab-game-kit.spec.mjs
-      - tests/yen-lab-engine.test.mjs
-      - tests/yen-lab-privacy.spec.mjs
-      - tests/yen-lab-smoke.spec.mjs
-      - playwright.lab-smoke.config.mjs
-      - tools/check-yen-lab-privacy.mjs
-      - netlify.toml
-      - vercel.json
       - lab/**
-      - index.html
-      - 404.html
+      - docs/yen-lab/game-kit.*
+      - docs/yen-lab/ops/catalog.json
+      # The older Cục Yên homepage: homepage-mascot and the Lab link test open it.
+      - trang-chu.html
+      - assets/cuc-yen/**
+      - tests/yen-lab-*.spec.mjs
+      - tests/homepage-mascot.spec.mjs
       - playwright.lab-ux.config.mjs
-      - package.json
-      - package-lock.json
-      - .github/codex/game-freeze.test.mjs
-      - .github/workflows/game-2d-coding-runner.yml
-      - .github/workflows/yen-lab-foundation.yml
-  push:
-    branches: [main]
-    paths:
-      - docs/yen-lab/**
-      - tools/check-yen-lab-foundation.mjs
-      - tools/check-yen-lab-catalog.mjs
-      - tests/yen-lab-catalog.spec.mjs
-      - tools/serve-lab-ux.mjs
-      - tests/yen-lab-ux.spec.mjs
-      - tests/yen-lab-route.spec.mjs
-      - tests/yen-lab-game-kit.spec.mjs
-      - tests/yen-lab-engine.test.mjs
-      - tests/yen-lab-privacy.spec.mjs
-      - tests/yen-lab-smoke.spec.mjs
       - playwright.lab-smoke.config.mjs
-      - tools/check-yen-lab-privacy.mjs
-      - netlify.toml
-      - vercel.json
-      - lab/**
-      - index.html
-      - 404.html
-      - playwright.lab-ux.config.mjs
-      - package.json
+      - tools/serve-lab-ux.mjs
       - package-lock.json
-      - .github/codex/game-freeze.test.mjs
-      - .github/workflows/game-2d-coding-runner.yml
       - .github/workflows/yen-lab-foundation.yml
 permissions:
   contents: read
+concurrency:
+  group: yen-lab-foundation-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
 jobs:
-  # Fast node contract checks; no browser.
-  checks:
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    steps:
-      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
-      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
-        with:
-          node-version: '22'
-      - run: node tools/check-yen-lab-foundation.mjs
-      - run: node tools/check-yen-lab-catalog.mjs
-      - run: node --test .github/codex/game-freeze.test.mjs
-      - run: node --test tests/yen-lab-engine.test.mjs
-      - run: node tools/check-yen-lab-privacy.mjs
-
   # playwright.lab-ux.config.mjs split by file x project (desktop, emulated-touch) with --shard.
   # Before sharding this ran as one 13-minute step (8 games, #209) and grew ~1.5 min per game.
   # If a shard nears 8 minutes as M4 games land, add entries to `shard` (the total follows automatically).
@@ -99,9 +53,9 @@ jobs:
           fi
       - name: Install ffmpeg for failure videos
         run: npx playwright install ffmpeg
-      - name: Exercise prototype and /lab/ route (emulated touch and keyboard), shard ${{ matrix.shard }}/${{ strategy.job-total }}
+      - name: Exercise the Lab pages (emulated touch and keyboard), shard ${{ matrix.shard }}/${{ strategy.job-total }}
         run: npx playwright test --config playwright.lab-ux.config.mjs --shard=${{ matrix.shard }}/${{ strategy.job-total }}
-      - name: Preserve prototype screenshots and traces
+      - name: Preserve Lab screenshots and traces
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
@@ -143,14 +97,14 @@ jobs:
             playwright-report/lab-smoke/
           if-no-files-found: warn
 
-  # The single status to depend on. Keeps the historical check name `foundation`.
+  # The single browser status to depend on. Keeps the historical check name `foundation`.
   foundation:
-    needs: [checks, lab-ux, lab-smoke]
+    needs: [lab-ux, lab-smoke]
     if: always()
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - name: Require every Lab check and shard to pass
+      - name: Require every Lab browser job to pass
         env:
           RESULTS: ${{ toJSON(needs) }}
         run: |

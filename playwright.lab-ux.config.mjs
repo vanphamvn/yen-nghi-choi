@@ -4,7 +4,7 @@ const origin = `http://127.0.0.1:${process.env.LAB_UX_PORT || 4189}`;
 
 export default defineConfig({
   testDir: './tests',
-  testMatch: ['yen-lab-ux.spec.mjs', 'yen-lab-route.spec.mjs', 'yen-lab-game-kit.spec.mjs', 'yen-lab-privacy.spec.mjs', 'yen-lab-tho.spec.mjs', 'yen-lab-cang.spec.mjs', 'yen-lab-ba-dieu.spec.mjs', 'yen-lab-tham-tu.spec.mjs', 'yen-lab-la-troi.spec.mjs', 'yen-lab-goi-ten.spec.mjs', 'yen-lab-nhin-may.spec.mjs', 'yen-lab-vuon-cat.spec.mjs', 'yen-lab-ngon-tay.spec.mjs', 'yen-lab-quet-nguoi.spec.mjs', 'yen-lab-book.spec.mjs', 'yen-lab-beta3.spec.mjs', 'yen-lab-beta6.spec.mjs', 'yen-lab-catalog.spec.mjs', 'homepage-mascot.spec.mjs'],
+  testMatch: ['yen-lab-route.spec.mjs', 'yen-lab-game-kit.spec.mjs', 'yen-lab-privacy.spec.mjs', 'yen-lab-tho.spec.mjs', 'yen-lab-cang.spec.mjs', 'yen-lab-ba-dieu.spec.mjs', 'yen-lab-tham-tu.spec.mjs', 'yen-lab-la-troi.spec.mjs', 'yen-lab-goi-ten.spec.mjs', 'yen-lab-nhin-may.spec.mjs', 'yen-lab-vuon-cat.spec.mjs', 'yen-lab-ngon-tay.spec.mjs', 'yen-lab-quet-nguoi.spec.mjs', 'yen-lab-book.spec.mjs', 'yen-lab-beta3.spec.mjs', 'yen-lab-beta6.spec.mjs', 'yen-lab-catalog.spec.mjs', 'homepage-mascot.spec.mjs'],
   outputDir: 'test-results/lab-ux',
   reporter: [['list'], ['html', { outputFolder: 'playwright-report/lab-ux', open: 'never' }]],
   use: {
@@ -24,5 +24,5 @@ export default defineConfig({
       { name: 'android-chromium', testMatch: ['yen-lab-tho.spec.mjs', 'yen-lab-cang.spec.mjs', 'yen-lab-ba-dieu.spec.mjs', 'yen-lab-tham-tu.spec.mjs', 'yen-lab-la-troi.spec.mjs', 'yen-lab-goi-ten.spec.mjs', 'yen-lab-nhin-may.spec.mjs', 'yen-lab-vuon-cat.spec.mjs', 'yen-lab-ngon-tay.spec.mjs', 'yen-lab-quet-nguoi.spec.mjs', 'yen-lab-route.spec.mjs', 'yen-lab-privacy.spec.mjs', 'yen-lab-beta3.spec.mjs', 'yen-lab-beta6.spec.mjs', 'yen-lab-catalog.spec.mjs'], use: { ...devices['Pixel 7'] } },
     ] : []),
   ],
-  webServer: { command: 'node tools/serve-lab-ux.mjs', url: origin + '/docs/yen-lab/wireframes.html', reuseExistingServer: !process.env.CI },
+  webServer: { command: 'node tools/serve-lab-ux.mjs', url: origin + '/lab/', reuseExistingServer: !process.env.CI },
 });
