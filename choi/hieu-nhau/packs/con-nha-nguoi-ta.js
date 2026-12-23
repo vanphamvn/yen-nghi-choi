@@ -12,7 +12,7 @@ export default {
   ],
   // 0–1, 2–3, 4–5, 6 matches
   endings: [
-    "Trật gần hết. Thôi, đừng đem so với cặp khác.",
+    "Trật gần hết. Thôi, khỏi so với ai hết.",
     "Trúng vài câu. Vậy được rồi, khỏi hơn ai.",
     "Trúng gần hết. Khoe được đó, khoe nhỏ nhỏ thôi.",
     "Trúng hết. Giờ tới lượt hai đứa làm \"con nhà người ta\"."

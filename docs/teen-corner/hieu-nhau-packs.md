@@ -197,7 +197,7 @@ Being compared, asking to go out, and being praised, seen as small everyday mome
 
 | Matches | Line |
 |---|---|
-| 0–1 | Trật gần hết. Thôi, đừng đem so với cặp khác. |
+| 0–1 | Trật gần hết. Thôi, khỏi so với ai hết. |
 | 2–3 | Trúng vài câu. Vậy được rồi, khỏi hơn ai. |
 | 4–5 | Trúng gần hết. Khoe được đó, khoe nhỏ nhỏ thôi. |
 | 6 | Trúng hết. Giờ tới lượt hai đứa làm "con nhà người ta". |
