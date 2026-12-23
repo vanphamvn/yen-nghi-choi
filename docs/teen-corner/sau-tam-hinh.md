@@ -1,6 +1,6 @@
 # "Phía sau tấm hình": comparing yourself
 
-Status: prototype built 23/12/2026 at `/choi/sau-tam-hinh/`, on the owner's request to build the next topic. **The wording is not approved yet.** Not linked from Góc chơi, not released.
+Status: wording approved and release decided by the owner, 23/12/2026, before any test with customers. At `/choi/sau-tam-hinh/`, linked from Góc chơi.
 
 Topic from [PLAN.md](PLAN.md): "Sao ai cũng hơn mình?"
 

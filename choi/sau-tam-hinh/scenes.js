@@ -1,4 +1,4 @@
-// Every scene is 320 × 210. A thing is { name, at: [x, y, width, height] }. Text: docs/teen-corner/sau-tam-hinh.md (not approved yet).
+// Every scene is 320 × 210. A thing is { name, at: [x, y, width, height] }. Text: docs/teen-corner/sau-tam-hinh.md (approved by the owner on 23.12.2026).
 // MINE: the player frames them. "says" is what a neighbour writes when that thing got into the photo.
 export const MINE = [
   {
