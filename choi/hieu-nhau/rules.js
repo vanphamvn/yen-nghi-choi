@@ -27,3 +27,10 @@ export function nextToGuess(answers, from) {
   for (let index = from; index < answers.length; index++) if (answers[index] !== null) return index;
   return -1;
 }
+
+// A seasonal pack leaves by itself after its last day, by the clock of the phone. Packs without a date always stay.
+export function onShow(pack, now) {
+  if (!pack.until) return true;
+  const [year, month, day] = pack.until.split("-").map(Number);
+  return now < new Date(year, month - 1, day + 1);
+}
