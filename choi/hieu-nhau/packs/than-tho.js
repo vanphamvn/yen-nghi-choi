@@ -4,10 +4,10 @@ export default {
   title: "Than thở",
   questions: [
     ["Đứa bạn than: \"Nay xui dễ sợ.\"", "\"Kể nghe coi!\"", "\"Tao còn xui hơn!\""],
-    ["Cả tuần bạn than đúng một chuyện.", "Nghe tiếp", "\"Rồi giờ tính sao?\""],
-    ["Mình đang bực, bạn kể chuyện cười.", "Cười luôn", "\"Khoan, để bực xong đã\""],
+    ["Cả tuần đứa bạn than đúng một chuyện.", "Nghe tiếp", "\"Rồi giờ tính sao?\""],
+    ["Mình đang bực, đứa bạn kể chuyện cười.", "Cười luôn", "\"Khoan, để bực xong đã\""],
     ["Mình than xong thì muốn nghe câu gì?", "\"Ừ, mệt thiệt.\"", "\"Hay là làm vầy đi.\""],
-    ["Mình đang kể, bạn ngó điện thoại.", "Ngưng, coi có hay không", "Kể to hơn"],
+    ["Mình đang kể, đứa bạn ngó điện thoại.", "Ngưng, coi có hay không", "Kể to hơn"],
     ["Có chuyện muốn than. Than ở đâu?", "Nhóm chat, ai cũng nghe", "Nhắn riêng một đứa"]
   ],
   // 0–1, 2–3, 4–5, 6 matches

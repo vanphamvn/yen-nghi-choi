@@ -185,13 +185,13 @@ Small everyday complaints between two friends: who listens, who gives advice, wh
 | No. | Question | Option 1 | Option 2 |
 |---|---|---|---|
 | TT1 | Đứa bạn than: "Nay xui dễ sợ." | "Kể nghe coi!" | "Tao còn xui hơn!" |
-| TT2 | Cả tuần bạn than đúng một chuyện. | Nghe tiếp | "Rồi giờ tính sao?" |
-| TT3 | Mình đang bực, bạn kể chuyện cười. | Cười luôn | "Khoan, để bực xong đã" |
+| TT2 | Cả tuần đứa bạn than đúng một chuyện. | Nghe tiếp | "Rồi giờ tính sao?" |
+| TT3 | Mình đang bực, đứa bạn kể chuyện cười. | Cười luôn | "Khoan, để bực xong đã" |
 | TT4 | Mình than xong thì muốn nghe câu gì? | "Ừ, mệt thiệt." | "Hay là làm vầy đi." |
-| TT5 | Mình đang kể, bạn ngó điện thoại. | Ngưng, coi có hay không | Kể to hơn |
+| TT5 | Mình đang kể, đứa bạn ngó điện thoại. | Ngưng, coi có hay không | Kể to hơn |
 | TT6 | Có chuyện muốn than. Than ở đâu? | Nhóm chat, ai cũng nghe | Nhắn riêng một đứa |
-| TT7 (spare) | Mình than dài, bạn gửi hình con mèo. | Tự nhiên thấy đỡ | "Rồi có đọc không?" |
-| TT8 (spare) | Nửa đêm bạn nhắn: "Ngủ chưa?" | "Chưa, sao vậy?" | Sáng mai trả lời |
+| TT7 (spare) | Mình than dài, đứa bạn gửi hình con mèo. | Tự nhiên thấy đỡ | "Rồi có đọc không?" |
+| TT8 (spare) | Nửa đêm đứa bạn nhắn: "Ngủ chưa?" | "Chưa, sao vậy?" | Sáng mai trả lời |
 
 **Endings**
 
