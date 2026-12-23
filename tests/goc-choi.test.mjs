@@ -13,7 +13,9 @@ const GAMES = [
 const hub = read("choi/index.html");
 
 test("the play corner links every game, and every game links back", () => {
-  for (const href of ["/doc-gi/", ...GAMES.map(g => "/" + g.dir + "/")]) assert.ok(hub.includes('href="' + href + '"'), "hub links " + href);
+  // Quét lá left the play corner on 2026-12-23 (owner); the page itself still works.
+  assert.ok(!hub.includes('href="/quet-la/"'), "no card for Quét lá");
+  for (const href of ["/doc-gi/", ...GAMES.filter(g => g.dir !== "quet-la").map(g => "/" + g.dir + "/")]) assert.ok(hub.includes('href="' + href + '"'), "hub links " + href);
   for (const g of GAMES) assert.ok(read(g.dir + "/index.html").includes('href="/choi/"'), g.dir + " links back to the play corner");
   assert.ok(read("doc-gi/index.html").includes('href="/choi/"'), "the book game links back too");
 });
