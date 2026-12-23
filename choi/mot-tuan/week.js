@@ -1,4 +1,4 @@
-// Every scene of the week. Amounts are in thousands of đồng. Text: docs/teen-corner/mot-tuan-200k.md (not approved yet).
+// Every scene of the week. Amounts are in thousands of đồng. Text: docs/teen-corner/mot-tuan-200k.md (approved by the owner on 23.12.2026).
 // Each option: [what you do, what it costs, what happens]. Neither option is ever "the right one".
 export const START = 200;
 export const DAYS = ["Thứ Hai", "Thứ Ba", "Thứ Tư", "Thứ Năm", "Thứ Sáu", "Thứ Bảy", "Chủ nhật"];

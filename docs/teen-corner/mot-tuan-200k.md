@@ -1,6 +1,6 @@
 # "Một tuần 200.000đ": pocket money
 
-Status: prototype built 23/12/2026 at `/choi/mot-tuan/`, on the owner's request to build the next topic. **The wording is not approved yet.** Not linked from Góc chơi, not released.
+Status: wording approved and release decided by the owner, 23/12/2026, before any test with customers. At `/choi/mot-tuan/`, linked from Góc chơi.
 
 Topic from [PLAN.md](PLAN.md): "Tiền đi đâu hết rồi?"
 
