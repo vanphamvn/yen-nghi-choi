@@ -1,0 +1,62 @@
+/* The three playable books. The wall, courtyard, table and papers come from /choi/hieu-nhau/hieu-nhau.css. */
+.by{margin:.35em 0 0;font-size:16px}
+.note{margin:0;padding:10px 14px;background:var(--paper);box-shadow:-3px 5px 0 rgba(50,22,8,.28);font-size:14px;line-height:1.5}
+.hero{display:block;background:var(--tint);box-shadow:-3px 5px 0 rgba(50,22,8,.28),-5px 9px 12px rgba(40,18,6,.28);border:8px solid var(--paper);transform:rotate(-.8deg)}
+.hero svg{display:block;width:100%;height:clamp(130px,26dvh,230px)}
+.slip.big{padding:14px 18px;font:600 clamp(19px,5vw,24px)/1.35 var(--serif);text-wrap:balance}
+.bill h3{margin:0 0 6px;font:600 clamp(20px,5.4vw,26px)/1.3 var(--serif);color:var(--burg);text-wrap:balance}
+.bill p{margin:0 0 8px}
+.bill ul{margin:0;padding-left:1.1em;font-size:15px}
+.bill li{margin-bottom:8px}
+.bill a{display:inline-flex;align-items:center;min-height:44px;color:var(--burg)}
+#page .choice{min-height:58px}
+
+/* Mindwise: a wall of shuttered windows */
+.windows{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 12px;padding:16px 14px 20px;background:#efe6d0;box-shadow:-3px 5px 0 rgba(50,22,8,.28),inset 0 0 0 4px #fffaf0}
+.window{position:relative;aspect-ratio:1;max-height:150px;width:100%;padding:0;border:5px solid #fffdf6;border-radius:3px;background:#f0c877;box-shadow:0 5px 0 #cbbd98,0 0 0 1px #b9ac88;overflow:hidden;cursor:default}
+.window svg{position:absolute;inset:0;width:100%;height:100%}
+.window::before,.window::after{content:"";position:absolute;z-index:1;top:0;bottom:0;width:50.5%;background:repeating-linear-gradient(#40561f 0 9px,#2e4014 9px 12px);transition:transform .5s cubic-bezier(.4,0,.2,1)}
+.window::before{left:0;transform-origin:left;border-right:1px solid #24330f}
+.window::after{right:0;transform-origin:right}
+.window.open::before,.window.open::after{transform:scaleX(.09)}
+.window.now{outline:4px solid var(--burg);outline-offset:3px}
+button.window.knock{cursor:pointer}
+.window .hand{position:absolute;z-index:2;left:50%;top:50%;width:44px;height:44px;margin:-22px;border-radius:50%;background:var(--paper);color:var(--burg);display:grid;place-items:center;font:900 24px/1 var(--serif);box-shadow:-2px 3px 0 rgba(0,0,0,.35)}
+.window.open .hand{display:none}
+.heard{min-height:92px}
+
+/* Make It Stick: six tables of the courtyard, seen from above */
+.tables{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;padding:14px;background:repeating-conic-gradient(#59656b 0 25%,#4d585d 0 50%) 0 0/56px 56px;border:6px solid #fbf8ee;box-shadow:-3px 5px 0 rgba(50,22,8,.28)}
+.spot{position:relative;aspect-ratio:1;max-height:150px;width:100%;padding:0;border:4px solid #874b26;border-radius:50%;background:repeating-linear-gradient(90deg,#c57a45 0 15px,#a96030 15px 17px);box-shadow:-4px 7px 0 rgba(10,14,18,.45);color:inherit;overflow:visible}
+button.spot{cursor:pointer}
+@media (hover:hover){button.spot:hover{filter:brightness(1.12)}}
+.spot b{position:absolute;left:-5px;top:-5px;z-index:1;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--paper);font-size:15px;box-shadow:-1px 2px 0 rgba(0,0,0,.35)}
+.spot svg{position:absolute;inset:9%;width:82%;height:82%;filter:drop-shadow(-2px 3px 0 rgba(40,18,10,.35))}
+.spot .mark{position:absolute;right:-5px;bottom:-5px;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--leaf);color:#fff;font-weight:700}
+.spot.miss .mark{background:var(--burg)}
+.ask{display:grid;grid-template-columns:84px minmax(0,1fr);align-items:center;gap:14px;padding:8px 14px 8px 8px}
+.ask svg{width:84px;height:72px;background:var(--tint);padding:6px}
+.ask h2{font-size:clamp(20px,5.6vw,28px)}
+.bets{display:grid;grid-template-columns:repeat(auto-fit,minmax(58px,1fr));gap:8px}
+.bets button{min-height:56px;min-width:0;padding:0;border:0;border-radius:3px;background:var(--paper);color:var(--burg);font:900 24px/1 var(--serif);cursor:pointer;box-shadow:-2px 4px 0 rgba(50,22,8,.3)}
+.bets button:hover{background:#fff}
+
+/* Irresistible: a phone lying on the table */
+.phone{position:relative;justify-self:center;width:min(100%,330px);height:clamp(270px,52dvh,470px);padding:20px 9px 16px;border-radius:28px;background:#171a1c;box-shadow:-7px 11px 0 -1px rgba(50,22,8,.4),-10px 16px 18px rgba(40,18,6,.4);transition:transform .6s ease-in-out}
+.phone::before{content:"";position:absolute;left:50%;top:8px;width:54px;height:5px;margin-left:-27px;border-radius:9px;background:#454c50}
+.feed{position:relative;height:100%;overflow-y:scroll;overscroll-behavior:contain;border-radius:14px;background:#dfe5e6;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.feed::-webkit-scrollbar{display:none}
+.feed:focus-visible{outline:4px solid #f0c877;outline-offset:2px}
+.post{position:absolute;left:8px;right:8px;top:0;height:200px;display:grid;grid-template-rows:98px 1fr;background:var(--paper);border-radius:8px;overflow:hidden}
+.post .pic{display:block;background:#e9cda6}
+.post:nth-child(3n+1) .pic{background:#cfd6ac}.post:nth-child(3n+2) .pic{background:#c2d5e3}
+.post .pic svg{width:100%;height:98px;padding:8px}
+.post p{margin:0;padding:9px 12px;font-size:16px;font-weight:600;line-height:1.35}
+.post small{display:block;margin-top:3px;font-size:14px;font-weight:400;color:var(--soft)}
+.post.stop{background:var(--burg);color:#fbf5e8;grid-template-rows:1fr;place-items:center;text-align:center}
+.post.stop p{font:600 24px/1.3 var(--serif)}
+.sum{justify-self:center}
+@media (min-width:700px){.phone{height:min(52dvh,500px)}#stops{grid-template-columns:repeat(3,1fr)}}
+@media (max-height:700px){.windows{gap:10px;padding:10px 10px 14px}.window,.spot{max-height:104px}.tables{gap:8px;padding:10px;justify-items:center}.spot{max-width:88px}.heard{min-height:0}}
+/* a phone held sideways: the stop button sits beside the feed, always in view */
+@media (max-height:480px){#scroll .table{grid-template-columns:minmax(0,330px) auto;align-items:center}#scroll h2{font-size:24px}#scroll .set{padding:8px 0 20px}.phone{height:calc(100dvh - 160px);min-height:190px}}
