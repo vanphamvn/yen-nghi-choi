@@ -28,6 +28,12 @@ export function shown(dares, week) {
   return list;
 }
 
+/** The words on the "Giữ làm kỷ niệm" picture: the dare they played and the day, in Vietnam. No names and no result. */
+export function souvenirText(dare, now) {
+  const [year, month, day] = new Date(now + VIETNAM).toISOString().slice(0, 10).split("-");
+  return { name: `yen-keo-tuan-${year}-${month}-${day}`, eyebrow: "Góc chơi của Yên", title: "Kèo của tuần", line: dare.words, date: `${day}/${month}/${year}` };
+}
+
 /** The Monday after this week, written the way people say it: "4/1". */
 export function nextMonday(dares, week) {
   const day = new Date(start(dares) + week * WEEK);

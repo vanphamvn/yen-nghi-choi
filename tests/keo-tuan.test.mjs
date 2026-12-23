@@ -4,7 +4,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync, readdirSync, existsSync } from "node:fs";
 import { DARES } from "../choi/keo-tuan/keo.js";
-import { weekAt, askedWeek, shown, nextMonday } from "../choi/keo-tuan/week.js";
+import { weekAt, askedWeek, shown, nextMonday, souvenirText } from "../choi/keo-tuan/week.js";
 
 const root = new URL("../", import.meta.url);
 const read = path => readFileSync(new URL(path, root), "utf8");
@@ -93,6 +93,12 @@ test("only the approved dares are on the page", () => {
   assert.equal(spare.length, 2);
   assert.deepEqual(DARES.slice(0, 4).map(dare => dare.words), approved);
   for (const words of spare) assert.ok(!files.includes(words), words);
+});
+
+test("the picture to keep carries the dare and the day in Vietnam, and nothing about who played", () => {
+  assert.deepEqual(souvenirText(DARES[1], Date.parse("2027-01-04T17:30:00Z")), { name: "yen-keo-tuan-2027-01-05", eyebrow: "Góc chơi của Yên", title: "Kèo của tuần", line: DARES[1].words, date: "05/01/2027" });
+  assert.ok(doc.includes("Góc chơi của Yên"));
+  for (const { words } of DARES) assert.ok(words.length <= 90, words); // what the picture has room for
 });
 
 test("no camera, no microphone, nothing to fill in, nothing stored or sent, no mascot", () => {

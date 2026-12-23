@@ -1,7 +1,10 @@
 import { DARES } from "./keo.js";
-import { weekAt, askedWeek, shown, nextMonday } from "./week.js";
+import { weekAt, askedWeek, shown, nextMonday, souvenirText } from "./week.js";
 import { table } from "./art.js";
 import { element, hold } from "/choi/doc-sach/sach.js";
+import { openSouvenir } from "/choi/ky-niem.js";
+
+const CAMERA_MS = 600_000; // away for less than this: they were taking a photo, so it stays, even when a new week has begun
 
 // Everything lives here, in memory only. The time runs by the real clock, also while the page is in the background:
 // a group may switch to their own camera, and the dare goes on at the table.
@@ -12,6 +15,8 @@ let at = 0;
 let ends = 0;
 let timer = 0;
 let awake = null;
+let souvenir = null; // the picture to keep, only while a round is over
+let hiddenAt = 0; // when the page was last hidden
 
 const seen = { ready: ["begin"], playing: ["stop"], over: ["swap", "other"] };
 
@@ -19,6 +24,9 @@ function state(name, words, focus) {
   element("card").dataset.state = name;
   for (const id of ["begin", "stop", "swap", "other"]) element(id).hidden = !seen[name].includes(id) || id === "other" && dares.length < 2;
   element("words").textContent = words;
+  souvenir?.close();
+  souvenir = name === "over" ? openSouvenir(element("keep"), souvenirText(dares[at], Date.now())) : null;
+  element("keep").hidden = !souvenir;
   if (!focus) return;
   hold();
   element(focus).focus({ preventScroll: true });
@@ -83,11 +91,15 @@ element("other").addEventListener("click", () => { at = (at + 1) % dares.length;
 
 // A tab left open since last week gets the new dare when someone comes back to it.
 const back = () => {
-  if (document.hidden) return;
+  if (document.hidden) { hiddenAt = Date.now(); return; }
   if (timer) tick();
+  else if (souvenir && Date.now() - hiddenAt < CAMERA_MS) return;
   else if (!asked && weekAt(DARES, Date.now()) !== week) open();
 };
 document.addEventListener("visibilitychange", back);
-addEventListener("pageshow", back);
+addEventListener("pageshow", event => {
+  if (event.persisted && souvenir) return open(); // the photo went when they left the page
+  back();
+});
 
 open();
