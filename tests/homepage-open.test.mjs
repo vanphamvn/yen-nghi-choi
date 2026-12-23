@@ -44,3 +44,13 @@ test("every photo exists, has reserved space, and carries no camera metadata", (
     assert.ok(!file.includes("EXIF") && !file.includes("Exif") && !file.includes("XMP "), path + " has no location or camera data");
   }
 });
+
+test("Bật Noel: off by default, labelled, and only offered from 1 December to 6 January", () => {
+  assert.match(html, /<button class="noel-btn" id="noel" type="button" aria-pressed="false" hidden>/);
+  assert.ok(!/<body[^>]*noel/.test(html));
+  const rule = html.match(/btn\.hidden = (.+);/)[1];
+  const shown = (iso) => { const now = new Date(iso); return !new Function("now", "m", "return " + rule)(now, now.getMonth()); };
+  for (const day of ["2026-12-01T00:01", "2026-12-24T20:00", "2027-01-06T23:59"]) assert.ok(shown(day), day);
+  for (const day of ["2026-11-30T23:59", "2027-01-07T00:01", "2027-06-15T12:00"]) assert.ok(!shown(day), day);
+  assert.match(html, /prefers-reduced-motion:reduce\)\{[^@]*\.snow\{display:none!important\}/);
+});
