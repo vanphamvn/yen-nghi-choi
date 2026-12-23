@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#f2f1ea">
-<meta name="description" content="Yên Coffee &amp; Tea ở Láng Dài, Đất Đỏ khai trương ngày 12.12.2026, trước đó có mở thử vài hôm. Mở thư mời để dạo một vòng quanh quán trước.">
+<meta name="description" content="Yên Coffee &amp; Tea ở Láng Dài, Đất Đỏ đã mở cửa. Ghé uống cà phê, trà và ngồi nghỉ một chút.">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex, nofollow, noarchive">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Yên Coffee &amp; Tea | Sắp khai trương">
-<meta property="og:description" content="Yên Coffee &amp; Tea ở Láng Dài, Đất Đỏ khai trương ngày 12.12.2026.">
+<meta property="og:title" content="Yên Coffee &amp; Tea | Mở cửa rồi">
+<meta property="og:description" content="Yên Coffee &amp; Tea ở Láng Dài, Đất Đỏ đã mở cửa. Ghé uống cà phê, trà và ngồi nghỉ một chút.">
 <meta property="og:url" content="https://yencafeday.com/">
 <meta property="og:site_name" content="Yên Coffee &amp; Tea">
 <meta property="og:locale" content="vi_VN">
@@ -18,19 +18,19 @@
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Thư mời ghé Yên Coffee &amp; Tea, Láng Dài, Đất Đỏ.">
+<meta property="og:image:alt" content="Yên Coffee &amp; Tea: Ghé chơi. Đã mở cửa, mời bạn ghé.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Yên Coffee &amp; Tea | Sắp khai trương">
-<meta name="twitter:description" content="Yên Coffee &amp; Tea ở Láng Dài, Đất Đỏ khai trương ngày 12.12.2026.">
+<meta name="twitter:title" content="Yên Coffee &amp; Tea | Mở cửa rồi">
+<meta name="twitter:description" content="Yên Coffee &amp; Tea ở Láng Dài, Đất Đỏ đã mở cửa. Ghé uống cà phê, trà và ngồi nghỉ một chút.">
 <meta name="twitter:image" content="https://yencafeday.netlify.app/og-preview.png">
 <link rel="canonical" href="https://yencafeday.com/">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,900;1,9..144,400;1,9..144,600&display=swap">
-<title>Yên Coffee &amp; Tea | Sắp khai trương</title>
+<title>Yên Coffee &amp; Tea | Mở cửa rồi</title>
 <style>
-/* Yên: the front door before opening day. One screen: a white wall in the sun, the sign, three paper-cut words, a countdown and one way in.
+/* Yên: the front door, now open. One screen: a white wall in the sun, the sign, three paper-cut words, the way to the café, the bookshelf and the invitation.
    Same world as /soon (stucco, burgundy sign, black cone lamps, leaf shadows). Colours come from the site photos used there. */
 @property --sx{syntax:'<number>';inherits:true;initial-value:.35}
 @property --sy{syntax:'<number>';inherits:true;initial-value:-.5}
@@ -104,28 +104,22 @@ h1{margin:0;font-family:var(--serif);font-weight:900;font-variation-settings:'op
 .tape span::after{content:'';display:inline-block;width:.62em;height:.62em;margin:0 1.5em;border-radius:50% 0 50% 50%;background:currentColor;opacity:.75;transform:rotate(45deg)}
 @keyframes roll{to{transform:translateX(-50%)}}
 
-/* ── date, countdown, the way in */
+/* ── where the café is, and the ways in */
 .info{display:grid;justify-items:center;gap:clamp(10px,2vh,20px);text-align:center}
 .when{margin:0;font:italic 400 clamp(16px,2.2vh,22px)/1.3 var(--serif)}
-.when b{font-style:normal;font-weight:600;letter-spacing:.04em}
-.count{display:flex;gap:clamp(8px,2.4vw,18px);margin:0;padding:0;list-style:none}
-.count li{display:grid;justify-items:center;gap:6px;font-size:14px;color:var(--soft);transition:color 1.4s}
-.tile{position:relative;display:grid;place-items:center;min-width:clamp(58px,15.5vw,92px);height:clamp(58px,8.6vh,88px);padding:0 .2em;border-radius:10px;background:var(--black);color:#f6f0e0;font:600 clamp(30px,4.8vh,50px)/1 var(--serif);font-variant-numeric:tabular-nums;box-shadow:0 8px 16px rgba(30,20,18,.24),inset 0 1px 0 rgba(255,255,255,.12);perspective:300px;transition:background-color 1.4s,color 1.4s}
-.tile::after{content:'';position:absolute;left:0;right:0;top:50%;height:1px;background:rgba(0,0,0,.55);box-shadow:0 1px 0 rgba(255,255,255,.07)}
-.tile b{display:block;font-weight:600}
-.tile.flip b{animation:flip .5s cubic-bezier(.3,1.3,.5,1)}
-.dusk .tile{background:#f1d3a4;color:#2a1114}
-@keyframes flip{from{transform:rotateX(-88deg);opacity:.2}to{transform:none;opacity:1}}
+.when b{font-style:normal;font-weight:600}
 .cta{display:inline-flex;align-items:center;gap:.7em;min-height:58px;padding:.7em 1.5em .7em 1.1em;border-radius:999px;background:var(--black);color:#f6f0e0;text-decoration:none;font-weight:700;font-size:clamp(17px,2.3vh,21px);box-shadow:0 10px 22px rgba(30,20,18,.3);transition:transform .2s ease-out,box-shadow .2s ease-out,background-color 1.4s,color 1.4s}
 .cta:hover{transform:translateY(-3px);box-shadow:0 16px 28px rgba(30,20,18,.34)}
 .cta:active{transform:translateY(1px)}
 .dusk .cta{background:#f6e7c8;color:#201316}
-.cta svg{width:38px;height:28px;flex:none;overflow:visible}
-.cta .flap{transform-origin:19px 3px;transition:transform .35s cubic-bezier(.3,1.4,.4,1)}
-.cta:hover .flap,.cta:focus-visible .flap{transform:scaleY(-.72)}
+.cta svg{width:22px;height:28px;flex:none}
+.ways{display:grid;justify-items:center;gap:12px}
+.book{display:inline-flex;align-items:center;gap:.7em;min-height:52px;padding:.55em 1.4em;border:1.5px solid currentColor;border-radius:999px;text-decoration:none;font-weight:700;font-size:17px;transition:background-color .2s,color .2s}
+.book svg{width:22px;height:22px;flex:none}
+.book:hover{background:var(--ink);color:var(--wall)}
+.letter{display:inline-flex;align-items:center;min-height:44px;padding:0 .4em;font-size:16px;font-weight:600;text-underline-offset:.3em}
 .cta i{font-style:normal;transition:transform .2s}.cta:hover i{transform:translateX(4px)}
 .soft{margin:0;font:italic 400 clamp(15px,2vh,18px)/1.35 var(--serif);text-wrap:balance}
-.note{margin:0;font-size:14px;text-wrap:balance;color:var(--soft);transition:color 1.4s}
 
 /* ── falling leaves and the slat curtain that leads to /soon */
 .leaves{position:absolute;inset:0;z-index:2;pointer-events:none;overflow:hidden}
@@ -142,15 +136,16 @@ h1{margin:0;font-family:var(--serif);font-weight:900;font-variation-settings:'op
   .wall{grid-template-rows:auto 1fr}
   .mid{grid-template-columns:minmax(0,1.25fr) minmax(270px,.75fr);align-items:center;justify-items:start;column-gap:clamp(24px,5vw,90px)}
   h1{font-size:clamp(60px,min(12.8vw,21vh),280px);text-align:left;grid-row:1;margin-bottom:4vh}
+  h1{white-space:nowrap}.ln:nth-child(-n+2){display:inline-block}.ln:first-child{margin-right:.2em}
   .sign{width:clamp(160px,26vh,300px)}
-  .info{min-width:0}.tile{min-width:clamp(52px,6.2vw,92px)}.count{gap:clamp(6px,1.2vw,18px)}.note{max-width:30ch}
+  .info{min-width:0}.soft{max-width:30ch}.ways{justify-items:start}.letter{padding-left:0}
   .info{grid-row:1;grid-column:2;justify-items:start;text-align:left}
   .tape{position:absolute;left:0;bottom:calc(74px + env(safe-area-inset-bottom));margin:0 0 0 -9vw;z-index:-1}
   .top{grid-template-columns:auto 1fr;}.front{grid-column:1}.sun{grid-column:2}
 }
 /* a phone held sideways: no room for the tape to float over the bottom, so it follows the content */
 @media (min-width:700px) and (min-aspect-ratio:11/10) and (max-height:520px){.tape{position:relative;left:auto;bottom:auto;margin:30px 0 0;z-index:auto}}
-@media (max-height:620px) and (max-width:699px){h1{font-size:clamp(46px,min(19vw,11.5vh),120px)}.tile{height:52px}.cta{min-height:50px}}
+@media (max-height:620px) and (max-width:699px){h1{font-size:clamp(46px,min(19vw,11.5vh),120px)}.cta{min-height:50px}}
 
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
@@ -174,26 +169,26 @@ h1{margin:0;font-family:var(--serif);font-weight:900;font-variation-settings:'op
   </header>
 
   <div class="mid">
-    <h1 id="words" aria-label="Sắp khai trương">
-      <span class="ln" aria-hidden="true"><span class="ch" style="--i:0;--r:-2deg">S</span><span class="ch" style="--i:1;--r:1.4deg">Ắ</span><span class="ch" style="--i:2;--r:-1deg">P</span></span>
-      <span class="ln" aria-hidden="true"><span class="ch" style="--i:3;--r:1.6deg">K</span><span class="ch" style="--i:4;--r:-1.2deg">H</span><span class="ch" style="--i:5;--r:.8deg">A</span><span class="ch" style="--i:6;--r:-1.8deg">I</span></span>
-      <span class="ln" aria-hidden="true"><span class="ch" style="--i:7;--r:1deg">T</span><span class="ch" style="--i:8;--r:-1.5deg">R</span><span class="ch" style="--i:9;--r:1.2deg">Ư</span><span class="ch" style="--i:10;--r:-.8deg">Ơ</span><span class="ch" style="--i:11;--r:1.7deg">N</span><span class="ch" style="--i:12;--r:-1.3deg">G</span></span>
+    <h1 id="words" aria-label="Mở cửa rồi">
+      <span class="ln" aria-hidden="true"><span class="ch" style="--i:0;--r:-2deg">M</span><span class="ch" style="--i:1;--r:1.4deg">Ở</span></span>
+      <span class="ln" aria-hidden="true"><span class="ch" style="--i:2;--r:-1deg">C</span><span class="ch" style="--i:3;--r:1.6deg">Ử</span><span class="ch" style="--i:4;--r:-1.2deg">A</span></span>
+      <span class="ln" aria-hidden="true"><span class="ch" style="--i:5;--r:.8deg">R</span><span class="ch" style="--i:6;--r:-1.8deg">Ồ</span><span class="ch" style="--i:7;--r:1deg">I</span></span>
     </h1>
 
     <div class="info" id="yen-ngoai-doi">
-      <p class="when"><b>12 · 12 · 2026</b> ở Láng Dài, Đất Đỏ</p>
-      <ul class="count" id="count" aria-label="Đếm ngược tới ngày khai trương 12 tháng 12 năm 2026">
-        <li><span class="tile"><b data-u="d">--</b></span>ngày</li>
-        <li><span class="tile"><b data-u="h">--</b></span>giờ</li>
-        <li><span class="tile"><b data-u="m">--</b></span>phút</li>
-        <li><span class="tile"><b data-u="s">--</b></span>giây</li>
-      </ul>
-      <p class="soft" id="soft">Trước đó Yên mở thử vài hôm.<br>Mời bạn ghé trải nghiệm.</p>
-      <a class="cta" id="cta" href="/soon/">
-        <svg viewBox="0 0 38 28" aria-hidden="true"><rect x="1" y="3" width="36" height="24" rx="2.5" fill="#f6f0e0" stroke="#171a1c" stroke-width="1.2"/><path class="flap" d="M1.6 4 19 17 36.4 4Z" fill="#ebe3cf" stroke="#171a1c" stroke-width="1.2" stroke-linejoin="round"/><circle cx="19" cy="17" r="4.2" fill="#6a2028"/></svg>
-        Mở thư mời <i aria-hidden="true">→</i>
-      </a>
-      <p class="note" id="note">Dạo một vòng quanh quán trước ngày mở cửa.</p>
+      <p class="when"><b>Láng Dài, Đất Đỏ</b></p>
+      <p class="soft">Ghé uống cà phê, trà<br>và ngồi nghỉ một chút.</p>
+      <div class="ways">
+        <a class="cta" href="https://maps.app.goo.gl/CxPWLPyZMRsHRYa46" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 22 28" aria-hidden="true"><path d="M11 1C5.5 1 1 5.4 1 10.9 1 18 11 27 11 27s10-9 10-16.1C21 5.4 16.5 1 11 1Z" fill="#8c1219"/><circle cx="11" cy="10.8" r="3.8" fill="#f6f0e0"/></svg>
+          Chỉ đường tới quán <i aria-hidden="true">→</i>
+        </a>
+        <a class="book" href="/choi/doc-sach/">
+          <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 6C9.5 4.3 6 4 2.5 4.5v14C6 18 9.5 18.3 12 20c2.5-1.7 6-2 9.5-1.5v-14C18 4 14.5 4.3 12 6Zm0 0v14"/></svg>
+          Đọc sách
+        </a>
+        <a class="letter" id="letter" href="/soon/">Mở thư mời</a>
+      </div>
     </div>
   </div>
 
@@ -208,7 +203,7 @@ h1{margin:0;font-family:var(--serif);font-weight:900;font-variation-settings:'op
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   // the tape: the same words twice over, so the loop has no seam
-  { const one = Array(8).fill('<span>SẮP KHAI TRƯƠNG</span><span>12.12.2026</span><span>YÊN COFFEE &amp; TEA</span>').join(''); $('#tape').innerHTML = one + one; }
+  { const one = Array(8).fill('<span>MỞ CỬA RỒI</span><span>LÁNG DÀI, ĐẤT ĐỎ</span><span>YÊN COFFEE &amp; TEA</span>').join(''); $('#tape').innerHTML = one + one; }
 
   // leaf shadows on the wall: a few branches of blurred leaves hanging in from the corners
   { let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
@@ -240,16 +235,8 @@ h1{margin:0;font-family:var(--serif);font-weight:900;font-variation-settings:'op
       const vt = document.startViewTransition(() => set(on));
       vt.ready.then(() => root.animate({ clipPath: [`circle(0 at ${cx}px ${cy}px)`, `circle(${R}px at ${cx}px ${cy}px)`] }, { duration: 900, easing: 'cubic-bezier(.6,0,.2,1)', pseudoElement: '::view-transition-new(root)' })).catch(() => {}); }); }
 
-  // countdown to the official opening, 12.12.2026, midnight in Việt Nam (UTC+7). The date is the fact; the hour is only the start of that day.
-  // A soft opening comes before it on a date not yet set, so the page names none.
-  { const T = Date.UTC(2026, 11, 11, 17, 0, 0), el = {}; document.querySelectorAll('#count b').forEach((b) => el[b.dataset.u] = b);
-    const put = (u, v) => { const s = String(v).padStart(2, '0'), b = el[u]; if (b.textContent === s) return; b.textContent = s; if (!still) { const t = b.parentNode; t.classList.remove('flip'); void t.offsetWidth; t.classList.add('flip'); } };
-    const tick = () => { let ms = T - Date.now(); if (ms <= 0) { ms = 0; $('#soft').hidden = true; $('#note').textContent = 'Tới ngày rồi. Ghé Yên nha.'; clearInterval(iv); }
-      const s = Math.floor(ms / 1000); put('d', Math.floor(s / 86400)); put('h', Math.floor(s % 86400 / 3600)); put('m', Math.floor(s % 3600 / 60)); put('s', s % 60); };
-    const iv = setInterval(tick, 1000); tick(); }
-
-  // the way in: wooden slats rise like the counter front, then /soon opens
-  { const cta = $('#cta'), sl = $('#slats');
+  // the invitation: wooden slats rise like the counter front, then /soon opens
+  { const cta = $('#letter'), sl = $('#slats');
     cta.addEventListener('click', (e) => { if (still || e.metaKey || e.ctrlKey || e.shiftKey || e.button) return; e.preventDefault(); if (sl.classList.contains('go')) return;
       const n = innerWidth < 600 ? 7 : 13; sl.innerHTML = Array.from({ length: n }, (_, k) => `<i style="--i:${k}"></i>`).join(''); sl.classList.add('go'); setTimeout(() => { location.href = cta.href; }, 520 + n * 34 + 60); });
     addEventListener('pageshow', () => { sl.classList.remove('go'); sl.innerHTML = ''; }); }
