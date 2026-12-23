@@ -1,0 +1,57 @@
+// Hiểu nhau cỡ nào? (/choi/hieu-nhau/): the packs match the approved wording, the rules add up, nothing is stored or sent.
+// Run without dependencies: node --test tests/hieu-nhau.test.mjs
+import test from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync, existsSync } from "node:fs";
+import friends from "../choi/hieu-nhau/packs/ban-be.js";
+import school from "../choi/hieu-nhau/packs/di-hoc.js";
+import phone from "../choi/hieu-nhau/packs/dien-thoai.js";
+import { tally, endingIndex, nextToGuess } from "../choi/hieu-nhau/rules.js";
+
+const root = new URL("../", import.meta.url);
+const read = path => readFileSync(new URL(path, root), "utf8");
+const dir = "choi/hieu-nhau/";
+const FILES = ["index.html", "game.js", "rules.js", "hieu-nhau.css", "packs/ban-be.js", "packs/di-hoc.js", "packs/dien-thoai.js"].map(name => dir + name);
+
+test("every pack says exactly what the owner approved", () => {
+  const sections = read("docs/teen-corner/hieu-nhau-packs.md").split(/^## Pack \d: /m).slice(1);
+  assert.equal(sections.length, 3);
+  [friends, school, phone].forEach((pack, at) => {
+    const text = sections[at].split(/^## /m)[0];
+    const rows = [...text.matchAll(/^\| [A-Z]{2}\d \| (.+?) \| (.+?) \| (.+?) \|$/gm)].map(row => row.slice(1));
+    const endings = [...text.matchAll(/^\| (?:0–1|2–3|4–5|6) \| (.+?) \|$/gm)].map(row => row[1]);
+    assert.ok(text.startsWith(pack.title + "\n"), pack.title);
+    assert.equal(rows.length, 6, pack.title);
+    assert.deepEqual(pack.questions, rows);
+    assert.equal(endings.length, 4, pack.title);
+    assert.deepEqual(pack.endings, endings);
+    assert.ok(text.includes("> " + pack.idea + "\n"), pack.title + " idea");
+    assert.ok(text.includes("*" + pack.book + "*, " + pack.author), pack.title + " book");
+  });
+});
+
+test("six answered questions give the approved ending groups", () => {
+  assert.deepEqual([0, 1, 2, 3, 4, 5, 6].map(matched => endingIndex({ asked: 6, matched })), [0, 0, 1, 1, 2, 2, 3]);
+});
+
+test("skipped questions leave the total, and too few give no ending", () => {
+  assert.deepEqual(tally([0, 1, null, 1, 0, 0], [0, 0, null, 1, null, 0]), { asked: 4, matched: 3 });
+  assert.equal(endingIndex({ asked: 3, matched: 3 }), 3);
+  for (const asked of [0, 1, 2]) assert.equal(endingIndex({ asked, matched: asked }), null);
+});
+
+test("the guesser never sees a question the first person skipped", () => {
+  assert.equal(nextToGuess([null, null, 1], 0), 2);
+  assert.equal(nextToGuess([0, null, null], 1), -1);
+  assert.equal(nextToGuess([null, null], 0), -1);
+});
+
+test("nothing is stored, sent or typed in", () => {
+  for (const path of FILES) assert.doesNotMatch(read(path), /localStorage|sessionStorage|document\.cookie|indexedDB|\bcaches\b|fetch\(|XMLHttpRequest|sendBeacon|WebSocket|EventSource|<form|<textarea|type="text"/, path);
+});
+
+test("every local file and every element the page looks up exists", () => {
+  const html = read(dir + "index.html");
+  for (const [, link] of html.matchAll(/(?:href|src)="(\/[^"]*)"/g)) assert.ok(existsSync(new URL(link.slice(1) + (link.endsWith("/") ? "index.html" : ""), root)), link);
+  for (const [, id] of read(dir + "game.js").matchAll(/element\("([^"]+)"\)/g)) assert.ok(html.includes('id="' + id + '"'), "missing #" + id);
+});

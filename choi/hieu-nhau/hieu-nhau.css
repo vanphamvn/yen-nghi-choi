@@ -1,0 +1,56 @@
+/* Hiểu nhau cỡ nào? Uses the shared look in /choi/choi.css. --c is the colour of the chosen pack. */
+#page{--c:var(--burg)}
+#page[data-pack=di-hoc]{--c:var(--leaf)}
+#page[data-pack=dien-thoai]{--c:#2f5779}
+section{display:grid;grid-template-columns:minmax(0,1fr);gap:18px}
+section > *{margin-block:0}
+h1:focus,h2:focus{outline:none}
+h2{margin:0;font:600 clamp(26px,7.4vw,42px)/1.2 var(--serif);text-wrap:balance;overflow-wrap:break-word}
+
+.packs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0;padding:0;border:0;min-width:0}
+.packs legend{padding:0 0 16px;font-weight:600}
+.pack{position:relative;display:block;cursor:pointer}
+.pack input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.pack span{display:flex;align-items:flex-end;min-height:118px;padding:10px;background:var(--p);color:#fbfaf5;font:600 clamp(17px,5.2vw,25px)/1.15 var(--serif);box-shadow:0 8px 16px rgba(30,22,16,.2);transition:transform .16s ease-out}
+.pack:nth-of-type(1){--p:var(--burg)}.pack:nth-of-type(2){--p:var(--leaf)}.pack:nth-of-type(3){--p:#2f5779}
+.pack input:checked + span{transform:translateY(-6px);box-shadow:0 0 0 3px var(--stucco),0 0 0 6px var(--black)}
+.pack input:checked + span::before{content:"✓";position:absolute;top:8px;right:10px;font:700 20px/1 var(--sans)}
+.pack input:focus-visible + span{outline:3px solid #a64b1d;outline-offset:8px}
+
+.actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+#page .go{background:var(--c)}
+.bar{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+.bar p{margin:0}
+.who{font-weight:600;text-wrap:balance}
+.lede{text-wrap:balance}
+.count{flex:none;font-size:14px;color:var(--soft)}
+.card{display:grid;align-items:end;min-height:clamp(150px,26dvh,240px);padding:20px;background:var(--c);color:#fbfaf5;box-shadow:0 14px 26px rgba(30,22,16,.2)}
+.options{display:grid;gap:12px}
+.option{display:grid;gap:2px;align-content:center;min-height:68px;padding:12px 18px;border:2px solid #857f73;border-radius:12px;background:var(--paper);text-align:left;font-size:18px;font-weight:600;cursor:pointer}
+/* No colour transition above: a fading choice would still show on the next question. */
+@media (hover:hover){.option:hover:not([disabled]){border-color:var(--c)}}
+.option[aria-pressed=true]{border-color:var(--c);background:var(--c);color:#fbfaf5}
+.option[disabled]{cursor:default;opacity:1}
+.tag{font-size:14px;font-weight:400}
+.tag:empty{display:none}
+#ask .say{color:var(--c);font:600 24px/1.55 var(--serif)}
+
+#score{font-weight:900;font-size:clamp(34px,9.6vw,58px);line-height:1.05;color:var(--c)}
+.line{font:400 clamp(20px,5.4vw,26px)/1.35 var(--serif)}
+.idea{padding:16px 18px;background:var(--paper);border-left:6px solid var(--c)}
+.idea p{margin:0}
+.idea p + p{margin-top:8px}
+summary{display:flex;align-items:center;min-height:44px;font-weight:600;cursor:pointer;text-decoration:underline;text-underline-offset:4px}
+#list{margin:0;padding:0;list-style:none;border-top:1px solid #857f73}
+#list li{padding:10px 0;border-bottom:1px solid #857f73}
+#list b,#list span{display:block}
+
+@media (min-height:760px){.card{min-height:32dvh}}
+@media (max-height:480px){.card{min-height:0}h2{font-size:26px}}
+@media (min-width:700px){
+  .options{grid-template-columns:1fr 1fr}
+  .option{min-height:96px;font-size:20px}
+  .pack span{min-height:170px;padding:16px}
+}
+.spoken{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media (max-height:480px){.pack span{min-height:84px}#start h1{font-size:40px}#start{gap:12px}}

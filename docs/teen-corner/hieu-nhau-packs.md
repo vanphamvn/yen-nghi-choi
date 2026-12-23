@@ -1,6 +1,6 @@
 # "Hiểu nhau cỡ nào?": first three packs
 
-Status: all three packs approved by the owner, 23/12/2026. Nothing is built.
+Status: all three packs approved by the owner, 23/12/2026. Prototype built at `/choi/hieu-nhau/`, not linked or released.
 Still open: check the *Make It Stick* and *Irresistible* ideas in the books themselves before release.
 **No real teenager has checked this wording yet.**
 
@@ -117,6 +117,21 @@ Playing alone:
 | End | Xong rồi. Giờ đi hỏi thật, coi đoán trúng mấy câu. |
 
 The end screen for one player lists the guesses, so there is something to check with the friend. It has no score. The book idea still comes last.
+
+Added while building the prototype, **not yet approved**:
+
+| Where | Line |
+|---|---|
+| Under the start buttons | Không lưu gì hết. Đóng trang là mất. |
+| Leave the game | Thoát |
+| Counter | Câu 1/6 |
+| Take back a wrong tap (only while answering, or alone in round 1) | Câu trước |
+| After a reveal | Câu tiếp · Xem kết quả |
+| Labels on a reveal | Người kia chọn · Bạn đoán |
+| End, list of answers | Xem lại từng câu · Đáp án: … · Đoán: … |
+| Same list, playing alone | Bạn chọn: … · Đoán bạn mình chọn: … |
+| Play again alone, or after too many skips | Chơi lại |
+| If JavaScript is off | Trò này cần JavaScript để chạy. |
 
 ## Rules for the build
 
