@@ -1,0 +1,30 @@
+/* Range: one hammock, then three things that are stuck */
+#page .stuck .art{display:block;height:auto;overflow:hidden;background:var(--paper);touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+#page .stuck .art.still{cursor:default;touch-action:auto}
+.stuck .art svg{display:block;width:100%;height:auto;max-height:34dvh}
+#words{font-size:clamp(20px,5.6vw,28px)}
+#tip{margin:4px 0 0;padding:0 6px;min-height:1.55em}
+#place .wall{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:2px 16px;padding-bottom:12px}
+#place .steps{margin:0}
+#page .moves{flex-wrap:nowrap;gap:8px}
+#page .moves .back{flex:1 1 0;min-height:56px;padding:0 6px;white-space:nowrap}
+@media (hover:none){#page .moves .back:hover{background:var(--paper);color:inherit}} /* a tapped button must not stay black */
+#next{scroll-margin:14px}
+#place .actions:not(:has(> :not([hidden]))){display:none}
+.move{transform-box:view-box;transition:transform .28s ease-in-out}
+.hammock .move{transform-origin:160px 0;transform:rotate(calc(var(--side,0)*(5deg + var(--moves,0)*1.5deg)))}
+.radish .move{transform-origin:178px 170px;transform:translateY(calc(var(--moves,0)*-4px)) rotate(calc(var(--side,0)*(4deg + var(--moves,0)*2deg)))}
+.cart .move{transform-origin:164px 150px;transform:translate(calc(var(--side,0)*(5px + var(--moves,0)*3px)),calc(var(--moves,0)*-2px)) rotate(calc(var(--side,0)*-3deg))}
+.drawer .move{transform-origin:206px 79px;transform:translateY(calc(var(--moves,0)*3px)) rotate(calc(var(--side,0)*4deg))}
+.crack{opacity:calc(var(--moves,0)*.2)}
+.still .move{transform:none;transition:none}
+.strain svg{animation:strain .3s ease-in-out}
+@keyframes strain{30%{transform:translateY(-6px) scaleY(1.03)}60%{transform:translateX(3px)}80%{transform:translateX(-3px)}}
+@media (max-height:480px){
+  .set{padding:8px 0 16px}
+  #place .chair{display:none}
+  #place .table{grid-template-columns:300px minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;gap:6px 12px}
+  #place .stuck{grid-area:1/1/3/3;grid-template-columns:276px minmax(0,1fr);align-items:start;min-height:176px;animation:none;transform:none}
+  #place .actions{grid-area:2/2;margin:0 10px 8px 0}
+  #words{font-size:20px}
+}
