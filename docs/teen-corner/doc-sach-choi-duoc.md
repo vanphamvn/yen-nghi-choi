@@ -35,8 +35,15 @@ Added 23/12/2026, the book named at the end of the "Ba mẹ" pack. Wording by Y�
 |---|---|---|---|
 | *You're Not Listening* `/choi/doc-sach/youre-not-listening/` | Cóc tells a story about a missing sandal, but your own "mình cũng vậy" keeps covering the picture. Say it, and that part of the story is lost. Swallow it, and you hear on by asking one more question. At the end Cóc asks for one of the stories you swallowed | To hear the whole story, ask one more question. Talking is give and take | An [article by Kate Murphy](https://nextbigideaclub.com/magazine/conversational-narcissist-heres-find/23701/) on the two kinds of response described by the sociologist Charles Derber. Not the book |
 
+Added 23/12/2026, the book named at the end of "Còn sớm chán". Wording by Yên, approved and released by owner decision the same day, before any test with customers:
+
+| Book | What you do | The idea it leaves | What it rests on |
+|---|---|---|---|
+| *Solving the Procrastination Puzzle* `/choi/doc-sach/solving-the-procrastination-puzzle/` | Homework lies under a blanket, due on Friday. Every "Để mai" gives it one more scary part: horns, a tail, teeth. Every pull shows what a part really was: pencils, a cable, a comb. Underneath is always the same single sheet. Then you write your name on it | Don't feel like doing it? Just write your name first | [Timothy Pychyl's article "Just Get Started"](https://www.psychologytoday.com/us/blog/dont-delay/200803/just-get-started): people paged during the week found an avoided task very stressful on Monday, and less so on Thursday once they had started. That the book holds this idea: [the author's introduction to its first edition](https://www.psychologytoday.com/us/blog/dont-delay/201007/the-procrastinators-digest-my-new-book-is-now-available), and the [contents list](https://www.schweitzer-online.de/en/buch/Pychyl/Solving-Procrastination-Puzzle/9780399168123/A1772403/) (chapter 6, "The power of getting started"; chapter 7, "Why getting started isn't the whole solution"). Not the book |
+
 ## Limits
 
+- *Solving the Procrastination Puzzle*: the article says that starting is not the whole answer to putting things off, and the page repeats that. It also says that some homework really is hard. The article gives no numbers. It compares a task before and after starting; that it grows scarier every night is Yên's, and so are the blanket and writing your name. Nobody is called lazy, and starting on Monday or on Thursday both reach the end.
 - *You're Not Listening*: the article says telling your own story is fine and that balance matters, so the page says it too and Cóc asks for yours. It does not use the article's word "narcissism". The "Ba mẹ" pack uses a different idea from the same book.
 - The *Mindwise* study was on couples. Applying it to friends is our step, and the page says so.
 - In the 2006 study, rereading did **better** after 5 minutes; recalling won after 2 days and 1 week. So the page never claims that one minute of play shows which method works. It compares how sure you felt with what you remembered.
