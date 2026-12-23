@@ -1,0 +1,46 @@
+/* Một tuần 200.000đ: a week of small choices with the wallet shut.
+   Wall, courtyard, table and papers come from /choi/hieu-nhau/hieu-nhau.css. */
+#play .wall{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:2px 16px;padding-bottom:12px}
+#play .steps{margin:0}
+#play .leaves svg{width:18px;height:11px}
+#play .leaves{gap:2px}
+.wallet{display:block;width:104px;flex:none}
+.wallet svg{display:block;width:100%}
+.wallet.big{width:min(62%,250px);justify-self:center;transform:rotate(-4deg)}
+.purse{justify-items:center;padding:16px 10px 18px;background:#e9cda6}
+.purse .notes{flex-wrap:nowrap;justify-content:center;gap:0;min-height:0;margin-bottom:-24px}
+.purse .notes i{margin:0 -3px;animation:none}
+.purse .wallet{position:relative}
+.deal{padding:12px 14px}
+.deal p{margin:0;font-weight:600;line-height:1.45}
+
+/* price tags on the choices, both the same size: neither is the clever one */
+.option{grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px}
+.price{padding:3px 10px;background:#f0c877;color:#3b2114;font-size:16px;font-weight:700;white-space:nowrap;clip-path:polygon(9px 0,100% 0,100% 100%,9px 100%,0 50%);padding-left:17px}
+.paid:empty{display:none}
+.paid{display:grid;justify-items:start;gap:10px;padding:14px 16px;background:var(--paper);box-shadow:-3px 5px 0 rgba(50,22,8,.28);transform:rotate(.5deg)}
+.paid p{margin:0;font:600 clamp(19px,5.2vw,24px)/1.35 var(--serif);text-wrap:balance}
+.gone{padding:2px 14px;background:var(--burg);color:#fbf5e8;font-size:20px;animation:leave .4s ease-out}
+.gone.free{background:var(--leaf)}
+@keyframes leave{from{opacity:0;transform:translateY(-34px) rotate(-9deg)}}
+
+.dial label{font-weight:600}
+.dial output{display:block;color:var(--burg);font:900 clamp(36px,11vw,54px)/1.15 var(--serif)}
+.dial input{display:block;width:100%;height:48px;margin:0;background:none;cursor:grab;-webkit-appearance:none;appearance:none}
+.dial input::-webkit-slider-runnable-track{height:10px;border-radius:9px;background:#d8ceb4}
+.dial input::-moz-range-track{height:10px;border-radius:9px;background:#d8ceb4}
+.dial input::-webkit-slider-thumb{-webkit-appearance:none;width:44px;height:44px;margin-top:-17px;border:5px solid #fffdf6;border-radius:50%;background:var(--burg);box-shadow:-1px 3px 5px rgba(40,18,10,.5)}
+.dial input::-moz-range-thumb{width:34px;height:34px;border:5px solid #fffdf6;border-radius:50%;background:var(--burg);box-shadow:-1px 3px 5px rgba(40,18,10,.5)}
+
+/* play money: plain paper with a number, nothing like a real note */
+.notes{display:flex;flex-wrap:wrap;align-items:center;gap:8px;min-height:62px}
+.notes i{display:grid;place-items:center;width:58px;height:36px;border:3px solid #fffdf6;background:var(--c,#7d8f3a);color:#fffdf6;font:900 18px/1 var(--serif);box-shadow:-2px 4px 0 rgba(50,22,8,.32);animation:out .4s calc(.15s + var(--i)*90ms) ease-out backwards}
+.notes i:nth-child(odd){transform:rotate(-5deg)}.notes i:nth-child(even){transform:rotate(4deg)}
+.n100{--c:#40561f}.n50{--c:#a3202b}.n20{--c:#3f6f9a}.n10{--c:#8d4d24}.n5{--c:#47525a}
+.notes b{padding:4px 14px;background:var(--paper);transform:rotate(-2deg)}
+@keyframes out{from{opacity:0;transform:translateX(-70px) rotate(-30deg)}}
+#leak{margin:0;font-weight:600;color:var(--burg)}
+#page #list li{display:flex;justify-content:space-between;gap:14px;padding:7px 0}
+#page #list b{white-space:nowrap}
+@media (max-height:700px){.wallet.big{width:150px}#end .wallet{width:80px}}
+@media (max-height:480px){#play .set,#guess .set,#start .set{padding-top:8px}#play .chair,#guess .chair{display:none}#play .table{grid-template-columns:minmax(0,1fr) auto;align-items:center}#play .card,#play .options{grid-column:1/-1}.paid{grid-template-columns:auto minmax(0,1fr);align-items:center;padding:8px 14px}#start .table,#guess .table{grid-template-columns:auto minmax(0,1fr);align-items:center}#start .actions,#guess .actions,#start noscript{grid-column:2}.purse{display:grid;grid-template-columns:1fr;padding:10px}#start .table > .purse{grid-row:1/span 2}#guess .table > .wallet{grid-row:1/span 2}.dial{padding:4px 14px}.dial output{font-size:32px}#guess .wall{display:flex;align-items:baseline;gap:16px}}
