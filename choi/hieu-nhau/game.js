@@ -3,8 +3,9 @@ import school from "./packs/di-hoc.js";
 import phone from "./packs/dien-thoai.js";
 import parents from "./packs/ba-me.js";
 import tet from "./packs/tet.js";
-import { tally, endingIndex, nextToGuess, onShow } from "./rules.js";
+import { tally, endingIndex, nextToGuess, onShow, souvenirText } from "./rules.js";
 import { PICTURES, branch, smallLeaf, leafShadows } from "./art.js";
+import { makePicture, keepPicture, forgetPicture } from "../ky-niem.js";
 
 const PACKS = [friends, school, phone, parents, tet].filter(item => onShow(item, new Date()));
 const COVERS = [0, 2, 2, 2, 2]; // the picture that stands for each pack
@@ -29,6 +30,7 @@ let revealed = false;
 let swapped = false; // who has the green chair: changes with "Đổi vai"
 let timer = 0;
 let holdTimer = 0;
+let souvenir = null; // { text, picture, busy }: the picture of this round, a promise that gives null if it could not be made
 
 // The person holding the phone sits on the near side of the table.
 function seat() {
@@ -62,7 +64,43 @@ function hold() {
   holdTimer = setTimeout(() => buttons.forEach(button => button.removeAttribute("aria-disabled")), HOLD_MS);
 }
 
+// Drawn as soon as the end screen opens, so the tap can open the share sheet at once.
+function prepareSouvenir(text) {
+  souvenir?.picture.then(picture => { if (picture) forgetPicture(picture); });
+  souvenir = text && { text, picture: makePicture(text).catch(() => null), busy: false };
+  element("keep").hidden = !text;
+  element("save-say").textContent = "";
+  element("souvenir").hidden = true;
+  element("souvenir").removeAttribute("src");
+}
+
+async function keepSouvenir() {
+  const mine = souvenir;
+  if (!mine || mine.busy) return;
+  mine.busy = true;
+  const say = text => { element("save-say").textContent = text; };
+  say("Chờ chút, hình đang làm.");
+  const picture = await mine.picture;
+  if (mine !== souvenir) return; // they already started another round
+  if (!picture) {
+    mine.picture = makePicture(mine.text).catch(() => null); // ready for the next tap
+    say("Chưa làm được hình. Bấm lại thử nha.");
+  } else {
+    say("");
+    const how = await keepPicture(picture);
+    if (mine !== souvenir) return;
+    if (how === "downloaded" || how === "hold") {
+      element("souvenir").src = picture.url;
+      element("souvenir").alt = [mine.text.eyebrow, mine.text.title, mine.text.line, mine.text.date].join(". ");
+      element("souvenir").hidden = false;
+      say(how === "hold" ? "Nhấn giữ hình này để lưu." : "Đã tải hình về. Không thấy thì nhấn giữ hình này để lưu.");
+    }
+  }
+  mine.busy = false;
+}
+
 function home() {
+  prepareSouvenir(null);
   clearTimeout(timer);
   timer = 0;
   answers = [];
@@ -73,6 +111,7 @@ function home() {
 }
 
 function begin(playAlone) {
+  prepareSouvenir(null);
   alone = playAlone;
   guessing = false;
   answers = Array(pack.questions.length).fill(null);
@@ -192,6 +231,7 @@ function finish() {
     row.append(title, first, second);
     return [row];
   }));
+  prepareSouvenir(alone ? null : souvenirText(pack, total, new Date()));
   show("end", "score");
 }
 
@@ -226,6 +266,7 @@ element("next").addEventListener("click", () => {
   if (revealed) advance(); else reveal();
 });
 element("ready").addEventListener("click", () => ask(nextToGuess(answers, 0)));
+element("save").addEventListener("click", keepSouvenir);
 element("again").addEventListener("click", event => {
   if (event.currentTarget.textContent === "Đổi vai") swapped = !swapped;
   begin(alone);

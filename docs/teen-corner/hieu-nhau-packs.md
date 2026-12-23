@@ -220,6 +220,25 @@ Added while building the prototype, **not yet approved**:
 | Play again alone, or after too many skips | Chơi lại |
 | If JavaScript is off | Trò này cần JavaScript để chạy. |
 
+## Picture to keep ("Giữ làm kỷ niệm")
+
+Built 23/12/2026, **new lines not yet approved**. After a two-player round, a button on the end screen makes a small portrait picture on the
+phone: the café's gate, the game and pack name, the score, the pack's approved ending line, the date and the Yên logo.
+No names, no answers, and the site neither uploads nor stores it. No button when playing alone or after too many skips, because there is no score.
+
+| Where | Line |
+|---|---|
+| Button | Giữ làm kỷ niệm |
+| On the picture | Hiểu nhau cỡ nào? · Bạn bè · Trúng 4 trên 6 · (ending line) · 23/12/2026 |
+| Tapped before the picture is ready | Chờ chút, hình đang làm. |
+| After a download | Đã tải hình về. Không thấy thì nhấn giữ hình này để lưu. |
+| No share sheet and no download, for example inside Zalo | Nhấn giữ hình này để lưu. |
+| The picture could not be made | Chưa làm được hình. Bấm lại thử nha. |
+
+- Order: the phone's share sheet, then a download, then press and hold. Closing the share sheet shows nothing.
+- The drawing is in `choi/ky-niem.js`, ready for another game. Only this game uses it.
+- Still to test by hand: the share sheet and "save to photos" on a real iPhone and a real Android phone, and pressing and holding inside Zalo and Messenger.
+
 ## Rules for the build
 
 - A question is a plain situation, because both A and B read it. The line above it says whose answer is wanted.

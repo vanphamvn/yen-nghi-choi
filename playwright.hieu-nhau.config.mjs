@@ -13,10 +13,10 @@ export default defineConfig({
   reporter: [["list"], ["html", { outputFolder: "playwright-report/hieu-nhau", open: "never" }]],
   use: {
     baseURL: external || "http://127.0.0.1:" + port,
-    browserName: "chromium",
     screenshot: "only-on-failure",
     trace: "retain-on-failure"
   },
+  projects: ["chromium", "webkit"].map(browserName => ({ name: browserName, use: { browserName } })),
   // Never reuse a server: another worktree on the same port would be tested without anyone noticing.
   webServer: external ? undefined : {
     command: "python3 -m http.server " + port + " --bind 127.0.0.1",

@@ -55,6 +55,7 @@ for (const [width, height] of SIZES) {
     test.use({ viewport: { width, height }, isMobile: touch, hasTouch: touch });
     for (const [at, name] of ["Bạn bè", "Đi học", "Điện thoại", "Ba mẹ", "Tết"].entries()) test(name + ": two people play, and every screen fits", async ({ page }) => {
       const problems = [];
+      await phone(page, null, { noDownload: true });
       page.on("console", message => { if (["error", "warning"].includes(message.type())) problems.push(message.text()); });
       page.on("pageerror", error => problems.push(String(error)));
       page.on("response", response => { if (response.status() >= 400) problems.push(response.status() + " " + response.url()); });
@@ -80,6 +81,9 @@ for (const [width, height] of SIZES) {
       }
       await expect(page.locator("#score"), name).toHaveText("Trúng 4 trên 6 câu");
       await check(page, width, "end-" + at);
+      await page.locator("#save").click();
+      await expect(page.locator("#souvenir")).toBeVisible();
+      await check(page, width, "souvenir-" + at);
       await expect(page.locator("#try")).toBeVisible();
       await page.locator("summary").click();
       await expect(page.locator("#list li")).toHaveCount(6);
@@ -201,16 +205,17 @@ test.describe("on a touch screen", () => {
   });
 });
 
-test("keyboard only, with reduced motion", async ({ page }) => {
+test("keyboard only, with reduced motion", async ({ page, browserName }) => {
+  const tab = browserName === "webkit" ? "Alt+Tab" : "Tab"; // Safari on a Mac steps over buttons with Tab alone
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto(URL_PATH);
   await page.locator(".pack input").first().focus();
   await page.keyboard.press("ArrowRight");
-  await page.keyboard.press("Tab");
+  await page.keyboard.press(tab);
   await page.keyboard.press("Enter");
   await expect(page.locator("#question")).toHaveText('Thầy cô hỏi: "Ai xung phong?"');
   await expect(page.locator("#question")).toBeFocused();
-  await page.keyboard.press("Tab");
+  await page.keyboard.press(tab);
   await page.keyboard.press("Space");
   await expect(page.locator("#count")).toHaveText("Câu 2/6");
 });
@@ -287,3 +292,165 @@ for (const [width, height] of [[320, 640], [390, 844], [844, 390], [1280, 720]])
     }
   });
 }
+
+// ── "Giữ làm kỷ niệm". The share sheet itself belongs to the phone, so here it is a stand-in.
+// answer: "ok", or the name of the error the phone gives; null for a browser that cannot share pictures.
+const phone = (page, answer, extra = {}) => page.addInitScript(([name, { agent, noDownload }]) => {
+  window.shared = [];
+  const set = (key, value) => Object.defineProperty(navigator, key, { configurable: true, value });
+  set("canShare", name === null ? undefined : data => data.files?.length === 1 && data.files[0].type === "image/jpeg");
+  set("share", name === null ? undefined : async data => {
+    window.shared.push({ keys: Object.keys(data), name: data.files[0].name, size: data.files[0].size, active: navigator.userActivation?.isActive });
+    if (name !== "ok") throw new DOMException("", name);
+  });
+  if (agent) set("userAgent", agent);
+  if (noDownload) delete HTMLAnchorElement.prototype.download;
+}, [answer, extra]);
+
+async function play(page, matched, start = "/choi/hieu-nhau/") {
+  if (start) await page.goto(start);
+  await page.locator("#two").click();
+  await answer(page, [0, 0, 0, 0, 0, 0]);
+  await page.locator("#ready").click();
+  await guessAll(page, [0, 1, 2, 3, 4, 5].map(at => at < matched ? 0 : 1));
+  await expect(page.locator("#score")).toHaveText("Trúng " + matched + " trên 6 câu");
+}
+const today = () => { const now = new Date(); return [now.getDate(), now.getMonth() + 1, now.getFullYear()].map(part => String(part).padStart(2, "0")).join("/"); };
+const drawn = page => page.locator("#souvenir").evaluate(async image => { await image.decode(); return [image.naturalWidth, image.naturalHeight]; });
+
+test("the share sheet gets the picture and nothing else", async ({ page }) => {
+  await phone(page, "ok");
+  await play(page, 4);
+  await page.locator("#save").click();
+  await expect.poll(() => page.evaluate(() => window.shared.length)).toBe(1);
+  const [sent] = await page.evaluate(() => window.shared);
+  expect(sent.keys).toEqual(["files"]);
+  expect(sent.name).toMatch(/^yen-ban-be-\d{4}-\d\d-\d\d\.jpg$/);
+  expect(sent.size).toBeGreaterThan(50_000);
+  expect(sent.active).not.toBe(false);
+  await expect(page.locator("#save-say")).toBeEmpty();
+  await expect(page.locator("#souvenir")).toBeHidden();
+});
+
+test("closing the share sheet is not an error, and it opens again", async ({ page }) => {
+  await phone(page, "AbortError");
+  const downloads = [];
+  page.on("download", download => downloads.push(download));
+  await play(page, 2);
+  for (const times of [1, 2]) {
+    await page.locator("#save").click();
+    await expect.poll(() => page.evaluate(() => window.shared.length)).toBe(times);
+    await expect(page.locator("#save-say")).toBeEmpty();
+    await expect(page.locator("#souvenir")).toBeHidden();
+  }
+  expect(downloads).toEqual([]);
+});
+
+for (const [name, sheet] of [["no share sheet for pictures", null], ["a share sheet that refuses", "NotAllowedError"]]) test(name + ": the picture is downloaded, and shown in case that failed", async ({ page }) => {
+  await phone(page, sheet);
+  await play(page, 6);
+  const [download] = await Promise.all([page.waitForEvent("download"), page.locator("#save").click()]);
+  expect(download.suggestedFilename()).toMatch(/^yen-ban-be-.*\.jpg$/);
+  expect(await download.failure()).toBeNull();
+  await expect(page.locator("#save-say")).toHaveText("Đã tải hình về. Không thấy thì nhấn giữ hình này để lưu.");
+  await expect(page.locator("#souvenir")).toBeVisible();
+  await expect(page).toHaveURL(/hieu-nhau/);
+});
+
+for (const [name, extra] of [["inside another app", { agent: "Mozilla/5.0 (iPhone; CPU iPhone OS 18_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148 Zalo iOS/600" }], ["a browser without downloads", { noDownload: true }]]) test(name + ": press and hold the picture", async ({ page }) => {
+  await phone(page, null, extra);
+  const downloads = [];
+  page.on("download", download => downloads.push(download));
+  await play(page, 0);
+  await page.locator("#save").click();
+  await expect(page.locator("#save-say")).toHaveText("Nhấn giữ hình này để lưu.");
+  await expect(page.locator("#souvenir")).toBeVisible();
+  expect(await drawn(page)).toEqual([900, 1200]);
+  expect(await page.locator("#souvenir").evaluate(image => [getComputedStyle(image).webkitUserSelect, getComputedStyle(image).pointerEvents])).not.toContain("none");
+  expect(downloads).toEqual([]);
+});
+
+for (const [matched, line] of ["Trật gần hết.", "Trật gần hết.", "Trúng vài câu.", "Trúng vài câu.", "Trúng gần hết.", "Trúng gần hết.", "Trúng hết."].entries()) test("a score of " + matched + " has its own picture", async ({ page }) => {
+  await phone(page, null, { noDownload: true });
+  await play(page, matched);
+  await page.locator("#save").click();
+  await expect(page.locator("#souvenir")).toBeVisible();
+  const alt = await page.locator("#souvenir").getAttribute("alt");
+  expect(alt).toContain("Hiểu nhau cỡ nào? · Bạn bè. Trúng " + matched + " trên 6. " + line);
+  expect(alt).toContain(today());
+  expect(await drawn(page)).toEqual([900, 1200]);
+});
+
+test("a new round forgets the old picture", async ({ page }) => {
+  await phone(page, null, { noDownload: true });
+  await play(page, 1);
+  await page.locator("#save").click();
+  await expect(page.locator("#souvenir")).toBeVisible();
+  await page.locator("#other").click();
+  await play(page, 6, null);
+  await expect(page.locator("#souvenir")).toBeHidden();
+  await expect(page.locator("#save-say")).toBeEmpty();
+  await page.locator("#save").click();
+  await expect(page.locator("#souvenir")).toHaveAttribute("alt", /Trúng 6 trên 6/);
+});
+
+test("alone, or after too many skips, there is no score and so no picture", async ({ page }) => {
+  await page.goto(URL_PATH);
+  await page.locator("#one").click();
+  await answer(page, [0, 0, 0, 0, 0, 0]);
+  await answer(page, [1, 1, 1, 1, 1, 1]);
+  await expect(page.locator("#score")).toHaveText("Xong rồi.");
+  await expect(page.locator("#save")).toBeHidden();
+  await page.locator("#other").click();
+  await page.locator("#two").click();
+  await answer(page, [0, 0, null, null, null, null]);
+  await page.locator("#ready").click();
+  await guessAll(page, [0, 0]);
+  await expect(page.locator("#score")).toHaveText(/Bỏ qua hơi nhiều/);
+  await expect(page.locator("#save")).toBeHidden();
+});
+
+test("a photo that does not load says so, and the next tap works", async ({ page }) => {
+  await phone(page, null, { noDownload: true });
+  await page.route("**/cong-quan.webp", route => route.abort());
+  await play(page, 3);
+  await page.locator("#save").click();
+  await expect(page.locator("#save-say")).toHaveText("Chưa làm được hình. Bấm lại thử nha.");
+  await page.unroute("**/cong-quan.webp");
+  await expect(async () => {
+    await page.locator("#save").click();
+    await expect(page.locator("#souvenir")).toBeVisible({ timeout: 1000 });
+  }).toPass();
+});
+
+test("nothing leaves the phone while the picture is made", async ({ page }) => {
+  await phone(page, "ok");
+  const calls = [];
+  page.on("request", request => { if (!/^(blob|data):/.test(request.url())) calls.push(request.method() + " " + new URL(request.url()).host); });
+  await play(page, 5);
+  await page.locator("#save").click();
+  await expect.poll(() => page.evaluate(() => window.shared.length)).toBe(1);
+  expect(calls.filter(call => !/^GET (127\.0\.0\.1|fonts\.googleapis\.com|fonts\.gstatic\.com)/.test(call))).toEqual([]);
+  expect(await page.evaluate(() => localStorage.length + sessionStorage.length + document.cookie.length)).toBe(0);
+});
+
+for (const sheet of ["ok", null]) test("in the full-screen frame of the season music, saving works too: " + (sheet ? "share" : "download"), async ({ page }) => {
+  await phone(page, sheet);
+  await page.goto("/choi/?theme=noel");
+  await page.locator(".season-music").click();
+  await page.locator('a[href="/choi/hieu-nhau/"]').first().click();
+  await expect(page.locator("iframe.season-page")).toBeVisible();
+  const inside = page.frames().find(frame => frame !== page.mainFrame());
+  await inside.waitForURL(/hieu-nhau/);
+  await play(inside, 4, null);
+  const download = sheet ? null : page.waitForEvent("download");
+  await inside.locator("#save").click();
+  if (sheet) {
+    await expect.poll(() => inside.evaluate(() => window.shared.length)).toBe(1);
+  } else {
+    expect(await (await download).failure()).toBeNull();
+    await expect(inside.locator("#souvenir")).toBeVisible();
+  }
+  await expect(page.locator("iframe.season-page")).toBeVisible();
+  await expect(inside.locator("#score")).toHaveText("Trúng 4 trên 6 câu");
+});
