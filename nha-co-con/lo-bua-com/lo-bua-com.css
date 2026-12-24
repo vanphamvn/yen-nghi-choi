@@ -47,7 +47,7 @@
 #line a{display:inline-block;padding:10px 0;font-weight:600;color:var(--burg)}
 .advice a{font-weight:600;color:var(--burg)}
 .times{margin-top:6px}
-.times li{display:grid;grid-template-columns:3.400em minmax(0,1fr);gap:12px;padding:8px 0;border-top:1px dashed #b9b19f}
+.times li{display:grid;grid-template-columns:minmax(3.400em,max-content) minmax(0,1fr);gap:12px;padding:8px 0;border-top:1px dashed #b9b19f}
 .times b{font-size:18px;font-variant-numeric:tabular-nums;color:var(--burg)}
 .times li:last-child span{font-weight:600}
 .read li{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px;padding:10px 0;border-top:1px dashed #b9b19f}
