@@ -1,4 +1,4 @@
-// Để con đi chợ in real browsers; runs with the other family pages: playwright.goi-nuoc.config.mjs
+// Để con đi chợ in real browsers; runs with the other family pages: playwright.nha-co-con.config.mjs
 import { test as base, expect } from "@playwright/test";
 
 const PAGE = "/nha-co-con/di-cho/";
@@ -14,7 +14,7 @@ const test = base.extend({
 });
 const step = (page, name) => page.locator(".steps label").filter({ hasText: name }).click();
 const press = (page, name) => page.getByRole("button", { name, exact: true }).click();
-const tap = (page, name) => page.locator("#goods .good").filter({ hasText: name }).click();
+const tap = (page, name) => page.locator("#goods .pick").filter({ hasText: name }).click();
 const says = page => page.locator("#line");
 const seller = page => page.locator("#bubble");
 

@@ -1,0 +1,41 @@
+name: Nhà có con
+# The family tools: contract checks for every tool, then the pages in a real browser.
+on:
+  pull_request:
+    paths: &paths
+      - nha-co-con/**
+      - goi-nuoc/**
+      - choi/choi.css
+      - season/**
+      - sitemap.xml
+      - tests/nha-co-con/**
+      - playwright.nha-co-con.config.mjs
+      - tools/nha-co-con.mjs
+      - tools/serve-range.mjs
+      - .github/workflows/nha-co-con.yml
+  push:
+    branches: [main]
+    paths: *paths
+permissions:
+  contents: read
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test tests/nha-co-con/*.test.mjs
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-audit --no-fund
+      - run: npx playwright install --with-deps chromium
+      - run: npx playwright test -c playwright.nha-co-con.config.mjs --project=chromium

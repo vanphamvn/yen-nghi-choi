@@ -1,4 +1,4 @@
-// Để con gọi nước in real browsers: node_modules/.bin/playwright test -c playwright.goi-nuoc.config.mjs
+// Để con gọi nước in real browsers: node_modules/.bin/playwright test -c playwright.nha-co-con.config.mjs
 import { test as base, expect } from "@playwright/test";
 
 const PAGE = "/goi-nuoc/";

@@ -1,4 +1,4 @@
-// Nhà có con in real browsers; runs with the other family pages: playwright.goi-nuoc.config.mjs
+// Nhà có con in real browsers; runs with the other family pages: playwright.nha-co-con.config.mjs
 import { test as base, expect } from "@playwright/test";
 
 const test = base.extend({ context: async ({ context }, use) => { await context.route(/^https:\/\/fonts\./, route => route.fulfill({ contentType: "text/css", body: "" })); await use(context); } });

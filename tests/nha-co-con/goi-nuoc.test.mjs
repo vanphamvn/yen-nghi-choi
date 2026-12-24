@@ -1,10 +1,10 @@
-// Để con gọi nước (/goi-nuoc/): node --test tests/goi-nuoc.test.mjs
+// Để con gọi nước (/goi-nuoc/): node --test tests/nha-co-con/goi-nuoc.test.mjs
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync, readdirSync, statSync } from "node:fs";
-import { DRINKS, TABLES, SUMS, money, orderOne, orderEnglish, orderAll } from "../goi-nuoc/rules.js";
+import { DRINKS, TABLES, SUMS, money, orderOne, orderEnglish, orderAll } from "../../goi-nuoc/rules.js";
 
-const at = p => new URL("../goi-nuoc/" + p, import.meta.url), read = p => readFileSync(at(p), "utf8");
+const at = p => new URL("../../goi-nuoc/" + p, import.meta.url), read = p => readFileSync(at(p), "utf8");
 const html = read("index.html"), script = read("page.js") + read("rules.js") + read("art.js") + read("../nha-co-con/chung.js");
 
 test("what the child says is whole and polite", () => {
