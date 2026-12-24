@@ -1,51 +1,61 @@
-// Paper-cut pictures of the counter, in the café's colours. Decoration only: the words say the same thing.
-const B = "#6a2028", R = "#a3202b", O = "#b3682d", G = "#40561f", L = "#7d8f3a", K = "#171a1c", W = "#644629", S = "#47525a", C = "#efe3c8", P = "#fffdf6", Y = "#f0c14b", U = "#8fb3d4", D = "#3f6f9a";
-const box = (x, y, w, h, fill, r = 3) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${fill}"/>`;
-const dot = (x, y, r, fill) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${fill}"/>`;
-const oval = (x, y, a, b, fill) => `<ellipse cx="${x}" cy="${y}" rx="${a}" ry="${b}" fill="${fill}"/>`;
-const shape = (d, fill) => `<path d="${d}" fill="${fill}"/>`;
-const line = (d, stroke, width = 3) => `<path d="${d}" fill="none" stroke="${stroke}" stroke-width="${width}" stroke-linecap="round" stroke-linejoin="round"/>`;
-const cut = inner => `<g class="cut">${inner}</g>`;
-const small = inner => `<svg viewBox="0 0 60 48" aria-hidden="true">${cut(inner)}</svg>`;
-const cube = (x, y, turn) => `<g transform="translate(${x} ${y}) rotate(${turn})">${box(-9, -9, 18, 18, "#d9ebf5", 4)}${box(-5, -5, 7, 4, "#fff", 2)}</g>`;
-const slice = (x, y, r) => dot(x, y, r, "#e08a2c") + dot(x, y, r * .8, "#f7d58a") + line(`M${x - r * .6} ${y}H${x + r * .6}M${x} ${y - r * .6}V${y + r * .6}`, "#e08a2c", 1.6);
+// The counter in ink: things for the glass, the glass itself, Yên's coffee machine and a candle.
+// Decoration only: the words say the same thing.
+import { INK, YELLOW, PLAQUE, CHAIR, SHOUT, WOOD, box, dot, oval, shape, stroke, cord, put } from "../truyen-tranh/truyen-tranh.js";
+
+const STEEL = "#b9c9d6", MILK = "#fff3cf", COFFEE = "#4a2414", LIME = "#ff9d1f", BLUE = "#2f78c4", NAVY = "#34407c";
+const plain = (x, y, w, h, fill, round = 0) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${round}" fill="${fill}"/>`;
+const small = inner => `<svg viewBox="-2 -3 64 54" aria-hidden="true">${inner}</svg>`;
+const cube = (x, y, turn) => put(x, y, box(-9, -9, 18, 18, "#d6f1ff", 4) + stroke("M-4 -4H1", 3, "#fff"), 1, turn);
+const slice = (x, y, r) => dot(x, y, r, LIME) + `<circle cx="${x}" cy="${y}" r="${r * .68}" fill="#ffe08a" stroke="#fff" stroke-width="1.5"/>` + stroke(`M${x - r * .5} ${y}H${x + r * .5}M${x} ${y - r * .5}V${y + r * .5}`, 1.8, LIME);
 
 export const THINGS = {
-  sua: small(box(14, 8, 32, 36, P, 4) + box(14, 16, 32, 20, D, 0) + dot(30, 26, 7, P) + oval(30, 9, 16, 4, "#c9c3b2") + shape("M22 9Q24 20 27 9Z", C)),
-  phin: small(box(20, 4, 20, 5, S, 2) + shape("M15 11H45L42 34H18Z", "#aab4b8") + box(9, 34, 42, 5, S, 2) + line("M23 16 25 29", "#e4eaec", 3) + shape("M30 40Q26 46 30 47 34 46 30 40Z", W)),
-  nuoc: small(shape("M16 18H42L46 44H12Z", R) + line("M20 18Q29 2 38 18", K, 4) + shape("M43 24 56 16 57 21 45 34Z", R) + dot(29, 16, 3, K) + line("M52 12Q49 8 52 4", "#8a949a", 2.5)),
-  da: small(cube(20, 30, -12) + cube(40, 32, 14) + cube(31, 14, 6)),
-  tra: small(line("M30 18Q34 4 48 8", S, 2) + box(44, 4, 12, 11, G, 1) + shape("M20 20 30 13 40 20V44H20Z", C) + box(24, 27, 12, 13, O, 1)),
-  duong: small(shape("M10 26H50Q48 44 30 44 12 44 10 26Z", U) + shape("M13 26Q22 8 30 12 40 8 47 26Z", P) + line("M22 21H23M31 17H32M38 22H39", "#c9c3b2", 2.5)),
-  tac: small(dot(21, 27, 14, "#e08a2c") + shape("M21 14Q26 4 36 8 30 16 21 14Z", G) + slice(43, 33, 11)),
-  cacao: small(shape("M12 16H48L44 44H16Z", B) + oval(30, 16, 18, 6, "#5b341d") + oval(30, 14, 12, 4, "#7a4a2b") + line("M40 14 52 4", "#aab4b8", 4))
+  sua: small(box(14, 9, 32, 36, "#fff", 3) + plain(16, 19, 28, 17, BLUE) + dot(30, 27, 6, "#fff") + oval(30, 9, 16, 5, STEEL) + shape("M24 8Q27 19 31 8Z", MILK)),
+  phin: small(box(21, 2, 18, 7, STEEL, 2) + shape("M14 9H46L42 32H18Z", STEEL) + stroke("M23 14 25 26", 4, "#fff") + box(7, 32, 46, 7, STEEL, 2) + shape("M30 40Q24 48 30 49 36 48 30 40Z", COFFEE)),
+  nuoc: small(cord("M19 19Q29 -3 39 19", STEEL, 4) + shape("M43 27 55 15 58 21 45 38Z", SHOUT) + shape("M15 19H43L47 46H11Z", SHOUT) + stroke("M20 25 18 38", 4, "#ffffffb0") + dot(29, 15, 3, YELLOW)),
+  da: small(cube(19, 34, -12) + cube(41, 35, 14) + cube(30, 13, 6)),
+  tra: small(stroke("M30 14Q34 0 47 6", 3) + box(43, 3, 13, 12, CHAIR) + shape("M18 21 30 12 42 21V46H18Z", "#fff") + box(24, 27, 12, 13, "#e08a2c")),
+  duong: small(shape("M13 27Q20 7 30 11 41 7 47 27Z", "#fff") + stroke("M23 21H24M31 17H32M38 22H39", 3) + shape("M8 27H52Q50 46 30 46 10 46 8 27Z", "#8fdcff")),
+  tac: small(shape("M20 14Q26 0 37 6 30 16 20 14Z", CHAIR) + dot(20, 28, 14, LIME) + stroke("M11 26Q13 19 19 18", 3.5, "#ffffffb0") + slice(43, 34, 12)),
+  cacao: small(cord("M38 15 52 2", STEEL, 4) + shape("M10 17H50L45 46H15Z", PLAQUE) + oval(30, 17, 20, 7, "#5b341d") + stroke("M22 16Q30 12 38 16", 3, "#9a6238"))
 };
 
 // The glass as it is right now: every layer comes from what has been put in.
-const LIQUID = { phin: "#3b2114", tra: "#c9812f", cacao: "#6b3d22" };
-const READY = { suada: "#a56a3c", tratac: "#d9932f", cacao: "#8a5432" };
-const INNER = "M34 34H86L79 116H41Z";
+const LIQUID = { phin: "#5a2b17", tra: "#f0a02e", cacao: "#8a4a26" };
+const READY = { suada: "#c98243", tratac: "#ffb52e", cacao: "#a5653a" };
+const CUP = "M29 30H91L83 121H37Z";
 let clip = 0; // the end screen shows several glasses at once, and each needs its own clip path
+const filled = (layers, over = "", id = "ly" + clip++) => `<svg viewBox="0 -10 120 140" aria-hidden="true"><defs><clipPath id="${id}"><path d="${CUP}"/></clipPath></defs><ellipse cx="60" cy="122" rx="42" ry="6" fill="${INK}" opacity=".3"/><path d="${CUP}" fill="#f2fbff" opacity=".93"/><g clip-path="url(#${id})">${layers}</g><path d="${CUP}" fill="none" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/>${stroke("M39 42 44 98", 4, "#ffffffd9")}${over}</svg>`;
+const drink = (top, fill) => plain(20, top, 80, 110, fill) + stroke(`M20 ${top}H100`, 3.5);
+
 export function glass(cup, done = "") {
   const has = item => cup.includes(item);
   const wet = has("nuoc");
   const base = ["phin", "tra", "cacao"].find(has);
-  const top = has("da") || done ? 44 : 62;
-  const id = "ly" + clip++;
   const layers = [
-    wet ? box(30, top, 60, 80, done ? READY[done] : LIQUID[base] || "#cfe0e8", 0) : "",
-    has("cacao") && !wet ? oval(60, 116, 22, 13, "#5b341d") : "",
-    has("duong") && !wet ? oval(62, 116, 17, 9, P) : "",
-    has("sua") && !done ? box(30, 101, 60, 20, "#f3e2b8", 0) : "",
-    has("da") ? cube(50, 56, -10) + cube(70, 60, 16) + cube(58, 78, 30) : ""
+    wet ? drink(has("da") || done ? 44 : 62, done ? READY[done] : LIQUID[base] || "#bfe6f7") : "",
+    has("cacao") && !wet ? oval(60, 118, 21, 15, "#5b341d") : "",
+    has("duong") && !wet ? oval(63, 119, 15, 10, "#fff") : "",
+    has("sua") && !done ? plain(20, 102, 80, 24, MILK) + stroke("M20 102H100", 3.5) : "",
+    has("da") ? cube(49, 58, -10) + cube(70, 62, 16) + cube(57, 82, 30) : ""
   ].join("");
-  const phin = has("phin") && !done ? box(26, 27, 68, 5, S, 2) + shape("M38 4H82L78 27H42Z", "#aab4b8") + box(46, -2, 28, 6, S, 2) + line("M47 9 49 21", "#e4eaec", 3) + (wet ? line("M60 34V60", LIQUID.phin, 3) : "") : "";
-  const bag = has("tra") && !done ? line("M62 60Q66 30 92 24", S, 2) + box(88, 16, 14, 12, G, 1) + box(52, 84, 18, 22, C, 1) + box(55, 88, 12, 13, O, 1) : "";
-  return `<svg viewBox="0 -8 120 138" aria-hidden="true"><defs><clipPath id="${id}"><path d="${INNER}"/></clipPath></defs>${oval(60, 122, 40, 6, "rgba(40,18,6,.3)")}${shape("M30 30H90L82 121H38Z", "#ffffffb0")}<g clip-path="url(#${id})">${layers}</g>${bag}${has("tac") ? slice(86, 34, 12) + slice(52, 50, 9) : ""}${line("M30 30H90L82 121H38Z", "#8fa3ad", 3)}${line("M40 44 45 100", "#ffffffcc", 4)}${phin}${done ? line("M68 60 78 4", R, 5) : ""}${wet && !has("da") && !done && !phin ? line("M48 24Q43 16 48 8M66 24Q61 16 66 8", "#8a949a", 3) : ""}</svg>`;
+  const phin = has("phin") && !done ? (wet ? stroke("M60 36V61", 4, COFFEE) : "") + box(47, -7, 26, 9, STEEL, 2) + shape("M37 2H83L78 26H42Z", STEEL) + stroke("M46 8 48 19", 4, "#fff") + box(23, 26, 74, 8, STEEL, 2) : "";
+  const bag = has("tra") && !done ? stroke("M61 82Q62 30 93 24", 2.5) + box(89, 14, 16, 14, CHAIR) + shape("M50 88 61 80 72 88V108H50Z", "#fff") + plain(56, 91, 10, 10, "#e08a2c") : "";
+  const steam = wet && !has("da") && !done && !phin ? stroke("M48 20Q42 12 48 4T48 -8M69 20Q63 12 69 4T69 -8", 4, "#fff") + stroke("M48 20Q42 12 48 4T48 -8M69 20Q63 12 69 4T69 -8", 1.8) : "";
+  return filled(layers, (done ? cord("M69 60 80 0", SHOUT, 5) : "") + bag + (has("tac") ? slice(89, 32, 13) + slice(52, 48, 9) : "") + phin + steam);
 }
-export const water = `<svg viewBox="0 -8 120 138" aria-hidden="true">${oval(60, 122, 40, 6, "rgba(40,18,6,.3)")}${shape("M30 30H90L82 121H38Z", "#ffffffb0")}${shape("M33 50H87L81 118H39Z", "#bcd9e8")}${line("M30 30H90L82 121H38Z", "#8fa3ad", 3)}</svg>`;
+export const water = () => filled(drink(50, "#bfe6f7"));
 
-// The machine: a big coffee machine with two lamps. Off: the lamps are dark.
-export const machine = on => `<svg viewBox="0 0 120 120" aria-hidden="true">${cut(box(12, 12, 96, 28, B, 6) + box(18, 40, 18, 62, "#561820", 0) + box(84, 40, 18, 62, "#561820", 0) + box(36, 40, 48, 62, "#2b2020", 0) + box(8, 102, 104, 12, K, 3))}${dot(40, 26, 8, on ? Y : S)}${dot(80, 26, 8, on ? Y : S)}${on ? dot(42, 26, 3, K) + dot(78, 26, 3, K) + line("M54 31Q60 35 66 31", C, 3) : line("M35 26H45M75 26H85", "#75828a", 3)}${box(52, 40, 16, 9, "#aab4b8", 2)}${box(44, 92, 32, 5, "#75828a", 1)}${box(24, 4, 20, 9, P, 2)}${box(50, 4, 20, 9, P, 2)}</svg>`;
+// Yên's own machine: a wide dark body, the beans on its left, a green screen. It has no face: it is a thing that talks.
+// Off: the screen and the lamp are black, and so is the rest.
+export const machine = on => {
+  const body = on ? NAVY : "#2a2338", metal = on ? STEEL : "#6b6480";
+  return `<svg viewBox="-3 -3 146 112" aria-hidden="true">
+    ${shape("M4 16H38L36 52 28 62V78H14V62L6 52Z", on ? "#f2fbff" : "#4a4260")}${shape("M7 36H35L34 51 27 60H15L8 51Z", on ? "#6a3518" : "#211a2e")}${box(1, 9, 40, 9, metal, 2)}
+    ${box(52, 6, 18, 12, on ? "#fff" : metal, 2)}${box(72, 6, 18, 12, on ? "#fff" : metal, 2)}${box(92, 6, 18, 12, on ? "#fff" : metal, 2)}
+    ${box(42, 18, 96, 34, body, 4)}${box(42, 50, 15, 44, body)}${box(123, 50, 15, 44, body)}${box(57, 50, 66, 44, on ? "#7fd3e8" : "#15102a")}
+    ${box(80, 46, 20, 12, metal, 2)}${stroke("M85 60V66M95 60V66", 4)}${box(64, 84, 52, 9, metal, 2)}
+    ${box(104, 25, 25, 19, on ? "#6ee36b" : "#0d0818", 2)}${on ? stroke("M109 31H124M109 37H118", 3) : ""}${dot(56, 35, 7, on ? YELLOW : "#0d0818")}${on ? stroke("M70 28H94", 4, "#ffffff55") : ""}
+    ${box(-1, 92, 142, 13, on ? WOOD : "#4a3448", 2)}</svg>`;
+};
 
-export const candle = `<svg viewBox="0 0 160 100" aria-hidden="true">${dot(80, 34, 34, "#f0c14b22")}${dot(80, 34, 22, "#f0c14b44")}${shape("M80 8Q96 28 88 40 80 48 72 40 66 28 80 8Z", Y)}${shape("M80 24Q87 34 83 40 80 43 77 40 74 34 80 24Z", R)}${line("M80 42V50", K, 3)}${box(68, 49, 24, 38, P, 3)}${shape("M68 52Q72 66 76 52Z", "#d9cfb6")}${oval(80, 88, 30, 6, O)}</svg>`;
+export const candle = `<svg viewBox="0 0 90 120" aria-hidden="true">${shape("M45 4Q66 30 57 45 45 56 33 45 24 30 45 4Z", YELLOW)}<path d="M45 24Q55 36 50 43 45 48 40 43 35 36 45 24Z" fill="${SHOUT}"/>${stroke("M45 46V60", 5)}${box(30, 58, 30, 44, "#fff", 3)}<path d="M34 60Q38 78 43 60Z" fill="${INK}" opacity=".25"/>${oval(45, 104, 32, 9, WOOD)}</svg>`;

@@ -1,72 +1,134 @@
-/* Nhờ máy làm giùm: a glass, a tray and a machine; then the same by candlelight.
-   Wall, courtyard, table and papers come from /choi/hieu-nhau/hieu-nhau.css. */
-.rule{font-weight:600;font-size:18px;line-height:1.4}
-.cover-art{display:flex;align-items:flex-end;justify-content:center;gap:18px;height:clamp(120px,24dvh,200px);padding:12px;background:var(--tint);box-shadow:-3px 5px 0 rgba(50,22,8,.28)}
-.cover-art svg{height:100%;min-width:0}.cover-art svg + svg{height:88%}
-#play .wall{padding-bottom:12px}#play .steps{margin:0}
-.guest{display:flex;align-items:center;gap:12px;padding:6px 12px}
-.guest h2{font-size:clamp(19px,5.2vw,27px)}
-.face{flex:none;display:block;width:44px;height:44px;border-radius:50%;background:#eed6b2;overflow:hidden}
-.face svg{display:block;width:100%;height:100%}
-.counter{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);align-items:stretch;background:var(--paper);box-shadow:-3px 5px 0 rgba(50,22,8,.28),-5px 9px 12px rgba(40,18,6,.28)}
-.glass{display:grid;place-items:center;padding:6px;background:var(--tint)}
-.glass svg{display:block;height:clamp(116px,21dvh,190px);max-width:100%}
-.glass.over{box-shadow:inset 0 0 0 4px var(--burg)}
-.robot{display:grid;align-content:center;justify-items:center;gap:6px;padding:8px}
-.robot svg{display:block;height:clamp(52px,9.5dvh,110px)}
-.robot p{margin:0;font-weight:600}
+/* Nhờ máy làm giùm: power is light. By day the counter is a bright panel; when the power goes the page turns to ink,
+   and only what the candle reaches is still drawn. Panels, bubbles and buttons come from /choi/truyen-tranh/truyen-tranh.css. */
+.rule{padding:8px 14px 10px;font-weight:700;font-size:18px}
+#start .wall{flex:1;min-height:clamp(230px,52dvh,560px);--nen:url(/choi/truyen-tranh/tranh/xay.webp);--nen-at:50% 60%}
+.cover-art{flex:1;align-self:stretch;display:flex;align-items:flex-end;justify-content:center;gap:4%;min-height:0;margin:0 0 -4px}
+.cover-art svg{flex:0 1 auto;width:62%;max-height:min(30dvh,300px)}.cover-art svg + svg{width:36%;max-height:min(30dvh,300px)}
+
+/* the counter: the glass on the left, the machine and what it offers on the right */
+#stand{--nen:url(/choi/truyen-tranh/tranh/quay.webp);--nen-at:0% 0%;--nen-phu:#ffffff26;flex:1 1 auto;padding:10px}
+#stand .steps{align-self:flex-start;gap:10px;padding:2px 10px 4px;border:2px solid var(--ink);background:var(--caption)}
+#order{flex:none;margin:8px 0 22px;padding:14px 26px 16px;font-size:clamp(20px,5.6vw,34px)}
+#order:focus{outline:0}
+.counter{position:relative;flex:1 1 auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);align-items:end;gap:8px;min-height:0;margin:0 -10px;padding:0 10px 8px;background:linear-gradient(transparent calc(100% - 30px),var(--ink) 0 calc(100% - 26px),#d98a45 0)}
+.glass{position:relative;z-index:1;display:grid;place-items:end center;align-self:stretch;min-height:0}
+.glass svg{display:block;width:100%;height:clamp(140px,25dvh,300px)}
+.glass.over{outline:4px dashed var(--shout);outline-offset:-2px;background:#ffd21a80}
+.robot{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:7px}
+.robot > span{order:1;width:100%;margin-bottom:-4px} /* the machine stands on the counter, its offers above it */
+.robot svg{display:block;width:100%;height:clamp(64px,13dvh,260px)}
+.robot p{margin:0;padding:2px 10px 4px;border:2px solid var(--ink);background:var(--caption);font-weight:700;white-space:nowrap}
 .helps{display:grid;gap:6px;width:100%}
-.helps .back{width:100%;padding:0 .4em}
+#page .helps .back,#page .robot .back{width:100%;min-height:44px;padding:0 4px}
 .busy .robot svg{animation:shake .16s linear infinite}
-@keyframes shake{25%{transform:translateX(-3px) rotate(-1.500deg)}75%{transform:translateX(3px) rotate(1.500deg)}}
-#note{display:grid;align-content:center;grid-template-columns:minmax(0,1fr);min-height:62px;font-size:16px;line-height:1.4}
-#note:has(b){display:block;align-content:center}
-#note b{color:var(--burg)}
-.tray{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
-.tray button{position:relative;display:grid;justify-items:center;align-content:center;gap:1px;min-height:64px;padding:4px 1px;border:0;border-radius:4px;background:var(--paper);box-shadow:-2px 4px 0 rgba(50,22,8,.3);font-size:14px;font-weight:600;line-height:1.15;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}
-.tray svg{display:block;height:clamp(30px,5dvh,46px);max-width:100%;pointer-events:none}
-.tray .held{z-index:5;cursor:grabbing;box-shadow:-6px 12px 10px rgba(50,22,8,.35)}
-.tray .used{opacity:.45;cursor:default}
-.candle svg{display:block;height:clamp(120px,26dvh,220px);margin:0 auto}
-.served{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:0;padding:0;list-style:none}
-.served li{display:flex;align-items:center;gap:10px}
-.served span{flex:none;width:52px}.served svg{display:block;width:100%}
-.served p{margin:0;font-size:15px;line-height:1.4}
+@keyframes shake{25%{transform:translateX(-3px) rotate(-1.5deg)}75%{transform:translateX(3px) rotate(1.5deg)}}
+.flame{display:none}
+
+/* one line for everything that is said here: a caption, or a bubble that points at the machine or off the page */
+#note{position:relative;z-index:2;flex:none;display:grid;align-content:center;min-height:58px;padding:6px 12px 8px;font-size:17px;line-height:1.3;font-weight:700}
+#note[data-from=machine],#note[data-from=guest]{display:block;align-content:center;border-radius:22px;background:#fff}
+#note[data-from]::before{content:"";position:absolute;right:23%;top:-17px;width:22px;height:18px;background:#fff;clip-path:polygon(28% 0,0 100%,100% 100%);display:none}
+#note[data-from=machine]::before{display:block;width:26px;height:20px;background:var(--tail) center/100% 100% no-repeat;clip-path:none;transform:scaleY(-1);top:-18px}
+#note[data-from=guest]::before{display:block;left:26px;right:auto;top:auto;bottom:-18px;width:26px;height:20px;background:var(--tail) center/100% 100% no-repeat;clip-path:none}
+#note b{color:var(--plaque)}
+.served-now{--nen-phu:#ffffff66}
+.served-now #note{margin-bottom:14px}
+.served-now .counter{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)}
+.served-now .glass svg{height:clamp(170px,38dvh,420px)}
+
+.tray{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.tray button{position:relative;display:grid;justify-items:center;align-content:center;gap:1px;min-height:64px;padding:4px 1px 5px;border:3px solid var(--ink);border-radius:0;background:#fff;color:var(--ink);font-size:14px;font-weight:700;line-height:1.1;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}
+.tray button:nth-child(3n+1){background:var(--sky)}.tray button:nth-child(3n+2){background:#ffc2de}.tray button:nth-child(3n){background:var(--caption)}
+@media (hover:hover){.tray button:hover:not(.used){background:var(--yellow)}}
+.tray svg{display:block;height:clamp(32px,6dvh,62px);max-width:100%;pointer-events:none}
+.tray .held{z-index:5;cursor:grabbing;box-shadow:5px 6px 0 var(--ink)}
+.tray button.used{background:#e6e2ec;color:#6b6180;cursor:default}.tray .used svg{opacity:.3}
+
+#cut .wall{flex:1;align-items:center;--nen:url(/choi/truyen-tranh/tranh/xay.webp);--nen-at:60% 50%}
+.wall #cut-title{align-self:flex-start;max-width:none;margin:0;padding:.06em .1em .1em;border:0;border-radius:0;background:none;color:var(--yellow);font-size:clamp(42px,13vw,96px);line-height:1.02;text-align:left;text-shadow:var(--letter-edge)}
+.wall #cut-title::after{content:none}
+.candle{flex:1;display:grid;place-items:end center;min-height:0}
+.candle svg{display:block;height:clamp(150px,34dvh,340px)}
+
+#end .wall{--nen:url(/choi/truyen-tranh/tranh/quay.webp);--nen-at:30% 40%;min-height:clamp(170px,26dvh,320px)}
+/* each drink twice: lit by day, in ink by night */
+#end .served{display:grid;gap:var(--gap);margin:0;padding:0;list-style:none}
+#end .served li{display:grid;padding:0;grid-template-columns:84px minmax(0,1fr);border:4px solid var(--ink);background:#fff}
+.served .cup{display:block;padding:4px 6px;border-right:4px solid var(--ink);background:var(--sky)}
+.served svg{display:block;width:100%;height:100%;max-height:120px}
+.served li:nth-child(2) .cup{background:var(--caption)}.served li:nth-child(3) .cup{background:#ffc2de}
+.served li > div{display:grid;grid-template-rows:1fr auto auto}
+.served b{align-self:center;padding:5px 12px;font-size:19px;font-weight:800}
+.served p{margin:0;padding:4px 12px 6px}
+.served .lit{background:var(--yellow);border-top:3px solid var(--ink)}
+.served .unlit{background:var(--ink);color:var(--yellow)}
 #end details ul{padding-left:1.2em}
-.wash{display:flex;align-items:center;gap:12px}.wash p{margin:0}.wash span{flex:none;width:52px}.wash svg{display:block}
+.wash{display:flex;align-items:center;gap:14px;padding:10px 14px;background:#fff}.wash p{margin:0;font-weight:700}.wash span{flex:none;width:92px}.wash svg{display:block}
 
-/* the power is out: only the candle on the table is left */
-.dark{color:#f6ecd2}
-.dark::before{background:#1c191c}
-.dark .logo{background:#f0d9a8}
-.dark .wall h2{color:#f3d58e}
-.dark .count{color:#e9dcbc}
-.dark .shade,.dark .season-lights i{display:none} /* the fairy lights go out too */
-.dark .leaves .now svg{stroke:#f0c14b}.dark .leaves .done svg{fill:#a9bd63}
-.dark .floor{border-top-color:#3a3230;background-blend-mode:multiply;background-color:#1a1d24;box-shadow:inset 0 0 0 100vmax rgba(12,13,18,.62)}
-.dark .floor::before,.dark .floor::after{opacity:.18}
-.dark .chair{filter:brightness(.35)}
-.dark .table{color:var(--black);border-color:#3d2212;box-shadow:inset 0 0 0 100vmax rgba(16,9,8,.5),0 0 90px 10px rgba(240,170,70,.24)}
-.dark .slip,.dark .tray button,.dark .robot,.dark .counter{background-color:#f4dfae}
-.dark .glass{background:radial-gradient(circle at 50% 45%,#f6cf83,#c98f45 85%)}
-#page.dark .top .back{border-color:#e9dcbc}
-#page.dark .table .back{background:#f4dfae}
-#page.dark .table .back:hover{background:var(--black);color:#f4dfae}
-.dark :focus-visible{outline-color:#f0c14b}
+/* ═══ the power is out: ink everywhere, and one round of candlelight ═══ */
+.dark{color:#fff;--glow:50%}
+body:has(.dark),.page.dark{background:var(--ink)}
+.dark .season-lights i{display:none} /* the fairy lights go out too */
+.dark .home{border-color:#fff}
+.dark .top .season-music:not([aria-pressed=true]){color:var(--ink)}
+.dark .tt-panel,.dark .wall{border-color:#fff}
+.dark .back,.dark .top > .back,.dark .top > .back:hover{color:#fff}
+.dark #stand{background:radial-gradient(circle at 34% 58%,#ffb43b66 0 17%,#4a1f3acc 34%,#1a0e2cf2 58%),#1a0e2c var(--nen) var(--nen-at)/cover no-repeat}
+.dark #cut-title{color:var(--yellow)}
+#page.dark #cut .wall{background:radial-gradient(circle at 50% 74%,#ffc04a55 0 16%,#4a1f3ab3 33%,#1a0e2cf5 56%),#1a0e2c var(--nen) var(--nen-at)/cover no-repeat}
+.dark .counter{background:none}
+.dark .robot{padding-left:18px}
+.dark .flame{position:absolute;z-index:2;display:block;left:calc(47.6% - 23px);bottom:12px;width:46px;pointer-events:none}
+.dark .flame svg{display:block;width:100%}
+.dark .tray button:nth-child(n){background:#ffc866}
+.dark .tray button.used:nth-child(n){background:#4a3550;color:#cbbfd6}
+#page.dark :is(.tt-panel,section) .back{color:var(--ink);background:#ffe1a3}
+.dark :is(.slip,.tt-bubble,#order){color:var(--ink)}
+.dark :is(.robot p,.steps){color:var(--ink)}
+#page.dark .go{background:var(--yellow);color:var(--ink)}
+#page.dark .go:hover:not([disabled]){background:#fff;color:var(--ink)}
+.dark :focus-visible{outline-color:#fff}
+#page.dark .go:focus-visible{outline-color:var(--shout)}
 
-@media (max-height:700px){#play .set{padding:10px 0 20px}#play .chair{display:none}#play .table{gap:9px;padding:9px}.guest{padding:3px 10px}#note{min-height:56px;padding:5px 12px}.robot{padding:5px}.tray button{min-height:58px}}
-@media (min-width:700px){.guest h2{font-size:26px}.served{grid-template-columns:repeat(3,minmax(0,1fr))}.served li{flex-direction:column;align-items:flex-start;gap:4px}.helps{grid-template-columns:1fr 1fr}#play .table{padding:18px;gap:13px}}
-/* laptops: all eight things in one row */
-@media (min-width:700px) and (max-height:820px){.tray{grid-template-columns:repeat(8,minmax(0,1fr))}.tray button{font-size:14px}}
-/* sideways: glass and machine on the left, words and tray on the right */
-@media (max-height:480px){
-  .set{padding:8px 0 16px}.chair{display:none}
-  #play .table{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);grid-template-rows:auto auto 1fr;gap:7px 12px;padding:9px}
-  #play .counter{grid-column:1;grid-row:1/span 4}
-  #play .table > :not(.counter){grid-column:2;align-self:start}
-  #play .helps{grid-template-columns:1fr}
-  .guest h2{font-size:19px}#note{min-height:52px}
-  .tray{grid-template-columns:repeat(4,minmax(0,1fr))}.tray button{min-height:52px}.tray svg{height:26px}
-  #start .table,#cut .table{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center}
-  #start .cover-art,#cut .candle{grid-row:1/span 2}#start noscript{grid-column:2}
+@media (max-height:700px) and (orientation:portrait){
+  #stand{padding:7px 9px}#stand .steps{padding:0 9px 2px}
+  #order{margin:4px 0 15px;padding:8px 22px 10px;font-size:19px}
+  .glass svg{height:clamp(118px,21dvh,150px)}.robot svg{height:46px}.robot{gap:5px}.robot p{padding:1px 7px 2px;font-size:15px}
+  .served-now .glass svg{height:32dvh}.served-now .robot svg{height:64px}
+  #note{min-height:50px;padding:3px 11px 5px;font-size:16px;line-height:1.25}.tray button{min-height:56px;padding:2px 1px 3px}.tray svg{height:28px}
+  .dark .flame{width:36px}
+  .dark .served-now .counter{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}.dark .served-now .robot{padding-left:0}.served-now .robot p{padding:1px 4px 2px;font-size:14px}
+  .dark .served-now .flame{left:calc(54% - 23px)}
+}
+@media (min-width:700px){
+  .helps{grid-template-columns:1fr 1fr;max-width:380px}
+  .tray{grid-template-columns:repeat(8,minmax(0,1fr))}.tray button{font-size:16px;min-height:104px}
+  #note{font-size:20px}
+  #end .served{grid-template-columns:repeat(3,minmax(0,1fr))}
+  #end .served li{grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr}.served .cup{border-right:0;border-bottom:4px solid var(--ink)}.served svg{height:120px}
+}
+@media (min-width:900px){
+  #start .wall{--nen-at:50% 40%}
+  .rule{font-size:22px}
+  #stand,.dark #stand{padding:18px;background-size:auto,150% auto} /* closer, so the toy dog does not stand behind the machine */
+  .counter,.served-now .counter{grid-template-columns:minmax(0,1fr) minmax(0,1fr);margin:0 -18px;padding:0 8% 8px}
+  .glass svg{height:min(36dvh,360px)}.robot svg{height:min(23dvh,230px)}.dark .flame{width:80px;left:calc(47.6% - 50px)}
+}
+@media (min-width:900px) and (max-height:820px){.tray button{min-height:84px}#order{margin:0 0 22px;padding:16px 36px 18px;font-size:28px}.glass svg{height:28dvh}.robot svg{height:17dvh}}
+/* a phone held sideways: the counter on the left, the things on the right */
+@media (orientation:landscape) and (max-height:480px){
+  .page{padding-bottom:6px}
+  #stand{padding:7px}
+  #order{align-self:flex-end;max-width:calc(100% - 104px);margin:0 0 15px;padding:7px 24px 9px;font-size:18px}
+  #stand .steps{position:absolute;left:7px;top:7px;padding:0 7px 2px}#stand .leaves{display:none}
+  .wall #cut-title{font-size:44px}.candle svg{height:42dvh}
+  .cover-art svg:nth-child(n){max-height:42dvh}
+  .counter{margin:0 -7px;padding:0 8px 4px}
+  .glass svg{height:clamp(96px,34dvh,150px)}.robot svg{height:64px}.robot{gap:4px}
+  .helps{grid-template-columns:1fr 1fr}
+  #note{min-height:44px;padding:3px 10px 5px;font-size:15px}
+  .served-now .glass svg{height:clamp(110px,40dvh,170px)}
+  .tray{grid-template-columns:repeat(3,minmax(0,1fr))}.tray button{min-height:0;height:calc((100dvh - 100px)/3);font-size:14px}.tray svg{height:min(46px,11dvh)}
+  #end .served{grid-template-columns:minmax(0,1fr)}#end .served li{grid-template-columns:70px minmax(0,1fr)}.served .cup{border-right:4px solid var(--ink);border-bottom:0}
+  .wash span{width:66px}
 }
