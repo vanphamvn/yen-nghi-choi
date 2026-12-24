@@ -1,31 +1,45 @@
-/* Chưa ai chỉ hả?: short skill videos. The covers are the first second of each video, printed on paper like the cards of /choi/. */
-.page > *{max-width:960px}
-.videos{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,2.2vw,22px)}
-.card{display:grid;align-content:start;gap:4px;height:100%;padding:8px 8px 12px;background:var(--paper);color:inherit;text-decoration:none;box-shadow:0 2px 0 #e4dfd0,0 14px 26px rgba(30,22,16,.2);transform:rotate(var(--r,0deg));transition:box-shadow .2s ease-out}
-.card:hover,.card:focus-visible{box-shadow:0 2px 0 #e4dfd0,0 22px 34px rgba(30,22,16,.26)}
-/* the crop keeps the question at the top of the picture and leaves out the caption under it */
-.card img{display:block;width:100%;height:auto;aspect-ratio:5/6;object-fit:cover;object-position:50% 15%}
-.card b{padding:6px 6px 0;font:600 20px/1.18 var(--serif);text-wrap:balance}
-.card span{padding:0 6px;font-size:15px;color:var(--soft)}
-@media (max-width:760px){.videos{grid-template-columns:repeat(2,minmax(0,1fr))}.card b{font-size:18px}.card span{font-size:14px}}
+/* Chưa ai chỉ hả?: short skill videos. Every video is one comic panel: its cover, and its title in a caption strip.
+   Panels, caption boxes and colours come from the comic kit, /choi/truyen-tranh/truyen-tranh.css. */
+.wall{--nen:url(/choi/truyen-tranh/tranh/quay.webp);--nen-at:70% 62%;max-width:1160px;min-height:clamp(170px,27dvh,280px)}
+/* 18 videos fill every row with 2, 3 or 6 beside each other */
+.videos{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gap)}
+.card{height:100%;padding:0;background:var(--caption);color:inherit;text-decoration:none}
+/* The covers are the first second of each video, 432 × 768. The crop keeps the question at the top, leaves out the caption line below,
+   and cuts off the white edge that the comic covers have around their own frame. */
+.card img{display:block;flex:none;width:105%;height:auto;margin:0 -2.5%;aspect-ratio:5/6;object-fit:cover;object-position:50% 15%}
+.card b{position:relative;flex:1;padding:8px 10px 6px;border-top:4px solid var(--ink);background:var(--caption);font:800 18px/1.2 var(--font);text-wrap:balance}
+.card span{position:relative;align-self:flex-start;padding:2px 9px 4px;background:var(--ink);color:var(--yellow);font-size:14px;font-weight:700}
+.card span::before{content:"";display:inline-block;margin-right:6px;border:solid transparent;border-width:5px 0 5px 9px;border-left-color:currentColor}
+/* a pointer or the keyboard changes the colour only: a card that moves would flicker under a pointer on its edge */
+.card:hover,.card:hover b,.card:focus-visible,.card:focus-visible b{background:var(--yellow)}
+@media (min-width:600px){.videos{grid-template-columns:repeat(3,minmax(0,1fr))}.card b{padding:10px 14px 8px;font-size:22px}.card span{font-size:16px}}
+@media (min-width:1000px){.videos{grid-template-columns:repeat(6,minmax(0,1fr))}.card b{padding:8px 10px 6px;font-size:19px}.card span{font-size:15px}}
 
+/* the player: the video is one tall panel, on the dotted sky of the hub */
 html:has(#player[open]){overflow:hidden}
-#player{width:100%;max-width:none;height:100dvh;max-height:none;margin:0;border:0;overflow-y:auto;overscroll-behavior:contain;background:var(--stucco);color:var(--black);
+#player{width:100%;max-width:none;height:100dvh;max-height:none;margin:0;border:0;overflow-y:auto;overscroll-behavior:contain;color:var(--ink);
+  background:radial-gradient(#fff 30%,transparent 33%) 0 0/12px 12px,radial-gradient(#fff 30%,transparent 33%) 6px 6px/12px 12px,linear-gradient(#2aa3ff,#bfe6ff);
   padding:max(6px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) max(16px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left))}
 #player[open]{display:grid;grid-template-columns:minmax(0,1fr);align-content:start;gap:8px}
-.bar{display:flex;align-items:center;justify-content:space-between;gap:12px}
-#ten{margin:0;font:600 20px/1.2 var(--serif);color:var(--burg);text-wrap:balance}
-#close{flex:none}
-#film{display:block;justify-self:center;height:min(calc(100dvh - 134px - env(safe-area-inset-top) - env(safe-area-inset-bottom)),calc((100vw - 24px)*16/9));aspect-ratio:9/16;object-fit:cover;background:#171a1c;border-radius:6px}
-.side{display:grid;align-content:start;justify-items:center;gap:10px;width:100%;max-width:460px;margin:0 auto}
-#next{max-width:100%;font-size:17px;line-height:1.25;text-wrap:balance}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:10px}
+#ten{margin:0;padding:3px 10px 5px;border:3px solid var(--ink);background:var(--caption);font:800 18px/1.15 var(--font);text-wrap:balance}
+#close{flex:none;min-height:44px;padding:0 14px;border:3px solid var(--ink);border-radius:0;background:#fff;color:var(--ink);font-size:17px;font-weight:700;transition:none}
+#close:hover{background:var(--yellow)}
+#film{display:block;justify-self:center;height:min(calc(100dvh - 138px - env(safe-area-inset-top) - env(safe-area-inset-bottom)),calc((100vw - 32px)*16/9));aspect-ratio:9/16;margin:0 4px;object-fit:cover;background:var(--ink);box-shadow:0 0 0 4px var(--ink)}
+.side{display:grid;align-content:start;gap:10px;width:100%;max-width:460px;margin:4px auto 0}
+#next{width:100%;min-height:52px;padding:7px 14px;border:0;border-radius:0;background:var(--ink);color:var(--yellow);box-shadow:none;font:800 18px/1.2 var(--font);text-wrap:balance;transition:none}
+#next:hover{color:#fff}
+#next:active{transform:none}
 #oops:empty{display:none}
-details{width:100%}
-summary{min-height:44px;padding:9px 4px;font-weight:600;cursor:pointer}
+#oops:not(:empty){margin:0;padding:8px 12px 10px;font-size:18px}
+details{border:3px solid var(--ink);background:#fff}
+summary{min-height:44px;padding:9px 12px;font-weight:700;cursor:pointer}
+summary:focus-visible{outline-offset:-4px}
+#words{padding:0 12px 4px}
 #words p{margin:0 0 .6em}
 @media (min-width:820px),(max-height:480px){
   #player[open]{grid-template-columns:auto minmax(0,400px);grid-template-rows:auto 1fr;justify-content:center;column-gap:clamp(18px,4vw,48px)}
-  #film{grid-row:1/span 2;height:calc(100dvh - 32px)}
-  .bar{align-self:start;padding-top:8px}#ten{font-size:clamp(21px,3vw,32px)}
-  .side{justify-items:start;margin:0}
+  #film{grid-row:1/span 2;height:calc(100dvh - 40px);margin:9px 4px 0}
+  .bar{align-self:start;padding-top:8px}#ten{font-size:clamp(19px,2.4vw,30px)}
+  .side{margin:0}
 }
