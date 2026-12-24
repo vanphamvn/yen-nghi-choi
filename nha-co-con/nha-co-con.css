@@ -1,0 +1,29 @@
+/* Nhà có con: the place for tools that parents and children use together. Paper cards as in Góc chơi; look: /choi/choi.css. */
+.page{gap:clamp(22px,3.4vh,34px)}
+.page > *{max-width:880px}
+h2{margin:0;font:900 clamp(26px,7.200vw,36px)/1.1 var(--serif);color:var(--burg);text-wrap:balance}
+section > p{margin:.4em 0 0;max-width:60ch}
+.cards{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:clamp(14px,2.4vw,22px)}
+section .cards{margin-top:16px}
+.card{display:grid;align-content:start;gap:12px;height:100%;padding:8px 8px 16px;background:var(--paper);color:inherit;text-decoration:none;box-shadow:0 2px 0 #e4dfd0,0 14px 26px rgba(30,22,16,.2);transform:rotate(var(--r,0deg));transition:transform .2s ease-out,box-shadow .2s ease-out}
+.card:hover,.card:focus-visible{transform:translateY(-5px) rotate(0deg);box-shadow:0 2px 0 #e4dfd0,0 22px 34px rgba(30,22,16,.26)}
+.pic{display:block;aspect-ratio:4/3;background:#eadfc9 var(--img) var(--pos,center)/cover no-repeat}
+.words{display:grid;align-content:start;gap:6px;padding:0 8px}
+.words b{font:600 23px/1.15 var(--serif)}
+.words span{line-height:1.45;color:var(--soft)}
+.words small{justify-self:start;margin-top:4px;padding:3px 10px;background:var(--burg);color:#fbf5e8;font-size:14px;font-weight:600}
+.tools b{font-size:clamp(26px,7vw,36px);font-weight:900;color:var(--burg)}
+.note{padding:20px clamp(16px,4vw,28px) 22px;background:var(--paper);box-shadow:0 2px 0 #e4dfd0,0 14px 26px rgba(30,22,16,.16)}
+.note a{display:inline-block;padding:10px 0;margin:-10px 0;font-weight:600;white-space:nowrap}
+@media (max-width:599px){
+  /* on a phone the older children's cards are rows: picture beside the words */
+  section .cards{gap:12px}
+  section .card{grid-template-columns:104px minmax(0,1fr);align-items:center;padding:7px}
+  section .pic{height:100%;min-height:84px;aspect-ratio:auto}
+  section .words{padding:2px 4px}
+  section .words b{font-size:20px}
+}
+@media (min-width:700px){
+  .tools > :only-child .card{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:28px;align-items:center;padding:10px}
+  .tools > :only-child .words{padding:0 16px 0 0;gap:12px;font-size:18px}
+}

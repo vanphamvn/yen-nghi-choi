@@ -1,6 +1,6 @@
 # "Để con gọi nước"
 
-Status, 24/12/2026: the owner asked for a web page families can open at home, so they are ready when they come. It is `/goi-nuoc/`. The trial below has not been run.
+Status, 24/12/2026: the owner asked for a web page families can open at home, so they are ready when they come. It is `/goi-nuoc/`, the first card in "Nhà có con" (`/nha-co-con/`), the place for family tools. The trial below has not been run.
 
 The page practises steps 1 to 6 (4 and 5 are one step there) with a made-up seller. Its drinks and prices are invented and say so; replace the drinks in `goi-nuoc/rules.js` only with ones the owner confirms are on the menu and free of caffeine. The English voice is made by a computer (Kokoro, voice af_heart). **Tell staff before sharing the link:** the page promises families that the counter will wait for the child.
 
