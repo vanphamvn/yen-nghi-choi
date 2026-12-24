@@ -1,13 +1,22 @@
-// Things customers forgot, cut from paper. The names carry the meaning.
-const svg = inner => `<svg viewBox="0 0 100 100" aria-hidden="true">${inner}</svg>`;
+// Make It Stick: six things that somebody forgot, on tables seen from above. The names carry the meaning.
+import { INK, YELLOW, SHOUT, PLAQUE, WOOD, box, dot, oval, shape, cord, stroke, put, tranh, sandal, cooker, cactus } from "../ve.js";
+
+const thing = (inner, scale = 1, turn = 0, x = 50, y = 50) => `<svg viewBox="0 0 100 100" aria-hidden="true">${put(x, y, inner, scale, turn)}</svg>`;
+const duck = shape("M-38 8Q-26 16 -14 6 -12 -6 0 -4 -6 -32 16 -32 36 -32 34 -12 33 -4 26 0 40 8 34 24 26 36 0 36 -36 34 -38 8Z", YELLOW) + shape("M33 -22L50 -16 34 -8Z", "#ff8a3d") + dot(20, -18, 3, INK) + stroke("M-14 16Q2 28 14 12", 4);
+const bread = shape("M-42 8Q-40 -16 -10 -18L26 -16 20 -6 28 0 20 8 26 18 -8 24Q-40 26 -42 8Z", WOOD) + shape("M26 -16L20 -6 28 0 20 8 26 18 38 12 33 1 39 -8Z", "#fff1cf") + stroke("M-26 -8L-18 12M-10 -12L-2 10", 5) + cord("M22 -4Q34 -10 44 -2", "#6cc24a", 4);
+const racket = cord("M10 12L36 40", PLAQUE, 7) + `<ellipse cx="-9" cy="-12" rx="22" ry="29" transform="rotate(-42 -9 -12)" fill="#fff" stroke="${INK}" stroke-width="10"/><ellipse cx="-9" cy="-12" rx="22" ry="29" transform="rotate(-42 -9 -12)" fill="none" stroke="#4fa3ff" stroke-width="4"/>` + stroke("M-26 -22L4 6M-16 -32L12 -4M-30 -8L-8 12M4 -28L-26 -2M12 -18L-14 6", 2, "#8a83a0");
 export const THINGS = [
-  { name: "Con vịt cao su", art: svg('<path d="M12 56Q22 66 34 56 36 46 50 48 44 22 64 20 82 20 81 38 80 46 74 50 88 58 82 74 74 88 46 88 14 86 12 56Z" fill="#f0c14b"/><path d="M79 32 95 37 80 43Z" fill="#c2571f"/><circle cx="67" cy="32" r="3.500" fill="#171a1c"/><path d="M36 66Q50 80 64 64" fill="none" stroke="#c98b32" stroke-width="4"/>') },
-  { name: "Một chiếc dép", art: svg('<path d="M36 10Q58 4 64 24 68 40 62 56 70 88 50 93 30 92 34 60 26 24 36 10Z" fill="#3f6f9a"/><path d="M39 15Q55 10 59 26 62 40 57 56 64 82 50 87 36 86 40 60 32 26 39 15Z" fill="#8fb3d4"/><path d="M48 22Q42 40 33 46M48 22Q60 36 64 46" fill="none" stroke="#6a2028" stroke-width="6" stroke-linecap="round"/>') },
-  { name: "Cái nồi cơm điện", art: svg('<path d="M14 46H86V76Q86 90 72 90H28Q14 90 14 76Z" fill="#fffdf6"/><path d="M14 46Q16 22 50 22T86 46Z" fill="#a3202b"/><rect x="42" y="13" width="16" height="11" rx="4" fill="#171a1c"/><path d="M10 45H90V52H10Z" fill="#c9c3b2"/><rect x="39" y="62" width="22" height="16" rx="3" fill="#47525a"/><circle cx="50" cy="70" r="4" fill="#f0c877"/>') },
-  { name: "Cây xương rồng", art: svg('<path d="M40 66V22Q40 10 50 10T60 22V66Z" fill="#40561f"/><path d="M42 50H28Q18 50 18 40V32Q18 27 23 27T28 32V38Q28 41 31 41H42ZM58 44H70Q73 44 73 41V30Q73 25 78 25T83 30V42Q83 53 72 53H58Z" fill="#7d8f3a"/><path d="M28 64H72L66 92H34Z" fill="#b3682d"/><path d="M25 60H75V70H25Z" fill="#8d4d24"/><circle cx="50" cy="11" r="6" fill="#a3202b"/>') },
-  { name: "Nửa ổ bánh mì", art: svg('<path d="M8 56Q10 34 40 32L74 36 68 46 76 53 67 61 74 72 38 76Q10 76 8 56Z" fill="#c98b32"/><path d="M74 36 68 46 76 53 67 61 74 72 84 66 80 54 86 44Z" fill="#fff1cf"/><path d="M24 42 32 62M40 38 47 60" stroke="#8d4d24" stroke-width="5" stroke-linecap="round"/><path d="M70 50Q80 44 90 52" fill="none" stroke="#7d8f3a" stroke-width="5"/>') },
-  { name: "Vợt cầu lông", art: svg('<path d="M58 58 84 90" stroke="#6a2028" stroke-width="8" stroke-linecap="round"/><ellipse cx="42" cy="37" rx="24" ry="31" transform="rotate(-38 42 37)" fill="#fffdf6" stroke="#171a1c" stroke-width="5"/><path d="M24 24 56 54M34 14 65 45M20 38 45 62M57 18 24 48M65 28 34 59M46 12 19 35" stroke="#75828a" stroke-width="2"/>') }
+  { name: "Con vịt cao su", art: thing(duck) },
+  { name: "Một chiếc dép", art: thing(sandal(), .88, -58) },
+  { name: "Cái nồi cơm điện", art: thing(cooker, 1, 0, 50, 54) },
+  { name: "Cây xương rồng", art: thing(cactus, .94) },
+  { name: "Nửa ổ bánh mì", art: thing(bread, 1, -14) },
+  { name: "Vợt cầu lông", art: thing(racket) }
 ];
-const table = (x, y) => `<circle cx="${x - 5}" cy="${y + 8}" r="39" opacity=".3"/><circle cx="${x}" cy="${y}" r="39" fill="#874b26"/><circle cx="${x}" cy="${y}" r="34" fill="#c57a45"/>`;
-const place = (at, x, y) => `<svg x="${x - 27}" y="${y - 27}" width="54" height="54">${THINGS[at].art}</svg>`;
-export const yard = `<svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice"><path d="M0 0H320V180H0Z" fill="#59656b"/><path d="M0 0H60V60H0zM120 0h60v60h-60zM240 0h60v60h-60zM60 60h60v60H60zM180 60h60v60h-60zM0 120h60v60H0zM120 120h60v60h-60zM240 120h60v60h-60z" fill="#4d585d"/>${table(70, 92)}${table(160, 88)}${table(250, 92)}${place(0, 70, 92)}${place(2, 160, 88)}${place(3, 250, 92)}</svg>`;
+
+/** A food cover (lồng bàn) from above: it hides what is on the table. */
+export const lid = `<svg class="lid" viewBox="0 0 100 100" aria-hidden="true">${dot(50, 50, 45, "#ff5b6e")}${stroke("M50 6V94M6 50H94M19 19L81 81M81 19L19 81", 3)}<circle cx="50" cy="50" r="30" fill="none" stroke="${INK}" stroke-width="3"/><path d="M20 36Q26 20 42 14" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".8"/>${dot(50, 50, 9, YELLOW)}</svg>`;
+
+const dome = (x, y, turn) => put(x, y, shape("M-62 0Q-60 -62 0 -64 60 -62 62 0 0 16 -62 0Z", "#ff5b6e") + stroke("M-38 5Q-36 -44 -2 -62M38 5Q36 -44 2 -62M0 -64V8M-55 -26Q0 -12 55 -26", 3.5) + dot(0, -67, 8, YELLOW), 1, turn);
+/** The cover: somebody lifts one food cover, and there is a thing under it. */
+export const hero = tranh(320, 200, oval(160, 164, 150, 30, "#8a4a1f") + oval(160, 156, 150, 30, WOOD) + dome(66, 150, 0) + put(168, 128, duck, .95) + dome(252, 92, 24));

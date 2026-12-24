@@ -3,14 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#f2f1ea">
+<meta name="theme-color" content="#ffffff">
 <meta name="referrer" content="no-referrer">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,900;1,9..144,400&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shantell+Sans:wght@500;700;800&display=swap">
 <link rel="stylesheet" href="/choi/choi.css">
 <link rel="stylesheet" href="/choi/hieu-nhau/hieu-nhau.css">
+<link rel="stylesheet" href="/choi/truyen-tranh/truyen-tranh.css">
 <link rel="stylesheet" href="/choi/doc-sach/sach.css">
 <link rel="stylesheet" href="/choi/doc-sach/wisest-one-in-the-room/book.css">
 <title>The Wisest One in the Room | Sách này chơi được</title>
@@ -24,56 +25,52 @@
   <header class="top"><a class="home" href="/" aria-label="Yên Coffee &amp; Tea, về trang chủ"><span class="logo"></span></a><a class="back" href="/choi/doc-sach/">Kệ sách</a></header>
 
   <section id="start">
-    <div class="wall"><h1 id="start-title" tabindex="-1">The Wisest One in the Room</h1><p class="by">Thomas Gilovich, Lee Ross</p></div>
-    <div class="floor"><div class="set"><i class="chair far"></i><i class="chair near"></i><div class="table">
+    <div class="wall bia">
+      <h1 id="start-title" tabindex="-1">The Wisest One in the Room</h1><p class="by">Thomas Gilovich, Lee Ross</p>
       <span class="hero" id="hero" aria-hidden="true"></span>
       <p class="slip big">Đạp xe ra quán. Ai chạy cũng kỳ, trừ mình.</p>
+    </div>
       <div class="actions"><button class="go" id="begin" type="button" disabled>Lên xe</button></div>
       <noscript><p class="slip">Trang này cần JavaScript để chạy.</p></noscript>
-    </div></div>
-    <p class="note" id="unofficial">Khoảng 1 phút. Yên tự làm từ một ý trong sách, không phải ấn phẩm của tác giả hay nhà xuất bản.</p></div>
+    <p class="note" id="unofficial">Khoảng 1 phút. Yên tự làm từ một ý trong sách, không phải ấn phẩm của tác giả hay nhà xuất bản.</p>
   </section>
 
   <section id="pace" hidden>
-    <div class="wall"><h2 id="pace-title" tabindex="-1">Đạp cỡ nào là vừa?</h2></div>
-    <div class="floor"><div class="set"><i class="chair far"></i><i class="chair near"></i><div class="table">
-      <span class="street" id="mine" aria-hidden="true"></span>
-      <div class="slip pull"><label for="speed">Tốc độ của bạn: <output id="kmh" for="speed"></output> km/h</label><input id="speed" type="range" min="8" max="24" step="1" value="15"></div>
-      <div class="actions"><button class="go" id="ride" type="button">Vầy là vừa</button></div>
-    </div></div></div>
+    <article class="tt-panel duong">
+      <h2 class="tt-caption" id="pace-title" tabindex="-1">Đạp cỡ nào là vừa?</h2>
+      <span class="tranh street" id="mine" aria-hidden="true"></span>
+    </article>
+    <div class="slip pull"><label for="speed">Tốc độ của bạn: <output id="kmh" for="speed"></output> km/h</label><input id="speed" type="range" min="8" max="24" step="1" value="15"></div>
+    <div class="actions"><button class="go" id="ride" type="button">Vầy là vừa</button></div>
   </section>
 
   <section id="meet" hidden>
-    <div class="wall"><div class="steps"><p class="count" id="count"></p><span class="leaves" id="leaves" aria-hidden="true"></span></div></div>
-    <div class="floor"><div class="set"><i class="chair far"></i><i class="chair near"></i><div class="table">
-      <span class="street" id="road" aria-hidden="true"></span>
-      <h2 class="slip" id="passing" tabindex="-1"></h2>
-      <div class="options labels" id="labels" role="group" aria-labelledby="passing"></div>
-    </div></div></div>
+    <article class="tt-panel duong">
+      <p class="tt-caption" id="count"></p>
+      <h2 class="tt-bubble" id="passing" tabindex="-1"></h2>
+      <span class="tranh street" id="road" aria-hidden="true"></span>
+    </article>
+    <div class="options" id="labels" role="group" aria-labelledby="passing"></div>
   </section>
 
   <section id="seats" hidden>
-    <div class="wall"><h2 id="seat-title" tabindex="-1"></h2></div>
-    <div class="floor"><div class="set"><i class="chair far"></i><i class="chair near"></i><div class="table">
-      <p class="slip" id="hint"></p>
-      <div class="lanes" id="lanes" role="group" aria-labelledby="hint"></div>
-      <p class="slip" id="heard" role="status"></p>
-      <div class="actions"><button class="go" id="done" type="button" hidden>Vậy ai chạy đúng?</button></div>
-    </div></div></div>
+    <h2 id="seat-title" tabindex="-1"></h2>
+    <p class="slip" id="hint"></p>
+    <div class="lanes" id="lanes" role="group" aria-labelledby="hint"></div>
+    <p class="slip" id="heard" role="status"></p>
+    <div class="actions"><button class="go" id="done" type="button" hidden>Vậy ai chạy đúng?</button></div>
   </section>
 
   <section id="end" hidden>
-    <div class="wall"><h2 id="end-title" tabindex="-1">Bạn vừa rề rề, vừa chạy ẩu.</h2></div>
-    <div class="floor"><div class="set"><i class="chair far"></i><i class="chair near"></i><div class="table">
+    <div class="wall"><h2 id="end-title" tabindex="-1">Bạn vừa rề rề, vừa chạy ẩu.</h2><span class="tranh" id="both" aria-hidden="true"></span></div>
       <div class="bill">
         <p id="result"></p>
         <h3>Sắp nói “quá” thì hỏi thử: quá so với ai?</h3>
         <p>Hai tác giả viết: chê nhạc ồn quá, đồ ăn cay quá, mình tưởng đang nói về bản nhạc, món ăn. Thiệt ra cũng đang nói về mình. Mà ai cũng thấy mình mới là người nhìn đúng.</p>
         <details><summary>Nguồn, và phần Yên tự thêm</summary><ul><li><a href="https://www.simonandschuster.net/books/The-Wisest-One-in-the-Room/Thomas-Gilovich/9781451677553" target="_blank" rel="noopener noreferrer">Phần đọc thử của chương đầu, trên trang nhà xuất bản</a><br>Trong đó có câu đùa của George Carlin về người chạy chậm hơn mình và người chạy nhanh hơn mình.</li><li>Yên chưa đọc cuốn sách, mới đọc phần đó thôi. Mấy chiếc xe đạp và câu hỏi “quá so với ai” là Yên thêm.</li><li>Ngoài đường thiệt thì có biển báo. Chạy quá tốc độ là quá thiệt, khỏi so với ai.</li></ul></details>
       </div>
-      <div class="idea"><span class="cover" aria-hidden="true"></span><p>Muốn đọc thêm: <cite>The Wisest One in the Room</cite>, Thomas Gilovich và Lee Ross</p></div>
+      <div class="idea"><img class="cover" src="/choi/doc-sach/wisest-one-in-the-room/bia.svg" alt="" width="72" height="96"><p>Muốn đọc thêm: <cite>The Wisest One in the Room</cite>, Thomas Gilovich và Lee Ross</p></div>
       <div class="actions"><button class="go" id="again" type="button">Đạp lại</button><a class="back" href="/choi/doc-sach/">Cuốn khác</a></div>
-    </div></div></div>
   </section>
 </main>
 <script type="module" src="/choi/doc-sach/wisest-one-in-the-room/book.js"></script>

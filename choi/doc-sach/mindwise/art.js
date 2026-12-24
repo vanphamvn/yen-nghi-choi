@@ -1,21 +1,20 @@
-// Paper-cut people behind the windows. Decoration only: the words never depend on them.
-const person = (hair, shirt, face, more = "") => `<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M0 0H100V100H0Z" fill="#f0c877"/><path d="M18 100C18 76 32 69 50 69S82 76 82 100Z" fill="${shirt}"/><path d="M43 58H57V73H43Z" fill="#d79b6c"/><circle cx="50" cy="44" r="19" fill="#e8b488"/>${hair}${face}${more}</svg>`;
-const eyes = '<circle cx="43" cy="45" r="2.2" fill="#2b1a12"/><circle cx="57" cy="45" r="2.2" fill="#2b1a12"/>';
-const mouth = d => `<path d="${d}" fill="none" stroke="#6a2028" stroke-width="2.4" stroke-linecap="round"/>`;
-const bob = '<path d="M28 56C24 28 34 20 50 20S76 28 72 56L66 56C68 44 64 36 56 34 46 40 36 38 34 42L34 56Z" fill="#2b1a12"/>';
-const short = '<path d="M31 42C29 26 38 20 52 20 66 20 72 30 69 42 64 33 54 32 44 33 37 34 33 37 31 42Z" fill="#171a1c"/>';
-const bun = '<circle cx="50" cy="17" r="9" fill="#644629"/><path d="M31 44C29 28 38 22 50 22S71 28 69 44C62 34 38 34 31 44Z" fill="#644629"/>';
-const cap = '<path d="M31 38C31 24 39 19 50 19S69 24 69 38Z" fill="#a3202b"/><path d="M48 34H80V39H48Z" fill="#6a2028"/>';
-const mobile = '<rect x="60" y="66" width="17" height="27" rx="3" fill="#171a1c"/><rect x="62.500" y="69" width="12" height="20" fill="#c2d5e3"/>';
+// Mindwise: what stands behind each of the six windows. Nobody is in the picture; the things tell it.
+import { INK, YELLOW, SHOUT, CHAIR, WOOD, box, dot, oval, shape, cord, stroke, put, sign, tranh, phone, bowl, steam } from "../ve.js";
 
-export const PEOPLE = [
-  person(short, "#47525a", eyes + mouth("M45 54Q50 58 55 54"), '<path d="M46 56V76M50 57V76M54 56V76" stroke="#fffdf6" stroke-width="2.500"/><path d="M26 74H74Q72 96 50 96T26 74Z" fill="#a3202b"/><path d="M26 74H74V79H26Z" fill="#fffdf6"/><path d="M58 74 84 48" stroke="#644629" stroke-width="3"/>'),
-  person(bob, "#40561f", eyes + mouth("M45 55H55"), mobile + '<rect x="66" y="10" width="30" height="20" rx="9" fill="#fffdf6"/><g fill="#6a2028"><circle cx="74" cy="20" r="2.500"/><circle cx="81" cy="20" r="2.500"/><circle cx="88" cy="20" r="2.500"/></g>'),
-  person(bun, "#b3682d", eyes + mouth("M44 55Q50 52 56 55"), '<ellipse cx="80" cy="18" rx="18" ry="13" fill="#fffdf6"/><path d="M69 16H91Q89 27 80 27T69 16Z" fill="#a3202b"/><path d="M73 16Q76 11 80 16T87 16" fill="none" stroke="#b3682d" stroke-width="2.500"/><circle cx="68" cy="34" r="3" fill="#fffdf6"/>'),
-  person(cap, "#7d8f3a", mouth("M40 45Q43 41 46 45M54 45Q57 41 60 45") + '<path d="M42 51H58Q56 61 50 61T42 51Z" fill="#6a2028"/>', mobile),
-  person(bob, "#6a2028", eyes + mouth("M44 56Q50 59 56 54"), '<path d="M66 66H84V80Q84 88 75 88T66 80Z" fill="#fffdf6"/><path d="M84 70Q92 70 90 76T83 80" fill="none" stroke="#fffdf6" stroke-width="3"/><path d="M71 60Q68 56 72 52M79 60Q76 56 80 52" fill="none" stroke="#fffdf6" stroke-width="2.500"/>'),
-  person(short, "#3f6f9a", '<path d="M39 46H46M54 46H61" stroke="#2b1a12" stroke-width="2.400" stroke-linecap="round"/>' + mouth("M46 56H54"), '<path d="M30 42C28 12 72 12 70 42" fill="none" stroke="#6a2028" stroke-width="5"/><rect x="26" y="38" width="10" height="17" rx="5" fill="#6a2028"/><rect x="64" y="38" width="10" height="17" rx="5" fill="#6a2028"/>')
+const sill = box(-300, 100, 700, 200, WOOD);
+const inside = (wall, inner) => `<svg viewBox="0 0 100 116" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><rect x="-300" y="-500" width="700" height="700" fill="${wall}"/>${sill}${inner}</svg>`;
+const typing = [22, 38, 54].map(x => `<circle cx="${x}" cy="14" r="5.5" fill="${INK}"/>`).join("");
+export const WINDOWS = [
+  inside("#ffb46b", put(44, 72, bowl(SHOUT, "#ffe08a") + stroke("M-26 -2q8 -7 16 0t16 0 16 0", 4, WOOD) + cord("M18 -6L42 -44M8 -6L34 -48", WOOD, 3), .92) + steam(34, 52) + put(78, 80, phone(-12, -22, 26, 44, "", "#fff"), 1, 10) + dot(78, 74, 5, YELLOW)),
+  inside("#5b4fc4", phone(24, 18, 54, 88, "", "#8fdcff") + put(18, 40, box(0, -4, 76, 36, "#fff", 16) + typing)),
+  inside("#7be0a0", dot(28, 98, 5, "#fff") + dot(36, 86, 7, "#fff") + oval(54, 48, 46, 38, "#fff") + put(54, 54, bowl("#4fa3ff", "#ff6a3d") + dot(-14, -5, 7, SHOUT) + dot(10, -6, 7, SHOUT) + stroke("M-4 -2q6 -6 12 0", 4, YELLOW), .68) + steam(52, 42, "#b9a9c9")),
+  inside("#ff9ac0", put(52, 58, phone(-30, -46, 60, 94, "", "#fff"), 1, -8) + put(52, 56, [["#ffd21a", -13, -20], ["#7be0a0", 13, -20], ["#ff5b6e", -13, 6], ["#4fa3ff", 13, 6]].map(([fill, x, y]) => box(x - 11, y - 11, 22, 22, fill) + dot(x, y, 4, "#fff")).join(""), 1, -8)),
+  inside("#8fdcff", put(48, 70, shape("M-28 -22H28L22 30H-22Z", "#fff") + cord("M28 -14Q50 -16 46 4T24 18", "#fff", 6) + stroke("M-8 -22L0 -8 -8 2 2 16", 4) + put(-3, 0, box(-17, -6, 34, 13, "#ffb46b", 6) + stroke("M-3 -2v5M3 -2v5", 2.5), 1, -18)) + steam(48, 40)),
+  inside("#2c2466", shape("M-300 -500H60Q64 40 40 116H-300Z", SHOUT) + stroke("M8 -10Q14 50 4 112M30 -10Q36 50 20 112", 4) + put(70, 74, `<path d="M-22 10V-4A22 22 0 0 1 22 -4V10" fill="none" stroke="${INK}" stroke-width="13"/><path d="M-22 10V-4A22 22 0 0 1 22 -4V10" fill="none" stroke="${YELLOW}" stroke-width="6"/>` + box(-31, 2, 17, 26, YELLOW, 7) + box(14, 2, 17, 26, YELLOW, 7), .8))
 ];
 
-const shut = (x, y) => `<rect x="${x - 5}" y="${y - 5}" width="70" height="70" fill="#fffdf6"/><path d="M${x} ${y}h60v60h-60z" fill="#40561f"/><path d="M${x} ${y + 10}h60m-60 10h60m-60 10h60m-60 10h60m-60 10h60M${x + 30} ${y}v60" stroke="#2e4014" stroke-width="3"/>`;
-export const street = `<svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice"><path d="M0 0H320V180H0Z" fill="#efe6d0"/><path d="M0 0H320V16H0Z" fill="#b3682d"/>${shut(32, 50)}${shut(228, 50)}<rect x="122" y="42" width="76" height="76" fill="#fffdf6"/><svg x="128" y="48" width="64" height="64" viewBox="0 0 100 100">${PEOPLE[1]}</svg><path d="M116 42h10v76h-10zM194 42h10v76h-10z" fill="#40561f"/><path d="M0 150H320V180H0Z" fill="#59656b"/><path d="M20 150q14-34 28 0zM262 150q18-40 36 0z" fill="#7d8f3a"/></svg>`;
+const slats = (x, y, w, h) => box(x, y, w, h, CHAIR) + stroke(Array.from({ length: Math.floor(h / 13) - 1 }, (_, at) => `M${x + 6} ${y + 14 + at * 13}h${w - 12}`).join(""), 4);
+/** The cover: one shutter still closed, and light behind it. */
+export const hero = tranh(320, 200, box(74, 16, 172, 150, "#2c2466") + put(200, 116, bowl(SHOUT, "#ffe08a"), 1) + steam(196, 92) + slats(74, 16, 86, 150) + shape("M246 16L296 2V178L246 166Z", CHAIR) + stroke([34, 54, 74, 94, 114, 134, 152].map((y, at) => `M254 ${y}L288 ${y - 7 + at * 2.4}`).join(""), 4) + box(60, 164, 200, 16, WOOD) + sign("?", 117, 112, 74, YELLOW).replace("<text", `<text stroke="${INK}" stroke-width="9" paint-order="stroke" stroke-linejoin="round"`));
+/** The end: the shutters are open, and somebody put a glass on the sill for whoever asks. */
+export const opened = tranh(320, 184, put(0, 12, box(96, 14, 128, 122, "#ffe08a") + shape("M96 14L52 0V150L96 136ZM224 14L268 0V150L224 136Z", CHAIR) + stroke([34, 54, 74, 94, 114].map((y, at) => `M60 ${y - 6 + at * 3}L88 ${y}M232 ${y}L260 ${y - 6 + at * 3}`).join(""), 4) + put(132, 104, bowl(), .7) + steam(132, 90, INK) + put(190, 108, shape("M-15 -26H15L11 26H-11Z", "#7be0a0") + dot(-13, -25, 7, YELLOW)) + box(80, 134, 160, 16, WOOD) ));

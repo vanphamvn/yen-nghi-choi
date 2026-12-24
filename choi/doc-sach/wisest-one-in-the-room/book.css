@@ -1,48 +1,54 @@
-/* The Wisest One in the Room: a road past the café. Everything else comes from sach.css and hieu-nhau.css. */
-#start h1{font-size:clamp(32px,8.6vw,54px)}
-.street{display:block;justify-self:center;width:min(100%,max(230px,(100dvh - 440px)*1.88));border:6px solid var(--paper);box-shadow:-3px 5px 0 rgba(50,22,8,.28),-5px 9px 12px rgba(40,18,6,.28);overflow:hidden}
-.street svg{display:block;width:100%}
-#start .hero{transform:none;justify-self:center;width:min(100%,max(230px,(100dvh - 500px)*1.88))}
-#start .hero svg{height:auto}
-.spin{animation:spin 1.1s linear infinite}
+/* The Wisest One in the Room: nobody changes speed. Sit on another saddle, and the whole road moves so that you are the middle of it */
+#start{--chu:clamp(38px,11.8vw,86px);--chu-ngang:33px}
+.bia,.duong,#end .wall{--nen:url(/choi/truyen-tranh/tranh/ngay.webp);--nen-at:40% 30%}
+.duong{flex:1 1 auto}
+.duong h2.tt-caption{font-size:18px}
+.street{min-height:200px}
+#end .wall{--nen-at:0% 72%}
+#end .wall .tranh{min-height:150px}
+#passing{z-index:1;margin-top:12px;font-size:clamp(21px,6.2vw,36px)}
+.spin{animation:spin var(--spin,1.1s) linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
-.other.faster{animation:overtake 1.5s cubic-bezier(.2,.7,.4,1)}
-.other.slower{animation:fall-back 1.9s ease-out}
-@keyframes overtake{from{transform:translateX(-300px)}}
-@keyframes fall-back{from{transform:translateX(220px)}}
-#passing{font-size:clamp(20px,5.6vw,28px)}
-.labels{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-.labels .option{padding:8px 6px;text-align:center;min-height:62px}
+.wind{opacity:var(--wind,.4)}
+.other.faster{animation:overtake 1.1s cubic-bezier(.2,.7,.4,1)}
+.other.slower{animation:fall-back 1.5s ease-out}
+@keyframes overtake{from{transform:translateX(-330px)}}
+@keyframes fall-back{from{transform:translateX(240px)}}
+#labels{grid-template-columns:repeat(3,minmax(0,1fr))}
+#labels .option:nth-child(n){padding:6px 4px;text-align:center;font-weight:800;font-size:clamp(18px,5.2vw,30px)}
+#labels .option:nth-child(2){background:#b9f0c8}#labels .option:nth-child(3){background:var(--yellow)}
+@media (hover:hover){#labels .option:nth-child(n):hover{background:#fff}}
 
-/* five lanes, one rider each, further right means faster */
-.lanes{display:grid;border:5px solid var(--paper);background:#59656b;box-shadow:-3px 5px 0 rgba(50,22,8,.28)}
-.lane{position:relative;display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:62px;padding:4px 8px;border:0;border-bottom:3px dashed #f6f3e8;background:none;color:#fffaf0;text-align:left;cursor:pointer}
+/* five lanes, slowest first. Right of the middle: faster than the saddle you sit on. Left of it: slower */
+#seat-title{align-self:flex-start;margin:0;font-size:clamp(23px,6.6vw,38px)}
+#hint{margin:0}
+.lanes{flex:1 1 auto;display:grid;border:4px solid var(--ink);background:#5a5470}
+.lane{position:relative;display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:66px;padding:4px 8px;border:0;border-bottom:4px dashed #fff;border-radius:0;background:none;color:#fff;text-align:left;cursor:pointer;overflow:hidden}
 .lane:last-child{border-bottom:0}
-.lane[aria-pressed=true]{background:var(--burg)}
-.lane:focus-visible{outline:4px solid #f0c14b;outline-offset:-4px}
-.who-rides{position:relative;z-index:1;width:74px;font-size:14px;line-height:1.3}
-.who-rides b{display:block;font-size:16px}
-.rider{position:absolute;left:calc(80px + (100% - 236px)*var(--at));bottom:2px;width:52px}
-.rider svg{display:block;width:100%}
-.lane:not([aria-pressed=true]) .spin{animation:none}
-.tagged{position:relative;z-index:1;min-width:88px;padding:5px 8px;background:var(--paper);color:var(--burg);font:900 16px/1.3 var(--serif);text-align:center;transform:rotate(-2deg);box-shadow:-2px 3px 0 rgba(0,0,0,.35)}
-.tagged[data-call="Chạy ẩu!"]{background:#f0c14b}
-.tagged[data-call="Rề rề!"]{background:#cfd6ac;color:#2e4014}
-#heard{font-weight:600}
-
-@media (max-height:700px){.set{padding:14px 0 26px}.lane{min-height:54px}.rider{width:45px}}
-@media (min-width:700px){.lane{min-height:66px;padding:4px 16px}.rider{width:56px;left:calc(110px + (100% - 290px)*var(--at))}}
-@media (min-width:700px) and (max-height:800px){.lane{min-height:54px}.rider{width:46px}#seats .table{padding:14px;gap:10px}}
-/* sideways: the street on the left, words and buttons on the right */
-@media (max-height:480px){
-  .set{padding:8px 0 16px}.chair{display:none}#start h1{font-size:32px}.by{margin:0}
-  #start .table,#pace .table,#meet .table{grid-template-columns:auto minmax(0,1fr);align-content:start}
-  #start .table > *,#pace .table > *,#meet .table > *{grid-column:2}
-  #start .hero,#pace .street,#meet .street{grid-column:1;grid-row:1/span 4;align-self:start;width:320px}
-  #start .slip.big{padding:8px 12px;font-size:19px}
-  .labels .option{font-size:16px}
-  #seats .wall{padding-bottom:6px}#seats h2{font-size:24px}
-  #seats .table{grid-template-columns:minmax(0,1fr) 210px;align-content:start}
-  #seats .lanes{grid-column:1;grid-row:1/span 3}#seats .table > :not(.lanes){grid-column:2;align-self:start}
-  .lane{min-height:46px;padding:0 8px}.rider{width:38px}
+.lane[aria-pressed=true]{background:var(--ink)}
+@media (hover:hover){.lane:hover:not([aria-pressed=true]){background:#756e90}}
+.lane:focus-visible{outline:4px solid var(--yellow);outline-offset:-6px}
+.who-rides{position:relative;z-index:1;width:70px;font-size:14px;line-height:1.25}
+.who-rides b{display:block;font-size:19px;font-weight:800}
+.rider{--w:58px;position:absolute;left:calc(76px + (100% - 76px - 100px - var(--w))*var(--at));bottom:2px;width:var(--w);transition:left .55s cubic-bezier(.3,.8,.3,1)}
+.rider svg{display:block;width:100%;overflow:visible}
+.lane .spin{animation:none}
+.lane[aria-pressed=true] .spin{animation:spin 1.1s linear infinite}
+.tagged{position:relative;z-index:1;min-width:88px;padding:3px 7px 6px;border:3px solid var(--ink);background:#b9f0c8;color:var(--ink);font:800 18px/1.25 var(--font);text-align:center;transform:rotate(-3deg)}
+.tagged[data-call="Chạy ẩu!"]{background:var(--yellow)}
+.tagged[data-call="Rề rề!"]{background:var(--sky)}
+#heard{font-weight:700;font-size:clamp(17px,4.9vw,24px)}
+@media (prefers-reduced-motion:reduce){.rider{transition:none}.spin,.lane .spin,.lane[aria-pressed=true] .spin,.other.faster,.other.slower{animation:none}}
+@media (max-width:899px) and (max-height:700px){.street{min-height:130px}.lane{min-height:54px}.rider{--w:46px}.who-rides b{font-size:17px}#seats .slip{padding-block:4px 6px;font-size:16px}#seat-title{font-size:22px}}
+@media (min-width:900px){
+  .street{min-height:290px}#labels .option:nth-child(n){min-height:84px}
+  .lane{min-height:78px;padding:4px 22px}.who-rides{width:120px;font-size:18px}.who-rides b{font-size:24px}.rider{--w:78px;left:calc(150px + (100% - 150px - 160px - var(--w))*var(--at))}.tagged{min-width:120px;font-size:24px}
+}
+@media (min-width:900px) and (max-height:800px){.lane{min-height:60px}.rider{--w:58px}.street{min-height:220px}.who-rides b{font-size:20px}.tagged{font-size:20px}#seat-title{font-size:28px}}
+@media (orientation:landscape) and (max-height:480px){
+  .street{min-height:120px}#passing{margin:6px 0 12px;font-size:19px}
+  #labels{grid-template-columns:minmax(0,1fr)}
+  #page .lanes{grid-column:1;grid-row:1/span 8;align-self:start;min-height:calc(100dvh - 78px)}
+  .lane{min-height:46px;padding:2px 8px}.rider{--w:44px}.tagged{font-size:16px;padding:1px 7px 3px}.who-rides{font-size:13px}.who-rides b{font-size:16px}
+  #seat-title{font-size:21px}#seats .slip{font-size:15px;padding:4px 9px 6px}
 }

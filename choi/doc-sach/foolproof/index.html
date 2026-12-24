@@ -3,67 +3,72 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#f2f1ea">
+<meta name="theme-color" content="#ffffff">
 <meta name="referrer" content="no-referrer">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,900;1,9..144,400&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shantell+Sans:wght@500;700;800&display=swap">
 <link rel="stylesheet" href="/choi/choi.css">
 <link rel="stylesheet" href="/choi/hieu-nhau/hieu-nhau.css">
+<link rel="stylesheet" href="/choi/truyen-tranh/truyen-tranh.css">
 <link rel="stylesheet" href="/choi/doc-sach/sach.css">
+<link rel="stylesheet" href="/choi/doc-sach/foolproof/book.css">
 <title>Foolproof | Sách này chơi được</title>
 <link rel="canonical" href="https://yencafeday.com/choi/doc-sach/foolproof/">
 <link rel="stylesheet" href="/season/season.css">
 <script src="/season/season.js"></script>
 </head>
 <body>
-<main class="page" id="page" data-pack="dien-thoai">
+<main class="page" id="page">
   <svg class="shade" id="shade" viewBox="0 0 600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
   <header class="top"><a class="home" href="/" aria-label="Yên Coffee &amp; Tea, về trang chủ"><span class="logo"></span></a><a class="back" href="/choi/doc-sach/">Kệ sách</a></header>
 
   <section id="start">
-    <div class="wall"><h1 id="start-title" tabindex="-1">Foolproof</h1><p class="by">Sander van der Linden</p></div>
-    <div class="floor"><div class="set"><i class="chair far"></i><i class="chair near"></i><div class="table">
+    <div class="wall bia">
+      <h1 id="start-title" tabindex="-1">Foolproof</h1><p class="by">Sander van der Linden</p>
       <span class="hero" id="hero" aria-hidden="true"></span>
       <p class="slip big">Mèo uống nước. Làm sao cho cả xóm bấm vào coi?</p>
+    </div>
       <div class="actions"><button class="go" id="begin" type="button" disabled>Viết tin giật gân</button></div>
       <noscript><p class="slip">Trang này cần JavaScript để chạy.</p></noscript>
-    </div></div>
-    <p class="note" id="unofficial">Khoảng 1 phút. Yên tự làm từ một ý trong sách, không phải ấn phẩm của tác giả hay nhà xuất bản.</p></div>
+    <p class="note" id="unofficial">Khoảng 1 phút. Yên tự làm từ một ý trong sách, không phải ấn phẩm của tác giả hay nhà xuất bản.</p>
   </section>
 
   <section id="write" hidden>
-    <div class="wall"><p class="who" id="write-title" tabindex="-1">Gắn ba chiêu cho tin này nổ.</p></div>
-    <div class="floor"><div class="set"><i class="chair far"></i><i class="chair near"></i><div class="table">
-      <article class="card news"><p class="fine">Báo Làng</p><h2 id="headline" aria-live="polite"></h2><span class="art" id="news-art" aria-hidden="true"></span><p class="crowd" id="crowd"></p></article>
-      <div class="chips" id="chips" role="group" aria-label="Các chiêu"></div>
-      <div class="actions"><button class="go" id="publish" type="button" hidden>Đăng lên</button></div>
-    </div></div></div>
+    <article class="tt-panel news" id="news" data-loud="0">
+      <p class="tt-caption" id="write-title" tabindex="-1">Gắn ba chiêu cho tin này nổ.</p>
+      <p class="paper-name">Báo Làng</p>
+      <h2 id="headline" aria-live="polite"></h2>
+      <p class="crowd" id="crowd"></p>
+      <span class="tranh" id="news-art" aria-hidden="true"></span>
+    </article>
+    <div class="chips" id="chips" role="group" aria-label="Các chiêu"></div>
+    <div class="actions"><button class="go" id="publish" type="button" hidden>Đăng lên</button></div>
   </section>
 
   <section id="spot" hidden>
-    <div class="wall"><p class="who">Giờ tới lượt người khác gạt bạn. Chiêu gì đây?</p><div class="steps"><p class="count" id="count"></p><span class="leaves" id="leaves" aria-hidden="true"></span></div></div>
-    <div class="floor"><div class="set"><i class="chair far"></i><i class="chair near"></i><div class="table">
-      <article class="card news"><p class="fine" id="by"></p><h2 id="post" tabindex="-1"></h2></article>
-      <div class="chips" id="answers" role="group" aria-labelledby="post"></div>
-      <p class="slip" id="reply" role="status" hidden></p>
-      <div class="actions"><button class="go" id="next" type="button" hidden></button></div>
-    </div></div></div>
+    <article class="tt-panel news" id="met" data-loud="3">
+      <p class="tt-caption"><b id="count"></b> <span>Giờ tới lượt người khác gạt bạn. Chiêu gì đây?</span></p>
+      <p class="paper-name" id="by"></p>
+      <h2 id="post" tabindex="-1"></h2>
+      <span class="tranh" id="post-art" aria-hidden="true"></span>
+    </article>
+    <div class="chips" id="answers" role="group" aria-labelledby="post"></div>
+    <p class="slip" id="reply" role="status" hidden></p>
+    <div class="actions"><button class="go" id="next" type="button" hidden></button></div>
   </section>
 
   <section id="end" hidden>
-    <div class="wall"><h2 id="end-title" tabindex="-1"></h2></div>
-    <div class="floor"><div class="set"><i class="chair far"></i><i class="chair near"></i><div class="table">
+    <div class="wall"><h2 id="end-title" tabindex="-1"></h2><span class="tranh" id="calm" aria-hidden="true"></span></div>
       <div class="bill">
         <p id="result"></p>
         <h3>Biết chiêu trước thì dễ nhận ra hơn.</h3>
         <p>Nhóm của Sander van der Linden cho người ta chơi một trò tự làm tin giả. Chơi xong, họ bớt tin tin giả. Có lần đo lại sau hai tháng thì không còn thấy rõ nữa, nên lâu lâu phải ôn.</p>
         <details><summary>Nguồn, và phần Yên tự thêm</summary><ul><li><a href="https://doi.org/10.1037/xap0000315" target="_blank" rel="noopener noreferrer">Ba thí nghiệm của nhóm tác giả, 2021</a><br>Yên đọc phần tóm tắt nghiên cứu, chưa đọc cuốn sách.</li><li><a href="https://doi.org/10.1126/sciadv.abo6254" target="_blank" rel="noopener noreferrer">Nghiên cứu về các chiêu, 2022</a><br>Có giật cảm xúc, đổ thừa và bắt chọn một trong hai. Hai chiêu “Hối cho gấp” và “Mượn chuyên gia” là Yên thêm.</li><li>Trò trong nghiên cứu là trò khác. Trò này của Yên, chưa ai đo.</li></ul></details>
       </div>
-      <div class="idea"><span class="cover" aria-hidden="true"></span><p>Muốn đọc thêm: <cite>Foolproof</cite>, Sander van der Linden</p></div>
+      <div class="idea"><img class="cover" src="/choi/doc-sach/foolproof/bia.svg" alt="" width="72" height="96"><p>Muốn đọc thêm: <cite>Foolproof</cite>, Sander van der Linden</p></div>
       <div class="actions"><button class="go" id="again" type="button">Viết tin khác</button><a class="back" href="/choi/doc-sach/">Cuốn khác</a></div>
-    </div></div></div>
   </section>
 </main>
 <script type="module" src="/choi/doc-sach/foolproof/book.js"></script>
