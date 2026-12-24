@@ -33,7 +33,7 @@ test("money is a round token, never a banknote (DESIGN.md)", () => {
   const wallet = read("../choi/mot-tuan/vi.svg"), amounts = [...wallet.matchAll(/<g transform="[^"]*">((?:(?!<\/g>).)*)<text[^>]*>(\d+)<\/text>/g)];
   assert.deepEqual(amounts.map(m => m[2]), ["100", "50", "20", "10"]);
   for (const [, shape] of amounts) assert.doesNotMatch(shape, /<rect/);
-  assert.match(read("../choi/doc-sach/sach.css"), /\.bank\{[^}]*border-radius:50%/);
+  assert.match(read("../choi/doc-sach/dollars-and-sense/book.css"), /\.bank\{[^}]*border-radius:50%/);
 });
 
 test("drinks for children: no coffee, no tea", () => {
