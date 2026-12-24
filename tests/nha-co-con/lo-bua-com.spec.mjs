@@ -118,9 +118,13 @@ test("a button stays put under a pointer on its bottom edge", async ({ page }) =
   const go = page.locator("#actions .go").first();
   await go.evaluate(node => node.scrollIntoView({ block: "center" }));
   const box = await go.boundingBox();
-  await page.mouse.move(box.x + box.width / 2, box.y + box.height - 1);
-  const tops = await go.evaluate(async node => { const seen = new Set(); for (let i = 0; i < 20; i++) { await new Promise(requestAnimationFrame); seen.add(node.getBoundingClientRect().top); } return seen.size; });
-  expect(tops).toBe(1);
+  const tops = new Set();
+  // the pointer has to keep moving: under a still one the browser may not look again
+  for (let i = 0; i < 24; i++) {
+    await page.mouse.move(box.x + box.width / 2 + i % 2, box.y + box.height - 1);
+    tops.add(await go.evaluate(node => new Promise(done => requestAnimationFrame(() => done(node.getBoundingClientRect().top)))));
+  }
+  expect(tops.size).toBe(1);
 });
 
 for (const width of [320, 360, 768, 1440]) {

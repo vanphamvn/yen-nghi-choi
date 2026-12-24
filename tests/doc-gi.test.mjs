@@ -58,3 +58,8 @@ test("one switch hides the game: the page shows a waiting line, and the play cor
   assert.ok(hub.includes('<li id="card-doc-gi" hidden>'), "the card is hidden unless the switch says otherwise");
   assert.ok(hub.includes("window.YEN_SACH_AN === false"), "the play corner reads the same switch");
 });
+
+test("the main button does not move on hover: it would slip away from a pointer on its bottom edge and flicker", () => {
+  assert.match(html, /\.go:hover\{/);
+  assert.doesNotMatch(html, /\.go:hover\{[^}]*(transform|translate|margin|top:)/);
+});

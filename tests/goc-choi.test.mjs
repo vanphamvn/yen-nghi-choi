@@ -72,3 +72,10 @@ test("the play corner is offered on the homepage and from scene 03 of the invita
   assert.ok(soon.includes("classList.toggle('play-corner-open', i >= playCornerStart)"), "it stays from there on");
   assert.ok(read("index.html").includes('<a class="play" href="/choi/">'), "the homepage links to the play corner"); // owner, 2026-12-23
 });
+
+test("the cards do not move on hover: they would slip away from a pointer on their bottom edge and flicker", () => {
+  for (const css of [hub, read("choi/chua-ai-chi/chua-ai-chi.css")]) {
+    assert.match(css, /\.card:hover[^{]*\{/);
+    assert.doesNotMatch(css, /\.card:hover[^{]*\{[^}]*(transform|translate|margin|top:)/);
+  }
+});

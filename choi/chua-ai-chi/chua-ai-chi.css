@@ -1,8 +1,8 @@
 /* Chưa ai chỉ hả?: short skill videos. The covers are the first second of each video, printed on paper like the cards of /choi/. */
 .page > *{max-width:960px}
 .videos{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,2.2vw,22px)}
-.card{display:grid;align-content:start;gap:4px;height:100%;padding:8px 8px 12px;background:var(--paper);color:inherit;text-decoration:none;box-shadow:0 2px 0 #e4dfd0,0 14px 26px rgba(30,22,16,.2);transform:rotate(var(--r,0deg));transition:transform .2s ease-out,box-shadow .2s ease-out}
-.card:hover,.card:focus-visible{transform:translateY(-5px) rotate(0deg);box-shadow:0 2px 0 #e4dfd0,0 22px 34px rgba(30,22,16,.26)}
+.card{display:grid;align-content:start;gap:4px;height:100%;padding:8px 8px 12px;background:var(--paper);color:inherit;text-decoration:none;box-shadow:0 2px 0 #e4dfd0,0 14px 26px rgba(30,22,16,.2);transform:rotate(var(--r,0deg));transition:box-shadow .2s ease-out}
+.card:hover,.card:focus-visible{box-shadow:0 2px 0 #e4dfd0,0 22px 34px rgba(30,22,16,.26)}
 /* the crop keeps the question at the top of the picture and leaves out the caption under it */
 .card img{display:block;width:100%;height:auto;aspect-ratio:5/6;object-fit:cover;object-position:50% 15%}
 .card b{padding:6px 6px 0;font:600 20px/1.18 var(--serif);text-wrap:balance}

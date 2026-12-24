@@ -3,8 +3,6 @@
 .steps span{grid-template-columns:auto minmax(0,1fr);align-items:center;align-content:center;justify-items:start;gap:7px;min-height:52px;padding:6px 8px;text-align:left}
 @media (min-width:700px){.steps{grid-template-columns:repeat(6,minmax(0,1fr))}}
 .play{scroll-margin-top:12px}
-/* no lift: a pointer on the bottom edge would lose the button, get it back, lose it again */
-.go:hover:not(:active){transform:none}
 .lede{text-wrap:balance}
 .hint,.advice li,.safe li,.parents li,.how li,.means{text-wrap:pretty}
 

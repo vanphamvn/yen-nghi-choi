@@ -26,3 +26,9 @@ test("no stopped pages, no mascot, nothing stored, and the season is on", () => 
   assert.ok(!/\/lab\/|\/tinh-huong\/|cục yên|localStorage|fetch\(/i.test(html));
   assert.ok(html.includes("/season/season.js") && html.includes("/season/season.css"));
 });
+
+test("the cards do not move on hover: they would slip away from a pointer on their bottom edge and flicker", () => {
+  const css = read("nha-co-con/nha-co-con.css");
+  assert.match(css, /\.card:hover[^{]*\{/);
+  assert.doesNotMatch(css, /\.card:hover[^{]*\{[^}]*(transform|translate|margin|top:)/);
+});
