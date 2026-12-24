@@ -34,3 +34,5 @@
 @media (min-width:700px){.heard button{min-height:64px;padding:9px 18px 11px;font-size:20px}#choices:has(:nth-child(3)){grid-template-columns:minmax(0,1fr)}#choices:has(:nth-child(3)) .option{min-height:64px}} /* three replies: one under the other */
 @media (min-width:900px){.shouted{border-width:60px;border-image-width:60px;font-size:54px;padding:0 0 6px}.turned{gap:12px}.turned .said{font-size:20px}.turned .cloud{border-width:30px;border-image-width:30px;font-size:28px}#chosen{font-size:20px}#chosen small{font-size:17px}}
 @media (orientation:landscape) and (max-height:480px){.heard button{min-height:52px;font-size:16px}.shouted{font-size:26px}}
+/* On a tablet the longest title and the shout stand side by side. */
+@media (min-width:560px) and (max-width:899px) and (orientation:portrait){#page h1{font-size:clamp(44px,6.9vw,54px)}}

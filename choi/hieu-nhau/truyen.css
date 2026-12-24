@@ -113,7 +113,9 @@ h1 .w{margin-right:.2em}
   #card .tt-caption{padding:2px 8px 3px;font-size:14px;line-height:1.25}
   #card .tt-caption b{margin:-2px 8px -3px -8px}
   #question{margin:6px 0 15px;padding:9px 20px 11px;font-size:19px}
-  .stage{min-height:132px}
+  .stage{min-height:152px}
+  .shut .inside{padding:5px 10% 42px}
+  #result:not(:empty){font-size:27px}
   .inside b{padding:6px 16px 9px}
   #ask .option:nth-child(n){min-height:56px;padding-block:6px;font-size:17px}
   .leaves span{height:10px}
@@ -132,7 +134,8 @@ h1 .w{margin-right:.2em}
   #start .actions{flex-wrap:nowrap}
   #page #ask .tt-panel{grid-row:1/span 8}
   .stage{min-height:120px}
-  .inside{padding-bottom:30px}
+  .shut .inside{padding:4px 12% 34px}
+  #result:not(:empty){font-size:26px}
   #end .wall{min-height:0}
   #pass .hand{min-height:0}
   .side svg{height:62%}

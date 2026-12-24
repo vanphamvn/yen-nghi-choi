@@ -91,7 +91,8 @@ h3{margin:0 0 6px;font:800 20px/1.25 var(--font)}
 
 /* ═══ sizes ═══ */
 @media (max-width:359px){.people{gap:6px}.people legend{padding:3px 7px 5px;margin-right:0}.people span{min-width:48px;padding:4px 10px}.speech{padding-inline:14px}#start .wall{min-height:128px}.requests .name{min-height:3.4em}}
-@media (min-width:560px){.requests .name{min-height:2.7em}}
+@media (min-width:560px){.requests .name{min-height:2.7em}#page #start .wall .ve{width:24%}}
+@media (min-width:560px) and (max-width:1199px){#page h1{font-size:62px}}
 @media (min-width:700px){.moments{gap:14px}.moments a > span:last-child{min-height:3.2em;font-size:17px}.moments small{font-size:17px}}
 @media (min-width:900px){
   .moments{grid-template-columns:repeat(4,1fr)}
@@ -105,7 +106,7 @@ h3{margin:0 0 6px;font:800 20px/1.25 var(--font)}
   .ve{width:min(100%,560px)}
   .ve svg{max-height:min(46dvh,420px)}
   .talk{padding:20px;gap:16px}
-  #start .wall .ve{left:0;right:0;bottom:70px;width:86%;height:58%;margin:auto}
+  #page #start .wall .ve{left:0;right:0;bottom:70px;width:86%;height:58%;margin:auto}
   #start .wall .lede{max-width:none}
   .slip{font-size:19px}
 }
@@ -113,7 +114,7 @@ h3{margin:0 0 6px;font:800 20px/1.25 var(--font)}
   #page .table{grid-column:2;grid-row:1/span 8;gap:7px}
   .ve svg{max-height:38dvh}.talk > .ve{display:none}
   #page h1{font-size:36px}
-  #start .wall .ve{width:40%;height:46%}
+  #page #start .wall .ve{width:40%;height:46%}
   .requests .art{height:44px}.requests .name{min-height:3.4em;font-size:14px}
   .people span{min-width:0;padding:4px 9px}
   .speech{padding:7px 14px 9px;font-size:17px}

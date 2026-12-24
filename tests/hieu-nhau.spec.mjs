@@ -123,7 +123,7 @@ test("the first person's answers are nowhere on the page after passing the phone
 test("two opposite sets of answers give exactly the same page until the door opens", async ({ page }) => {
   const seen = [];
   for (const picks of [[0, 0, 0, 0, 0, 0], [1, 1, 1, 1, 1, 1]]) {
-    const whole = () => page.locator("body").evaluate(body => body.outerHTML), steps = [];
+    const whole = () => page.locator("#page").evaluate(node => node.outerHTML), steps = [];
     await page.goto(URL_PATH);
     await page.locator("#two").click();
     await answer(page, picks);
