@@ -49,10 +49,9 @@ test("a meaning is only ever possible, and a guess is never right or wrong", () 
   }
 });
 test("what you say back starts politely and fits all six requests", () => {
-  for (const { id, reply } of SENTENCES) {
-    assert.match(reply, /^Dạ[.,]/, id);
-    assert.doesNotMatch(reply, word("sinh nhật|về trễ|mấy giờ|chở|mèo|đàn|học thêm|gõ cửa"), id);
-  }
+  for (const { id, reply } of SENTENCES) assert.match(reply, /^Dạ[.,]/, id);
+  // the tool never names the request, so every sentence has to be true for a birthday, a cat and a door alike
+  for (const sentence of SENTENCES) for (const person of PEOPLE) for (const words of shown(sentence, person)) assert.doesNotMatch(words, word("sinh nhật|về trễ|mấy giờ|chở|mèo|đàn|học thêm|gõ cửa"), words);
   assert.equal(REQUESTS.length, 6, "a new request: read the ten replies again with it in mind");
 });
 test("parents are not the joke, and nobody is promised a yes", () => {

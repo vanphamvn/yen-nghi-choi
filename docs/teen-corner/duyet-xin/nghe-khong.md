@@ -193,3 +193,5 @@ The sentence about asking somebody else changes with the person: ba says “Hỏ
 4. **“Giờ rửa chén.”** and **“Mới hôm nào mẹ còn đút cháo.”** are the two boldest jokes. Both are about the one asking, not about the parent. Do they sound like Yên?
 5. **“Yên cũng chọn câu này.”** comes back in six papers, always for the calm answer. It is meant as a wink, not as a mark for the right answer.
 6. The meanings are ordinary guesses, not from a study. That is why each one says “có thể”.
+7. **How visible the quiet line is.** At 390 px wide it is on the first screen. On the smallest phones (320 px, 640 high) it is under the ten sentences, after a short scroll. Good enough, or higher up?
+8. **Without JavaScript** the sentence says “mẹ”, because the page cannot ask who it was.
