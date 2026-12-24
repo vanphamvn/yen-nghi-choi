@@ -1,6 +1,7 @@
 // The café in ink, 320 × 240, and the guests in it. A guest stands on 0,0 and is about 100 tall.
 // The game only works if the thing is as easy to miss as it was in the first version. The change to ink made everything a little
-// louder, and the things, the cats and the room by the same measure (about 1.3 times, the same room with and without each of them).
+// louder, every thing and every cat by nearly the same measure (1.1 to 1.3 times, the same room with and without each of them).
+// The two pale cats have a pale edge for that reason: with an ink edge they would be far easier to find than before.
 // So do not "improve" one of them alone, and do not make the room larger on the screen.
 import { INK, YELLOW, PLAQUE, SHOUT, CHAIR, box, dot, oval, shape, stroke, cord, put } from "../truyen-tranh/truyen-tranh.js";
 import { FACES, thin, spot, patch } from "./muc.js";
@@ -15,32 +16,32 @@ const spots = (list, r, colour) => list.map(([x, y]) => spot(x, y, r, colour)).j
 const SHIRTS = {
   duck: ["#86bdf0", stroke("M-19 -48H19M-20 -38H20M-21 -28H21", 3, WHITE)],
   toad: ["#f5a9ae", spots([[-9, -46], [8, -50], [1, -37], [-12, -28], [12, -28]], 2.5, PLAQUE)],
-  hen: ["#86a632", stroke("M-8 -58V-20M8 -58V-20", 3, "#b5cf6a")],
+  hen: ["#7d8f3a", stroke("M-8 -58V-20M8 -58V-20", 3, "#a9b86a")],
   dog: ["#ffefc6", stroke("M0 -58V-20", 2, DARK) + spots([[4, -48], [4, -38], [4, -28]], 1.8, DARK)],
   plain: ["#ffefc6", ""]
 };
 const sandal = (x, colour) => box(x - 9, -6, 18, 7, DARK, 3.5) + stroke(`M${x - 5} -6L${x} -10 ${x + 6} -6`, 3.5, colour);
 const THING = {
   caphe: patch("M3 -42Q10 -47 13 -40 17 -35 12 -31 10 -25 5 -30 -2 -30 0 -36 -2 -41 3 -42Z", "#6f4120") + spot(-6, -27, 2, "#6f4120"),
-  mac: stroke("M23 -38 30 -30", 1.5) + `<g transform="rotate(14 30 -22)">${thin(shape("M23 -26 30 -32.500 37 -26V-8.500H23Z", WHITE), .6) + spot(30, -27, 1.6) + stroke("M26 -20.500H34M26 -14.500H34", 3, "#c41f2e")}</g>`,
-  moc: stroke("M12 -58 20 -66Q28 -68 28 -75 27 -82 20 -79M-20 -52 12 -59 24 -52", 3.1, "#8a0f3c"), // not in ink: among ink lines it would hide
-  kep: `<g transform="rotate(24 -17 -60)">${thin(box(-20.7, -71.5, 4.2, 20, "#f2c230", 1.5) + box(-15.3, -71.5, 4.2, 20, "#d99a2e", 1.5), .9) + stroke("M-21 -62H-11", 2.4, "#4b5570")}</g>`,
-  giay: thin(shape("M8 -3.500Q22 -9.500 30 -2.500T48 -4.500L49 4Q38 7.500 30 5.500T9 4.500Z", WHITE), .5) + stroke("M20 -4.500V2.500M31 -1.500V4.500M41 -3.500V3.500", 1.4, "#b9ad90"),
+  mac: stroke("M23 -38 30 -30", 1.5) + `<g transform="rotate(14 30 -22)">${thin(shape("M23 -26 30 -32.500 37 -26V-8.500H23Z", WHITE), .6) + spot(30, -27, 1.6) + stroke("M26 -20.500H34M26 -14.500H34", 2.7, "#b8202d")}</g>`,
+  moc: stroke("M12 -58 20 -66Q28 -68 28 -75 27 -82 20 -79M-20 -52 12 -59 24 -52", 3.42, "#1b1f22"),
+  kep: `<g transform="rotate(24 -17 -60)">${thin(box(-20.8, -71.6, 4.4, 20.2, "#f2c230", 1.5) + box(-15.35, -71.6, 4.4, 20.2, "#d99a2e", 1.5), .75) + stroke("M-21 -62H-11", 2.4, "#4b5570")}</g>`,
+  giay: thin(shape("M8 -3.500Q22 -9.500 30 -2.500T48 -4.500L49 4Q38 7.500 30 5.500T9 4.500Z", WHITE), .5) + stroke("M20 -4.500V2.500M31 -1.500V4.500M41 -3.500V3.500", 1.4, "#c4b99e"),
   dep: ""
 };
 const guest = (name, thing, head = true) => {
   const [colour, pattern] = SHIRTS[name];
   return (thing === "giay" ? THING.giay : "") + stroke("M-8 -20V-6M9 -20V-6", 5, DARK)
-    + thin(sandal(-10, thing === "dep" ? SHOUT : "#3f7fc0") + sandal(11, thing === "dep" ? "#ffcf33" : "#3f7fc0"), FINE)
+    + thin(sandal(-10, thing === "dep" ? "#c81f30" : "#3f7fc0") + sandal(11, thing === "dep" ? "#f3c552" : "#3f7fc0"), FINE)
     + rope("M-17 -52 -24 -32M17 -52 24 -32", colour, 8) + thin(shape("M-15 -60Q0 -64 15 -60L22 -18Q0 -13 -22 -18Z", colour), LINE) + pattern
     + (thing && thing !== "giay" ? THING[thing] : "")
     + (head ? put(0, -76, thin(FACES[name].replaceAll('stroke-width="2.5"', 'stroke-width="4"'), 1.9), .85) : "");
 };
 
-const FURS = [["#d0702a", "#8a4a1c"], ["#2b2f3a", "#565d73"], ["#d2cab8", "#8f897c"], [WHITE, "#c9a27a"]];
+const FURS = [["#d0702a", "#8a4a1c"], ["#2b2f3a", "#565d73"], ["#cdc3ab", "#8f897c", "#a59d8a"], [WHITE, "#c9a27a", "#8a6a52"]];
 function cat([x, y, way], fur) {
-  const [coat, mark] = FURS[fur % FURS.length], eye = coat === "#2b2f3a" ? "#ffcf33" : INK;
-  return `<g class="cat" transform="translate(${x} ${y}) scale(${way * .96} .96)">` + rope("M9 -4Q20 -4 17 -15", coat, 5, FINE) + thin(shape("M-10 0Q-12 -18 0 -18 12 -18 11 0Z", coat) + shape("M-12 -23 -11 -34 -5 -29.500H1L7 -34 8 -23Z", coat) + oval(-2, -22, 10.5, 8.5, coat), FINE)
+  const [coat, mark, edge = INK] = FURS[fur % FURS.length], eye = coat === "#2b2f3a" ? "#ffcf33" : INK;
+  return `<g class="cat" transform="translate(${x} ${y}) scale(${way * .96} .96)">` + (rope("M9 -4Q20 -4 17 -15", coat, 5, FINE) + thin(shape("M-10 0Q-12 -18 0 -18 12 -18 11 0Z", coat) + shape("M-12 -23 -11 -34 -5 -29.500H1L7 -34 8 -23Z", coat) + oval(-2, -22, 10.5, 8.5, coat), FINE)).replaceAll(INK, edge)
     + patch("M-10 -24 -10 -31 -5 -27H1L6 -31 6 -24Z", coat) + stroke("M-4 -30V-27M0 -30V-27", 1.6, mark) + spot(-6, -23, 1.5, eye) + spot(2, -23, 1.5, eye) + patch("M-3.500 -20H-.500L-2 -18.500Z", SHOUT) + "</g>";
 }
 
