@@ -50,6 +50,7 @@ for (const it of tools().filter(it => !live || !it.draft)) {
           expect(await report(page), `step ${i + 1}, after ${tap} taps`).toEqual(fine);
           const next = page.locator("#actions .go").first();
           if (!await next.count()) break;
+          await page.mouse.move(0, 0); // a finger does not hover: at its edge a lifted button would flicker for ever
           await next.click();
         }
       }

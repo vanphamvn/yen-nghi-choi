@@ -1,0 +1,72 @@
+/* Để con soạn cặp: a table in the evening, and a bag the things stick out of. The steps, the paper and the words come from /nha-co-con/chung.css. */
+.steps{grid-template-columns:repeat(3,minmax(0,1fr))}
+.steps span{grid-template-columns:auto minmax(0,1fr);align-items:center;align-content:center;justify-items:start;gap:7px;min-height:52px;padding:6px 8px;text-align:left}
+@media (min-width:700px){.steps{grid-template-columns:repeat(6,minmax(0,1fr))}}
+.jump{margin:12px 0 0}
+
+.home-table{background:linear-gradient(#ecd6a4,#f0e3c3)}
+.home-table .behind{height:clamp(160px,23dvh,196px)}
+.home-table .bubble{max-width:min(54%,300px)}
+.home-table .top-of-counter{padding-top:12px;background:repeating-linear-gradient(0deg,#a8703f 0 34px,#7b4c26 34px 36px)}
+
+/* one thing. Pressed: it sticks out of a blue bag, so the sign is a shape and not only a colour */
+.things{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(6px,1.6vw,12px)}
+.thing{display:grid;justify-items:center;align-content:start;gap:4px;min-height:92px;padding:7px 2px;border:0;border-radius:4px;background:var(--paper);font-size:14px;font-weight:600;line-height:1.2;cursor:pointer}
+.thing[disabled]{cursor:default}
+.pic{position:relative;display:block;overflow:hidden}
+.pic svg{display:block;width:100%;height:100%;transition:transform .16s ease-out}
+.thing .pic{width:62px;height:48px}
+.thing .pic::after,#carry .pic::after{content:"";position:absolute;inset:58% 0 0;border-radius:3px 3px 9px 9px;background:linear-gradient(#2c5274 0 5px,transparent 5px),radial-gradient(circle at 50% 62%,#f4d98a 0 3px,transparent 3.500px),#3f6f9a;outline:1.5px dashed #b9d0e4;outline-offset:-4px;opacity:0;transform:translateY(40%);transition:transform .16s ease-out,opacity .16s ease-out}
+.thing[aria-pressed=true] .pic::after,#carry [aria-pressed=true] .pic::after{opacity:1;transform:none}
+.thing[aria-pressed=true]{background:#dfe8ee;box-shadow:inset 0 0 0 2.500px #3f6f9a}
+.thing:focus-visible,.chip:focus-visible{outline:4px solid var(--black);outline-offset:2px}
+
+.ticks{display:grid;gap:2px;margin:0;padding:0;list-style:none}
+.ticks li{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:0 12px;padding:5px 0;border-bottom:1px solid #e2dccb}
+.ticks b{font:600 20px/1.3 var(--serif);color:var(--burg)}
+.ticks span{font-size:15px;color:var(--soft)}
+.ticks .in b{color:var(--leaf)}
+.ticks .in span{font-weight:600;color:var(--leaf)}
+
+/* squared notebook paper with its red margin */
+.slip{display:grid;padding:8px 14px 12px 46px;border:1px solid #c9d3de;background:linear-gradient(90deg,transparent 33px,#d98a86 33px 34.500px,transparent 34.500px),repeating-linear-gradient(180deg,transparent 0 5px,#c3d2e2 5px 6px,transparent 6px 32px),#fffef9;font:400 20px/32px var(--serif)}
+.slip b{font-weight:600;color:var(--burg)}
+
+.list h2{margin:0}
+.list h3{margin:0 0 8px;font:600 16px/1.3 var(--sans);color:var(--soft)}
+.list .older{margin-top:14px}
+.list > div{margin-top:6px}
+.days{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.subjects{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:grid;align-content:center;justify-items:start;min-height:48px;padding:5px 14px;border:1.5px solid #cbbf9f;border-radius:6px;background:#fffdf6;font-size:16px;font-weight:600;line-height:1.25;text-align:left;cursor:pointer}
+.days .chip{justify-items:center;padding:5px 4px}
+.chip small{font-size:14px;font-weight:400;color:var(--soft)}
+.chip[aria-pressed=true]{border-color:var(--burg);background:var(--burg);color:#fbf5e8}
+.chip[aria-pressed=true] small{color:inherit}
+.list .things{grid-template-columns:repeat(auto-fill,minmax(74px,1fr))}
+.list .thing{box-shadow:inset 0 0 0 1.5px #d8ceb4;background:#fffdf6}
+.list .thing[aria-pressed=true]{background:#dfe8ee;box-shadow:inset 0 0 0 2.500px #3f6f9a}
+.keep{display:grid;gap:10px;padding-top:14px;border-top:1px dashed #b9b19f}
+#kept:empty{display:none}
+noscript ul{margin:0;padding-left:1.1em}
+
+/* the list the child carries: big enough to read at arm's length */
+.sheet{width:min(100% - 20px,520px);max-width:none;max-height:calc(100dvh - 20px);padding:18px;border:0;background:var(--paper);color:var(--black);box-shadow:0 20px 60px rgba(0,0,0,.5)}
+.sheet::backdrop{background:rgba(23,26,28,.72)}
+.sheet h2{margin:0}
+.sheet p{margin:4px 0 14px}
+.sheet ul{display:grid;gap:8px;margin:0;padding:0;list-style:none}
+.sheet li button{display:grid;grid-template-columns:84px minmax(0,1fr);align-items:center;gap:0 14px;width:100%;min-height:84px;padding:7px 12px 7px 7px;border:2px solid #d8ceb4;border-radius:6px;background:#fffdf6;text-align:left;cursor:pointer}
+#carry .pic{grid-row:1/span 2;height:66px}
+#carry b{align-self:end;font:600 clamp(21px,6.400vw,28px)/1.15 var(--serif);color:var(--burg)}
+.done{align-self:start;min-height:1.5em;font-weight:600;color:var(--leaf)}
+#carry [aria-pressed=true]{border-color:var(--leaf);background:#e9eed8}
+#carry [aria-pressed=true] b{color:var(--leaf)}
+#carry li:last-child .pic::after{display:none}
+.sheet .ask{margin:14px 0;font-weight:600}
+.ask .line{margin:4px 0 0}
+#close{scroll-margin-bottom:18px}
+@media (min-width:600px){.days{grid-template-columns:repeat(6,minmax(0,1fr))}.list .things{grid-template-columns:repeat(7,minmax(0,1fr))}}
+@media (min-width:900px){.home-table .top-of-counter{align-items:stretch}}
+.lede{text-wrap:balance}
+@media (max-width:359px){.thing{letter-spacing:-.02em}.chip{padding-inline:11px}}

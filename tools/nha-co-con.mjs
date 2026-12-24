@@ -174,7 +174,8 @@ if (command === "moi") {
   const words = it.title.replace(/^(Để con) /, "$1<br>");
   await page.setContent(`<!doctype html><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@600&family=Fraunces:opsz,wght@9..144,900&display=swap"><style>body{margin:0;height:630px;display:grid;grid-template-columns:640px 1fr;background:#f2f1ea}.p{align-self:center;box-sizing:border-box;aspect-ratio:4/3;margin-left:38px;border:12px solid #fbfaf5;box-shadow:0 14px 30px rgba(30,22,16,.25);overflow:hidden}.p svg{display:block;width:100%;height:100%}div+div{align-self:center;padding:0 40px 0 46px}h1{margin:0;font:900 82px/1.06 Fraunces,Georgia,serif;font-variation-settings:'opsz' 144;letter-spacing:-.012em;color:#6a2028}p{margin:26px 0 0;font:600 27px/1.35 'Be Vietnam Pro',sans-serif;color:#171a1c}</style><div class="p">${art}</div><div><h1>${words}</h1><p>Yên Coffee &amp; Tea,<br>Láng Dài</p></div>`);
   await page.evaluate(() => document.fonts.ready);
-  if (!await page.evaluate(() => document.fonts.check("900 82px Fraunces"))) throw new Error("the web font did not load; try again online");
+  // not fonts.check(): that also says yes when the page knows no such font at all
+  if (!await page.evaluate(() => ["Fraunces", "Be Vietnam Pro"].every(name => [...document.fonts].some(font => font.family.replaceAll('"', "") === name && font.status === "loaded")))) throw new Error("the web font did not load; try again online");
   await page.screenshot({ path: fileURLToPath(at(folder + "chia-se.jpg")), type: "jpeg", quality: 86 });
   await browser.close();
   console.log("Made " + folder + "chia-se.jpg");
