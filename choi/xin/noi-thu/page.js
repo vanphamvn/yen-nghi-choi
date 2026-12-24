@@ -4,7 +4,7 @@ import { DECISIONS, TALKS, TURNS, answer, decide, newTalk, nextWorry, replies, r
 // Everything lives here, in memory only.
 const now = chosen(location.search);
 const shown = {}; // for each request, the worries this phone has shown, so the next one is another
-let talk, worry, heard, state;
+let talk, worry, heard, state, told = false;
 
 const fill = (id, words) => { $(id).textContent = say(words, now.person); };
 const quoted = words => "“" + say(words, now.person) + "”";
@@ -61,7 +61,8 @@ function choose() {
 function practise() {
   deal();
   state = newTalk();
-  $("practice").hidden = false;
+  $("practice").hidden = told; // said once
+  told = true;
   turn(talk.open, worry.first);
 }
 function turn(mine, theirs) {

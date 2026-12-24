@@ -374,6 +374,8 @@ How it ends: going quiet at the end is always “Chưa được”. Asking the w
 3. **“Nhỏ đầu hẻm kìa”:** the adult compares too. Funny and true, but it is the one place where the adult does the thing we tease.
 4. **Tonight's sentence guesses one worry.** At home it may be another one. It is written as a question, so mẹ can correct it.
 5. **“Con xin đúng bữa này. Con trễ hơn thì lần sau khỏi cho.”** The child offers their own punishment. Too much?
-6. **Worries that touch the phone** (late nights, lying with the phone). Reasonable for a parent; a teenager may roll their eyes.
+6. **Worries about the phone** (awake late, a free evening spent on the screen). Reasonable for a parent; a teenager may roll their eyes.
 7. **Bà:** the sentences were checked by reading and by a test, not by a southern speaker aloud.
-8. No teenager has played it yet. The plan asks for three pairs at the café.
+8. **“Tối nay nói thử” is two or three short sentences,** not one: a guess and an offer. Is that too long to remember?
+9. **The first line is the same for mẹ, ba and bà.** Only the word changes; bà does not get a way of speaking of her own.
+10. No teenager has played it yet. The plan asks for three pairs at the café.

@@ -1,15 +1,22 @@
 // Nói thử in a real browser: one round for two, a role swap and one round alone, measured in every step.
-import { test, expect, fits, settle, SIZES } from "./do.mjs";
+import { test, expect, fits as measure, settle, SIZES } from "./do.mjs";
 import { REQUESTS, say, PEOPLE } from "../../choi/xin/chung.js";
 import { TALKS } from "../../choi/xin/noi-thu/rules.js";
 
 const press = async (page, name) => { await page.getByRole("button", { name, exact: true }).click(); await settle(page); };
 const url = "/choi/xin/noi-thu/";
+// Measure when the letters of this screen are in (a font loads when its letters first appear) and the turning table stands still.
+const fits = async (page, where) => {
+  await page.evaluate(async () => {
+    await document.fonts.ready;
+    await Promise.all(document.getAnimations().filter(motion => motion.effect.getComputedTiming().iterations !== Infinity).map(motion => motion.finished.catch(() => {})));
+  });
+  await measure(page, where);
+};
 
 for (const [width, height] of SIZES) {
   test(`two people, a swap and another request at ${width}`, async ({ page }) => {
-    // the table turns when the phone changes hands: measure it when it stands still
-    const step = async where => { await page.evaluate(() => Promise.all(document.getAnimations().filter(motion => motion.effect.getComputedTiming().iterations !== Infinity).map(motion => motion.finished.catch(() => {})))); await fits(page, where); };
+    const step = where => fits(page, where);
     await page.setViewportSize({ width, height });
     await page.goto(url);
     await page.evaluate(() => document.fonts.ready);
@@ -84,11 +91,12 @@ for (const [width, height] of SIZES) {
     await fits(page, "end");
     await press(page, "Nói lại lần nữa");
     await expect(page.locator("#turn")).toHaveText("Câu 1/3. Bạn nói gì?");
+    await expect(page.locator("#practice")).toBeHidden(); // not again
   });
 }
 
 // the longest words of every request, for the narrowest phone
-for (const request of REQUESTS) test(`every worry of ${request.id} fits at 320`, async ({ page }) => {
+for (const request of REQUESTS) test(`every worry of ${request.id}, for two and alone, fits at 320`, async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 640 });
   await page.clock.install(); // moves the clock past the double-tap guard instead of waiting for it
   await page.emulateMedia({ reducedMotion: "reduce" });
@@ -108,6 +116,22 @@ for (const request of REQUESTS) test(`every worry of ${request.id} fits at 320`,
     if (round < 4) await press(page, "Đổi vai");
   }
   expect(seen.size).toBe(5);
+
+  // alone, all five worries again, with other replies each time
+  await press(page, "Chuyện khác");
+  await press(page, "Tập một mình");
+  for (let round = 0; round < 5; round++) {
+    for (let turn = 0; turn < 3; turn++) {
+      await fits(page, `alone ${round}, turn ${turn}`);
+      await page.locator("#replies button").nth((round + turn) % 3).click();
+      await page.clock.runFor(400);
+    }
+    await fits(page, `alone ${round}, last answer`);
+    await press(page, "Vậy bà tính sao?");
+    await expect(page.locator("#decision")).toHaveText(/^“(Được|Thử một lần|Chưa được)\.”$/);
+    await fits(page, `alone ${round}, end`);
+    if (round < 4) await press(page, "Nói lại lần nữa");
+  }
 });
 
 test("the whole round works with the keyboard, and leaving halfway forgets the secret's taps", async ({ page }) => {

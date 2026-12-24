@@ -39,7 +39,7 @@ test("every sentence reads for mẹ, ba and bà", () => {
 });
 
 test("subjects that stay out of the set, and no tricks among the replies", () => {
-  for (const line of words(TALKS)) assert.doesNotMatch(line, /người yêu|bia|rượu|xe máy|tiền|nghèo|trốn học|đánh|mập|ốm|nói dối|(mẹ|ba|bà) cho rồi/i, line);
+  for (const person of PEOPLE) for (const line of words(TALKS).map(line => say(line, person))) assert.doesNotMatch(line, /người yêu|bia|rượu|xe máy|tiền|nghèo|trốn học|đánh|mập|ốm|nói dối|(mẹ|ba|bà) cho rồi/i, line);
 });
 
 test("the reveal always has a line, and never says a thing B did not hear", () => {
