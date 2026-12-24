@@ -1,42 +1,128 @@
-/* Xin sao cho được? What the four tools add to the café table of /choi/hieu-nhau/hieu-nhau.css. */
-#page{--tint:#e9cda6}
+/* Xin sao cho được? in the comic look: what the first page and the four tools share. Loaded after /choi/truyen-tranh/truyen-tranh.css.
+   Nobody is drawn. Whoever talks stands outside the picture: the adult on the left (white bubble), the child on the right (blue bubble).
+   What somebody only thinks is a cloud. Pictures: hinh.js; chung.js puts them into every [data-ve]. */
+:root{--child:#c4ecff;
+  --tail-child:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 32'%3E%3Cpath d='M22 0 L32 29 L1 3' fill='%23c4ecff' stroke='%231a0e2c' stroke-width='3' stroke-linejoin='round'/%3E%3C/svg%3E");
+  /* edges that grow with the text: the bumps of a cloud, the points of a shout */
+  --cloud:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='90'%3E%3Cpath d='M12 30A14 14 0 1 1 30 12A17 17 0 0 1 60 12A14 14 0 1 1 78 30A17 17 0 0 1 78 60A14 14 0 1 1 60 78A17 17 0 0 1 30 78A14 14 0 1 1 12 60A17 17 0 0 1 12 30Z' fill='%23fff' stroke='%231a0e2c' stroke-width='4' stroke-linejoin='round'/%3E%3C/svg%3E");
+  --spikes:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='90'%3E%3Cpath d='M15 30L4 4L30 15L45 4L60 15L86 4L75 30L86 45L75 60L86 86L60 75L45 86L30 75L4 86L15 60L4 45Z' fill='%23fff' stroke='%231a0e2c' stroke-width='4' stroke-linejoin='round'/%3E%3C/svg%3E")}
+
+/* where each request happens at Yên, and the colour behind its picture */
+#page[data-xin=sinh-nhat]{--nen:url(/choi/truyen-tranh/tranh/den.webp)}
+#page[data-xin=ve-tre]{--nen:url(/choi/truyen-tranh/tranh/dem.webp)}
+#page[data-xin=nuoi-meo]{--nen:url(/choi/truyen-tranh/tranh/vuon.webp)}
+#page[data-xin=hoc-dan]{--nen:url(/choi/truyen-tranh/tranh/khac.webp)}
+#page[data-xin=bot-hoc]{--nen:url(/choi/truyen-tranh/tranh/sach.webp)}
+#page[data-xin=go-cua]{--nen:url(/choi/truyen-tranh/tranh/hoa.webp)}
+.sinh-nhat{--mau:#ffc2de}.ve-tre{--mau:#a9a2ee}.nuoi-meo{--mau:#8be3a6}.hoc-dan{--mau:#ffd9a0}.bot-hoc{--mau:#8fdcff}.go-cua{--mau:#d3b8ff}
+
+/* one screen: the picture, then everything to read and to press */
+.table{display:flex;flex-direction:column;gap:var(--gap);min-width:0;max-width:none;width:auto;margin:0;padding:0;border:0;border-radius:0;background:none;box-shadow:none;transform:none}
+.table::before,.table::after{content:none}
+.ve{flex:0 1 auto;display:block;align-self:center;width:min(100%,520px);margin-block:auto}
+.ve svg{display:block;width:100%;height:auto;max-height:19dvh;overflow:visible}
+#start .wall .ve{position:absolute;right:8px;bottom:8px;width:44%;height:62%;min-height:0}
+#start .wall .ve svg{height:100%;max-height:none}
+#start .wall{position:relative;min-height:168px}
+#start .wall .lede{max-width:54%;font-size:clamp(14px,4vw,20px)}
+h1{font-size:clamp(34px,11vw,84px)}
+
+/* Xin ai? Xin gì? */
 fieldset{min-width:0;margin:0;padding:0;border:0}
 fieldset label{position:relative;display:block;cursor:pointer}
 fieldset input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
-legend{margin:0 0 10px;padding:3px 14px;background:var(--paper);font-weight:600;transform:rotate(-1deg)}
-.pick{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+legend{margin:0 0 var(--gap);padding:3px 10px 5px;border:2px solid var(--ink);background:var(--caption);font:700 16px/1.35 var(--font)}
+.pick{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--gap)}
 .people{display:flex;flex-wrap:wrap;gap:8px}
-.people legend{float:left;width:auto;margin:6px 6px 0 0}
-.people span{display:grid;place-items:center;min-width:64px;min-height:44px;padding:4px 14px;border-radius:3px;background:var(--paper);font-weight:600;box-shadow:-2px 4px 0 rgba(50,22,8,.28)}
-.people input:checked + span{background:var(--burg);color:#fbf5e8}
-@media (max-width:359px){.people{gap:6px}.people legend{padding:3px 8px;margin-right:2px}.people span{min-width:48px;padding:4px 10px}} /* the three people stay in one row */
-/* a chosen paper keeps its colours under the mouse: the hover rule of hieu-nhau.css would make it cream on white */
-#page .option[aria-pressed=true]{background:var(--burg);color:#fbf5e8}
-.requests{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.requests .paper{display:grid;align-content:start;gap:6px;height:100%;padding:6px 6px 10px;background:var(--paper);color:var(--burg);font:600 17px/1.2 var(--serif);box-shadow:-3px 5px 0 rgba(50,22,8,.28)}
-.requests .art{height:clamp(64px,10dvh,104px)}
-.requests .name{padding:0 4px}
-.requests input:checked + .paper{outline:3px solid var(--burg);background:#fff}
-.requests input:checked + .paper .art{background:#e6b98a}
-fieldset input:focus-visible + span{outline:4px solid var(--black);outline-offset:3px}
-@media (min-width:560px){.requests{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.people legend{float:left;width:auto;margin:7px 4px 0 0}
+.people span{display:grid;place-items:center;min-width:64px;min-height:46px;padding:4px 14px;border:3px solid var(--ink);background:#fff;font-weight:800}
+.people input:checked + span{background:var(--ink);color:var(--yellow)}
+.requests{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gap)}
+.requests .paper{display:flex;flex-direction:column;height:100%;border:4px solid var(--ink);background:#fff;font:800 clamp(15px,4.1vw,21px)/1.14 var(--font)}
+.requests .art{height:clamp(56px,9.5dvh,120px);padding:5px;border-bottom:4px solid var(--ink);background:radial-gradient(#ffffff9e 18%,#fff0 20%) 0 0/9px 9px var(--mau)}
+.requests .art svg{display:block;width:100%;height:100%}
+.requests .name{flex:1;display:grid;place-items:center;min-height:3.6em;padding:4px 3px 7px;text-align:center;text-wrap:balance}
+.requests input:checked + .paper{background:var(--yellow)}
+fieldset input:focus-visible + span{outline:4px solid var(--shout);outline-offset:2px}
+@media (hover:hover){fieldset label:hover input:not(:checked) + :is(.paper,span){background:var(--caption)}}
 
-/* what somebody says out loud: the adult's paper leans left, the child's leans right */
-.speech{position:relative;margin:0;padding:12px 16px;background:var(--paper);font:600 clamp(19px,5vw,23px)/1.4 var(--serif);text-wrap:pretty;box-shadow:-3px 5px 0 rgba(50,22,8,.28)}
-.speech.adult{margin-right:10%;border-left:6px solid var(--walnut)}
-.speech.child{margin-left:10%;border-right:6px solid var(--burg)}
-.speech small{display:block;font:600 14px/1.5 var(--sans);color:var(--soft)}
+/* what somebody says out loud */
+.speech{position:relative;margin:0 0 20px;padding:11px 18px 13px;border:3px solid var(--ink);border-radius:26px;background:#fff;color:var(--ink);font:800 clamp(18px,4.9vw,25px)/1.3 var(--font);text-align:left;text-wrap:pretty}
+.speech::after{content:"";position:absolute;bottom:-19px;left:18px;width:34px;height:32px;background:var(--tail) no-repeat;transform:translateY(12px)}
+.speech.adult{align-self:flex-start;margin-right:9%}
+.speech.child{align-self:flex-end;margin-left:9%;background:var(--child)}
+.speech.child::after{left:auto;right:18px;background-image:var(--tail-child)}
+.speech small{display:block;font:500 15px/1.4 var(--font)}
+/* what somebody only thinks */
+.cloud{margin:0;border:22px solid #fff0;border-image:var(--cloud) 30 fill/22px round;padding:0 4px;font:800 clamp(18px,4.9vw,25px)/1.28 var(--font);text-wrap:pretty}
+.cloud p{margin:0}
+.belly{position:relative;margin-bottom:22px}
+.belly::after{content:"";position:absolute;left:10px;bottom:-50px;width:44px;height:30px;background:radial-gradient(circle at 30px 9px,#fff 5.500px,var(--ink) 6px 8.500px,#0000 9px),radial-gradient(circle at 12px 21px,#fff 2.500px,var(--ink) 3px 5.500px,#0000 6px)}
+/* two people talking over one picture */
+.talk{gap:10px;min-height:220px}
+.wall h2.speaks-child::after{left:auto;right:14%;background-image:var(--tail-child)}
+
+.slip{padding:9px 14px 11px;font-size:17px;line-height:1.4}
 .slip p{margin:0}.slip p + p{margin-top:.5em}
-.table > .fine{padding:6px 12px;background:var(--paper)}
+.table > *{flex:none;margin-block-start:0}
+.table > .fine{margin:0;padding:2px}
+h3{margin:0 0 6px;font:800 20px/1.25 var(--font)}
 
 /* the other three tools, at the end of each tool */
-.others{display:flex;flex-wrap:wrap;gap:10px;margin:0;padding:0;list-style:none}
-.others a{display:inline-flex;align-items:center;min-height:44px;padding:4px 14px;background:var(--paper);font-weight:600;text-underline-offset:4px}
+.others{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.others a{display:inline-flex;align-items:center;min-height:48px;padding:4px 14px;border:3px solid var(--ink);background:#fff;font-weight:700;text-underline-offset:4px}
+.others a:hover{background:var(--yellow)}
 
-/* the first page: four moments, in order */
-.moments{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;margin:0;padding:0;list-style:none}
-.moments a{display:grid;gap:2px;height:100%;padding:14px 16px;background:var(--paper);text-decoration:none;box-shadow:-3px 5px 0 rgba(50,22,8,.28)}
-.moments a:hover{background:#fff}
-.moments small{font-size:14px;color:var(--soft)}
-.moments b{font:600 24px/1.2 var(--serif);color:var(--burg)}
-@media (min-width:560px){.moments{grid-template-columns:1fr 1fr}}
+/* the first page: four moments, in order, like one page of a comic */
+#hub #start .wall{--nen:url(/choi/truyen-tranh/tranh/ngay.webp);--nen-at:50% 76%}
+#hub #start .wall .lede{max-width:none}
+.moments{flex:1;display:grid;grid-template-columns:1fr 1fr;gap:var(--gap);margin:0;padding:0;list-style:none}
+.moments a{display:flex;flex-direction:column;height:100%;border:4px solid var(--ink);background:linear-gradient(#ffffff40,#ffffff40),var(--nen) var(--nen-at)/cover no-repeat;color:var(--ink);text-decoration:none}
+.moments li:nth-child(1){--nen:url(/choi/truyen-tranh/tranh/vuon.webp)}
+.moments li:nth-child(2){--nen:url(/choi/truyen-tranh/tranh/sach.webp)}
+.moments li:nth-child(3){--nen:url(/choi/truyen-tranh/tranh/mai.webp)}
+.moments li:nth-child(4){--nen:url(/choi/truyen-tranh/tranh/dem.webp)}
+.moments small{align-self:flex-start;padding:2px 8px 4px;border:solid var(--ink);border-width:0 2px 2px 0;background:var(--caption);font:700 14px/1.3 var(--font)}
+.moments .ve svg{max-height:15dvh}
+.moments .ve{flex:1 1 auto;display:grid;align-items:center;width:100%;margin:0;padding:6px}
+.moments b{padding:7px 9px 0;border-top:4px solid var(--ink);background:#fff;font:800 clamp(20px,5.6vw,32px)/1.1 var(--font)}
+.moments a > span:last-child{flex:0 0 auto;min-height:4.2em;padding:3px 9px 10px;background:#fff;font-size:15px;line-height:1.35}
+@media (hover:hover){.moments a:hover :is(b,span:last-child){background:var(--yellow)}}
+
+/* ═══ sizes ═══ */
+@media (max-width:359px){.people{gap:6px}.people legend{padding:3px 7px 5px;margin-right:0}.people span{min-width:48px;padding:4px 10px}.speech{padding-inline:14px}#start .wall{min-height:128px}.requests .name{min-height:3.4em}}
+@media (min-width:560px){.requests .name{min-height:2.7em}#page #start .wall .ve{width:24%}}
+@media (min-width:560px) and (max-width:1199px){#page h1{font-size:62px}}
+@media (min-width:700px){.moments{gap:14px}.moments a > span:last-child{min-height:3.2em;font-size:17px}.moments small{font-size:17px}}
+@media (min-width:900px){
+  .moments{grid-template-columns:repeat(4,1fr)}
+  /* a wide screen: the picture on the left page, the rest on the right one */
+  #page > section:has(.table):not([hidden]){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start;gap:18px}
+  #page > section > :is(.wall,.tt-panel){grid-column:1;min-height:clamp(420px,calc(100dvh - 130px),720px)}
+  #page > section > .table{grid-column:2;align-self:center;gap:14px}
+  #hub #page > section > .wall{min-height:clamp(230px,34dvh,320px)}
+  .table .option:nth-child(n){min-height:84px;font-size:22px}
+  legend{font-size:18px}
+  .ve{width:min(100%,560px)}
+  .ve svg{max-height:min(46dvh,420px)}
+  .talk{padding:20px;gap:16px}
+  #page #start .wall .ve{left:0;right:0;bottom:70px;width:86%;height:58%;margin:auto}
+  #start .wall .lede{max-width:none}
+  .slip{font-size:19px}
+}
+@media (orientation:landscape) and (max-height:480px){
+  #page .table{grid-column:2;grid-row:1/span 8;gap:7px}
+  .ve svg{max-height:38dvh}.talk > .ve{display:none}
+  #page h1{font-size:36px}
+  #page #start .wall .ve{width:40%;height:46%}
+  .requests .art{height:44px}.requests .name{min-height:3.4em;font-size:14px}
+  .people span{min-width:0;padding:4px 9px}
+  .speech{padding:7px 14px 9px;font-size:17px}
+  .cloud{font-size:17px}
+  .talk{gap:6px}
+  #hub #page > section:not([hidden]){display:flex}
+  #hub #page #start .wall{position:static;flex-direction:row;align-items:center;justify-content:space-between;min-height:0;padding:3px 10px}
+  #hub h1{font-size:28px;white-space:nowrap}#hub #start .wall .lede{margin:0;font-size:14px}
+  .moments{grid-template-columns:repeat(4,1fr);gap:7px}
+  .moments b{font-size:17px}
+}

@@ -21,6 +21,13 @@ test("every tool has its page, its own files and the way back", () => {
     assert.ok(read("index.html").includes(`data-tool="${tool.id}"`), "the first page offers " + tool.id);
   }
 });
+test("every page loads the comic kit after the shared look and before its own, and one font", () => {
+  for (const path of ["index.html", ...TOOLS.map(tool => tool.id + "/index.html")]) {
+    const order = ["/choi/choi.css", "/choi/hieu-nhau/hieu-nhau.css", "/choi/truyen-tranh/truyen-tranh.css", "/choi/xin/xin.css"].map(sheet => read(path).indexOf(`href="${sheet}"`));
+    assert.ok(order[0] > 0 && order.every((at, step) => !step || at > order[step - 1]), path);
+    assert.doesNotMatch(read(path), /Fraunces|Vietnam/, path);
+  }
+});
 test("nothing is stored, sent, timed or scored, and no mascot", () => {
   for (const path of files) {
     assert.doesNotMatch(read(path), /localStorage|sessionStorage|document\.cookie|indexedDB|fetch\(|XMLHttpRequest|sendBeacon|WebSocket|setInterval\(|<form|<textarea|type="text"/, path);

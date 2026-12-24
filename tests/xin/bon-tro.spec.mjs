@@ -48,6 +48,6 @@ test("a chosen paper stays readable under the mouse in every tool", async ({ pag
     });
     const paper = page.locator("#start .option").first();
     await paper.hover();
-    expect(await paper.evaluate(node => [getComputedStyle(node).color, getComputedStyle(node).backgroundColor]), tool).toEqual(["rgb(251, 245, 232)", "rgb(106, 32, 40)"]);
+    expect(await paper.evaluate(node => [getComputedStyle(node).color, getComputedStyle(node).backgroundColor]), tool).toEqual(["rgb(255, 210, 26)", "rgb(26, 14, 44)"]);
   }
 });

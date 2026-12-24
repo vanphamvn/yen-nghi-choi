@@ -1,16 +1,21 @@
-/* Nói thử: only what this tool needs on its own. */
-.belly{padding:14px 16px 16px}
-.belly p,.bill p{margin:0}
-.worry{font:600 clamp(21px,5.6vw,27px)/1.35 var(--serif);color:var(--burg);text-wrap:pretty}
-.bill .line{margin-top:12px;padding-top:12px;border-top:1px dashed #857f73;font:400 17px/1.5 var(--sans);text-wrap:pretty}
-h2.speech{color:var(--black)}
-#alone .speech small{font-size:14px}
-#alone .who{font-size:18px}
+/* Nói thử: the worry is a thought cloud. It shows itself to one person at the start, and opens for both at the end. */
+.belly .fine{padding:0;font-size:16px}
+.belly .worry{margin-top:2px;font-size:clamp(20px,5.6vw,30px);line-height:1.25}
+.belly #hint{margin-top:6px;font:500 17px/1.38 var(--font)}
+#pass .wall{gap:0}
+#passing{width:min(100%,560px)}
+#passing svg{width:auto;max-height:36dvh;max-width:100%;margin:auto;border:4px solid var(--ink);overflow:hidden}
+#passing .phone{animation:hand-over .8s cubic-bezier(.4,0,.2,1) .15s backwards}
+#passing .returns{--from:90px}
+@keyframes hand-over{from{transform:translateX(var(--from,-90px))}}
+@media (max-width:899px){#listen .ve svg{max-height:12dvh}}
 .taps{grid-template-columns:repeat(2,minmax(0,1fr))}
-.taps .option{padding:10px 12px;font-size:16px}
+.taps .option:nth-child(n){min-height:60px;padding:8px 12px;font-size:16px}
 .options.replies{grid-template-columns:minmax(0,1fr)}
-.replies .option{min-height:56px;font-size:17px}
-#decisions .option{min-height:64px;text-align:center}
-details.slip summary{min-height:44px}
+.replies .option:nth-child(n){min-height:60px;border-radius:24px;background:var(--child);font-size:18px}
+#decisions .option{min-height:68px;text-align:center}
+details.slip summary{display:flex;align-items:center;min-height:44px;font-weight:700;cursor:pointer}
 details.slip p{padding-bottom:6px}
+@media (hover:hover){.replies .option:nth-child(n):hover{background:var(--yellow)}}
 @media (min-width:700px){#decisions{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (orientation:landscape) and (max-height:480px){.taps,#decisions{grid-template-columns:minmax(0,1fr)}.replies .option:nth-child(n){min-height:50px;font-size:16px}}
