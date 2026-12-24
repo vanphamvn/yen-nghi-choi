@@ -88,7 +88,7 @@ function reveal(said) {
 function finish() {
   const { feared, seen, kind } = ending(turns);
   element("score").textContent = alone ? `Bạn thấy ${seen} trên ${total()} lần` : `Sợ ${feared} lần, bị thấy ${seen} lần`;
-  element("felt").innerHTML = spotlight(now.star, now.thing);
+  element("felt").innerHTML = spotlight(now.star, now.thing, true);
   element("line").textContent = ENDINGS[alone && kind === "same" ? "sharp" : kind];
   document.querySelector("#end details").open = false;
   show("end", "score");

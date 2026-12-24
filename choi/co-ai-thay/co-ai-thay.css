@@ -1,58 +1,120 @@
-/* Có ai thấy không? One hides an awkward thing, the other counts cats.
-   Wall, courtyard, table and papers come from /choi/hieu-nhau/hieu-nhau.css. */
-.wall h2{font-size:clamp(26px,7.4vw,46px)}
-.rule{font-weight:600;font-size:18px;line-height:1.4}
-.print{justify-self:center;width:100%;border:6px solid var(--paper);box-shadow:-3px 5px 0 rgba(50,22,8,.28),-5px 9px 12px rgba(40,18,6,.28)}
-.print svg{display:block;width:100%;height:auto}
-.stage{width:min(100%,max(230px,(100dvh - 430px)*2.13));background:#20262b}
-.room{width:min(100%,max(240px,(100dvh - 330px)*1.333));background:#20262b}
-#look .room{width:min(100%,max(240px,(100dvh - 230px)*1.333));aspect-ratio:4/3}
-#truth{width:min(100%,max(200px,(100dvh - 560px)*1.333))}
+/* Có ai thấy không? One hides an awkward thing, the other counts cats. Light off: the painted café at night, and every eye on you.
+   Light on: the real room. Panels, bubbles and boxes come from /choi/truyen-tranh/truyen-tranh.css. */
+.night{--nen:url(/choi/truyen-tranh/tranh/dem.webp);--nen-at:50% 60%;--nen-phu:#160d4dcf}
+.rule{font-weight:700}
+.print svg{display:block;width:100%}
+#start .wall{position:relative;overflow:hidden;flex:1;min-height:clamp(320px,56dvh,600px);padding-bottom:0}
+#start h1{position:relative;z-index:1}
+.stage{flex:1;align-self:stretch;position:relative;min-height:150px;margin:0 -12px}
+.stage svg{position:absolute;inset:0;height:100%;overflow:visible}
+#guess .wall{position:relative;overflow:hidden;flex:1;padding-bottom:0}
+#guess .wall h2{z-index:1}
+#guess .stage{margin-top:-14px}
+
+#dress .wall{flex:1 1 auto;min-height:0;--nen:url(/choi/truyen-tranh/tranh/vuon.webp);--nen-at:50% 60%}
+#odd .wall{flex:1 1 auto;min-height:0;--nen:url(/choi/truyen-tranh/tranh/ban-tra.webp);--nen-at:50% 60%}
+:is(#dress,#odd) .wall h2{margin-block:auto 22px}
+.things{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gap)}
+.thing{display:flex;flex-direction:column;align-items:stretch;padding:0 0 6px;border:4px solid var(--ink);border-radius:0;background:#fff;color:var(--ink);font:700 16px/1.2 var(--font);text-align:center;text-wrap:balance;cursor:pointer}
+.thing svg{display:block;width:100%;margin-bottom:6px;border-bottom:4px solid var(--ink)}
+@media (hover:hover){.thing:hover{background:var(--yellow)}}
+#guess .options{grid-template-columns:1fr 1fr}
+#none:nth-child(n){min-height:54px;background:#fff}
+#none:hover{background:var(--yellow)}
+
+#pass .wall,#cats .wall{flex:1;min-height:220px}
+:is(#pass,#cats) .wall h2{margin-block:auto}
+.slow{display:flex;align-items:center;gap:12px;min-height:52px;padding:4px 14px;border:3px solid var(--ink);background:#fff;font-weight:700;cursor:pointer}
+.slow input{width:24px;height:24px;margin:0;accent-color:var(--ink)}
+.numbers{display:grid;grid-template-columns:1fr 1fr;gap:var(--gap)}
+.numbers .option:nth-child(n){min-height:104px;padding:0;text-align:center;font:800 52px/1 var(--font)}
+.numbers .option:nth-child(3n+1){background:#ffc2de}.numbers .option:nth-child(2){background:var(--sky)}.numbers .option:nth-child(3){background:#a6ecb9}
+@media (hover:hover){.numbers .option:nth-child(n):hover{background:var(--yellow)}}
+
+/* The lit room is exactly as large as it was before the comic look, on every screen. A larger picture would make the game easier:
+   the old page had 54px of paper, table and border around it (44px on a short phone), and 230px of page above and below. */
+.room{border:4px solid var(--ink);background:#f3dcae}
+#look{--around:54px}
+#look .wall{flex:1;align-items:center;justify-content:center;gap:0}
+#look .wall h2{margin-top:auto}
+.lit{margin-bottom:auto}
+#look .room{width:calc(8px + max(228px,min(min(640px,100vw - 2*clamp(12px,4vw,28px)) - var(--around),(100dvh - 230px)*1.333 - 12px)));aspect-ratio:auto}
+.time{display:block;height:14px;margin-top:-4px;border:4px solid var(--ink);background:var(--ink)}
+.time i{display:block;height:100%;background:var(--yellow);transform-origin:left;animation:burn var(--time,5s) linear forwards}
+@keyframes burn{to{transform:scaleX(0)}}
+
+#reveal .wall{flex:1;align-items:center;--nen:url(/choi/truyen-tranh/tranh/quay-keo.webp);--nen-at:10% 30%;--nen-phu:#fff3}
+#reveal .wall h2{margin-block:auto 20px}
+#truth{width:min(100%,max(190px,(100dvh - 470px)*1.333));margin-bottom:auto}
 .ring{animation:ring .5s ease-out}
 @keyframes ring{from{opacity:0;stroke-width:16}}
+.said{background:#fff}
+.said p{margin:0;line-height:1.4;font-weight:700}
+#reveal-line{border-width:4px}
 
-.things{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-.thing{display:grid;align-content:start;gap:6px;padding:5px 5px 9px;border:0;border-radius:3px;background:var(--paper);box-shadow:-3px 5px 0 rgba(50,22,8,.28),-5px 9px 12px rgba(40,18,6,.28);font-size:15px;font-weight:600;line-height:1.25;text-align:center;text-wrap:balance;cursor:pointer}
-.thing:nth-child(odd){transform:rotate(-.8deg)}.thing:nth-child(even){transform:rotate(.7deg)}
-.thing svg{display:block;width:100%}
-@media (hover:hover){.thing:hover{background:#fff}}
-#guess .options{grid-template-columns:1fr 1fr}
-#none{min-height:54px}
-.slow{display:flex;align-items:center;gap:12px;min-height:48px;justify-self:start;padding-right:18px;cursor:pointer}
-.slow input{width:22px;height:22px;margin:0;accent-color:var(--burg)}
-.numbers{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.numbers .option{min-height:92px;text-align:center;font:900 44px/1 var(--serif);color:var(--burg)}
-.time{display:block;height:8px;background:rgba(40,18,6,.45)}
-.time i{display:block;height:100%;background:#f6dc92;transform-origin:left;animation:burn var(--time,5s) linear forwards}
-@keyframes burn{to{transform:scaleX(0)}}
-.said p{margin:0;line-height:1.5}
-.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.pair figure{margin:0}
-.pair figcaption{padding:4px 8px 8px;background:var(--paper);font-weight:600;text-align:center}
-.bill p{margin:8px 0}
-.bill .line{margin-top:0}
+/* what you thought, and what it was: one row, cut at a slant */
+#end .wall{--nen:url(/choi/truyen-tranh/tranh/ngay.webp);--nen-at:50% 90%}
+.pair{--slant:26px;display:flex;height:clamp(190px,27dvh,300px)}
+.pair figure{position:relative;flex:1;min-width:0;margin:0;background:var(--ink)}
+.pair figure:first-child{clip-path:polygon(0 0,100% 0,calc(100% - var(--slant)) 100%,0 100%)}
+.pair figure:last-child{margin-left:calc(var(--gap) - var(--slant));clip-path:polygon(var(--slant) 0,100% 0,100% 100%,0 100%)}
+.pair .print{position:absolute;inset:4px;clip-path:inherit;background:linear-gradient(var(--nen-phu),var(--nen-phu)),#fff var(--nen) var(--nen-at)/cover no-repeat}
+.pair #was{--nen:url(/choi/truyen-tranh/tranh/ban.webp);--nen-phu:#ffffff40}
+.pair svg{height:100%;overflow:visible}
+.pair figcaption{position:absolute;left:12px;top:12px;padding:3px 10px 5px;border:2px solid var(--ink);background:var(--caption);font-weight:700}
+.pair figure:last-child figcaption{left:auto;right:12px}
+.bill p{margin:0 0 8px}
 
-@media (max-width:359px){.things{gap:8px}.thing{font-size:14px;padding-bottom:6px}#guess .option{padding:8px 12px}}
-@media (min-width:700px){#look .table{padding:16px}.numbers{grid-template-columns:repeat(4,1fr)}.thing{font-size:17px}.thing svg{width:min(100%,24dvh);margin:0 auto}}
-@media (max-height:700px){.set{padding:14px 0 24px}#reveal .chair{display:none}}
-@media (max-width:359px) and (max-height:700px){#reveal .table{gap:9px}#reveal .slip{padding:6px 10px;font-size:15px}#truth{width:190px}}
-/* laptops: six pictures in a row, and the result beside its picture */
-@media (min-width:700px) and (max-height:800px){
-  .things{grid-template-columns:repeat(6,minmax(0,1fr))}.thing{font-size:15px}
-  .stage{width:min(100%,max(230px,(100dvh - 545px)*2.13))}
-  #reveal .table{grid-template-columns:auto minmax(0,1fr);align-content:start}
-  #truth{width:300px;grid-column:1;grid-row:1/span 4;align-self:start}
-  #reveal .table > :not(.print){grid-column:2}
+@media (max-width:359px){.thing{font-size:14px}}
+@media (max-width:480px){#page #start .go{flex-basis:100%}}
+@media (max-height:700px) and (max-width:899px){
+  #look{--around:44px}
+  #start .wall{min-height:0}#start h1{font-size:36px}#start .stage{min-height:120px}#page #start .go{min-height:52px}#start .actions{gap:7px}#start .rule{font-size:16px;padding:6px 10px}
+  .wall{padding:8px 10px}
+  #reveal .wall h2{margin-bottom:16px}
+  .thing svg{margin-bottom:3px}.thing{padding-bottom:3px}
+  .said{padding:5px 10px}.said p{font-size:15px;line-height:1.3}#reveal-line{padding:5px 10px;font-size:16px}
+  #truth{width:206px}
 }
-/* sideways: picture on the left, words and buttons on the right */
-@media (max-height:480px){
-  .set{padding:8px 0 16px}.chair{display:none}.wall h2{font-size:26px}
-  #start .table,#guess .table,#reveal .table,#end .table{grid-template-columns:auto minmax(0,1fr);gap:8px 14px;align-content:start}
-  .stage{width:300px}#truth{width:270px}
-  #start .stage,#guess .stage,#reveal .room{grid-column:1;grid-row:1/span 5;align-self:start}
-  #start .table > :not(.print),#guess .table > :not(.print),#reveal .table > :not(.print){grid-column:2}
-  #end .table{grid-template-columns:200px minmax(0,1fr)}#end .pair{grid-template-columns:1fr;grid-row:1/span 3;align-self:start}#end .pair figcaption{padding:2px}
-  #look .wall{position:absolute;opacity:0}#look .room{width:calc((100dvh - 140px)*1.333)}
-  .things{grid-template-columns:repeat(6,minmax(0,1fr))}.thing{font-size:14px}
-  .numbers{grid-template-columns:repeat(4,1fr)}.rule{font-size:16px}
+@media (min-width:700px) and (min-height:481px){
+  .thing{font-size:20px;line-height:1.25}
+  .numbers{grid-template-columns:repeat(4,1fr)}
+  .rule,.said p{font-size:21px}
+  #truth{width:min(100%,(100dvh - 590px)*1.333)}
+}
+@media (min-width:900px) and (min-height:481px){
+  .things{grid-template-columns:repeat(6,minmax(0,1fr))}.thing{font-size:18px}
+  .numbers .option:nth-child(n){min-height:130px;font-size:72px}
+  #look .wall{flex-direction:row;gap:40px;min-height:0;padding:14px}
+  #look .wall h2,.lit{margin-block:auto}
+  /* the picture beside what was said */
+  #reveal:not([hidden]){display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,38%);grid-template-rows:1fr auto auto;align-self:start}
+  #reveal .wall{grid-row:1/span 3}#reveal > :not(.wall){grid-column:2}
+  #reveal .said{align-self:end;display:grid;gap:10px;padding:16px 20px}
+  #truth{width:min(100%,(100dvh - 330px)*1.333)}
+  .pair{height:300px}
+}
+/* a phone held sideways */
+@media (orientation:landscape) and (max-height:480px){
+  #page > section:not([hidden]){grid-template-rows:repeat(7,auto) 1fr}
+  #start .wall,#guess .wall,#pass .wall,#cats .wall{padding:8px 12px 0}
+  .stage{min-height:0}
+  #guess .options{grid-template-columns:minmax(0,1fr)}
+  .rule{font-size:16px}
+  #page #look:not([hidden]){display:block}
+  #page #look .wall{flex-direction:row;gap:30px;min-height:calc(100dvh - 78px);padding:6px;position:relative;top:0}
+  #look .wall h2,.lit{margin-block:auto}
+  #look .room{width:calc((100dvh - 140px)*1.333 - 4px)}
+  #reveal .wall h2{margin-block:0 14px}
+  #truth{width:calc((100dvh - 78px - 96px)*1.333)}
+  .said p{font-size:15px}
+  /* six pictures need the whole width */
+  #page :is(#dress,#odd):not([hidden]){display:flex;flex-direction:column}
+  #page :is(#dress,#odd) .wall{flex:none;min-height:0;position:relative;top:0;flex-direction:row;align-items:center;padding:5px 10px}
+  :is(#dress,#odd) .wall h2{margin:2px auto 16px;padding:6px 24px 8px;max-width:none}
+  .things{grid-template-columns:repeat(6,minmax(0,1fr))}.thing{font-size:14px;padding-bottom:3px}.thing svg{height:74px;margin-bottom:3px}
+  #none:nth-child(n){min-height:46px;padding:4px 14px}
+  .numbers .option:nth-child(n){min-height:84px;font-size:44px}
+  .numbers{grid-template-columns:1fr 1fr}
+  .pair{grid-column:2;height:170px}
 }
