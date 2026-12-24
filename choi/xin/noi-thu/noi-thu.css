@@ -1,1 +1,18 @@
 /* Nói thử: only what this tool needs on its own. */
+.belly{padding:14px 16px 16px}
+.belly p,.bill p{margin:0}
+.worry{font:600 clamp(21px,5.6vw,27px)/1.35 var(--serif);color:var(--burg);text-wrap:pretty}
+.bill .line{margin-top:12px;padding-top:12px;border-top:1px dashed #857f73;font:400 17px/1.5 var(--sans);text-wrap:pretty}
+h2.speech{color:var(--black)}
+#alone .speech small{font-size:14px}
+#alone .who{font-size:18px}
+.taps{grid-template-columns:repeat(2,minmax(0,1fr))}
+.taps .option{padding:10px 12px;font-size:16px}
+/* a chosen tap keeps its colours under the mouse: the hover rule of hieu-nhau.css would make it cream on white */
+#taps .option[aria-pressed=true]{background:var(--burg);color:#fbf5e8}
+.options.replies{grid-template-columns:minmax(0,1fr)}
+.replies .option{min-height:56px;font-size:17px}
+#decisions .option{min-height:64px;text-align:center}
+details.slip summary{min-height:44px}
+details.slip p{padding-bottom:6px}
+@media (min-width:700px){#decisions{grid-template-columns:repeat(3,minmax(0,1fr))}}
