@@ -153,7 +153,7 @@ function composeComic(pen, { gate, logo }, { eyebrow, title, line, date }, photo
     panel(EDGE, EDGE, INSIDE, 560, painted(560, 470, 1));
   } else if (shape < .87) {
     // An upright photo, with the painted gate as a tall panel beside it.
-    const height = 640, width = Math.round(height * Math.min(.8, Math.max(.6, shape))), left = EDGE + width + GAP;
+    const height = 680, width = Math.round(height * Math.min(.76, Math.max(.56, shape))), left = EDGE + width + GAP;
     panel(EDGE, EDGE, width, height, (x, y, w, h) => cover(pen, photo, x, y, w, h));
     panel(left, EDGE, WIDTH - EDGE - left, height, painted(COMIC.signMiddle, 450, 1));
     top = EDGE + height;
