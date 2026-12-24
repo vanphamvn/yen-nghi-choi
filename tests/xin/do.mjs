@@ -19,7 +19,7 @@ export const test = base.extend({
 export async function fits(page, where = "") {
   const seen = await page.evaluate(() => {
     const limit = document.documentElement.clientWidth, box = node => node.getBoundingClientRect(), name = node => node.tagName + " " + node.textContent.trim().slice(0, 30);
-    const shown = [...document.querySelectorAll("main a,main button,main p,main li,main label,main b,main small,main legend,h1,h2,h3")].filter(node => node.getClientRects().length);
+    const shown = [...document.querySelectorAll("main a,main button,main p,main li,main label,main b,main small,main legend,main dt,main dd,main fieldset span:not(.art),h1,h2,h3")].filter(node => node.getClientRects().length);
     const worded = shown.filter(node => node.textContent.trim());
     return {
       wide: Math.max(0, document.documentElement.scrollWidth - limit),

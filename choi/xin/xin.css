@@ -9,6 +9,9 @@ legend{margin:0 0 10px;padding:3px 14px;background:var(--paper);font-weight:600;
 .people legend{float:left;width:auto;margin:6px 6px 0 0}
 .people span{display:grid;place-items:center;min-width:64px;min-height:44px;padding:4px 14px;border-radius:3px;background:var(--paper);font-weight:600;box-shadow:-2px 4px 0 rgba(50,22,8,.28)}
 .people input:checked + span{background:var(--burg);color:#fbf5e8}
+@media (max-width:359px){.people{gap:6px}.people legend{padding:3px 8px;margin-right:2px}.people span{min-width:48px;padding:4px 10px}} /* the three people stay in one row */
+/* a chosen paper keeps its colours under the mouse: the hover rule of hieu-nhau.css would make it cream on white */
+#page .option[aria-pressed=true]{background:var(--burg);color:#fbf5e8}
 .requests{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .requests .paper{display:grid;align-content:start;gap:6px;height:100%;padding:6px 6px 10px;background:var(--paper);color:var(--burg);font:600 17px/1.2 var(--serif);box-shadow:-3px 5px 0 rgba(50,22,8,.28)}
 .requests .art{height:clamp(64px,10dvh,104px)}

@@ -13,7 +13,7 @@ For the owner. Nothing here is approved or published. The sentences below are pr
 
 **The end, in this order**
 
-1. Ba câu để nói
+1. Nói vầy nè
 2. Hỏi trước đã (only when something is open: the question and its reason)
 3. The three sentences
 4. Sometimes one thing to look at again (see the end of this page)

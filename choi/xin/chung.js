@@ -62,12 +62,12 @@ function choice(name, legend, className, list, now, face, change) {
   return box;
 }
 // Draws "Xin ai?" and "Xin gì?" into host. now is the object from chosen(); it is kept up to date, and changed(now) runs after each choice.
-// { only: [ids] } leaves out requests a tool really cannot use; { requests: false } asks only "Xin ai?".
-export function picker(host, now, changed = () => {}, { only, requests = true } = {}) {
+// { only: [ids] } leaves out requests a tool really cannot use; { requests: false } asks only for the person; { who } is that question.
+export function picker(host, now, changed = () => {}, { only, requests = true, who = "Xin ai?" } = {}) {
   const list = only ? REQUESTS.filter(item => only.includes(item.id)) : REQUESTS;
   if (!list.includes(now.request)) now.request = list[0];
   const update = () => { history.replaceState(null, "", address(location.pathname.split("/")[3], now)); links(now); changed(now); };
-  const parts = [choice("ai", "Xin ai?", "people", PEOPLE, now.person, item => make("span", { textContent: big(item.word) }), item => { now.person = item; update(); })];
+  const parts = [choice("ai", who, "people", PEOPLE, now.person, item => make("span", { textContent: big(item.word) }), item => { now.person = item; update(); })];
   if (requests) parts.push(choice("xin", "Xin gì?", "requests", list, now.request, item => make("span", { className: "paper" }, make("span", { className: "art", innerHTML: ART[item.id] }), make("span", { className: "name", textContent: item.name })), item => { now.request = item; update(); }));
   host.replaceChildren(...parts);
   links(now);

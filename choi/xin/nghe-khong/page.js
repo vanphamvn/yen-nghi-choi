@@ -43,8 +43,7 @@ function finish() {
 }
 
 const another = () => button("Câu khác", () => open("start"), true);
-picker($("pick"), now, drawSentences, { requests: false });
-$("pick").querySelector("legend").textContent = "Ai nói?"; // the base asks "Xin ai?"; here somebody has already answered
+picker($("pick"), now, drawSentences, { requests: false, who: "Ai nói?" }); // here somebody has already answered
 drawSentences();
 $("quiet").textContent = QUIET_LINE;
 $("quiet").hidden = !QUIET_LINE;
