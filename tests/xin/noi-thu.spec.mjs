@@ -35,7 +35,7 @@ for (const [width, height] of SIZES) {
     const tap = page.getByRole("button", { name: "Có hỏi mẹ lo gì" }), wrong = page.getByRole("button", { name: "Năn nỉ quá 3 lần" });
     await tap.click();
     // the mouse is still on it: the words must stay readable
-    expect(await tap.evaluate(node => [getComputedStyle(node).color, getComputedStyle(node).backgroundColor])).toEqual(["rgb(251, 245, 232)", "rgb(106, 32, 40)"]);
+    expect(await tap.evaluate(node => [getComputedStyle(node).color, getComputedStyle(node).backgroundColor])).toEqual(["rgb(255, 210, 26)", "rgb(26, 14, 44)"]);
     await wrong.click();
     await expect(wrong).toHaveAttribute("aria-pressed", "true");
     await wrong.click();
@@ -94,6 +94,18 @@ for (const [width, height] of SIZES) {
     await expect(page.locator("#practice")).toBeHidden(); // not again
   });
 }
+
+test("the worry is nowhere on the page before the phone has changed hands, also after a swap", async ({ page }) => {
+  await page.goto(url);
+  const worries = TALKS["sinh-nhat"].worries.map(worry => say(worry.worry, PEOPLE[0]));
+  const onPage = () => page.evaluate(all => all.filter(words => document.documentElement.outerHTML.includes(words)), worries);
+  await press(page, "Chơi hai người");
+  expect(await onPage()).toEqual([]);
+  await press(page, "Cầm máy rồi");
+  const first = await page.locator("#worry").textContent();
+  for (const name of ["Nói rồi, nghe tiếp", "Nghe đủ rồi", "Được", "Đổi vai"]) await press(page, name);
+  expect(await onPage()).toEqual([first]); // the old one, which both have just read; never the new one
+});
 
 // the longest words of every request, for the narrowest phone
 for (const request of REQUESTS) test(`every worry of ${request.id}, for two and alone, fits at 320`, async ({ page }) => {

@@ -120,6 +120,28 @@ test("the first person's answers are nowhere on the page after passing the phone
   expect(await page.locator("#ask").innerText()).not.toContain("Người kia chọn");
 });
 
+test("two opposite sets of answers give exactly the same page until the door opens", async ({ page }) => {
+  const seen = [];
+  for (const picks of [[0, 0, 0, 0, 0, 0], [1, 1, 1, 1, 1, 1]]) {
+    const whole = () => page.locator("body").evaluate(body => body.outerHTML), steps = [];
+    await page.goto(URL_PATH);
+    await page.locator("#two").click();
+    await answer(page, picks);
+    await expect(page.locator("#pass")).toBeVisible();
+    steps.push(await whole());
+    await page.locator("#ready").click();
+    await expect(page.locator("#count")).toHaveText("Câu 1/6");
+    steps.push(await whole());
+    await option(page, 0).click();
+    await expect(page.locator("#inside")).toBeEmpty();
+    steps.push(await whole());
+    await page.locator("#next").click();
+    await expect(page.locator("#inside")).toContainText("Người kia chọn");
+    seen.push(steps);
+  }
+  expect(seen[0]).toEqual(seen[1]);
+});
+
 test("skips by either person leave the total, and swapping roles starts clean", async ({ page }) => {
   await page.goto(URL_PATH);
   await page.locator("#two").click();
@@ -213,10 +235,12 @@ test.describe("on a touch screen", () => {
   test("a choice leaves no trace of colour on the next question", async ({ page }) => {
     await page.goto(URL_PATH);
     await page.locator("#two").tap();
+    // the two answers have different colours in the comic look, so each one is compared with itself before anybody chose
+    const colours = () => page.locator(".option").evaluateAll(all => all.map(node => getComputedStyle(node).backgroundColor + getComputedStyle(node).color + getComputedStyle(node).borderColor));
+    const untouched = await colours();
     await option(page, 0).tap();
     await page.waitForFunction(() => document.getElementById("count").textContent === "Câu 2/6");
-    const [first, second] = await page.locator(".option").evaluateAll(all => all.map(node => getComputedStyle(node).backgroundColor + getComputedStyle(node).borderColor));
-    expect(first).toBe(second);
+    expect(await colours()).toEqual(untouched);
   });
 });
 
@@ -614,11 +638,11 @@ test("alone, or after too many skips, there is no score and so no picture", asyn
 
 test("a photo that does not load says so, and the next tap works", async ({ page }) => {
   await phone(page, null, { noDownload: true });
-  await page.route("**/cong-quan.webp", route => route.abort());
+  await page.route("**/tranh/ngay.webp", route => route.abort()); // the painted gate of the comic picture; from the start, because the menu shows it too
   await play(page, 3);
   await page.locator(".kn-save").click();
   await expect(page.locator(".kn-say")).toHaveText("Chưa làm được hình. Bấm lại thử nha.");
-  await page.unroute("**/cong-quan.webp");
+  await page.unroute("**/tranh/ngay.webp");
   await expect(async () => {
     await page.locator(".kn-save").click();
     await expect(page.locator(".kn-image")).toBeVisible({ timeout: 1000 });
@@ -801,7 +825,7 @@ test("drawing without a photo: two colours, undo, clear, and it lands where the 
   const { colours: [first, second, undone] } = await saved(page, [[270, 960], [270, 1020], [630, 900]]);
   expect(near(first, [106, 32, 40]), String(first)).toBe(true);
   expect(near(second, [92, 122, 44]), String(second)).toBe(true);
-  expect(near(undone, [251, 250, 245]), String(undone)).toBe(true);
+  expect(near(undone, [92, 122, 44]) || near(undone, [106, 32, 40]), String(undone)).toBe(false); // the line that was taken back
   await expect(page.locator(".kn-image")).toHaveAttribute("alt", /Có nét vẽ$/);
   await page.locator(".kn-draw").click();
   await page.locator(".kn-clear").click();

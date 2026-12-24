@@ -1,6 +1,6 @@
 import { GROUPS as EVERY_GROUP } from "./packs/all.js";
 import { tally, endingIndex, nextToGuess, onShow, souvenirText } from "./rules.js";
-import { PICTURES, branch, smallLeaf, leafShadows } from "./art.js";
+import { PICTURES, branch, handOver, leafShadows } from "./art.js";
 import { openSouvenir } from "../ky-niem.js";
 
 const GROUPS = EVERY_GROUP.map(group => ({ ...group, packs: group.packs.filter(item => onShow(item, new Date())) }));
@@ -13,6 +13,7 @@ const element = id => document.getElementById(id);
 const screens = ["start", "ask", "pass", "end"].map(element);
 const buttons = () => document.querySelectorAll("section button, section a"); // asked each time: the souvenir brings its own
 const options = [...element("options").children];
+const doors = document.querySelectorAll(".door");
 
 // Everything lives here, in memory only.
 let group = GROUPS[0];
@@ -24,16 +25,12 @@ let answers = [];
 let guesses = [];
 let guess = null;
 let revealed = false;
-let swapped = false; // who has the green chair: changes with "Đổi vai"
+let swapped = false; // who sits on the green chair: changes with "Đổi vai"
 let timer = 0;
 let holdTimer = 0;
 let souvenir = null;
 
-// The person holding the phone sits on the near side of the table.
-function seat() {
-  element("page").dataset.seat = (guessing && !alone) !== swapped ? "cream" : "green";
-}
-
+// The progress strip: one small box per question.
 function drawLeaves() {
   element("leaves").innerHTML = answers.map((answer, at) => {
     const seen = at < index || (at === index && revealed);
@@ -41,12 +38,11 @@ function drawLeaves() {
     if (guessing && answer === null) state = "";
     else if (seen && (guessing ? guesses : answers)[at] === null) state = "";
     else if (seen && guessing && !alone) state = answer === guesses[at] ? "on" : "off";
-    return `<span class="${state}">${smallLeaf}</span>`;
+    return `<span class="${state}"></span>`;
   }).join("");
 }
 
 function show(id, focus) {
-  seat();
   screens.forEach(screen => { screen.hidden = screen.id !== id; });
   element("hub").hidden = id !== "start";
   element("quit").hidden = id === "start";
@@ -98,9 +94,12 @@ function ask(at) {
     : alone ? pack.guessAlone ?? "Còn đứa bạn thân thì chọn gì? Đoán thử." : pack.guess ?? "Đoán coi người kia chọn gì?";
   element("count").textContent = "Câu " + (at + 1) + "/" + pack.questions.length;
   element("question").textContent = question;
-  element("art").innerHTML = PICTURES[pack.id][at];
-  element("envelope").hidden = !guessing || alone;
-  element("envelope").classList.remove("open");
+  // While somebody guesses, the panel is shut: the picture is on its two doors, and behind them there is nothing yet.
+  const shut = guessing && !alone;
+  element("card").className = "tt-panel" + (shut ? " shut" : "");
+  element("inside").replaceChildren();
+  element("art").innerHTML = shut ? "" : PICTURES[pack.id][at];
+  doors.forEach(door => { door.innerHTML = shut ? PICTURES[pack.id][at] : ""; });
   drawLeaves();
   options.forEach((option, choice) => {
     option.disabled = false;
@@ -142,7 +141,11 @@ function advance() {
   if (nextToGuess(answers, 0) === -1) return finish();
   guessing = true;
   if (alone) ask(nextToGuess(answers, 0));
-  else show("pass", "pass-title");
+  else {
+    options.forEach(option => option.setAttribute("aria-pressed", "false")); // the last answer does not wait on the hidden screen
+    element("hand").innerHTML = handOver(swapped);
+    show("pass", "pass-title");
+  }
 }
 
 function reveal() {
@@ -156,9 +159,14 @@ function reveal() {
     option.setAttribute("aria-pressed", String(choice === answer));
     option.querySelector(".tag").textContent = [choice === answer && "Người kia chọn", choice === guess && "Bạn đoán"].filter(Boolean).join(" · ");
   });
-  element("envelope").classList.add("open");
   drawLeaves();
   const chosen = pack.questions[index][answer + 1];
+  // Only now is the answer written behind the doors, and they slide open.
+  const label = document.createElement("small"), bubble = document.createElement("b");
+  label.textContent = "Người kia chọn";
+  bubble.textContent = chosen;
+  element("inside").append(label, bubble);
+  element("card").classList.add("open", answer === guess ? "right" : "wrong");
   const result = element("result");
   result.textContent = answer === guess ? "Trúng rồi!" : "Trật rồi!";
   const spoken = document.createElement("span");
@@ -178,7 +186,7 @@ function finish() {
   element("line").hidden = tooFew;
   element("bill").hidden = tooFew;
   element("branch").hidden = alone;
-  element("branch").innerHTML = alone || tooFew ? "" : branch(answers.map((answer, at) => answer === null || guesses[at] === null ? "skip" : answer === guesses[at] ? "on" : "off"));
+  element("branch").innerHTML = alone || tooFew ? "" : branch(answers.map((answer, at) => answer === null || guesses[at] === null ? "skip" : answer === guesses[at] ? "on" : "off"), PICTURES[pack.id]);
   element("review").hidden = tooFew;
   element("review").open = alone;
   element("idea").hidden = tooFew && !pack.ideaAlways;
@@ -262,7 +270,6 @@ element("any").addEventListener("click", () => {
 
 openGroup(group);
 element("shade").innerHTML = leafShadows();
-seat();
 
 element("page").addEventListener("click", event => { if (event.detail > 0 && event.target.closest("[aria-disabled=true]")) { event.stopPropagation(); event.preventDefault(); } }, true);
 options.forEach((option, choice) => option.addEventListener("click", () => choose(choice)));

@@ -1,25 +1,36 @@
-/* Nghe chữ “không”: only what this tool needs on its own. */
-.heard{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.heard button{min-height:58px;padding:8px 12px;border:0;border-left:5px solid var(--walnut);border-radius:0;background:var(--paper);color:var(--black);font:600 17px/1.3 var(--serif);text-align:left;text-wrap:balance;cursor:pointer;box-shadow:-3px 5px 0 rgba(50,22,8,.28)}
-.heard button:focus-visible{outline:4px solid var(--black);outline-offset:3px}
-.heard .silent{font-style:italic;font-weight:400}
-@media (hover:hover){.heard button:hover{background:#fff}}
-@media (min-width:700px){.heard button{min-height:64px;padding:10px 16px;font-size:19px}}
+/* Nghe chữ “không”: it arrives as a spiky shout. Turned over, there are only clouds behind it: what the person may be thinking. */
+#page{--nen:url(/choi/truyen-tranh/tranh/mai.webp);--nen-at:50% 40%}
+#page[data-xin]{--nen:url(/choi/truyen-tranh/tranh/mai.webp)}
+#start .wall{min-height:120px}
+#start .wall .ve{height:74%;width:38%}
+.heard{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 10px}
+.heard button{position:relative;min-height:60px;margin-bottom:6px;padding:7px 12px 9px;border:3px solid var(--ink);border-radius:20px;background:#fff;color:var(--ink);font:800 17px/1.22 var(--font);text-align:left;text-wrap:balance;cursor:pointer}
+.heard button::after{content:"";position:absolute;left:12px;bottom:-16px;width:20px;height:18px;background:var(--tail) 0 0/20px auto no-repeat}
+.heard button:focus-visible{outline:4px solid var(--shout);outline-offset:2px}
+.heard .silent{border-style:dashed;font-weight:500}
+.heard .silent::after{content:none}
+@media (hover:hover){.heard button:hover{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:4px}}
 
-#chosen{justify-self:start;border-bottom:3px dashed #d8ceb4}
+.talk h2.tt-caption{font:800 clamp(18px,5vw,26px)/1.25 var(--font)}
+#guess .talk{min-height:36dvh}
+.shouted{align-self:center;margin:auto;border:30px solid #fff0;border-image:var(--spikes) 30 fill/30px round;padding:2px 6px;font:800 clamp(24px,7.4vw,46px)/1.15 var(--font);text-align:center;text-wrap:balance}
+#chosen{align-self:flex-start}
 #chosen small,#chosen b{display:block}
-#chosen small{font-size:14px;color:var(--soft)}
-/* the paper turns over; without motion it is simply there */
-.turned{padding:14px 16px;border-left:6px solid var(--walnut);transform-origin:center;animation:turn-paper .4s ease-out}
-@keyframes turn-paper{from{transform:perspective(900px) rotateY(88deg)}}
-.turned p + p{margin-top:4px}
-.turned .said{font:italic 400 16px/1.4 var(--serif);color:var(--soft)}
-.turned p:not(.said){font-size:18px;line-height:1.4}
+#chosen small{font-size:15px}
+/* the shout turns over; without motion the clouds are simply there */
+.turned{display:grid;gap:4px;margin:auto 0;transform-origin:center;animation:turn-over .4s ease-out}
+@keyframes turn-over{from{transform:perspective(900px) rotateY(88deg)}}
+.turned p{margin:0}
+.turned .said{justify-self:start;padding:4px 12px 6px;border:2px solid var(--ink);background:#fff;font:500 16px/1.35 var(--font)}
+.turned #may{justify-self:start;margin-right:7%}
+.turned #also{justify-self:end;margin-left:7%}
+.table > .speech{margin-top:2px}
 
-h3{margin:0;font:600 20px/1.3 var(--serif);color:var(--burg)}
 .when{margin:4px 0 0;padding:0;list-style:none}
 .when li{padding:7px 0}
-.when li + li{border-top:1px dashed #857f73}
+.when li + li{border-top:2px solid var(--ink)}
 .slip,.slip p,.when li{text-wrap:pretty}
-.honest{padding:12px 16px;font:600 19px/1.4 var(--serif)}
-@media (min-width:700px){#choices:has(:nth-child(3)){grid-template-columns:minmax(0,1fr)}#choices:has(:nth-child(3)) .option{min-height:64px}} /* three replies: one under the other */
+.honest{font-weight:800}
+@media (min-width:700px){.heard button{min-height:64px;padding:9px 18px 11px;font-size:20px}#choices:has(:nth-child(3)){grid-template-columns:minmax(0,1fr)}#choices:has(:nth-child(3)) .option{min-height:64px}} /* three replies: one under the other */
+@media (min-width:900px){.shouted{border-width:60px;border-image-width:60px;font-size:54px;padding:0 0 6px}.turned{gap:12px}.turned .said{font-size:20px}.turned .cloud{border-width:30px;border-image-width:30px;font-size:28px}#chosen{font-size:20px}#chosen small{font-size:17px}}
+@media (orientation:landscape) and (max-height:480px){.heard button{min-height:52px;font-size:16px}.shouted{font-size:26px}}

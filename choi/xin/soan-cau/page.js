@@ -1,5 +1,5 @@
 import { $, button, chosen, links, make, open, picker, say } from "/choi/xin/chung.js";
-import { PLANS, answered, compose, label, options } from "/choi/xin/soan-cau/rules.js";
+import { PLANS, UNKNOWN, answered, compose, label, options } from "/choi/xin/soan-cau/rules.js";
 
 const now = chosen(location.search);
 const given = {}; // answers per request, only until the page closes: { "sinh-nhat": { dau: "nha" } }
@@ -13,6 +13,8 @@ function ask(index, changing) {
   const question = plan().questions[index], count = plan().questions.length;
   $("question").textContent = say(question.ask, now.person);
   $("count").textContent = changing ? "Đổi câu này thôi" : `Câu ${index + 1} trên ${count}`;
+  // the bubble fills up: one line per question, with a hole where the answer is "Chưa biết"
+  $("draft").replaceChildren(...plan().questions.map(({ id }, at) => make("i", { className: (answers()[id] === UNKNOWN ? "hole" : answers()[id] ? "full" : "") + (at === index ? " now" : "") })));
   $("options").replaceChildren(...options(question, now.person).map(option => {
     const node = button(label(option, now.person), () => {
       answers()[question.id] = option.id;
