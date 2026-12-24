@@ -21,7 +21,7 @@ async function press(page, target) {
 
 async function expectFits(page, width, where) {
   const report = await page.evaluate(limit => {
-    const shown = [...document.querySelectorAll("a,button,summary,p,h1,h2,li,.sheet,.stamp,.name")].filter(node => node.offsetParent);
+    const shown = [...document.querySelectorAll("a,button,summary,p,h1,h2,li,.tt-panel,.stamp,.tt-stamp,.name")].filter(node => node.offsetParent);
     const name = node => node.tagName + "#" + node.id + " " + node.textContent.slice(0, 24);
     return {
       page: document.documentElement.scrollWidth,
@@ -47,11 +47,12 @@ for (const [width, height] of [[320, 640], [360, 800], [390, 844], [768, 1024], 
       await press(page, page.locator("#begin"));
       for (const round of topic.rounds) {
         await expect(page.locator("#claim")).toHaveText(round.claim);
-        await expect(page.locator("#under")).toBeHidden();
+        await expect(page.locator("#post")).not.toHaveClass(/open/);
         await expect(page.locator("#told")).toBeEmpty();
         await expectFits(page, width, round.id);
         await press(page, page.locator("#real"));
-        await expect(page.locator("#under svg")).toBeVisible();
+        await expect(page.locator("#post")).toHaveClass(/open/);
+        await expect(page.locator("#view")).toBeVisible();
         await expect(page.locator("#stamp")).toHaveText(round.real ? "Tin" : "Xạo");
         await expect(page.locator(".punch")).toHaveText((round.real ? "Trúng. " : "Trật. ") + round.line);
         await page.waitForTimeout(650); // the paper has settled

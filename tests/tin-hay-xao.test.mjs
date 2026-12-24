@@ -5,6 +5,8 @@ import assert from "node:assert/strict";
 import { readFileSync, readdirSync, existsSync } from "node:fs";
 import { outcome, ENDINGS, ALL_SKIPPED, NO_MISS } from "../choi/tin-hay-xao/rules.js";
 import { SHEETS, FACES } from "../choi/tin-hay-xao/art.js";
+import { PANELS } from "../choi/tin-hay-xao/panels.js";
+import { drawPicture } from "../choi/truyen-tranh/truyen-tranh.js";
 import numbers from "../choi/tin-hay-xao/topics/con-so.js";
 import sources from "../choi/tin-hay-xao/topics/ai-noi.js";
 import tricks from "../choi/tin-hay-xao/topics/chieu-tro.js";
@@ -58,6 +60,23 @@ test("every round has both halves of its sheet and a face", () => {
   for (const round of topics.flatMap(topic => topic.rounds)) {
     assert.equal(SHEETS[round.id].length, 2, round.id);
     assert.ok(FACES[round.face], round.id);
+  }
+});
+
+test("every round has a comic panel that draws at any size, and shows nothing of the answer before it opens", () => {
+  const words = svg => [...svg.matchAll(/<text[^>]*>([^<]*)</g)].map(match => match[1]);
+  for (const { id } of topics.flatMap(topic => topic.rounds)) {
+    const panel = PANELS[id];
+    assert.ok(existsSync(new URL("choi/truyen-tranh/tranh/" + panel.place + ".webp", root)), id);
+    for (const [W, H] of [[296, 176], [366, 300], [1150, 480]]) for (const t of [0, .5, 1]) assert.doesNotMatch(drawPicture(panel, t, W, H), /NaN|undefined|Infinity/, id + " " + t);
+    const [before, after] = [0, 1].map(t => drawPicture(panel, t, 366, 300));
+    assert.notEqual(before, after, id + " the panel does something");
+    assert.ok(!words(before).includes("Chỉ cho coi khúc này."), id);
+  }
+  const start = id => words(drawPicture(PANELS[id], 0, 366, 300)).join("|"), end = id => words(drawPicture(PANELS[id], 1, 366, 300)).join("|");
+  for (const [id, secret] of [["CS1", "98 ly"], ["CS2", "Hôm qua: 1 gang"], ["CS3", "9 khách bà con"], ["CS6", "Hôm qua: 2 viên"], ["AN5", "Vịt đăng"], ["CT4", "trống"], ["CT6", "Dép nè"]]) {
+    assert.ok(!start(id).includes(secret), id);
+    assert.ok(end(id).includes(secret), id);
   }
 });
 

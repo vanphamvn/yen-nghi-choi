@@ -1,58 +1,61 @@
 import numbers from "./topics/con-so.js";
 import sources from "./topics/ai-noi.js";
 import tricks from "./topics/chieu-tro.js";
-import { SHEETS, face } from "./art.js";
+import { PANELS } from "./panels.js";
 import { outcome } from "./rules.js";
-import { element, leaves, hold, show } from "/choi/doc-sach/sach.js";
+import { element, hold, show } from "/choi/doc-sach/sach.js";
+import { createPanel, drawPicture, preload, setScene } from "/choi/truyen-tranh/truyen-tranh.js";
 
 const TOPICS = [numbers, sources, tricks];
-const COVERS = [["CS1", "82 0 184 150"], ["AN2", "102 20 214 130"], ["CT1", "60 0 200 150"]]; // the part of a sheet that stands for each topic
+const COVERS = [["CS1", 170, 130, "0 0 170 130"], ["AN5", 260, 190, "34 22 192 146"], ["CT1", 170, 130, "0 0 170 130"]]; // the picture that stands for each topic, its size, and the part to show
+const panel = createPanel(element("view"), element("place"));
 // Everything lives here, in memory only.
 let topic = TOPICS[0];
 let index = 0;
 let answers = [];
 
 function pose() {
-  const round = topic.rounds[index];
-  const [top, under] = SHEETS[round.id];
+  const round = topic.rounds[index], picture = PANELS[round.id], next = topic.rounds[index + 1];
   element("count").textContent = `Tin ${index + 1}/${topic.rounds.length}`;
-  element("leaves").innerHTML = leaves(topic.rounds.length, index);
-  element("face").innerHTML = face(round.face);
   element("from").textContent = round.from;
   element("claim").textContent = round.claim;
-  element("top").innerHTML = top;
-  element("under").innerHTML = under;
-  element("under").hidden = element("stamp").hidden = element("after").hidden = true;
+  setScene(element("place"), picture.place, picture);
+  preload(next ? PANELS[next.id].place : "ngay");
+  element("stamp").hidden = element("after").hidden = true;
   element("told").replaceChildren();
-  element("verdicts").hidden = false;
+  element("verdicts").hidden = element("skip").hidden = false;
   element("post").classList.remove("open");
   show("play", "claim");
+  panel.show(picture);
 }
 
 function unfold(answer) {
   const round = topic.rounds[index];
   answers[index] = answer;
-  const add = (tag, text, name = "") => {
+  const add = (tag, text, name = "", host = element("told")) => {
     const node = document.createElement(tag);
     node.className = name;
     node.textContent = text;
-    element("told").append(node);
+    host.append(node);
+    return node;
   };
   const verdict = answer === null ? (round.real ? "Tin thiệt." : "Xạo.") : answer === round.real ? "Trúng." : "Trật.";
-  add("p", `${verdict} ${round.line}`, "punch");
+  const punch = add("p", "", "punch");
+  add("b", verdict, "tt-shout" + (answer !== null && answer !== round.real ? " off" : ""), punch);
+  punch.append(" " + round.line);
   add("p", round.hidden, "seen");
-  if (round.trick) add("p", `Chiêu: ${round.trick}`, "trick");
+  if (round.trick) add("p", `Chiêu: ${round.trick}`, "tt-tag");
   element("stamp").textContent = round.real ? "Tin" : "Xạo";
-  element("stamp").className = "stamp " + (round.real ? "real" : "fake");
-  element("stamp").hidden = element("under").hidden = element("after").hidden = false;
-  element("verdicts").hidden = true;
+  element("stamp").className = "tt-stamp" + (round.real ? " real" : "");
+  element("stamp").hidden = element("after").hidden = false;
+  element("verdicts").hidden = element("skip").hidden = true;
   element("post").classList.add("open");
-  element("leaves").innerHTML = leaves(topic.rounds.length, index + 1);
   element("next").textContent = index + 1 < topic.rounds.length ? "Tin kế" : "Xem kết quả";
   hold();
   element("next").focus({ preventScroll: true });
-  // The whole sheet and the button fit under the header on most phones; on short ones, start at the picture.
-  if (element("after").getBoundingClientRect().bottom > innerHeight) element("post").scrollIntoView({ block: "start" });
+  panel.open();
+  // Everything fits under the header on most phones. On short ones the button lies over the last words: start at the picture.
+  if (element("told").getBoundingClientRect().bottom > element("after").getBoundingClientRect().top) element("post").scrollIntoView({ block: "start" });
 }
 
 function finish() {
@@ -61,6 +64,13 @@ function finish() {
   element("line").textContent = line;
   element("trick").textContent = trick;
   element("trick").hidden = !trick;
+  element("strip").replaceChildren(...topic.rounds.map((round, at) => {
+    const tile = document.createElement("li"), right = answers[at] === round.real;
+    tile.className = answers[at] === null ? "" : right ? "right" : "wrong";
+    tile.dataset.mark = answers[at] === null ? "–" : right ? "✓" : "✗";
+    tile.textContent = round.real ? "Tin" : "Xạo";
+    return tile;
+  }));
   element("list").replaceChildren(...topic.rounds.map((round, at) => {
     const item = document.createElement("li");
     const claim = document.createElement("b");
@@ -85,7 +95,11 @@ function begin() {
   pose();
 }
 
-element("topics").insertAdjacentHTML("beforeend", TOPICS.map((item, at) => `<label class="pack"><input type="radio" name="topic" value="${at}"${at ? "" : " checked"}><span class="paper"><span class="art cover-art" aria-hidden="true">${SHEETS[COVERS[at][0]][0].replace("0 0 320 150", COVERS[at][1])}</span><span class="name">${item.name}</span><i class="seal" aria-hidden="true"></i></span></label>`).join(""));
+element("topics").insertAdjacentHTML("beforeend", TOPICS.map((item, at) => {
+  const [id, width, height, part] = COVERS[at], picture = PANELS[id];
+  const cover = drawPicture(picture, 0, width, height).replace(/<text class="label"[^>]*>[^<]*<\/text>/g, "");
+  return `<label class="pack"><input type="radio" name="topic" value="${at}"${at ? "" : " checked"}><span class="paper"><span class="art" style="--nen:url(/choi/truyen-tranh/tranh/${picture.place}.webp);--nen-at:${picture.at}" aria-hidden="true"><svg class="tt-cover" viewBox="${part}" preserveAspectRatio="xMidYMax slice">${cover}</svg></span><span class="name">${item.name}</span><i class="seal" aria-hidden="true"></i></span></label>`;
+}).join(""));
 element("topics").addEventListener("change", event => { topic = TOPICS[Number(event.target.value)]; });
 topic = TOPICS[Number(document.querySelector("[name=topic]:checked").value)]; // the browser may restore a choice on reload
 element("begin").addEventListener("click", begin);

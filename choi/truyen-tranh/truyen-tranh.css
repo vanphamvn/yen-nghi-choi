@@ -1,0 +1,202 @@
+/* The comic look of Góc chơi (owner decision 2026-12-24). A page opts in by loading this file after /choi/choi.css and
+   /choi/hieu-nhau/hieu-nhau.css, and before its own stylesheet. Guide: docs/teen-corner/TRUYEN-TRANH.md.
+   Part 1 gives the shared classes of the games their comic form. Part 2 has the new pieces, all named tt-. */
+:root{--truyen-tranh:1;
+  --ink:#1a0e2c;--yellow:#ffd21a;--plaque:#7a1520;--green:#1f6b45;--caption:#ffec8a;--shout:#d8102b;--sky:#8fdcff;
+  --font:'Shantell Sans',sans-serif;--gap:9px;
+  /* the names the older stylesheets use */
+  --serif:var(--font);--sans:var(--font);--stucco:#fff;--paper:#fff;--burg:var(--plaque);--black:var(--ink);--leaf:var(--green);--soft:#4a4059;--tint:transparent;--gutter:0px;
+  /* the painted place behind a panel: set these on any panel, or call setScene() */
+  --nen:url(/choi/truyen-tranh/tranh/ngay.webp);--nen-at:50% 72%;--nen-phu:transparent;
+  /* an ink edge around big letters. Shadows, because older phones draw a text stroke over the letter itself */
+  --letter-edge:.075em 0 var(--ink),.069em .029em var(--ink),.053em .053em var(--ink),.029em .069em var(--ink),0 .075em var(--ink),-.029em .069em var(--ink),-.053em .053em var(--ink),-.069em .029em var(--ink),-.075em 0 var(--ink),-.069em -.029em var(--ink),-.053em -.053em var(--ink),-.029em -.069em var(--ink),0 -.075em var(--ink),.029em -.069em var(--ink),.053em -.053em var(--ink),.069em -.029em var(--ink);
+  --tail:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 32'%3E%3Cpath d='M12 0 L2 29 L33 3' fill='%23fff' stroke='%231a0e2c' stroke-width='3' stroke-linejoin='round'/%3E%3C/svg%3E")}
+
+/* ═══ 1. the shared classes ═══ */
+html,body{background:#fff}
+body{color:var(--ink);font:500 17px/1.38 var(--font)}
+:focus-visible{outline:4px solid var(--shout);outline-offset:2px;border-radius:0}
+.page{gap:var(--gap);padding:max(10px,env(safe-area-inset-top)) max(10px,env(safe-area-inset-right)) calc(10px + env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left))}
+.page > *{max-width:1160px}
+.page::before,.page::after,.floor::before,.floor::after{content:none}
+.shade,.chair,.drink{display:none}
+#page{grid-template-rows:auto 1fr}
+
+/* header: the red plaque from the gate, the season buttons, the way back */
+.page > .top{max-width:1160px;padding:0;gap:8px}
+.home{min-height:48px;padding:5px 12px;border:3px solid var(--ink);border-radius:0;background:var(--plaque)}
+.logo{width:84px;background:#fff}
+.top > .back{margin-left:auto;padding:0 6px;border:0;border-radius:0;background:none;font-size:18px;font-weight:800;white-space:nowrap}
+.season-btn ~ .back{margin-left:0}
+.top > .back:hover{background:none;color:var(--ink);text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:5px}
+.top :is(.season-btn,.season-music){border:3px solid var(--ink);border-radius:0;font-weight:700}
+.top :is(.season-btn,.season-music[aria-pressed=true]){background:var(--shout);color:#fff}
+[data-season=nam-moi] .top .season-btn{background:var(--yellow);color:var(--ink)}
+.top .season-orn{left:-15px;top:-13px;width:34px}
+
+/* a screen is one column of panels; the old wall, courtyard and table are only wrappers now */
+#page > section:not([hidden]){display:flex;flex-direction:column;gap:var(--gap);min-width:0}
+.floor,.set,.table{display:contents}
+.floor > .fine{color:var(--ink);padding:4px 2px}
+
+/* the big picture at the top of a screen: the title, or a heading that somebody says */
+.wall{display:flex;flex-direction:column;align-items:flex-start;gap:10px;max-width:none;margin:0;padding:12px;min-height:180px;border:4px solid var(--ink);background:linear-gradient(var(--nen-phu),var(--nen-phu)),#fff var(--nen) var(--nen-at)/cover no-repeat}
+.wall:not(:has(h1,h2)){min-height:0;padding:0 2px;border:0;background:none}
+h1{font:800 clamp(42px,13vw,96px)/1.02 var(--font);letter-spacing:-.01em;color:var(--yellow);text-shadow:var(--letter-edge),.12em .12em var(--shout);filter:none;padding:.06em .1em .1em}
+h1 .w{animation:none}
+.lede,.which,.choose,.packs legend{align-self:flex-start;margin:0;padding:3px 10px 5px;border:2px solid var(--ink);background:var(--caption);color:var(--ink);font:700 16px/1.35 var(--font);transform:none}
+.wall .lede{margin-top:auto}
+.who{font:800 20px/1.25 var(--font)}
+.steps{align-items:center;margin:0}
+.count{color:var(--ink);font-size:16px;font-weight:700}
+.wall :is(.steps,.count:not(.steps .count)){align-self:flex-start;max-width:100%;flex-wrap:wrap;padding:3px 10px 5px;border:2px solid var(--ink);background:#fff}
+.leaves{flex-wrap:wrap}
+.leaves svg{fill:#d9d4e4}.leaves .now svg{stroke:var(--ink)}.leaves .done svg{fill:var(--green)}.leaves .on svg{fill:var(--shout)}.leaves .off svg{fill:#b9a9c9}
+
+/* a speech bubble. Its tail points off the page: whoever speaks stands outside the picture */
+h2{font:800 clamp(21px,6.8vw,38px)/1.16 var(--font);color:var(--ink)}
+.tt-bubble,.wall h2,.card h2{position:relative;align-self:center;justify-self:center;max-width:min(100%,600px);margin:6px 0 26px;padding:20px 30px 22px;border:3px solid var(--ink);border-radius:50%/48%;background:#fff;text-align:center;text-wrap:balance;filter:none;font:800 clamp(21px,6.8vw,38px)/1.16 var(--font)}
+.tt-bubble::after,.wall h2::after,.card h2::after{content:"";position:absolute;left:14%;bottom:-19px;width:34px;height:32px;background:var(--tail) no-repeat}
+
+/* a picture with ink around it */
+.tt-panel,.card{position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;align-items:stretch;gap:0;min-width:0;padding:12px;border:4px solid var(--ink);background:linear-gradient(var(--nen-phu),var(--nen-phu)),#fff var(--nen) var(--nen-at)/cover no-repeat;box-shadow:none;transform:none;animation:none}
+.art{background:none}
+.cut{filter:none}
+
+/* answers */
+.options{gap:var(--gap)}
+.option:is(:nth-child(1),:nth-child(2),:nth-child(n)){min-height:72px;border:4px solid var(--ink);border-radius:0;background:var(--sky);box-shadow:none;transform:none;font-size:19px;font-weight:700}
+.option:nth-child(even){background:#ffc2de}
+@media (hover:hover){.option:hover:not([disabled]){background:var(--yellow)}}
+.option[aria-pressed=true]:nth-child(n){background:var(--ink);color:var(--yellow)}
+.option .seal{box-shadow:none}
+.tag{font-size:15px;font-weight:500}
+.seal{border:3px solid var(--ink);border-radius:50%;background:var(--branch) center/62% no-repeat,var(--shout);box-shadow:none}
+
+/* told: a yellow caption box, small or large */
+.slip,.bill,.say:not(:empty){border:3px solid var(--ink);background:var(--caption);box-shadow:none;transform:none;animation:none}
+.bill{padding:14px;border:4px solid var(--ink)}
+.say:not(:empty){font:800 22px/1.4 var(--font);color:var(--ink)}
+.line{margin:0 0 6px;font:800 clamp(19px,5.2vw,26px)/1.28 var(--font)}
+.idea{padding:12px;border:4px solid var(--ink);background:#fff;box-shadow:none;transform:none}
+.cover{border:3px solid var(--ink);border-left-width:9px;background-color:var(--plaque);box-shadow:none}
+#list li{border-top:2px solid var(--ink)}
+.fine{color:var(--ink);font-size:15px}
+
+/* buttons: the next step is an ink bar, anything else a white box */
+.actions{gap:var(--gap)}
+#page .go{flex:1 1 55%;min-height:64px;padding:8px 16px;border:0;border-radius:0;background:var(--ink);color:var(--yellow);box-shadow:none;font:800 clamp(22px,6.6vw,32px)/1.1 var(--font);transition:none}
+#page .go:hover:not([disabled]){color:#fff}
+#page .go:active{transform:none}
+#page .go:focus-visible{outline-offset:-10px}
+#page :is(.table,section) .back{flex:0 1 auto;min-height:48px;padding:4px 14px;border:3px solid var(--ink);border-radius:0;background:#fff;color:var(--ink);font-weight:700;font-size:17px;transition:none}
+#page :is(.table,section) .back:hover:not([disabled]),#page :is(.table,section) .back[aria-pressed=true]{background:var(--yellow);color:var(--ink)}
+
+/* choosing a topic: small panels */
+.packs{gap:var(--gap)}
+.packs legend{margin-bottom:var(--gap)}
+.pack .paper:is(*,.paper){position:relative;overflow:hidden;height:100%;gap:0;padding:0;border:4px solid var(--ink);background:#fff;box-shadow:none;transform:none;transition:none;color:var(--ink);font:800 clamp(16px,4.6vw,26px)/1.15 var(--font)}
+.pack:nth-of-type(n) .paper{transform:none}
+.pack:nth-of-type(n) .art{background:var(--nen) var(--nen-at)/cover no-repeat;border-bottom:4px solid var(--ink)}
+.pack .name{display:grid;place-items:center;min-height:48px;padding:6px 4px 8px;text-align:center}
+.pack input:checked + .paper{background:var(--yellow);outline:0;transform:none}
+.pack input:focus-visible + .paper{outline:4px solid var(--shout);outline-offset:2px}
+.pack .seal{right:6px;top:6px;width:36px;height:36px}
+.group span{border:3px solid var(--ink);border-radius:0;background:#fff;box-shadow:none}
+.group input:checked + span{background:var(--ink);color:var(--yellow);transform:none}
+.envelope{border:3px solid var(--ink);background-color:#fff;box-shadow:none}
+
+/* the picture to keep (/choi/ky-niem.js) */
+#page .kn-look{margin:0 0 var(--gap)}
+#page :is(.kn-canvas,.kn-image){box-shadow:none}
+#page .kn-tools,#page .kn-extras{margin:var(--gap) 0 0}
+#page .kn-save,#page .kn-done{width:100%;min-height:56px;font-size:22px}
+.kn-link{text-decoration-thickness:2px}
+.kn-colour{border-radius:0;border-width:3px}
+.kn-colour i{border:3px solid var(--ink)}
+.kn-colour[aria-pressed=true]{background:var(--yellow)}
+
+/* ═══ 2. new pieces ═══ */
+.tt-caption{position:relative;display:flex;align-self:flex-start;margin:0;padding:3px 10px 5px;border:2px solid var(--ink);background:var(--caption);font:700 16px/1.35 var(--font)}
+.tt-caption b{flex:none;margin:-3px 8px -5px -10px;padding:3px 9px 5px;background:var(--ink);color:var(--yellow);font-weight:700}
+
+/* the painted place as its own layer, for a panel whose picture moves (createPanel in truyen-tranh.js) */
+.tt-panel:has(> .tt-scene){background:#fff}
+.tt-scene{position:absolute;z-index:-1;inset:0;background:var(--nen) var(--nen-at)/cover no-repeat;transform:scale(var(--nen-to,1));transform-origin:var(--nen-at)}
+.tt-scene::after{content:"";position:absolute;inset:0;background:var(--nen-phu)}
+.tt-view{flex:1 1 auto;display:block;width:calc(100% + 24px);min-height:190px;margin:0 -12px -12px;overflow:hidden}
+.tt-view text,.tt-cover text{font-family:var(--font);font-weight:800;text-anchor:middle}
+.tt-view .label{font-size:16px;fill:var(--ink)}
+.tt-view .label.loud{font-size:15px;fill:#fff}
+.tt-view .paper{fill:#fff;stroke:var(--ink);stroke-width:2.5}
+.tt-view .paper.loud{fill:var(--shout)}
+
+/* two big answers with a slanted gap between them. Each button holds one <span> */
+.tt-pair{--slant:22px;display:flex;height:112px}
+.tt-pair > button{position:relative;flex:1;min-width:0;padding:0;border:0;border-radius:0;background:var(--ink);color:#fff;font:800 42px/1 var(--font);cursor:pointer}
+.tt-pair > :first-child{clip-path:polygon(0 0,100% 0,calc(100% - var(--slant)) 100%,0 100%)}
+.tt-pair > :last-child{clip-path:polygon(var(--slant) 0,100% 0,100% 100%,0 100%);margin-left:calc(var(--gap) - var(--slant))}
+.tt-pair span{position:absolute;inset:4px;clip-path:inherit;display:grid;place-items:center}
+.tt-pair > :first-child span{padding-right:16px;background:var(--mau,var(--green))}
+.tt-pair > :last-child span{padding-left:16px;background:var(--mau,var(--plaque))}
+@media (hover:hover){.tt-pair > button:hover span{background:var(--yellow);color:var(--ink)}}
+.tt-pair > button:focus-visible{outline:0}
+.tt-pair > button:focus-visible span{background:var(--yellow);color:var(--ink);text-decoration:underline;text-decoration-thickness:5px;text-underline-offset:7px}
+
+/* what the picture showed: a big word that leans over the edge of a yellow box */
+.tt-said{position:relative;padding:22px 14px 12px;border:4px solid var(--ink);background:var(--caption)}
+.tt-said:empty{display:none}
+.tt-said p{margin:0}
+.tt-shout{color:var(--yellow);font:800 40px/1 var(--font);text-shadow:var(--letter-edge)}
+.tt-said .tt-shout{position:absolute;left:14px;top:-26px;transform:rotate(-4deg)}
+.tt-shout.off{color:#ff8b9a}
+.tt-tag{display:inline-block;padding:3px 9px 5px;background:var(--plaque);color:#fff;font-weight:700}
+/* the answer itself, stamped on the picture */
+.tt-stamp{position:absolute;right:12px;top:10px;padding:2px 12px 5px;border:4px solid var(--ink);background:#fff;color:var(--plaque);font:800 25px/1.1 var(--font);transform:rotate(5deg)}
+.tt-stamp.real{color:var(--green)}
+/* rays behind a title or a drawing: .tt-rays on an empty element, or on a panel */
+.tt-rays{--t1:#ff9d00;--t2:#ffdf3d;background:repeating-conic-gradient(from 3deg at 50% 50%,var(--t1) 0 5deg,var(--t2) 5.1deg 9deg,var(--t1) 9.1deg 11deg,var(--t2) 11.1deg 18deg)}
+
+/* ═══ sizes ═══ */
+@media (max-width:374px){.logo{width:66px}.home{padding:5px 9px}[data-season] .page > .top .logo{width:62px}[data-season] .page > .top .back{padding:0 2px;font-size:16px}.tt-bubble,.wall h2,.card h2{padding:15px 22px 17px}}
+@media (max-width:350px),(max-height:700px){.tt-pair{height:84px}.tt-pair > button{font-size:34px}.wall{min-height:150px}#page .go{min-height:56px}}
+@media (max-width:899px) and (max-height:700px){.tt-bubble,.wall h2,.card h2{padding:13px 22px 15px;margin:4px 0 22px;font-size:21px}}
+@media (min-width:900px){
+  :root{--gap:11px}
+  body{font-size:19px}
+  .page{padding-top:18px}
+  .logo{width:96px}
+  .top > .back{font-size:21px}
+  .wall{min-height:300px;padding:22px}
+  .lede,.choose,.packs legend,.tt-caption{font-size:20px}
+  .tt-bubble,.wall h2,.card h2{padding:32px 40px 36px}
+  .pack .art,.pack:nth-of-type(n) .art{height:clamp(140px,26dvh,240px)}
+  .tt-view .label{font-size:21px}.tt-view .label.loud{font-size:18px}
+  .tt-pair{height:150px}.tt-pair > button{font-size:64px}
+  .tt-said{padding:32px 24px 16px}
+  .tt-shout{font-size:58px}.tt-said .tt-shout{left:24px;top:-36px}
+  .tt-stamp{right:20px;top:18px;font-size:40px}
+  .fine{font-size:16px}
+}
+/* a phone held sideways: the picture on the left, everything to read and press on the right */
+@media (orientation:landscape) and (max-height:480px){
+  .page{gap:7px;padding-top:max(6px,env(safe-area-inset-top));padding-bottom:max(6px,env(safe-area-inset-bottom))}
+  .home{min-height:44px;padding:3px 12px}.logo{width:76px}
+  #page > section:not([hidden]){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,38%);grid-auto-flow:row dense;align-content:start;gap:7px}
+  #page > section > *,#page .set > *,#page .table > *,#page .floor > .fine{grid-column:2}
+  #page .wall:has(h1,h2),#page section .card,#page section .tt-panel{grid-column:1;grid-row:auto/span 8;align-self:start;position:sticky;top:6px;min-height:calc(100dvh - 70px)}
+  #page .wall:has(h1,h2):not(:only-child):has(+ .floor .card){min-height:0;grid-row:auto}
+  [data-season] #page .wall:has(h1,h2),[data-season] #page section .card,[data-season] #page section .tt-panel{min-height:calc(100dvh - 78px)}
+  h1{font-size:44px}
+  .tt-bubble,.wall h2,.card h2{padding:9px 24px 11px;margin:4px 0 20px;font-size:20px}
+  .tt-view{min-height:0}
+  .tt-pair{flex-direction:column;height:auto;gap:7px}
+  .tt-pair > button:nth-child(n){flex:1;min-height:60px;margin:0;clip-path:none;font-size:34px}
+  .tt-pair > button:nth-child(n) span{padding:0;clip-path:none}
+  .tt-said{padding:12px 10px 10px;font-size:15px}
+  .tt-said .tt-shout{position:static;display:block;margin:2px 4px 6px;font-size:28px}
+  .options{grid-template-columns:minmax(0,1fr)}
+  .option:nth-child(n){min-height:56px;font-size:17px}
+  #page .go{min-height:50px;font-size:21px}
+  .packs{gap:7px}.pack .art,.pack:nth-of-type(n) .art{height:70px}.pack .name{min-height:40px;font-size:15px}
+}
