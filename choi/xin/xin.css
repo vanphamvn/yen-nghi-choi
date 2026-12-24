@@ -1,0 +1,42 @@
+/* Xin sao cho được? What the four tools add to the café table of /choi/hieu-nhau/hieu-nhau.css. */
+#page{--tint:#e9cda6}
+fieldset{min-width:0;margin:0;padding:0;border:0}
+fieldset label{position:relative;display:block;cursor:pointer}
+fieldset input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+legend{margin:0 0 10px;padding:3px 14px;background:var(--paper);font-weight:600;transform:rotate(-1deg)}
+.pick{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+.people{display:flex;flex-wrap:wrap;gap:8px}
+.people legend{float:left;width:auto;margin:6px 6px 0 0}
+.people span{display:grid;place-items:center;min-width:64px;min-height:44px;padding:4px 14px;border-radius:3px;background:var(--paper);font-weight:600;box-shadow:-2px 4px 0 rgba(50,22,8,.28)}
+.people input:checked + span{background:var(--burg);color:#fbf5e8}
+@media (max-width:359px){.people{gap:6px}.people legend{padding:3px 8px;margin-right:2px}.people span{min-width:48px;padding:4px 10px}} /* the three people stay in one row */
+/* a chosen paper keeps its colours under the mouse: the hover rule of hieu-nhau.css would make it cream on white */
+#page .option[aria-pressed=true]{background:var(--burg);color:#fbf5e8}
+.requests{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.requests .paper{display:grid;align-content:start;gap:6px;height:100%;padding:6px 6px 10px;background:var(--paper);color:var(--burg);font:600 17px/1.2 var(--serif);box-shadow:-3px 5px 0 rgba(50,22,8,.28)}
+.requests .art{height:clamp(64px,10dvh,104px)}
+.requests .name{padding:0 4px}
+.requests input:checked + .paper{outline:3px solid var(--burg);background:#fff}
+.requests input:checked + .paper .art{background:#e6b98a}
+fieldset input:focus-visible + span{outline:4px solid var(--black);outline-offset:3px}
+@media (min-width:560px){.requests{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+/* what somebody says out loud: the adult's paper leans left, the child's leans right */
+.speech{position:relative;margin:0;padding:12px 16px;background:var(--paper);font:600 clamp(19px,5vw,23px)/1.4 var(--serif);text-wrap:pretty;box-shadow:-3px 5px 0 rgba(50,22,8,.28)}
+.speech.adult{margin-right:10%;border-left:6px solid var(--walnut)}
+.speech.child{margin-left:10%;border-right:6px solid var(--burg)}
+.speech small{display:block;font:600 14px/1.5 var(--sans);color:var(--soft)}
+.slip p{margin:0}.slip p + p{margin-top:.5em}
+.table > .fine{padding:6px 12px;background:var(--paper)}
+
+/* the other three tools, at the end of each tool */
+.others{display:flex;flex-wrap:wrap;gap:10px;margin:0;padding:0;list-style:none}
+.others a{display:inline-flex;align-items:center;min-height:44px;padding:4px 14px;background:var(--paper);font-weight:600;text-underline-offset:4px}
+
+/* the first page: four moments, in order */
+.moments{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;margin:0;padding:0;list-style:none}
+.moments a{display:grid;gap:2px;height:100%;padding:14px 16px;background:var(--paper);text-decoration:none;box-shadow:-3px 5px 0 rgba(50,22,8,.28)}
+.moments a:hover{background:#fff}
+.moments small{font-size:14px;color:var(--soft)}
+.moments b{font:600 24px/1.2 var(--serif);color:var(--burg)}
+@media (min-width:560px){.moments{grid-template-columns:1fr 1fr}}

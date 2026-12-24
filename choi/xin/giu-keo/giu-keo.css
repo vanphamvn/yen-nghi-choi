@@ -1,0 +1,33 @@
+/* Giữ kèo: only what this tool needs on its own. */
+.note:empty{display:none}
+.note{font-weight:600}
+
+/* the promises: papers with a box to tick, so the choice does not hang on colour alone */
+.promises{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+.promise{display:grid;grid-template-columns:26px minmax(0,1fr);align-items:center;gap:14px;min-height:64px;padding:10px 16px;border-radius:3px;background:var(--paper);font-size:18px;font-weight:600;line-height:1.35;box-shadow:-3px 5px 0 rgba(50,22,8,.28)}
+.promise::before{content:"";width:26px;height:26px;border:2px solid var(--black);border-radius:4px}
+input[type=radio] + .promise::before{border-radius:50%}
+input:checked + .promise{background:var(--burg);color:#fbf5e8}
+input:checked + .promise::before{border-color:#fbf5e8;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='m5 13 5 5 9-12' fill='none' stroke='%23fbf5e8' stroke-width='3.500'/%3E%3C/svg%3E") center/100% no-repeat}
+@media (hover:hover){label:hover input:not(:checked) + .promise{background:#fff}}
+
+/* the deal: four lines, each can be changed */
+.lines,.sheet{margin:0}
+.lines > div{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:12px;padding:10px 0}
+.lines > div + div{border-top:1px dashed #857f73}
+.lines dt,.lines dd{grid-column:1}
+.lines .back{grid-column:2;grid-row:1/span 3}
+dt{font-size:15px;font-weight:600;color:var(--burg)}
+dd{margin:0;font:600 clamp(18px,4.8vw,22px)/1.35 var(--serif);text-wrap:pretty}
+dd + dd{margin-top:6px}
+.blank{display:inline-block;width:2.6em;height:1em;border-bottom:2px solid currentColor;vertical-align:-.12em}
+.picture{display:block;width:min(100%,380px);height:auto;box-shadow:-3px 5px 0 rgba(50,22,8,.28)}
+
+/* to copy by hand: a ruled sheet, larger letters, longer blanks */
+.sheet{padding:0 18px 36px 34px;background:linear-gradient(90deg,transparent 21px,#c98a8f 21px 23px,transparent 23px),repeating-linear-gradient(#fbfaf5 0 35px,#c2d5e3 35px 36px);box-shadow:-3px 5px 0 rgba(50,22,8,.28)}
+.sheet dt,.sheet dd{line-height:36px}
+.sheet dd{font-size:clamp(20px,5.4vw,24px)}
+.sheet dd + dd{margin:0}
+.sheet .blank{width:3.4em}
+.sheet > div + div{margin-top:36px}
+#answers{grid-template-columns:minmax(0,1fr)}

@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f2f1ea">
+<meta name="description" content="Soạn câu xin. Bấm vài cái, ra ba câu để nói.">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,900;1,9..144,400&display=swap">
+<link rel="stylesheet" href="/choi/choi.css">
+<link rel="stylesheet" href="/choi/hieu-nhau/hieu-nhau.css">
+<link rel="stylesheet" href="/choi/xin/xin.css">
+<link rel="stylesheet" href="/choi/xin/soan-cau/soan-cau.css">
+<title>Soạn câu xin | Góc chơi</title>
+<link rel="canonical" href="https://yencafeday.com/choi/xin/soan-cau/">
+<link rel="stylesheet" href="/season/season.css">
+<script src="/season/season.js"></script>
+</head>
+<body>
+<main class="page" id="page">
+  <header class="top"><a class="home" href="/" aria-label="Yên Coffee &amp; Tea, về trang chủ"><span class="logo"></span></a><a class="back" data-tool="" href="/choi/xin/">Bốn trò</a></header>
+
+  <section id="start">
+    <div class="wall"><h1 tabindex="-1">Soạn câu xin</h1><p class="lede">Bấm vài cái, ra ba câu để nói.</p></div>
+    <div class="floor"><div class="set"><i class="chair far"></i><i class="chair near"></i><div class="table">
+      <div class="pick" id="pick"></div>
+      <div class="actions" id="begin"></div>
+      <noscript><p class="slip">Trang này cần JavaScript để chạy. Không có thì mượn ba câu này: “Mẹ ơi, con xin đi ___. Con đi với ___, ___ giờ con có mặt ở nhà. Mẹ lo chỗ nào thì nói con nghe nha.”</p></noscript>
+    </div></div></div>
+  </section>
+
+  <section id="ask" hidden>
+    <div class="wall"><h2 tabindex="-1" id="question"></h2><p class="lede" id="count"></p></div>
+    <div class="floor"><div class="set"><i class="chair far"></i><i class="chair near"></i><div class="table">
+      <div class="options" id="options" role="group" aria-labelledby="question"></div>
+      <div class="actions" id="step"></div>
+    </div></div></div>
+  </section>
+
+  <section id="end" hidden>
+    <div class="wall"><h2 tabindex="-1">Nói vầy nè</h2></div>
+    <div class="floor"><div class="set"><i class="chair far"></i><i class="chair near"></i><div class="table">
+      <div class="slip" id="first" hidden><h3>Hỏi trước đã</h3><ul id="missing"></ul></div>
+      <div class="lines" id="lines"></div>
+      <p class="slip" id="again" hidden></p>
+      <div class="actions" id="copy"></div>
+      <p class="slip" id="copied" role="status"></p>
+      <div class="slip"><p id="blank">Chỗ ___ là chỗ của bạn: tên ai, ngày nào, ở đâu. Lúc nói thì điền vô.</p><p>Đọc thử một lần, ra tiếng. Trang này không thu âm.</p><p id="timing"></p></div>
+      <div class="change"><h3 class="choose">Đổi câu trả lời</h3><div class="actions" id="answers"></div></div>
+      <div class="actions" id="restart"></div>
+      <ul class="others"><li><a data-tool="noi-thu" href="/choi/xin/noi-thu/">Nói thử</a></li><li><a data-tool="nghe-khong" href="/choi/xin/nghe-khong/">Nghe chữ “không”</a></li><li><a data-tool="giu-keo" href="/choi/xin/giu-keo/">Giữ kèo</a></li></ul>
+      <p class="fine">Không lưu, không gửi gì hết.</p>
+    </div></div></div>
+  </section>
+</main>
+<script type="module" src="/choi/xin/soan-cau/page.js"></script>
+</body>
+</html>
