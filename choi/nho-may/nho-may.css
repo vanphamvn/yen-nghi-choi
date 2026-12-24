@@ -90,6 +90,9 @@ body:has(.dark),.page.dark{background:var(--ink)}
 .dark :focus-visible{outline-color:#fff}
 #page.dark .go:focus-visible{outline-color:var(--shout)}
 
+@media (max-width:699px) and (orientation:portrait){ /* room for the sign over the dark machine */
+  .dark .served-now .counter{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}.dark .served-now .robot p{padding:2px 6px 3px;font-size:15px}
+}
 @media (max-height:700px) and (orientation:portrait){
   #stand{padding:7px 9px}#stand .steps{padding:0 9px 2px}
   #order{margin:4px 0 15px;padding:8px 22px 10px;font-size:19px}

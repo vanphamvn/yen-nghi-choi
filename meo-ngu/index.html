@@ -132,12 +132,13 @@ h1{font-size:clamp(32px,10.4vw,62px)}
   const CAT = '<svg viewBox="0 0 100 62" aria-hidden="true"><path class="star" d="M' + star + 'Z" fill="#ffd21a" stroke="#1a0e2c" stroke-width="3" stroke-linejoin="round"/><g class="coat"><path d="M92 44c10-4 9-22-4-22-6 0-8 6-4 8 5 2 6 8-1 9z"/><ellipse cx="54" cy="42" rx="38" ry="19"/><circle cx="24" cy="34" r="16"/><path d="M10 26l2-17 13 10zM27 18l12-10 2 17z"/></g><g class="shut" fill="none" stroke="#f6e7c1" stroke-width="2" stroke-linecap="round"><path d="M15 35q4 3 7 0M26 35q4 3 7 0"/></g><g class="eye"><circle cx="18" cy="33" r="4.4" fill="#ffd21a"/><circle cx="30" cy="33" r="4.4" fill="#ffd21a"/><path d="M18 30.500v5M30 30.500v5" stroke="#1a0e2c" stroke-width="2.4" stroke-linecap="round"/><ellipse cx="24" cy="42" rx="3" ry="3.600" fill="#d8102b"/><path d="M12 40 0 38M12 43 1 46M36 40l11-2M36 43l10 3" stroke="#1a0e2c" stroke-width="1.6" stroke-linecap="round"/></g></svg>';
   const WRONG = { far: ['Lạnh tanh. Chỗ này chỉ có gió.', 'Xa lắm. Mèo không ưa chỗ này.', 'Không có. Thử chỗ khác coi.'], warm: ['Ấm ấm rồi đó.', 'Hơi gần rồi. Ngó quanh coi.'], hot: ['Nóng lắm rồi! Sát bên luôn.', 'Gần xịt. Nhìn kỹ chút nữa.'] };
   const any = (a) => a[Math.floor(Math.random() * a.length)];
-  const COATS = ['#332a4d', '#b8683a', '#66718a', '#7d5247', '#f7e3b6'];
+  const COATS = ['#443a60', '#b8683a', '#878ca3', '#8d6a5e', '#fff3cc'];
   let cur = -1, found = false, cat = null, coat = 0;
 
   // the ink line keeps its thickness on the screen, however small the cat is; once found, every cat grows to the same size
   const size = (el, s) => { const cw = Math.max(18, s.w * scene.clientWidth), c = el.querySelector('svg'); c.style.width = cw + 'px'; el.style.setProperty('--line', 100 / cw * 1.2); el.style.setProperty('--grow', Math.max(1, scene.clientWidth * .13 / cw)); if (s.cut && !el.classList.contains('found')) c.style.clipPath = `inset(-20% -20% ${s.cut * 100}% -20%)`; };
-  const moveIn = (s) => { const to = (v) => Math.min(0, Math.max(-1, .5 - v * 2)) * 100 + '%'; world.style.setProperty('--mx', to(s.x)); world.style.setProperty('--my', to(s.y - .03)); world.classList.add('near'); };
+  const moveIn = (s) => { const to = (v) => Math.min(0, Math.max(-1, .5 - v * 2)) * 100 + '%'; world.style.setProperty('--mx', to(s.x)); world.style.setProperty('--my', to(s.y - .03)); world.classList.add('near');
+    cat.style.setProperty('--lean', -Math.max(0, Math.max(.5, s.x * 2 - 1) - .74) * scene.clientWidth / 2 + 'px'); }; // near the right edge the bubble leans in
   const place = () => { let i; do { i = Math.floor(Math.random() * SPOTS.length); } while (i === cur && SPOTS.length > 1); cur = i; found = false;
     world.classList.remove('near'); world.querySelectorAll('.cat,.ring,.puff').forEach((e) => e.remove()); const s = SPOTS[i]; cat = document.createElement('button'); cat.type = 'button'; cat.className = 'cat'; cat.setAttribute('aria-label', 'Con mèo đang ngủ');
     cat.style.cssText = `--x:${s.x};--y:${s.y};--w:${s.w};--coat:${COATS[coat]}`; cat.innerHTML = CAT; world.appendChild(cat);
