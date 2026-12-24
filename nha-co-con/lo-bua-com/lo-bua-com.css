@@ -1,0 +1,69 @@
+/* Để con lo bữa cơm: the family table, the lists to tick and the clock. The steps, the paper and the words come from /nha-co-con/chung.css. */
+.steps{grid-template-columns:repeat(3,minmax(0,1fr))}
+.steps span{grid-template-columns:auto minmax(0,1fr);align-items:center;align-content:center;justify-items:start;gap:7px;min-height:52px;padding:6px 8px;text-align:left}
+@media (min-width:700px){.steps{grid-template-columns:repeat(6,minmax(0,1fr))}}
+.play{scroll-margin-top:12px}
+/* no lift: a pointer on the bottom edge would lose the button, get it back, lose it again */
+.go:hover:not(:active){transform:none}
+.lede{text-wrap:balance}
+.hint,.advice li,.safe li,.parents li,.how li,.means{text-wrap:pretty}
+
+/* a kitchen wall with tiles */
+.kitchen{background:linear-gradient(90deg,rgba(255,253,246,.75) 2px,transparent 2px) 0 0/44px 44px,linear-gradient(rgba(255,253,246,.75) 2px,transparent 2px) 0 0/44px 44px,#cfdcd2}
+.kitchen .bubble{max-width:min(50%,280px)}
+.table{align-items:center;background:repeating-linear-gradient(0deg,#a8703f 0 26px,#7b4c26 26px 29px)}
+.table h3{margin:0 0 7px;font:600 16px/1.2 var(--sans);color:#fffdf6;text-shadow:0 1px 2px rgba(40,18,6,.7)}
+.table .picks + h3{margin-top:14px}
+.table .picks{grid-template-columns:repeat(3,minmax(0,1fr))}
+.table .pick{align-content:start;min-height:98px}
+.table .pick .pic{height:52px}
+.tray{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0;padding:12px 10px;list-style:none;border-radius:34px;background:#c9c6bb;box-shadow:inset 0 0 0 3px #e9e6da,0 8px 14px rgba(20,8,2,.34)}
+.tray li{display:grid;justify-items:center;align-content:start;gap:3px;font-size:14px;font-weight:600;line-height:1.2;text-align:center;text-wrap:balance}
+.tray .pic{height:52px}
+.tray li > span:last-child{max-width:11ch}
+
+.stepper{display:grid;grid-template-columns:minmax(0,1fr) auto auto auto;align-items:center;gap:8px;font-weight:600}
+.stepper b{min-width:2ch;text-align:center;font:600 22px/1.2 var(--sans);font-variant-numeric:tabular-nums;color:var(--burg)}
+.stepper button{width:48px;min-height:48px;padding:0;font-size:22px}
+@media (max-width:359px){.stepper{grid-template-columns:auto auto auto;justify-content:start}.stepper span{grid-column:1/-1}}
+.stepper [aria-disabled=true]{opacity:.45;cursor:default}
+
+.rows,.times,.read{display:grid;margin:0;padding:0;list-style:none}
+.rows{gap:6px}
+.rows button{display:grid;grid-template-columns:minmax(0,1fr) auto 4.600em;align-items:center;gap:0 10px;width:100%;min-height:48px;padding:6px 10px;border:1.500px solid #d8ceb4;border-radius:4px;background:#fffdf6;text-align:left;cursor:pointer}
+.rows b{text-align:right;font-variant-numeric:tabular-nums}
+.rows .amount{color:var(--soft);font-size:15px}
+.rows small{grid-column:1/-1;font-size:14px;font-weight:600;color:var(--leaf)}
+.rows small:empty{display:none}
+.rows [aria-pressed=true]{border-color:var(--leaf);background:#e9eed8}
+.carry button{grid-template-columns:minmax(0,1fr) auto;min-height:62px}
+.carry span:first-child{font:600 22px/1.2 var(--serif);color:var(--burg)}
+.carry .amount{font-size:17px;font-weight:600}
+.carry [aria-pressed=true] span:first-child{text-decoration:line-through;text-decoration-thickness:2px;color:var(--leaf)}
+.checks button{grid-template-columns:minmax(0,1fr) auto;line-height:1.4}
+.checks small{grid-column:auto}
+
+.before{margin-top:8px!important;font-weight:600;color:var(--burg)}
+.how{display:grid;gap:9px;margin:6px 0;padding:0 0 0 1.500em;font-size:17px;line-height:1.450}
+.how li::marker{font-weight:700;color:var(--burg)}
+#line a{display:inline-block;padding:10px 0;font-weight:600;color:var(--burg)}
+.advice a{font-weight:600;color:var(--burg)}
+.times{margin-top:6px}
+.times li{display:grid;grid-template-columns:minmax(3.400em,max-content) minmax(0,1fr);gap:12px;padding:8px 0;border-top:1px dashed #b9b19f}
+.times b{font-size:18px;font-variant-numeric:tabular-nums;color:var(--burg)}
+.times li:last-child span{font-weight:600}
+.read li{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px;padding:10px 0;border-top:1px dashed #b9b19f}
+.read li:first-child{border-top:0;padding-top:0}
+.en{font:600 clamp(19px,5.400vw,23px)/1.3 var(--serif);color:var(--burg)}
+
+.safe ul,.parents ul,noscript ul{display:grid;gap:10px;margin:0;padding:0 0 0 1.100em}
+.safe{border-top:8px solid var(--burg)}
+.safe h2,.parents h2,noscript h2{margin:0}
+.safe li::marker,.parents li::marker{color:var(--burg)}
+#copied:empty{display:none}
+@media (min-width:900px){
+  .kitchen .behind{min-height:200px}
+  .table .pick{min-height:122px}
+  .table .pick .pic,.tray .pic{height:72px}
+  .safe ul,.parents ul{grid-template-columns:1fr 1fr;gap:12px 48px}
+}
