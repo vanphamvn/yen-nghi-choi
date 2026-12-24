@@ -36,23 +36,26 @@
   </section>
 
   <section id="cups" hidden>
-    <div class="wall"><p class="who" id="cups-title" tabindex="-1">Kéo cho trà đào nhìn gấp đôi trà chanh.</p></div>
-      <div class="card plot"><svg id="cups-chart" viewBox="0 0 320 178" role="img" aria-label="Biểu đồ cột: trà chanh 98 ly, trà đào 100 ly"></svg></div>
-      <div class="slip pull"><label for="base">Cột bắt đầu từ số <output id="base-out" for="base">0</output></label><input id="base" type="range" min="0" max="97" step="1" value="0"></div>
-      <p class="says" role="status"><span class="face" id="toad" aria-hidden="true"></span><span id="toad-says"></span></p>
-      <div class="actions"><button class="go" id="post-cups" type="button" hidden>Đăng liền</button></div>
+    <article class="tt-panel canh">
+      <p class="tt-caption" id="cups-title" tabindex="-1">Kéo cho trà đào nhìn gấp đôi trà chanh.</p>
+      <p class="tt-bubble says" role="status"><span id="toad-says"></span></p>
+      <div class="tranh"><svg id="cups-chart" viewBox="0 0 320 260" preserveAspectRatio="xMidYMax meet" role="img" aria-label="Biểu đồ cột: trà chanh 98 ly, trà đào 100 ly"></svg></div>
+    </article>
+    <div class="slip pull"><label for="base">Cột bắt đầu từ số <output id="base-out" for="base">0</output></label><input id="base" type="range" min="0" max="97" step="1" value="0"></div>
+    <div class="actions"><button class="go" id="post-cups" type="button" hidden>Đăng liền</button></div>
   </section>
 
   <section id="marks" hidden>
-    <div class="wall"><p class="who" id="marks-title" tabindex="-1">Tới vịt. Gấp bớt tháng nào cho điểm chỉ có lên.</p></div>
-      <div class="card plot"><div class="months" id="months"></div></div>
-      <p class="says" role="status"><span class="face" id="duck" aria-hidden="true"></span><span id="duck-says"></span></p>
-      <div class="actions"><button class="go" id="post-marks" type="button" hidden>Đăng luôn</button></div>
+    <article class="tt-panel">
+      <p class="tt-caption" id="marks-title" tabindex="-1">Tới vịt. Gấp bớt tháng nào cho điểm chỉ có lên.</p>
+      <p class="tt-bubble says" role="status"><span id="duck-says"></span></p>
+      <div class="months" id="months"></div>
+    </article>
+    <div class="actions"><button class="go" id="post-marks" type="button" hidden>Đăng luôn</button></div>
   </section>
 
   <section id="end" hidden>
-    <div class="wall"><h2 id="end-title" tabindex="-1"></h2></div>
-      <div class="card plot truth" id="truth" role="img" aria-label="Hai biểu đồ mở hết ra: 98 và 100 ly, điểm 8, 9, 4, 6, 7"></div>
+    <div class="wall"><h2 id="end-title" tabindex="-1"></h2><div class="truth" id="truth" role="img" aria-label="Hai biểu đồ mở hết ra: 98 và 100 ly, điểm 8, 9, 4, 6, 7"><svg class="tt-view" id="whole-cups" aria-hidden="true"></svg><svg class="tt-view" id="whole-marks" aria-hidden="true"></svg></div></div>
       <div class="bill">
         <p id="result"></p>
         <h3>Biểu đồ nói một ý. Coi nó bỏ bớt cái gì.</h3>

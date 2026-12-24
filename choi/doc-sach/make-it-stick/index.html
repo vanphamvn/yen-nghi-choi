@@ -36,26 +36,26 @@
   </section>
 
   <section id="look" hidden>
-    <div class="wall"><h2 id="look-title" tabindex="-1">Sáu bàn, sáu món bỏ quên.</h2></div>
-      <div class="tables" id="look-tables" role="list"></div>
-      <div class="actions"><button class="go" id="sure" type="button">Nhớ rồi</button></div>
+    <div class="wall yard"><h2 id="look-title" tabindex="-1">Sáu bàn, sáu món bỏ quên.</h2><div class="tables" id="look-tables" role="list"></div></div>
+    <div class="actions"><button class="go" id="sure" type="button">Nhớ rồi</button></div>
   </section>
 
   <section id="bet" hidden>
-    <div class="wall"><h2 id="bet-title" tabindex="-1">Bạn nghĩ mình nhớ đúng mấy món?</h2></div>
-      <div class="bets" id="bets"></div>
-      <div class="actions"><button class="back" id="back" type="button">Nhìn lại cái nữa</button></div>
+    <div class="wall yard"><h2 id="bet-title" tabindex="-1">Bạn nghĩ mình nhớ đúng mấy món?</h2><div class="tables" id="bet-tables" aria-hidden="true"></div></div>
+    <div class="bets" id="bets"></div>
+    <div class="actions"><button class="back" id="back" type="button">Nhìn lại cái nữa</button></div>
   </section>
 
   <section id="recall" hidden>
-    <div class="wall"><p class="who">Món này ở bàn nào?</p><div class="steps"><p class="count" id="count"></p><span class="leaves" id="leaves" aria-hidden="true"></span></div></div>
-      <div class="card ask"><span id="thing-art" aria-hidden="true"></span><h2 id="thing" tabindex="-1"></h2></div>
+    <article class="tt-panel yard">
+      <p class="tt-caption"><b id="count"></b> <span>Món này ở bàn nào?</span></p>
+      <div class="ask"><span id="thing-art" aria-hidden="true"></span><h2 id="thing" tabindex="-1"></h2></div>
       <div class="tables" id="recall-tables"></div>
+    </article>
   </section>
 
   <section id="end" hidden>
-    <div class="wall"><h2 id="end-title" tabindex="-1"></h2></div>
-      <div class="tables" id="answers" role="list"></div>
+    <div class="wall yard"><h2 id="end-title" tabindex="-1"></h2><div class="tables" id="answers" role="list"></div></div>
       <div class="bill">
         <p id="result"></p>
         <h3>Gấp vở lại, tự hỏi mình.</h3>

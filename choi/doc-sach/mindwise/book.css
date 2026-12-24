@@ -1,0 +1,24 @@
+/* Mindwise: six shut windows in one wall. The bubble hangs on the window it comes from; the shutters swing out over the wall */
+#start{--chu:clamp(54px,16.4vw,120px);--nen:url(/choi/truyen-tranh/tranh/ngay.webp);--nen-at:30% 100%;--nen-phu:#fff3}
+#street{--x:16%;flex:1 1 auto;min-height:330px;background:radial-gradient(#ffcf8a 30%,transparent 34%) 0 0/12px 12px,#ffe6bd}
+#clue{align-self:stretch;max-width:none;min-height:70px;display:grid;place-items:center;border-radius:30px;padding:10px 18px 13px;margin:9px 0 24px;font-size:clamp(20px,5.8vw,34px)}
+#clue::after{left:calc(var(--x) - 17px);transition:left .25s}
+.windows{flex:1 1 auto;display:grid;grid-template:repeat(2,minmax(84px,1fr))/repeat(3,minmax(0,1fr));gap:22px 24px;padding:2px 10px 14px}
+.window{position:relative;min-width:0;padding:0;border:4px solid var(--ink);border-bottom-width:9px;border-radius:0;background:var(--ink);cursor:default}
+.window{overflow:visible;align-self:center;height:100%;max-height:37vw}
+.window svg{position:absolute;inset:0;width:100%;height:100%}
+.window::before,.window::after{content:"";position:absolute;z-index:1;top:-4px;bottom:-4px;width:calc(50% + 4px);box-sizing:border-box;border:4px solid var(--ink);background:repeating-linear-gradient(var(--green) 0 9px,var(--ink) 9px 12px);transition:transform .45s cubic-bezier(.4,0,.2,1)}
+.window::before{left:-4px;transform-origin:0 50%}
+.window::after{right:-4px;transform-origin:100% 50%}
+.window.open::before,.window.open::after{transform:scaleX(-.22)}
+.window.now::before,.window.now::after{background-image:repeating-linear-gradient(#2f9e5f 0 9px,var(--ink) 9px 12px)}
+.window.now{box-shadow:0 0 0 5px var(--yellow),0 0 0 9px var(--ink)}
+button.window.knock:not(.open){cursor:pointer}
+.window .hand{position:absolute;z-index:2;left:50%;top:50%;display:grid;place-items:center;width:46px;height:46px;margin:-23px;border:4px solid var(--ink);border-radius:50%;background:var(--yellow);font:800 27px/1 var(--font)}
+.window.open .hand{display:none}
+@media (hover:hover){.window.knock:not(.open):hover .hand{background:#fff}}
+#end .wall{--nen-at:30% 100%;--nen-phu:#fff3}
+@media (prefers-reduced-motion:reduce){.window::before,.window::after,#clue::after{transition:none}}
+@media (max-width:899px) and (max-height:700px){#street{min-height:290px}.windows{grid-template-rows:repeat(2,minmax(72px,1fr));gap:16px 28px}#clue{min-height:60px}}
+@media (min-width:900px){#street{min-height:min(520px,58dvh);padding:18px 20px}#clue{min-height:92px;margin:12px 0 30px}.windows{gap:24px 90px;padding:0 60px 14px}.window{max-height:none;justify-self:center;width:min(100%,230px)}}
+@media (orientation:landscape) and (max-height:480px){.windows{grid-template-rows:repeat(2,minmax(66px,1fr));gap:15px 44px;padding:0 20px 8px}.window{max-height:none}#clue{min-height:44px;font-size:18px;padding:5px 14px 7px;margin:5px 0 20px}}

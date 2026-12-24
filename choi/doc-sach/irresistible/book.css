@@ -1,0 +1,40 @@
+/* Irresistible: a phone that has no bottom edge. It runs out of the panel until you give it a stop */
+#start{--chu:clamp(46px,13.6vw,104px);--nen:url(/choi/truyen-tranh/tranh/xay.webp);--nen-at:10% 60%}
+#start .hero{margin-top:-6px}
+#endless{flex:1 1 auto;padding-bottom:0;--nen:url(/choi/truyen-tranh/tranh/xay.webp);--nen-at:10% 60%}
+#endless h2{z-index:2;margin:4px 0 20px;font-size:clamp(20px,5.7vw,32px);padding:14px 26px 16px}
+.phone{position:relative;align-self:center;flex:1 1 auto;width:min(100%,350px);min-height:240px;border-radius:28px 28px 0 0;background:var(--ink)}
+.phone::before{content:"";position:absolute;left:50%;top:9px;width:54px;height:6px;margin-left:-27px;border-radius:9px;background:#5b5670}
+/* the second time it has one */
+.phone.bounded{margin-bottom:12px;border-radius:28px}
+.feed{position:absolute;inset:24px 9px 0;overflow-y:scroll;overscroll-behavior:contain;background:#cfe9ff;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.bounded .feed{bottom:22px}
+.feed::-webkit-scrollbar{display:none}
+.feed:focus-visible{outline:4px solid var(--yellow);outline-offset:0}
+.post{position:absolute;left:7px;right:7px;top:0;height:200px;box-sizing:border-box;display:grid;grid-template-rows:96px 1fr;overflow:hidden;border:4px solid var(--ink);background:#fff}
+.post .pic{display:block;border-bottom:4px solid var(--ink)}
+.post .pic svg{display:block;width:100%;height:92px}
+.post p{margin:0;padding:6px 10px;font-size:17px;font-weight:700;line-height:1.28}
+.post small{display:block;margin-top:2px;font-size:15px;font-weight:500}
+.post.stop{grid-template-rows:1fr;place-items:center;background:var(--shout);text-align:center}
+.post.stop p{color:var(--yellow);font:800 28px/1.25 var(--font)}
+#choose .wall{flex:1 1 auto;--nen:url(/choi/truyen-tranh/tranh/xay.webp);--nen-at:10% 60%;isolation:isolate;overflow:hidden;min-height:230px}
+#choose h2{z-index:2}
+#choose .slip.big{text-align:center}
+#end .wall{--nen:url(/choi/truyen-tranh/tranh/ban.webp);--nen-at:50% 40%}
+@media (max-height:700px){.phone{min-height:200px}}
+@media (min-width:600px){#stops{grid-template-columns:repeat(3,1fr)}.phone{width:400px}}
+@media (min-width:900px){
+  #endless{display:grid;grid-template:minmax(0,1fr)/38% minmax(0,1fr);padding:18px 18px 0;min-height:min(560px,64dvh)}
+  #endless h2{align-self:center;font-size:36px;padding:32px 38px 36px}
+  .phone{justify-self:center;align-self:stretch}
+  .phone.bounded{margin-bottom:18px}
+  #choose .wall{display:grid;grid-template-columns:44% 1fr;align-items:center}#choose .tranh{align-self:stretch;margin:-22px}
+}
+@media (orientation:landscape) and (max-height:480px){
+  #page #endless{display:grid;grid-template:minmax(0,1fr)/34% minmax(0,1fr);gap:10px;padding:8px 8px 0;height:calc(100dvh - 78px)}
+  #endless h2{align-self:center;margin:0;padding:9px 12px 11px;font-size:17px;border-radius:26px}
+  .phone{width:100%;min-height:0;align-self:stretch}.feed{top:18px}
+  #stops{grid-template-columns:1fr}
+  #choose .wall{min-height:200px}.post.stop p{font-size:23px}
+}

@@ -36,19 +36,21 @@
   </section>
 
   <section id="scroll" hidden>
-    <div class="wall"><h2 id="scroll-title" tabindex="-1"></h2></div>
+    <article class="tt-panel" id="endless">
+      <h2 class="tt-bubble" id="scroll-title" tabindex="-1"></h2>
       <div class="phone" id="phone"><div class="feed" id="feed" tabindex="0" role="region" aria-label="Bảng tin"><div id="posts"></div></div></div>
-      <div class="actions"><button class="go" id="stop" type="button">Thôi, dừng</button></div>
+    </article>
+    <div class="actions"><button class="go" id="stop" type="button">Thôi, dừng</button></div>
   </section>
 
   <section id="choose" hidden>
-    <div class="wall"><h2 id="choose-title" tabindex="-1"></h2></div>
+    <div class="wall"><h2 id="choose-title" tabindex="-1"></h2><span class="tranh" id="running" aria-hidden="true"></span></div>
       <p class="slip big">Đặt cho nó một chỗ dừng đi.</p>
       <div class="options" id="stops"><button class="option choice" type="button">Hết ly nước</button><button class="option choice" type="button">Hết một bài nhạc</button><button class="option choice" type="button">Tới giờ ăn cơm</button></div>
   </section>
 
   <section id="end" hidden>
-    <div class="wall"><h2 id="end-title" tabindex="-1"></h2></div>
+    <div class="wall"><h2 id="end-title" tabindex="-1"></h2><span class="tranh" id="resting" aria-hidden="true"></span></div>
       <div class="bill">
         <p id="result"></p>
         <h3>Không có trang cuối thì tự đặt chỗ dừng.</h3>

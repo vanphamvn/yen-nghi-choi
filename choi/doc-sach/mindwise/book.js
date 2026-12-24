@@ -1,7 +1,7 @@
 // Mindwise: guess what is behind three windows, then knock on three others and ask.
 // The answers are fixed. Nothing is rigged against the reader's choice.
-import { element, leaves, hold, show } from "/choi/doc-sach/sach.js";
-import { PEOPLE, street } from "./art.js";
+import { element, hold, show } from "/choi/doc-sach/sach.js";
+import { WINDOWS, hero, opened } from "./art.js";
 
 export const GUESS = [
   { clue: "Nhắn đúng một chữ: “Ừ.”", options: ["Đang giận", "Đang ăn mì, dính tay"], truth: 1, inside: "Đang ăn mì. Tay dính dầu, gõ được một chữ là giỏi rồi." },
@@ -23,10 +23,13 @@ let windows = [];
 
 function progress() {
   element("count").textContent = `${step}/${TOTAL} ô cửa`;
-  element("leaves").innerHTML = leaves(TOTAL, step);
 }
 
+// The bubble hangs on the window it comes from.
+const speaks = at => element("street").style.setProperty("--x", `${[16, 50, 84][at % 3]}%`);
+
 function open(at) {
+  speaks(at);
   windows[at].classList.add("open");
   windows[at].classList.remove("now");
   windows[at].setAttribute("aria-label", `Ô cửa ${at + 1}, đã mở`);
@@ -42,6 +45,7 @@ function guess() {
   element("guesses").hidden = false;
   element("next").hidden = true;
   windows.forEach((window, at) => window.classList.toggle("now", at === step));
+  speaks(step);
   hold();
 }
 
@@ -57,12 +61,13 @@ function knocking() {
     window.insertAdjacentHTML("beforeend", '<span class="hand" aria-hidden="true">?</span>');
   });
   hold();
+  speaks(GUESS.length);
   windows[GUESS.length].focus({ preventScroll: true });
 }
 
 function start() {
   step = hits = 0;
-  element("windows").innerHTML = all.map((_, at) => `<button class="window" type="button" disabled aria-label="Ô cửa ${at + 1}, đang đóng">${PEOPLE[at]}</button>`).join("");
+  element("windows").innerHTML = all.map((_, at) => `<button class="window" type="button" disabled aria-label="Ô cửa ${at + 1}, đang đóng">${WINDOWS[at]}</button>`).join("");
   windows = [...element("windows").children];
   windows.slice(GUESS.length).forEach((window, at) => window.addEventListener("click", () => {
     open(at + GUESS.length);
@@ -104,4 +109,5 @@ element("next").addEventListener("click", () => {
 });
 element("begin").addEventListener("click", start);
 element("again").addEventListener("click", start);
-element("hero").innerHTML = street;
+element("hero").innerHTML = hero;
+element("opened").innerHTML = opened;

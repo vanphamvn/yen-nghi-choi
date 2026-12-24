@@ -36,15 +36,17 @@
   </section>
 
   <section id="play" hidden>
-    <div class="wall"><p class="who" id="who" tabindex="-1"></p><div class="steps"><p class="count" id="count"></p><span class="leaves" id="leaves" aria-hidden="true"></span></div></div>
+    <article class="tt-panel" id="street">
+      <p class="tt-caption"><b id="count"></b> <span id="who" tabindex="-1"></span></p>
+      <h2 class="tt-bubble" id="clue" aria-live="polite"></h2>
       <div class="windows" id="windows"></div>
-      <div class="card heard"><h2 id="clue" aria-live="polite"></h2></div>
-      <div class="options" id="guesses" role="group" aria-labelledby="clue"><button class="option choice" type="button"></button><button class="option choice" type="button"></button></div>
-      <div class="actions"><button class="go" id="next" type="button" hidden></button></div>
+    </article>
+    <div class="options" id="guesses" role="group" aria-labelledby="clue"><button class="option choice" type="button"></button><button class="option choice" type="button"></button></div>
+    <div class="actions"><button class="go" id="next" type="button" hidden></button></div>
   </section>
 
   <section id="end" hidden>
-    <div class="wall"><h2 id="end-title" tabindex="-1"></h2></div>
+    <div class="wall"><h2 id="end-title" tabindex="-1"></h2><span class="tranh" id="opened" aria-hidden="true"></span></div>
       <div class="bill">
         <p id="result"></p>
         <h3>Muốn biết người ta nghĩ gì, hỏi rồi nghe.</h3>
