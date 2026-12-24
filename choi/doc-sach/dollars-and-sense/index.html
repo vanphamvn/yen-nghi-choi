@@ -3,57 +3,54 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#f2f1ea">
+<meta name="theme-color" content="#ffffff">
 <meta name="referrer" content="no-referrer">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,900;1,9..144,400&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shantell+Sans:wght@500;700;800&display=swap">
 <link rel="stylesheet" href="/choi/choi.css">
 <link rel="stylesheet" href="/choi/hieu-nhau/hieu-nhau.css">
+<link rel="stylesheet" href="/choi/truyen-tranh/truyen-tranh.css">
 <link rel="stylesheet" href="/choi/doc-sach/sach.css">
+<link rel="stylesheet" href="/choi/doc-sach/dollars-and-sense/book.css">
 <title>Dollars and Sense | Sách này chơi được</title>
 <link rel="canonical" href="https://yencafeday.com/choi/doc-sach/dollars-and-sense/">
 <link rel="stylesheet" href="/season/season.css">
 <script src="/season/season.js"></script>
 </head>
 <body>
-<main class="page" id="page" data-pack="di-hoc">
+<main class="page" id="page">
   <svg class="shade" id="shade" viewBox="0 0 600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
   <header class="top"><a class="home" href="/" aria-label="Yên Coffee &amp; Tea, về trang chủ"><span class="logo"></span></a><a class="back" href="/choi/doc-sach/">Kệ sách</a></header>
 
   <section id="start">
-    <div class="wall"><h1 id="start-title" tabindex="-1">Dollars and Sense</h1><p class="by">Dan Ariely và Jeff Kreisler</p></div>
-    <div class="floor"><div class="set"><i class="chair far"></i><i class="chair near"></i><div class="table">
+    <div class="wall bia">
+      <h1 id="start-title" tabindex="-1">Dollars and Sense</h1><p class="by">Dan Ariely và Jeff Kreisler</p>
       <span class="hero" id="hero" aria-hidden="true"></span>
       <p class="slip big">Trả bằng tiền mặt. Rồi trả bằng một tiếng “tít”. Nhớ được mình xài bao nhiêu không?</p>
+    </div>
       <div class="actions"><button class="go" id="begin" type="button" disabled>Đi chợ đêm</button></div>
       <noscript><p class="slip">Trang này cần JavaScript để chạy.</p></noscript>
-    </div></div>
-    <p class="note" id="unofficial">Khoảng 1 phút. Yên tự làm từ một ý trong sách, không phải ấn phẩm của tác giả hay nhà xuất bản.</p></div>
+    <p class="note" id="unofficial">Khoảng 1 phút. Yên tự làm từ một ý trong sách, không phải ấn phẩm của tác giả hay nhà xuất bản.</p>
   </section>
 
   <section id="pay" hidden>
     <div class="wall"><p class="who" id="way"></p><div class="steps"><p class="count" id="count"></p><span class="leaves" id="leaves" aria-hidden="true"></span></div></div>
-    <div class="floor"><div class="set"><i class="chair far"></i><i class="chair near"></i><div class="table">
       <article class="card stall"><span class="art" id="art" aria-hidden="true"></span><div><h2 id="thing" tabindex="-1"></h2><p class="cost" id="cost"></p></div></article>
       <div class="cash" id="cash"><p class="slip" id="given" role="status"></p><div class="piles" id="piles" role="group" aria-label="Chọn tiền"></div></div>
       <div class="actions"><button class="go" id="hand" type="button" hidden>Đưa tiền</button><button class="go beep" id="beep" type="button" hidden>Tít!</button></div>
-    </div></div></div>
   </section>
 
   <section id="guess" hidden>
     <div class="wall"><p class="who" id="guess-title" tabindex="-1">Hết chợ. Mỗi lượt xài hết bao nhiêu?</p></div>
-    <div class="floor"><div class="set"><i class="chair far"></i><i class="chair near"></i><div class="table">
       <div class="slip pull"><label for="paper">Lượt tiền mặt <output id="paper-out" for="paper"></output></label><input id="paper" type="range" min="0" max="150" step="5" value="75"></div>
       <div class="slip pull"><label for="phone">Lượt “tít” <output id="phone-out" for="phone"></output></label><input id="phone" type="range" min="0" max="150" step="5" value="75"></div>
       <div class="actions"><button class="go" id="count-up" type="button">Tính tiền</button></div>
-    </div></div></div>
   </section>
 
   <section id="end" hidden>
     <div class="wall"><h2 id="end-title" tabindex="-1"></h2></div>
-    <div class="floor"><div class="set"><i class="chair far"></i><i class="chair near"></i><div class="table">
       <div class="receipts" id="receipts"></div>
       <div class="bill">
         <p id="result"></p>
@@ -61,9 +58,8 @@
         <p>Jeff Kreisler, một trong hai tác giả, nói kiểu trả lẹ làm người ta ít để ý là mình đang trả, rồi dễ quên đã xài bao nhiêu. Một nhóm khác gom 71 bài nghiên cứu lại: không dùng tiền mặt thì người ta xài nhiều hơn, mà chỉ hơn chút xíu.</p>
         <details><summary>Nguồn, và phần Yên tự thêm</summary><ul><li><a href="https://www.successpodcast.com/show-notes/2018/2/7/why-your-brain-struggles-to-understand-money-with-jeff-kreisler" target="_blank" rel="noopener noreferrer">Jeff Kreisler trả lời phỏng vấn, 2018</a><br>Ý này Yên lấy từ bài phỏng vấn, chưa đọc cuốn sách.</li><li><a href="https://doi.org/10.1016/j.jretai.2024.05.003" target="_blank" rel="noopener noreferrer">Schomburgk, Belli và Hoffmann, 2024</a><br>Yên đọc phần tóm tắt. Nhóm này không viết cuốn sách.</li><li>Chợ đêm, món và giá là Yên bịa. Chơi một lần không chứng minh được gì.</li></ul></details>
       </div>
-      <div class="idea"><span class="cover" aria-hidden="true"></span><p>Muốn đọc thêm: <cite>Dollars and Sense</cite>, Dan Ariely và Jeff Kreisler</p></div>
+      <div class="idea"><img class="cover" src="/choi/doc-sach/dollars-and-sense/bia.svg" alt="" width="72" height="96"><p>Muốn đọc thêm: <cite>Dollars and Sense</cite>, Dan Ariely và Jeff Kreisler</p></div>
       <div class="actions"><button class="go" id="again" type="button">Đi chợ lần nữa</button><a class="back" href="/choi/doc-sach/">Cuốn khác</a></div>
-    </div></div></div>
   </section>
 </main>
 <script type="module" src="/choi/doc-sach/dollars-and-sense/book.js"></script>

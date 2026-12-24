@@ -1,6 +1,7 @@
 // Range: learn to rock a hammock, then meet three stuck things that nobody explains. The same rocking frees them all.
-import { element, hold, leaves, show } from "/choi/doc-sach/sach.js";
-import { face } from "/choi/tin-hay-xao/art.js";
+import { element, hold, show } from "/choi/doc-sach/sach.js";
+import { setScene } from "/choi/truyen-tranh/truyen-tranh.js";
+import { PLACE, picture, hero, frames } from "./art.js";
 
 const ENOUGH = 6; // moves to the other side
 const PLACES = [
@@ -17,37 +18,15 @@ let pulled = 0; // pulls in all places
 let hinted = false;
 let done = false;
 
-const box = (x, y, w, h, fill, r = 0) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${fill}"/>`;
-const shape = (d, fill) => `<path d="${d}" fill="${fill}"/>`;
-const line = (d, stroke, width = 4) => `<path d="${d}" fill="none" stroke="${stroke}" stroke-width="${width}" stroke-linecap="round" stroke-linejoin="round"/>`;
-const head = (name, x, y, size) => `<g class="cut">${face(name).replace("<svg ", `<svg x="${x - size / 2}" y="${y - size / 2}" width="${size}" height="${size}" `)}</g>`;
-const guest = (name, x, y, shirt, size = 72) => shape(`M${x - 28} 182V${y + 50}q0-22 28-22t28 22v132z`, shirt) + head(name, x, y, size);
-const moving = inner => `<g class="move" id="move">${inner}</g>`;
-const zed = (x, y) => `<text x="${x}" y="${y}" font-size="24" font-weight="700" fill="#fffdf6">z</text><text x="${x + 18}" y="${y - 16}" font-size="17" font-weight="700" fill="#fffdf6">z</text>`;
-const lids = [153, 167].map(x => `<circle cx="${x}" cy="92" r="6" fill="#f0c14b"/>${line(`M${x - 4} 92q4 4 8 0`, "#171a1c", 2)}`).join("");
-const wheel = x => `<circle cx="${x}" cy="132" r="19" fill="#171a1c"/><circle cx="${x}" cy="132" r="11" fill="#e3d8bd"/><path d="M${x - 11} 132h22M${x} 121v22" stroke="#171a1c" stroke-width="3"/>`;
-const spoon = (x, turn) => `<g transform="translate(${x} 104) rotate(${turn})"><path d="M0 0v-34" stroke="#c4ced2" stroke-width="5"/><ellipse cy="-38" rx="8" ry="11" fill="#dbe6ea"/></g>`;
-const SCENES = {
-  hammock: over => box(0, 0, 320, 180, over ? "#47525a" : "#c2d5e3") + box(0, 158, 320, 22, "#7d8f3a") + box(30, 0, 20, 164, "#644629") + box(270, 0, 20, 164, "#644629")
-    + moving(line("M42 34 92 82M278 34 228 82", "#efe3c8", 4) + shape("M84 74q76 100 152 0z", "#a3202b") + head("duck", 160, 88, 66) + (over ? lids : "") + shape("M96 92q64 24 128 0-22 38-64 38t-64-38z", "#f0c14b")) + (over ? zed(206, 48) : ""),
-  radish: over => box(0, 0, 320, 180, "#c2d5e3") + guest("rabbit", 62, over ? 48 : 66, "#a3202b") + moving(over ? "" : line("M176 78q-20-32-40-30M178 78V34M180 78q20-32 42-30", "#40561f", 9) + shape("M142 88q36-24 72 0 4 50-36 88-40-38-36-88z", "#fffdf6") + shape("M142 88q36-24 72 0l-2 14q-34-14-68 0z", "#cf6a7c"))
-    + shape("M0 118q80-10 160 0t160 0v62H0z", "#8d5a34") + (over ? shape("M140 118q38 16 76 0l-8 14h-60z", "#5d3a20") + `<g transform="translate(34 14) rotate(12 190 60) scale(.84)">${line("M190 26q-16-18-32-14M192 26V4M194 26q16-18 32-14", "#40561f", 8)}${shape("M160 34q32-20 64 0 2 36-32 66-34-30-32-66z", "#fffdf6")}${shape("M160 34q32-20 64 0l-2 12q-30-12-60 0z", "#cf6a7c")}</g>` + head("turtle", 180, 108, 62) + `<text x="222" y="98" font-size="22" font-weight="700" fill="#6a2028">z</text>` : `<g class="crack">${line("M136 122l-22 12M218 122l24 12M178 124v20", "#5d3a20", 4)}</g>`),
-  cart: over => box(0, 0, 320, 180, "#cfd6ac") + box(0, 140, 320, 40, "#b9a37e") + (over ? line("M20 92h44M10 112h36M30 130h40", "#fffdf6", 5) + `<g transform="translate(92 -8)">${cart}</g>` + guest("dog", 54, 80, "#3f6f9a", 60) : guest("dog", 44, 76, "#3f6f9a") + moving(`<g transform="translate(0 8)">${cart}</g>`)) + shape(over ? "M40 160q40-10 80 0t-10 14H50z" : "M86 146q90-16 184 0 16 26-92 26T86 146z", "#6b4a2e"),
-  drawer: over => box(0, 0, 320, 180, "#eac3b4") + guest("cat", 58, 72, "#40561f") + `<g id="chest">${box(118, 30, 176, 150, "#8d4d24", 4)}${box(110, 22, 192, 14, "#b3682d", 3)}${box(132, 126, 148, 46, "#b3682d", 3)}<circle cx="206" cy="149" r="6" fill="#f0c14b"/>${box(132, 48, 148, 62, "#3b2114", 3)}`
-    + (over ? [[150, -14], [170, 8], [190, -6], [210, 12], [230, -10], [250, 6], [264, 16]].map(([x, turn]) => spoon(x, turn)).join("") : "") + moving(box(over ? 122 : 134, over ? 84 : 50, over ? 168 : 144, over ? 52 : 58, "#c57a45", 3) + `<circle cx="206" cy="${over ? 110 : 79}" r="8" fill="#f0c14b"/>`) + `</g>`
-};
-const cart = box(96, 74, 134, 44, "#b3682d", 5) + box(96, 74, 134, 9, "#d08a52", 4) + line("M230 86 268 66", "#644629", 8) + [[112, 62], [140, 58], [168, 62], [196, 58], [214, 64], [126, 46], [154, 44], [182, 46]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="15" fill="#7d8f3a"/><path d="M${x - 8} ${y}q8-9 16 0" stroke="#40561f" stroke-width="3" fill="none"/>`).join("") + wheel(126) + wheel(202);
-const picture = over => `<svg viewBox="0 0 320 180" class="${PLACES[at].id}">${SCENES[PLACES[at].id](over)}</svg>`;
-
 function arrive() {
   const place = PLACES[at];
   side = moves = pulls = 0;
   done = false;
   element("where").textContent = place.where;
   element("count").textContent = `Chỗ ${at + 1}/${PLACES.length}`;
-  element("leaves").innerHTML = leaves(PLACES.length, at);
-  element("art").innerHTML = picture(false);
-  element("art").classList.remove("still");
+  element("art").innerHTML = picture(place.id, false);
+  element("swing").className = "swing " + place.id;
+  setScene(element("swing"), PLACE[place.id].place, PLACE[place.id]);
   element("words").textContent = place.words;
   element("tip").textContent = place.tip;
   element("moves").hidden = false;
@@ -58,10 +37,11 @@ function arrive() {
 }
 
 function pose(strain = false) {
-  const style = element("art").style;
+  const style = element("swing").style;
   style.setProperty("--side", side);
   style.setProperty("--moves", moves);
-  element("art").classList.toggle("strain", strain);
+  element("swing").classList.remove("strain");
+  if (strain) { void element("swing").offsetWidth; element("swing").classList.add("strain"); }
 }
 
 function rock(way) {
@@ -88,8 +68,9 @@ function finish() {
   const place = PLACES[at];
   done = true;
   drag = null;
-  element("art").innerHTML = picture(true);
-  element("art").classList.add("still");
+  element("art").innerHTML = picture(place.id, true);
+  element("swing").classList.add("still");
+  if (PLACE[place.id].over) setScene(element("swing"), PLACE[place.id].place, { ...PLACE[place.id], tint: PLACE[place.id].over });
   side = 0;
   pose();
   element("words").textContent = place.done;
@@ -134,4 +115,5 @@ element("next").addEventListener("click", () => {
 function start() { at = pulled = 0; hinted = false; arrive(); }
 element("begin").addEventListener("click", start);
 element("again").addEventListener("click", start);
-element("hero").innerHTML = picture(false).replace(' id="move"', "");
+element("hero").innerHTML = hero;
+element("frames").innerHTML = frames;

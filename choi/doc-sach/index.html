@@ -3,21 +3,38 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;0,9..144,900;1,9..144,400&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shantell+Sans:wght@500;700;800&display=swap">
 <link rel="stylesheet" href="/choi/choi.css">
+<link rel="stylesheet" href="/choi/truyen-tranh/truyen-tranh.css">
 <title>Sách này chơi được | Góc chơi</title>
 <link rel="canonical" href="https://yencafeday.com/choi/doc-sach/">
 <style>
-.book{display:grid;grid-template-columns:minmax(92px, .55fr) minmax(0,1fr);align-items:center;gap:clamp(14px,4vw,28px);padding:clamp(12px,4vw,28px);background:var(--paper);color:inherit;text-decoration:none;box-shadow:0 12px 30px #39281924}
-.cover{display:block;overflow:hidden;aspect-ratio:3/4;background:var(--c);border-left:7px solid #0003;box-shadow:3px 6px 9px #37191635}
-.book strong{display:block;font:600 clamp(20px,5vw,33px)/1.12 var(--serif);margin:.2em 0 .45em}
-.book .open{display:block;font-weight:700;color:var(--burg);margin-top:.75em}
-.shelf{display:grid;gap:16px}
-.cover svg{display:block;width:100%;height:100%}
-@media (min-width:900px){.page > .shelf{max-width:1000px;grid-template-columns:repeat(3,1fr)}.book{grid-template-columns:1fr;align-content:start}.cover{width:62%;margin:0 auto}.page > :not(.shelf){max-width:1000px}}
+/* The bookshelf of the café: every book stands in its own compartment, with a paper label under it */
+.page{align-content:start}
+.page > .wall{max-width:1160px}
+.wall{--nen:url(/choi/truyen-tranh/tranh/ke.webp);--nen-at:30% 45%;justify-content:space-between;min-height:clamp(210px,34dvh,340px)}
+.shelf{--wood:#b5672f;--deep:#4a2114;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;padding:9px;border:4px solid var(--ink);background:repeating-linear-gradient(3deg,transparent 0 13px,#8a4a1f 13px 15px),var(--wood)}
+.book{display:flex;flex-direction:column;min-width:0;border:4px solid var(--ink);background:var(--caption);color:inherit;text-decoration:none}
+.niche{display:flex;justify-content:center;align-items:flex-end;height:clamp(140px,40vw,190px);padding:14px 0 0;overflow:hidden;border-bottom:4px solid var(--ink);background:linear-gradient(90deg,#1a0e2c88,transparent 16px),linear-gradient(#1a0e2c88,transparent 20px),radial-gradient(#6b3220 32%,transparent 36%) 0 0/9px 9px,var(--deep)}
+.niche img,.niche svg{width:auto;height:100%;aspect-ratio:3/4}
+.niche img{box-sizing:border-box;border:3px solid var(--ink);border-left-width:8px;border-bottom:0;object-fit:cover;object-position:50% 0;transform-origin:0 100%}
+.book:nth-child(5n + 2) img{transform:rotate(4deg) translateY(1%)}
+.book:nth-child(7n + 4) img{transform-origin:100% 100%;transform:rotate(-5deg) translateY(1%)}
+.label{flex:1;display:flex;flex-direction:column;padding:6px 9px 9px;font-size:15px;line-height:1.35}
+.label .fine{font-size:14px;line-height:1.3}
+.label strong{margin:1px 0 5px;font:800 clamp(17px,5vw,25px)/1.1 var(--font)}
+.book[href*=procrastination] strong{font-size:clamp(14px,4.2vw,20px)}
+.label .open{align-self:flex-start;margin-top:auto;padding:1px 10px 4px;background:var(--ink);color:var(--yellow);font-weight:700;font-size:16px;transform:translateY(3px)}
+.book:is(a:hover,a:focus-visible){background:var(--yellow)}
+.spare{display:none}
+@media (max-width:374px){.shelf{gap:6px;padding:6px}.label{padding:5px 6px 8px;font-size:14px}.label .fine{font-size:13px}.label strong{font-size:16px;letter-spacing:-.02em}}
+@media (min-width:600px){.shelf{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;padding:12px}.niche{height:200px}.label{padding:8px 12px 12px;font-size:17px}.spare{display:flex}.spare .niche{flex:1;border-bottom:0}.spare svg{height:190px}}
+@media (min-width:900px){.shelf{grid-template-columns:repeat(5,minmax(0,1fr))}.niche{height:210px}.label strong{font-size:22px}.wall{--nen-at:30% 42%}}
+@media (orientation:landscape) and (max-height:480px){.wall{min-height:0;gap:6px}.shelf{grid-template-columns:repeat(4,minmax(0,1fr))}.spare{display:none}.niche{height:150px}}
 </style>
 <link rel="stylesheet" href="/season/season.css">
 <script src="/season/season.js"></script>
@@ -25,64 +42,65 @@
 <body>
 <main class="page">
   <header class="top"><a class="home" href="/" aria-label="Yên Coffee &amp; Tea, về trang chủ"><span class="logo"></span></a><a class="back" href="/choi/">Góc chơi</a></header>
-  <div><h1>Sách này chơi được</h1><p class="lede">Mỗi cuốn một trò. Khỏi đọc trước.</p></div>
+  <div class="wall"><h1>Sách này chơi được</h1><p class="lede">Mỗi cuốn một trò. Khỏi đọc trước.</p></div>
   <div class="shelf">
   <a class="book" href="/choi/doc-sach/mindwise/">
-    <span class="cover" style="--c:#40561f" aria-hidden="true"><svg viewBox="0 0 100 133" preserveAspectRatio="xMidYMid slice"><path d='M14 24h72v72H14z' fill='#fffdf6'/><path d='M20 30h60v60H20z' fill='#f0c877'/><circle cx='50' cy='56' r='13' fill='#e8b488'/><path d='M30 90q0-18 20-18t20 18z' fill='#6a2028'/><path d='M36 55q-2-17 14-17t14 17q-8-9-28 0z' fill='#2b1a12'/><path d='M8 28h14v66H8zM78 28h14v66H78z' fill='#7d8f3a'/></svg></span>
-    <span><span class="fine">Nicholas Epley</span><strong>Mindwise</strong>Cửa đóng rồi. Đoán được bạn mình đang nghĩ gì không?<span class="open">Đoán thử</span></span>
+    <span class="niche"><img src="/choi/doc-sach/mindwise/bia.svg" alt="" width="120" height="160"></span>
+    <span class="label"><span class="fine">Nicholas Epley</span><strong>Mindwise</strong>Cửa đóng rồi. Đoán được bạn mình đang nghĩ gì không?<span class="open">Đoán thử</span></span>
   </a>
   <a class="book" href="/choi/doc-sach/make-it-stick/">
-    <span class="cover" style="--c:#b06a35" aria-hidden="true"><svg viewBox="0 0 100 133" preserveAspectRatio="xMidYMid slice"><circle cx='50' cy='60' r='40' fill='#874b26'/><circle cx='50' cy='60' r='35' fill='#d99058'/><path d='M22 62q7 6 15 0 2-7 11-5-4-18 10-19 12 0 11 12 0 5-4 8 9 5 5 15-5 10-22 10-25-1-26-21z' fill='#f0c14b'/><path d='M69 46l11 3-11 5z' fill='#6a2028'/><circle cx='60' cy='46' r='2.500' fill='#171a1c'/></svg></span>
-    <span><span class="fine">Brown, Roediger, McDaniel</span><strong>Make It Stick</strong>Sáu bàn, sáu món bỏ quên. Nhớ được mấy?<span class="open">Nhìn thử</span></span>
+    <span class="niche"><img src="/choi/doc-sach/make-it-stick/bia.svg" alt="" width="120" height="160"></span>
+    <span class="label"><span class="fine">Brown, Roediger, McDaniel</span><strong>Make It Stick</strong>Sáu bàn, sáu món bỏ quên. Nhớ được mấy?<span class="open">Nhìn thử</span></span>
   </a>
   <a class="book" href="/choi/doc-sach/irresistible/">
-    <span class="cover" style="--c:#2f5678" aria-hidden="true"><svg viewBox="0 0 100 133" preserveAspectRatio="xMidYMid slice"><path d='M26 0h48v62q0 8-8 8H34q-8 0-8-8z' fill='#171a1c'/><path d='M31 0h38v130H31z' fill='#dfe5e6'/><path d='M34 8h32v20H34zM34 34h32v20H34zM34 60h32v20H34zM34 86h32v20H34zM34 112h32v20H34z' fill='#a3202b'/><path d='M34 22h32v6H34zM34 48h32v6H34zM34 74h32v6H34zM34 100h32v6H34z' fill='#fffdf6'/></svg></span>
-    <span><span class="fine">Adam Alter</span><strong>Irresistible</strong>Lướt tới món cuối cùng rồi nghỉ. Dễ mà.<span class="open">Lướt thử</span></span>
+    <span class="niche"><img src="/choi/doc-sach/irresistible/bia.svg" alt="" width="120" height="160"></span>
+    <span class="label"><span class="fine">Adam Alter</span><strong>Irresistible</strong>Lướt tới món cuối cùng rồi nghỉ. Dễ mà.<span class="open">Lướt thử</span></span>
   </a>
   <a class="book" href="/choi/doc-sach/how-charts-lie/">
-    <span class="cover" style="--c:#7a5230" aria-hidden="true"><svg viewBox="0 0 100 133" preserveAspectRatio="xMidYMid slice"><path d='M20 108h66M20 108V24' stroke='#fffdf6' stroke-width='4' fill='none'/><path d='M30 76h20v32H30z' fill='#f0c14b'/><path d='M58 34h20v74H58z' fill='#e58b4a'/><path d='M14 108q9-7 18 0t18 0 18 0 18 0' stroke='#fffdf6' stroke-width='6' fill='none'/></svg></span>
-    <span><span class="fine">Alberto Cairo</span><strong>How Charts Lie</strong>98 ly với 100 ly. Làm sao cho nhìn như gấp đôi?<span class="open">Kéo thử</span></span>
+    <span class="niche"><img src="/choi/doc-sach/how-charts-lie/bia.svg" alt="" width="120" height="160"></span>
+    <span class="label"><span class="fine">Alberto Cairo</span><strong>How Charts Lie</strong>98 ly với 100 ly. Làm sao cho nhìn như gấp đôi?<span class="open">Kéo thử</span></span>
   </a>
   <a class="book" href="/choi/doc-sach/verified/">
-    <span class="cover" style="--c:#3f6f4c" aria-hidden="true"><svg viewBox="0 0 100 133" preserveAspectRatio="xMidYMid slice"><path d='M14 34h64v58H14z' fill='#fffdf6'/><path d='M14 34h64v12H14z' fill='#6a2028'/><circle cx='34' cy='66' r='12' fill='#f0c14b'/><path d='M52 60h18M52 70h18' stroke='#c9c3b2' stroke-width='5'/><path d='M50 104h36m-13-13 14 13-14 13' stroke='#fffdf6' stroke-width='8' fill='none' stroke-linecap='round' stroke-linejoin='round'/></svg></span>
-    <span><span class="fine">Caulfield, Wineburg</span><strong>Verified</strong>Trang này đẹp quá trời. Tin được không?<span class="open">Soi thử</span></span>
+    <span class="niche"><img src="/choi/doc-sach/verified/bia.svg" alt="" width="120" height="160"></span>
+    <span class="label"><span class="fine">Caulfield, Wineburg</span><strong>Verified</strong>Trang này đẹp quá trời. Tin được không?<span class="open">Soi thử</span></span>
   </a>
   <a class="book" href="/choi/doc-sach/foolproof/">
-    <span class="cover" style="--c:#a3202b" aria-hidden="true"><svg viewBox="0 0 100 133" preserveAspectRatio="xMidYMid slice"><path d='M50 8l10 20 22-10-4 24 24 4-20 16 20 16-24 4 4 24-22-10-10 20-10-20-22 10 4-24-24-4 20-16-20-16 24-4-4-24 22 10z' fill='#f0c14b'/><path d='M32 56l2-21 14 10h6l14-10 2 21q2 24-19 24T32 56z' fill='#b3682d'/><circle cx='43' cy='58' r='5' fill='#fffdf6'/><circle cx='59' cy='58' r='5' fill='#fffdf6'/><circle cx='43' cy='58' r='2' fill='#171a1c'/><circle cx='59' cy='58' r='2' fill='#171a1c'/><path d='M47 68h8l-4 4z' fill='#6a2028'/></svg></span>
-    <span><span class="fine">Sander van der Linden</span><strong>Foolproof</strong>Mèo uống nước. Làm sao cho cả xóm bấm vào coi?<span class="open">Viết thử</span></span>
+    <span class="niche"><img src="/choi/doc-sach/foolproof/bia.svg" alt="" width="120" height="160"></span>
+    <span class="label"><span class="fine">Sander van der Linden</span><strong>Foolproof</strong>Mèo uống nước. Làm sao cho cả xóm bấm vào coi?<span class="open">Viết thử</span></span>
   </a>
   <a class="book" href="/choi/doc-sach/dollars-and-sense/">
-    <span class="cover" style="--c:#8d4d24" aria-hidden="true"><svg viewBox="0 0 100 133" preserveAspectRatio="xMidYMid slice"><path d="M20 30l44-8 5 26-44 8z" fill="#40561f"/><path d="M30 38l44 2-1 26-44-2z" fill="#a3202b"/><rect x="12" y="54" width="78" height="54" rx="8" fill="#b3682d"/><path d="M18 62h66M18 100h66" stroke="#e3b27c" stroke-width="2" stroke-dasharray="5 4"/><rect x="64" y="70" width="30" height="20" rx="8" fill="#5f3418"/><circle cx="74" cy="80" r="5" fill="#f0c14b"/></svg></span>
-    <span><span class="fine">Dan Ariely, Jeff Kreisler</span><strong>Dollars and Sense</strong>Tiền mặt với một tiếng “tít”. Lượt nào nhớ rõ hơn?<span class="open">Trả thử</span></span>
+    <span class="niche"><img src="/choi/doc-sach/dollars-and-sense/bia.svg" alt="" width="120" height="160"></span>
+    <span class="label"><span class="fine">Dan Ariely, Jeff Kreisler</span><strong>Dollars and Sense</strong>Tiền mặt với một tiếng “tít”. Lượt nào nhớ rõ hơn?<span class="open">Trả thử</span></span>
   </a>
   <a class="book" href="/choi/doc-sach/behind-their-screens/">
-    <span class="cover" style="--c:#2c5a7a" aria-hidden="true"><svg viewBox="0 0 100 133" preserveAspectRatio="xMidYMid slice"><circle cx="54" cy="52" r="29" fill="#f0c14b"/><path d="M48 25q0-16 10-9-5 3-3 10z" fill="#f0c14b"/><circle cx="43" cy="46" r="4" fill="#171a1c"/><circle cx="65" cy="46" r="4" fill="#171a1c"/><rect x="31" y="58" width="46" height="66" rx="8" fill="#171a1c"/><circle cx="41" cy="68" r="4.500" fill="#47525a"/><circle cx="53" cy="68" r="3" fill="#47525a"/></svg></span>
-    <span><span class="fine">Weinstein, James</span><strong>Behind Their Screens</strong>Vịt lại cắm mặt vô điện thoại. Có chuyện gì trong đó?<span class="open">Làm Vịt thử</span></span>
+    <span class="niche"><img src="/choi/doc-sach/behind-their-screens/bia.svg" alt="" width="120" height="160"></span>
+    <span class="label"><span class="fine">Weinstein, James</span><strong>Behind Their Screens</strong>Vịt lại cắm mặt vô điện thoại. Có chuyện gì trong đó?<span class="open">Làm Vịt thử</span></span>
   </a>
   <a class="book" href="/choi/doc-sach/youre-not-listening/">
-    <span class="cover" style="--c:#6a2028" aria-hidden="true"><svg viewBox="0 0 100 133" preserveAspectRatio="xMidYMid slice"><path d="M20 82q-10-52 32-52t32 52q-10 20-32 20t-32-20z" fill="#7d8f3a"/><circle cx="36" cy="32" r="12" fill="#7d8f3a"/><circle cx="68" cy="32" r="12" fill="#7d8f3a"/><circle cx="36" cy="31" r="5" fill="#fffdf6"/><circle cx="68" cy="31" r="5" fill="#fffdf6"/><path d="M12 72q-6-20 14-20 6-14 24-8 18-10 28 6 18 0 12 20 2 18-18 16-10 12-24 4-14 8-22-2-16 0-14-16z" fill="#f0c14b"/><path d="M28 66h46M34 76h34" stroke="#6a2028" stroke-width="5" stroke-linecap="round"/></svg></span>
-    <span><span class="fine">Kate Murphy</span><strong>You're Not Listening</strong>Cóc đang kể mà bạn cũng có chuyện. Nhịn được không?<span class="open">Nghe thử</span></span>
+    <span class="niche"><img src="/choi/doc-sach/youre-not-listening/bia.svg" alt="" width="120" height="160"></span>
+    <span class="label"><span class="fine">Kate Murphy</span><strong>You're Not Listening</strong>Cóc đang kể mà bạn cũng có chuyện. Nhịn được không?<span class="open">Nghe thử</span></span>
   </a>
   <a class="book" href="/choi/doc-sach/solving-the-procrastination-puzzle/">
-    <span class="cover" style="--c:#39465a" aria-hidden="true"><svg viewBox="0 0 100 133" preserveAspectRatio="xMidYMid slice"><path d="M0 100h100v33H0z" fill="#8d5a34"/><path d="M18 54l-3-30 22 16zM82 54l3-30-22 16z" fill="#3b2114"/><path d="M12 108Q8 40 50 36t38 72q-6-6-12 0-7-6-13 0-6-6-13 0-6-6-13 0-6-6-13 0-6-6-12 0z" fill="#6a2028"/><path d="M12 84q38-10 76 0M18 60q32-10 64 0" stroke="#a3202b" stroke-width="4" fill="none"/><circle cx="39" cy="68" r="9" fill="#f0c14b"/><circle cx="62" cy="68" r="9" fill="#f0c14b"/><circle cx="41" cy="69" r="4" fill="#171a1c"/><circle cx="64" cy="69" r="4" fill="#171a1c"/></svg></span>
-    <span><span class="fine">Timothy A. Pychyl</span><strong>Solving the Procrastination Puzzle</strong>Bài tập nằm dưới mền. Để mai thì nó mọc sừng.<span class="open">Kéo mền thử</span></span>
+    <span class="niche"><img src="/choi/doc-sach/solving-the-procrastination-puzzle/bia.svg" alt="" width="120" height="160"></span>
+    <span class="label"><span class="fine">Timothy A. Pychyl</span><strong>Solving the Procrastination Puzzle</strong>Bài tập nằm dưới mền. Để mai thì nó mọc sừng.<span class="open">Kéo mền thử</span></span>
   </a>
   <a class="book" href="/choi/doc-sach/wisest-one-in-the-room/">
-    <span class="cover" style="--c:#59656b" aria-hidden="true"><svg viewBox="0 0 100 133" preserveAspectRatio="xMidYMid slice"><path d="M0 104h100" stroke="#f6f3e8" stroke-width="3" stroke-dasharray="13 9"/><path d="M8 14h40v18H30l-8 9v-9H8z" fill="#cfd6ac"/><path d="M52 14h40v18H78v9l-8-9H52z" fill="#f0c14b"/><path d="M16 23h24M60 23h24" stroke="#6a2028" stroke-width="4" stroke-linecap="round"/><g fill="none" stroke="#171a1c" stroke-width="4"><circle cx="29" cy="85" r="13"/><circle cx="73" cy="85" r="13"/></g><path d="M29 85l13-18h20l11 18M42 67l10 18H29M52 85l10-18-2-7h8" stroke="#f0c14b" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M37 65q0-16 12-16 10 0 8 16z" fill="#a3202b"/><circle cx="50" cy="43" r="9" fill="#e8b488"/><path d="M39 42q0-12 11-12t11 12z" fill="#fffdf6"/></svg></span>
-    <span><span class="fine">Thomas Gilovich, Lee Ross</span><strong>The Wisest One in the Room</strong>Người thì rề rề, người thì chạy ẩu. Còn bạn?<span class="open">Đạp thử</span></span>
+    <span class="niche"><img src="/choi/doc-sach/wisest-one-in-the-room/bia.svg" alt="" width="120" height="160"></span>
+    <span class="label"><span class="fine">Thomas Gilovich, Lee Ross</span><strong>The Wisest One in the Room</strong>Người thì rề rề, người thì chạy ẩu. Còn bạn?<span class="open">Đạp thử</span></span>
   </a>
   <a class="book" href="/choi/doc-sach/co-intelligence/">
-    <span class="cover" style="--c:#47525a" aria-hidden="true"><svg viewBox="0 0 100 133" preserveAspectRatio="xMidYMid slice"><path d="M8 133V92h17V58h17v46h17V40h17v44h17v49z" fill="#a3202b"/><path d="M8 92h17M25 58h17M42 104h17M59 40h17M76 84h17" stroke="#fffdf6" stroke-width="4"/><path d="M4 70h92" stroke="#f0c14b" stroke-width="5" stroke-dasharray="9 7"/></svg></span>
-    <span><span class="fine">Ethan Mollick</span><strong>Co-Intelligence</strong>Máy việc gì cũng nhận. Mà làm nổi tới đâu?<span class="open">Kéo thử</span></span>
+    <span class="niche"><img src="/choi/doc-sach/co-intelligence/bia.svg" alt="" width="120" height="160"></span>
+    <span class="label"><span class="fine">Ethan Mollick</span><strong>Co-Intelligence</strong>Máy việc gì cũng nhận. Mà làm nổi tới đâu?<span class="open">Kéo thử</span></span>
   </a>
   <a class="book" href="/choi/doc-sach/range/">
-    <span class="cover" style="--c:#40561f" aria-hidden="true"><svg viewBox="0 0 100 133" preserveAspectRatio="xMidYMid slice"><path d="M14 0v133M86 0v133" stroke="#644629" stroke-width="9"/><path d="M14 40q36 74 72 0" fill="#a3202b"/><path d="M14 40q36 34 72 0" fill="#f0c14b"/><circle cx="50" cy="56" r="15" fill="#f0c14b"/><path d="M41 55q3 4 6 0M53 55q3 4 6 0" stroke="#171a1c" stroke-width="2.500" fill="none" stroke-linecap="round"/><path d="M45 62h10l-5 5z" fill="#b3682d"/><path d="M30 112h40M36 105l-8 7 8 7M64 105l8 7-8 7" stroke="#fffdf6" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-    <span><span class="fine">David Epstein</span><strong>Range</strong>Đưa võng cho Vịt con ngủ. Rồi sao mở được hộc tủ?<span class="open">Đưa thử</span></span>
+    <span class="niche"><img src="/choi/doc-sach/range/bia.svg" alt="" width="120" height="160"></span>
+    <span class="label"><span class="fine">David Epstein</span><strong>Range</strong>Đưa võng cho Vịt con ngủ. Rồi sao mở được hộc tủ?<span class="open">Đưa thử</span></span>
   </a>
   <a class="book" href="/choi/doc-sach/the-ritual-effect/">
-    <span class="cover" style="--c:#47525a" aria-hidden="true"><svg viewBox="0 0 100 133" preserveAspectRatio="xMidYMid slice"><path d="M50 0h50v133H50z" fill="#f0c14b"/><path d="M74 66q22-2 20 14t-26 14" fill="none" stroke="#a3202b" stroke-width="8"/><path d="M50 56h29l-7 54H50z" fill="#a3202b"/><path d="M50 56H21l7 54h22z" fill="#c9ced0"/><path d="M50 30q24 0 33 20H50z" fill="#40561f"/><path d="M50 30q-24 0-33 20h33z" fill="#8d9599"/><path d="M50 20a7 7 0 0 1 0 14z" fill="#40561f"/><path d="M50 20a7 7 0 0 0 0 14z" fill="#8d9599"/></svg></span>
-    <span><span class="fine">Michael Norton</span><strong>The Ritual Effect</strong>Uống trà với Mèo, chán òm. Bày trò gì cho có màu?<span class="open">Bày thử</span></span>
+    <span class="niche"><img src="/choi/doc-sach/the-ritual-effect/bia.svg" alt="" width="120" height="160"></span>
+    <span class="label"><span class="fine">Michael Norton</span><strong>The Ritual Effect</strong>Uống trà với Mèo, chán òm. Bày trò gì cho có màu?<span class="open">Bày thử</span></span>
   </a>
+  <span class="book spare" aria-hidden="true"><span class="niche"><svg viewBox="0 0 120 160"><g stroke="#1a0e2c" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><path d="M44 110V52a16 16 0 0 1 32 0V110ZM44 92Q20 92 20 68q0-9 8-9t8 9q0 8 8 8ZM76 82q24 0 24-22 0-9-8-9t-8 9q0 7-8 7Z" fill="#2f9e5f"/><path d="M60 46v10M60 68v10M60 90v10M52 58v6M68 58v6M52 80v6M68 80v6" fill="none"/><path d="M52 34l8 6 8-6-2 10H54Z" fill="#ff5fa8"/><path d="M30 108H90V122H84L78 158H42L36 122H30Z" fill="#ff8a3d"/></g></svg></span></span>
   </div>
 </main>
 </body>
