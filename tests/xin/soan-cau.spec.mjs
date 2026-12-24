@@ -1,12 +1,12 @@
 import { test, expect, fits, settle, SIZES } from "./do.mjs";
 import { PEOPLE, REQUESTS } from "../../choi/xin/chung.js";
-import { PLANS, UNKNOWN, compose, label } from "../../choi/xin/soan-cau/rules.js";
+import { PLANS, UNKNOWN, compose, label, options } from "../../choi/xin/soan-cau/rules.js";
 
 const url = (request, person = "me") => `/choi/xin/soan-cau/?xin=${request}&ai=${person}`;
 const press = async (page, name) => { await page.getByRole("button", { name, exact: true }).click(); await settle(page); };
 const lines = page => page.locator("#lines p").allTextContents();
-// every size at this same step: the taps are the slow part, not the measuring
-const fitsAll = async (page, where) => { for (const [width, height] of SIZES) { await page.setViewportSize({ width, height }); await fits(page, `${where} at ${width}`); } };
+// every size at this same step: the taps are the slow part, not the measuring. Then back to a phone, where the taps happen
+const fitsAll = async (page, where) => { for (const [width, height] of SIZES) { await page.setViewportSize({ width, height }); await fits(page, `${where} at ${width}`); } await page.setViewportSize({ width: 390, height: 844 }); };
 const clipboard = (page, works) => page.addInitScript(works => {
   window.copied = [];
   const writeText = async words => { if (!works) throw new Error("not allowed"); window.copied.push(words); };
@@ -34,6 +34,7 @@ test("one full path, a changed answer and copying", async ({ page }) => {
     "Mẹ lo chỗ nào thì nói con nghe nha."
   ]);
 
+  expect(await page.locator("#copied").evaluate(node => node.getBoundingClientRect().height), "no empty strip of paper before copying").toBe(0);
   await press(page, "Mấy giờ về: 8 giờ tối");
   await expect(page.getByRole("button", { name: "8 giờ tối", exact: true })).toHaveAttribute("aria-pressed", "true");
   await fitsAll(page, "change");
@@ -58,8 +59,8 @@ for (const request of REQUESTS) test(`${request.id}: everything still open, then
   // the longest answers
   for (const [index, ask] of questions.entries()) {
     await page.locator("#answers button").nth(index).click(); await settle(page);
-    const longest = ask.options.toSorted((one, two) => (two.says || "").length - (one.says || "").length)[0];
-    await press(page, label(ask, longest, PEOPLE[2]));
+    const longest = options(ask, PEOPLE[2]).toSorted((one, two) => (two.says || "").length - (one.says || "").length)[0];
+    await press(page, label(longest, PEOPLE[2]));
   }
   await fitsAll(page, "longest");
   await expect(page.locator("#first")).toBeHidden();
@@ -76,20 +77,20 @@ test("one open answer becomes a question to ask first, and goes away once it is 
   await press(page, "Tự đạp xe");
   await expect(page.locator("#first")).toBeHidden();
   await expect(page.locator("#again")).toContainText("tự đạp xe");
+  await fitsAll(page, "a second look");
   await expect(page.locator("#lines")).not.toContainText("chưa biết");
 });
 
 for (const [name, prepare] of [["is refused", page => clipboard(page, false)], ["is missing", page => page.addInitScript(() => Object.defineProperty(navigator, "clipboard", { configurable: true, value: undefined }))]]) test(`when copying ${name}, the three sentences are selected`, async ({ page }) => {
   await prepare(page);
-  await page.setViewportSize({ width: 320, height: 640 });
   await page.goto(url("nuoi-meo"));
   await press(page, "Soạn thử");
-  for (const answer of ["Mình lo hết", "Trong nhà", "Nhờ bà con"]) await press(page, answer);
+  for (const answer of ["Mình lo hết", "Trong nhà", "Nhờ cô chú"]) await press(page, answer);
   await expect(page.locator("#blank")).toBeHidden(); // no ___ in these sentences
   await press(page, "Chép câu này");
   await expect(page.locator("#copied")).toContainText("Máy này không cho chép tự động");
   expect((await page.evaluate(() => String(getSelection()))).split(/\n+/).filter(Boolean)).toEqual(await lines(page));
-  await fits(page);
+  await fitsAll(page, "copying refused");
 });
 
 test("back keeps the answers, and another person or request gets its own sentences", async ({ page }) => {

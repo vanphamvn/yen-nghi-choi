@@ -15,11 +15,11 @@ const home = why => question("ve", "Mấy giờ về", "Mấy giờ có mặt �
   { id: "chin", label: "9 giờ tối", says: "9 giờ tối con có mặt ở nhà", dark: true },
   { id: "tre", label: "Trễ hơn 9 giờ tối", says: "hơn 9 giờ tối con mới về tới nhà, con nói trước luôn", dark: true }
 ]);
-// "Nhờ … chở" is a request to the adult, never a fact. A grandmother is not asked to drive.
+// "Nhờ … chở" is a request to the adult, never a fact. A grandmother is not asked to drive, so she does not get that answer.
 const ride = (ask, way, why, friends = true) => question("cho", "Ai chở", ask, "ai chở", why, [
-  { id: "nguoi-lon", label: "Nhờ {ai} chở", says: `${way} con nhờ {ai} chở nha`, instead: { "ba-ngoai": { label: "Người nhà chở", says: `${way} có người nhà mình chở` } } },
+  { id: "nguoi-lon", label: "Nhờ {ai} chở", says: `${way} con nhờ {ai} chở nha`, not: "ba-ngoai" },
   ...friends ? [{ id: "ba-me-ban", label: "Ba mẹ bạn chở", says: `${way} có ba mẹ bạn chở` }] : [],
-  { id: "anh-chi", label: "Anh chị chở", says: `${way} có anh chị chở` },
+  { id: "nguoi-nha", label: "Người nhà chở", says: `${way} có người nhà mình chở` },
   { id: "xe-dap", label: "Tự đạp xe", says: `${way} con tự đạp xe` }
 ]);
 
@@ -80,10 +80,10 @@ export const PLANS = {
         { id: "phong", label: "Trong phòng mình", says: "tối mèo ngủ trong phòng con" },
         { id: "hien", label: "Ngoài hiên", says: "tối mèo ngủ ngoài hiên" }
       ]),
-      question("vang", "Đi vắng", "Cả nhà đi vắng thì ai coi mèo?", "ai coi mèo lúc cả nhà đi vắng", "Về quê ba ngày thì mèo vẫn ăn ngày ba bữa. Hỏi trước coi ai giúp được.", [
+      question("vang", "Đi vắng", "Cả nhà đi vắng thì ai coi mèo?", "ai coi mèo lúc cả nhà đi vắng", "Nhà đi chơi thì mèo vẫn đói đúng giờ. Hỏi trước coi ai giúp được.", [
         { id: "hang-xom", label: "Nhờ hàng xóm", says: "bữa nào cả nhà đi vắng, con tính nhờ hàng xóm coi giùm" },
         { id: "ban", label: "Nhờ bạn mình", says: "bữa nào cả nhà đi vắng, con tính nhờ bạn con coi giùm" },
-        { id: "ba-con", label: "Nhờ bà con", says: "bữa nào cả nhà đi vắng, con tính nhờ bà con coi giùm" }
+        { id: "co-chu", label: "Nhờ cô chú", says: "bữa nào cả nhà đi vắng, con tính nhờ cô chú coi giùm" }
       ])
     ],
     groups: [["an"], ["ngu"], ["vang"]],
@@ -96,7 +96,7 @@ export const PLANS = {
       dan: "{Ai} ơi, con xin đi học đàn.", ve: "{Ai} ơi, con xin đi học vẽ.", vo: "{Ai} ơi, con xin đi học võ.", khac: "{Ai} ơi, con xin đi học ___."
     })[answers.mon] || "{Ai} ơi, con xin đi học đàn, vẽ hay võ gì đó.",
     questions: [
-      question("mon", "Môn", "Học môn nào?", "chọn môn nào", "Chọn một môn trước đã. Ba môn một lượt thì khó xin lắm.", [
+      question("mon", "Môn", "Học môn nào?", "chọn môn nào", "Chọn một môn trước đã. Xin hết một lượt thì khó lắm.", [
         { id: "dan", label: "Đàn", says: "" }, { id: "ve", label: "Vẽ", says: "" }, { id: "vo", label: "Võ", says: "" }, { id: "khac", label: "Môn khác", says: "" }
       ]),
       question("luc", "Học lúc nào", "Học lúc nào?", "học lúc nào", "{Ai} sẽ coi có đụng giờ học ở trường không. Hỏi lớp trước đi.", [
@@ -111,7 +111,7 @@ export const PLANS = {
       ])
     ],
     groups: [["luc"], ["cho"], ["phi"]],
-    unsure: "chưa biết. Con hỏi rồi nói {ai} liền.",
+    unsure: "chưa biết. Con coi lại rồi nói {ai} liền.",
     last: "{Ai} thấy sao thì nói con nghe nha.",
     timing: "Xin trước ngày lớp mở cỡ một tuần. Đừng xin lúc {ai} đang dắt xe ra cửa."
   },
@@ -143,7 +143,7 @@ export const PLANS = {
   "go-cua": {
     first: () => "{Ai} ơi, con xin một chuyện nhỏ: vô phòng con thì gõ cửa giùm con nha.",
     questions: [
-      question("sao", "Vì sao", "Vì sao muốn gõ cửa?", "vì sao con muốn vậy", "{Ai} sẽ hỏi: “Làm gì trong đó mà phải gõ?” Nghĩ sẵn một câu thiệt.", [
+      question("sao", "Vì sao", "Vì sao muốn gõ cửa?", "vì sao con muốn vậy", "{Ai} sẽ hỏi câu này đầu tiên. Nghĩ sẵn một câu thiệt.", [
         { id: "giat-minh", label: "Hay bị giật mình", says: "con đang ngồi mà cửa mở cái rột là con giật mình" },
         { id: "rieng", label: "Muốn riêng tư một chút", says: "con lớn rồi, con muốn riêng tư một chút" },
         { id: "noi-chuyen", label: "Hay nói chuyện với bạn", says: "nhiều khi con đang nói chuyện với bạn" }
@@ -165,14 +165,14 @@ export const PLANS = {
   }
 };
 
-const face = (option, person) => ({ ...option, ...option.instead?.[person.id] });
-const picked = (ask, answers) => ask.options.find(option => option.id === answers[ask.id]) || LATER;
-export const label = (ask, option, person) => say(face(option, person).label, person);
-export const answered = (ask, answers, person) => label(ask, picked(ask, answers), person);
+export const options = (ask, person) => ask.options.filter(option => option.not !== person.id);
+const picked = (ask, answers, person) => options(ask, person).find(option => option.id === answers[ask.id]) || LATER;
+export const label = (option, person) => say(option.label, person);
+export const answered = (ask, answers, person) => label(picked(ask, answers, person), person);
 
-function again(plan, answers) {
+function again(plan, answers, person) {
   const has = (id, ...values) => values.includes(answers[id]);
-  const dark = plan.questions.some(ask => picked(ask, answers).dark);
+  const dark = plan.questions.some(ask => picked(ask, answers, person).dark);
   if (dark && has("cho", "xe-dap")) return DARK;
   if (has("sao", "khong-kip") && has("gio", "choi")) return "Không kịp làm bài mà giờ đó để chơi thì {ai} sẽ hỏi lại liền. Coi câu nào thiệt hơn.";
   return "";
@@ -181,8 +181,8 @@ function again(plan, answers) {
 // { lines: the three sentences, first: [{ name, why }] still to find out, again: one thing worth a second look or "", timing }
 export function compose(request, person, answers) {
   const plan = PLANS[request.id], byId = id => plan.questions.find(ask => ask.id === id);
-  const missing = plan.questions.filter(ask => picked(ask, answers).id === UNKNOWN);
-  const facts = plan.groups.map(group => group.map(id => face(picked(byId(id), answers), person).says).filter(Boolean)
+  const missing = plan.questions.filter(ask => picked(ask, answers, person).id === UNKNOWN);
+  const facts = plan.groups.map(group => group.map(id => picked(byId(id), answers, person).says).filter(Boolean)
     // inside one sentence the second clause does not repeat "con"
     .map((clause, index) => index ? clause.replace(/^con /, "") : clause).join(", ")).filter(Boolean).map(clause => big(clause) + ".");
   if (missing.length) facts.push(big(`${facts.length ? "còn " : ""}${missing.map(ask => ask.noun).join(", ")} thì con ${plan.unsure}`));
@@ -190,7 +190,7 @@ export function compose(request, person, answers) {
   return {
     lines: [plan.first(answers), facts.join(" "), plan.last].map(spoken),
     first: missing.map(ask => ({ name: ask.ask, why: spoken(ask.why) })),
-    again: spoken(again(plan, answers)),
+    again: spoken(again(plan, answers, person)),
     timing: spoken(plan.timing)
   };
 }

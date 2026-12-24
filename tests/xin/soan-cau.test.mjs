@@ -3,12 +3,12 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { PEOPLE, REQUESTS, say } from "../../choi/xin/chung.js";
-import { PLANS, UNKNOWN, answered, compose, label } from "../../choi/xin/soan-cau/rules.js";
+import { PLANS, UNKNOWN, answered, compose, label, options } from "../../choi/xin/soan-cau/rules.js";
 
-const combinations = questions => questions.reduce((all, ask) => all.flatMap(answers => ask.options.map(option => ({ ...answers, [ask.id]: option.id }))), [{}]);
+const combinations = (questions, person) => questions.reduce((all, ask) => all.flatMap(answers => options(ask, person).map(option => ({ ...answers, [ask.id]: option.id }))), [{}]);
 const each = check => {
   let count = 0;
-  for (const request of REQUESTS) for (const person of PEOPLE) for (const answers of combinations(PLANS[request.id].questions)) {
+  for (const request of REQUESTS) for (const person of PEOPLE) for (const answers of combinations(PLANS[request.id].questions, person)) {
     check({ request, person, answers, plan: PLANS[request.id], made: compose(request, person, answers), where: `${request.id} ${person.id} ${JSON.stringify(answers)}` });
     count++;
   }
@@ -35,7 +35,7 @@ test("six requests, two to four questions each, and every question may stay open
       assert.equal(new Set(ask.options.map(option => option.id)).size, ask.options.length, id + ask.id);
       for (const person of PEOPLE) {
         clean(say(ask.ask, person), id);
-        const labels = ask.options.map(option => label(ask, option, person));
+        const labels = options(ask, person).map(option => label(option, person));
         assert.equal(new Set(labels).size, labels.length, id + ask.id);
         for (const text of labels) assert.doesNotMatch(text, /[{}@_]|undefined/, id + text);
       }
@@ -60,7 +60,7 @@ test("every combination gives three clean sentences", () => {
 
 test("only the adult who is asked is named", () => {
   each(({ person, made, where }) => {
-    const text = words(made).join(" ").replaceAll("ba mẹ bạn", "").replaceAll("Ba môn", "").replaceAll("ba ngày", "").replaceAll("ba bữa", "").replaceAll("bà con", "");
+    const text = words(made).join(" ").replaceAll("ba mẹ bạn", "");
     for (const other of PEOPLE.filter(item => item !== person)) assert.doesNotMatch(text, new RegExp(`(?<!\\p{L})${other.word}(?!\\p{L})`, "iu"), `${where}: ${text}`);
   });
 });
@@ -72,8 +72,8 @@ test("an open question is told, listed once, and nothing is claimed about it", (
     assert.equal(/thì con chưa/.test(made.lines[1]), open.length > 0, where);
     for (const ask of plan.questions) {
       assert.equal(made.lines[1].toLowerCase().includes(ask.noun.toLowerCase() + (open.at(-1) === ask ? " thì con chưa" : ",")), open.includes(ask), `${where} ${ask.id}`);
-      for (const option of ask.options) {
-        const says = option.instead?.[person.id]?.says ?? option.says;
+      for (const option of options(ask, person)) {
+        const { says } = option;
         if (!says) continue;
         const clause = say(says, person).replace(/^con /, "").toLowerCase(), told = made.lines[1].toLowerCase().includes(clause);
         if (answers[ask.id] === option.id) assert.ok(told, `${where} lost: ${clause}`);
@@ -99,15 +99,16 @@ test("what the adult will not like is said openly", () => {
 
 test("driving is asked of mẹ or ba, never of bà", () => {
   const ride = PLANS["sinh-nhat"].questions.find(ask => ask.id === "cho");
-  assert.deepEqual(PEOPLE.map(person => answered(ride, { cho: "nguoi-lon" }, person)), ["Nhờ mẹ chở", "Nhờ ba chở", "Người nhà chở"]);
+  assert.deepEqual(PEOPLE.map(person => answered(ride, { cho: "nguoi-lon" }, person)), ["Nhờ mẹ chở", "Nhờ ba chở", "Chưa biết"]);
+  assert.match(compose(REQUESTS[0], PEOPLE[2], { cho: "nguoi-lon" }).lines[1], /ai chở thì con chưa biết/); // asked mẹ first, then changed to bà
 });
 
 test("the approval document shows the texts the page really makes", () => {
   const paper = readFileSync(new URL("../../docs/teen-corner/duyet-xin/soan-cau.md", import.meta.url), "utf8");
   for (const request of REQUESTS) {
-    const made = new Set(PEOPLE.flatMap(person => combinations(PLANS[request.id].questions).map(answers => compose(request, person, answers).lines.join("\n> "))));
+    const made = new Set(PEOPLE.flatMap(person => combinations(PLANS[request.id].questions, person).map(answers => compose(request, person, answers).lines.join("\n> "))));
     assert.ok([...made].filter(text => paper.includes(text)).length >= 4, request.id);
-    for (const ask of PLANS[request.id].questions) for (const text of [ask.ask, ask.why, ...ask.options.map(option => option.label)]) assert.ok(paper.includes(text), `${request.id}: ${text}`);
-    assert.ok(paper.includes(PLANS[request.id].timing), request.id);
+    for (const ask of PLANS[request.id].questions) for (const text of [ask.name + ":", ask.noun, ask.ask, ask.why, ...ask.options.map(option => option.label)]) assert.ok(paper.includes(text), `${request.id}: ${text}`);
+    for (const text of [PLANS[request.id].timing, PLANS[request.id].unsure]) assert.ok(paper.includes(text), `${request.id}: ${text}`);
   }
 });
