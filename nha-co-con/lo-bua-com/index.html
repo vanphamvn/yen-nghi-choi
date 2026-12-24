@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f2f1ea">
+<meta name="description" content="Một bữa cơm ba món: tự chọn, tính tiền, đi mua, đứng bếp. Ba mẹ khoan chê.">
+<meta name="referrer" content="no-referrer">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Để con lo bữa cơm">
+<meta property="og:description" content="Một bữa cơm ba món: tự chọn, tính tiền, đi mua, đứng bếp. Ba mẹ khoan chê.">
+<meta property="og:url" content="https://yencafeday.com/nha-co-con/lo-bua-com/">
+<meta property="og:site_name" content="Yên Coffee &amp; Tea">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:image" content="https://yencafeday.netlify.app/nha-co-con/lo-bua-com/chia-se.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Một bạn đứng bếp cầm chảo trứng chiên, bên cạnh là dòng chữ Để con lo bữa cơm.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,900;1,9..144,400&display=swap">
+<link rel="stylesheet" href="/choi/choi.css">
+<link rel="stylesheet" href="/nha-co-con/chung.css">
+<link rel="stylesheet" href="/nha-co-con/lo-bua-com/lo-bua-com.css">
+<title>Để con lo bữa cơm | Yên Coffee &amp; Tea</title>
+<link rel="canonical" href="https://yencafeday.com/nha-co-con/lo-bua-com/">
+<link rel="stylesheet" href="/season/season.css">
+<script src="/season/season.js"></script>
+</head>
+<body>
+<main class="page">
+  <header class="top"><a class="home" href="/" aria-label="Yên Coffee &amp; Tea, về trang chủ"><span class="logo"></span></a><a class="back" href="/nha-co-con/">Nhà có con</a></header>
+  <div class="intro">
+    <h1>Để con lo bữa cơm</h1>
+    <p class="lede">Một bữa thôi. Bạn chọn, bạn mua, bạn nấu. Ba mẹ khoan chê.</p>
+  </div>
+
+  <section class="play" id="play" aria-label="Tính trước bữa cơm" hidden>
+    <fieldset class="steps">
+      <legend>Tính trước ở đây, rồi nấu thiệt.</legend>
+      <label><input type="radio" name="step" value="mon" checked><span><b>1</b>Chọn món</span></label>
+      <label><input type="radio" name="step" value="tien"><span><b>2</b>Đủ tiền không</span></label>
+      <label><input type="radio" name="step" value="mua"><span><b>3</b>Đi mua</span></label>
+      <label><input type="radio" name="step" value="gio"><span><b>4</b>Món nào trước</span></label>
+      <label><input type="radio" name="step" value="nau"><span><b>5</b>Đứng bếp</span></label>
+      <label><input type="radio" name="step" value="anh"><span><b>6</b>Tiếng Anh</span></label>
+    </fieldset>
+
+    <div class="counter kitchen">
+      <div class="behind"><div class="seller" id="seller" aria-hidden="true"></div><p class="bubble" id="bubble" role="status"></p></div>
+      <div class="top-of-counter table">
+        <div id="menu">
+          <h3 id="t-main">Món mặn</h3>
+          <div class="picks" id="mains" role="group" aria-labelledby="t-main"></div>
+          <h3 id="t-green">Món rau</h3>
+          <div class="picks" id="greens" role="group" aria-labelledby="t-green"></div>
+        </div>
+        <div class="picks" id="order" role="group" aria-label="Cái nào bắc trước" hidden></div>
+        <ul class="tray" id="tray" aria-label="Bữa cơm này" hidden></ul>
+      </div>
+    </div>
+
+    <div class="paper">
+      <p class="who" id="who"></p>
+      <div id="line" aria-live="polite"></div>
+      <div class="row" id="actions"></div>
+      <p class="hint" id="hint"></p>
+    </div>
+  </section>
+
+  <noscript>
+    <div class="paper">
+      <h2>Một bữa để bắt đầu</h2>
+      <ul>
+        <li>Cơm, trứng chiên hành, rau muống luộc.</li>
+        <li>Một tiếng trước giờ ăn: vo gạo, bấm nồi cơm.</li>
+        <li>Rau: nước sôi bùng mới thả vô, từ 2 tới 5 phút.</li>
+        <li>Trứng chiên sau cùng, lửa nhỏ, tới khi bên trong hết lỏng.</li>
+        <li>Tắt bếp, khóa van gas, kêu cả nhà ăn cơm.</li>
+      </ul>
+      <p class="line" lang="en">“Turn off the stove.”</p>
+    </div>
+  </noscript>
+
+  <section class="paper safe" aria-labelledby="safe">
+    <h2 id="safe">Trước khi bật bếp</h2>
+    <ul>
+      <li>Trong nhà phải có người lớn. Lần đầu, nhờ chỉ cách bật bếp, tắt bếp, khóa van gas.</li>
+      <li>Bếp đang cháy thì đứng đó. Cần đi đâu, tắt đã. Cán chảo quay vô trong.</li>
+      <li>Nồi nước sôi, chảo dầu nóng: cần bưng đi thì kêu người lớn.</li>
+      <li>Cắt rau trước, thịt sống sau. Đụng thịt sống rồi thì rửa tay, dao, thớt bằng xà bông.</li>
+      <li>Chảo bốc lửa: đừng tạt nước, đừng bưng đi. Đậy nắp, tắt bếp, kêu người lớn.</li>
+      <li>Nghe mùi gas: đừng bật hay tắt cái gì hết, đèn quạt cũng vậy. Mở cửa, ra ngoài, kêu người lớn.</li>
+      <li>Lỡ phỏng: xả nước mát liền, 20 phút, và kêu người lớn. Đừng chườm đá, đừng bôi kem đánh răng.</li>
+    </ul>
+  </section>
+
+  <section class="advice" aria-labelledby="real">
+    <h2 id="real">Nấu thiệt, vầy nè</h2>
+    <ul>
+      <li>Chưa nấu nồi cơm nào hả? Bữa đầu nấu cơm thôi. Coi <a href="/choi/chua-ai-chi/#noi-com">Nồi cơm đầu tiên</a>, 33 giây.</li>
+      <li>Lựa bữa nào hôm sau được nghỉ. Báo cả nhà trước một ngày, để khỏi ai nấu giùm.</li>
+      <li>Hư một món thì còn hai món. Cơm với nước mắm cũng từng nuôi nhiều người lớn lên.</li>
+      <li>Bữa sau đổi một món thôi. Món kia nấu lại cho quen tay.</li>
+      <li>Ai cũng nên biết nấu một bữa, con trai con gái gì cũng vậy. Tại ai cũng đói.</li>
+    </ul>
+  </section>
+
+  <section class="paper parents" aria-labelledby="parents">
+    <h2 id="parents">Phần của ba mẹ</h2>
+    <ul>
+      <li>Bữa trước, chỉ tận tay: bật bếp, tắt bếp, khóa van gas, cầm dao. Rồi coi con làm lại một lần.</li>
+      <li>Lúc con nấu, ba mẹ ở trong nhà, kêu là nghe. Khỏi đứng sau lưng.</li>
+      <li>Thấy nguy hiểm thì vô liền. Cắt xấu, làm chậm, bếp dơ thì thôi, để con.</li>
+      <li>Mặn quá? Nói: “Món này hao cơm dữ.” Rồi xới thêm chén nữa.</li>
+      <li>Khoan so với bữa mẹ nấu, bữa bà nấu. Khen một chuyện có thiệt: rau xanh, cơm vừa, canh nóng.</li>
+      <li>Muốn góp ý thì để bữa sau, lúc con hỏi.</li>
+      <li>Con nấu rồi thì người khác rửa chén.</li>
+    </ul>
+  </section>
+
+  <section class="send">
+    <div class="row"><button class="go" id="share" type="button" hidden>Gửi cho nhà khác</button></div>
+    <p class="fine" id="sent" role="status"></p>
+    <p class="fine">Giá ở đây là Yên bịa để tập tính. Ra chợ, giá khác đó. Giờ nấu là chừng chừng, mỗi bếp mỗi khác. Giọng tiếng Anh là giọng máy. Trang này không lưu gì hết.</p>
+    <p class="fine">Bữa nào hết muốn nấu thì ghé Yên: Láng Dài, Đất Đỏ. 6:00 – 22:00 mỗi ngày.</p>
+  </section>
+</main>
+<script type="module" src="/nha-co-con/lo-bua-com/page.js"></script>
+</body>
+</html>
