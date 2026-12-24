@@ -1,9 +1,17 @@
 // "Giữ kèo" in a real browser: making a deal, changing it, keeping it, and coming back when it is due.
 import { readFileSync } from "node:fs";
-import { test, expect, fits, settle, SIZES } from "./do.mjs";
+import { test, expect, fits as fitsBase, settle, SIZES } from "./do.mjs";
 import { REQUESTS } from "../../choi/xin/chung.js";
 
 const URL = "/choi/xin/giu-keo/";
+// the shared check does not measure dt, dd and span, and the four lines are made of them
+async function fits(page, where) {
+  await fitsBase(page, where);
+  expect(await page.evaluate(() => [...document.querySelectorAll("main dt,main dd,.promise,.blank,#picture")].filter(node => node.getClientRects().length).filter(node => {
+    const box = node.getBoundingClientRect(), paper = node.closest(".bill,.sheet,.table").getBoundingClientRect();
+    return box.left < paper.left - 1 || box.right > paper.right + 1 || box.right > document.documentElement.clientWidth || node.scrollWidth > node.clientWidth + 1 && !node.matches(".blank") || parseFloat(getComputedStyle(node).fontSize) < 14;
+  }).map(node => node.textContent)), where).toEqual([]);
+}
 const press = async (page, name) => { await settle(page); await page.locator("main > section:not([hidden])").getByRole("button", { name, exact: true }).click(); };
 const tick = async (page, list, at) => { await settle(page); await page.locator(`#${list}-list input`).nth(at).click(); }; // a double tap may not tick anything either
 async function makeDeal(page, { child = [0, 1], adult = 0, trial = 0 } = {}, step = async () => {}) {
@@ -47,6 +55,8 @@ for (const [width, height] of SIZES) {
     await download;
     await expect(page.locator("#picture")).toBeVisible();
     await fits(page, "picture");
+    await press(page, "Sửa dòng Con giữ");
+    await fits(page, "changing");
   });
   test(`“Tới hẹn rồi” fits at ${width}`, async ({ page }) => {
     await page.setViewportSize({ width, height });

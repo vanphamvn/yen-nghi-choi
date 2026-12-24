@@ -195,3 +195,4 @@ What goes into those sentences:
 5. **Bớt học thêm: “chưa bắt học lại liền”.** It asks the parent to wait after one low mark. Is that fair enough?
 6. **“Giữ được” asks for a little more.** For the cat it is sleeping in the bedroom, for coming home late one more evening a week. Are these steps small enough?
 7. **“Lỡ rồi” assumes the teenager missed it, “Bên kia lỡ” the adult.** If both did, there is no answer of its own.
+8. **A light joke near the adult.** “Không hỏi ‘chừng nào giỏi’”, “Nhà có khách thì không kêu con biểu diễn” and “Con về thì cho cất dép xong rồi hãy hỏi” smile at things adults do. The adult picks them, so I think they are fair. Drop any that feels like teasing.
