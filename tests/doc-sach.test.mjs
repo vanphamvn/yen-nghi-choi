@@ -34,3 +34,36 @@ test("each playable book is on the shelf, complete, unofficial, sourced, and sto
     assert.doesNotMatch(html + code, /(?<!\p{L})anh(?!\p{L})|cục yên/iu, name);
   }
 });
+
+test("every book is a comic with drawings of its own: the kit, then the shelf's rules, then the book's", async () => {
+  const kit = ["/choi/truyen-tranh/truyen-tranh.css", "/choi/doc-sach/sach.css"];
+  for (const name of Object.keys(PLAYABLE)) {
+    const dir = "choi/doc-sach/" + name + "/";
+    const html = read(dir + "index.html"), code = read(dir + "book.js") + read(dir + "art.js");
+    const order = [...kit, "/" + dir + "book.css"].map(path => html.indexOf(path));
+    assert.ok(order.every((at, i) => at > (order[i - 1] ?? 0)), name + " loads its styles in the order that lets the book win");
+    assert.ok(read(dir + "bia.svg").startsWith("<svg"), name + " has a cover of its own");
+    assert.doesNotMatch(read(dir + "bia.svg"), /<text|<image/, name + ": a cover is a drawing, without lettering or a picture of the real one");
+    assert.doesNotMatch(code, /\/choi\/(?:tin-hay-xao|nho-may|mot-tuan)\/art\.js/, name + " borrows no picture from another game");
+    for (const [, path] of (html + code + read(dir + "book.css")).matchAll(/(\/choi\/truyen-tranh\/tranh\/[a-z-]+\.webp)/g)) assert.ok(existsSync(new URL(path.slice(1), root)), name + ": " + path);
+    for (const [what, drawn] of Object.entries(await import(new URL(dir + "art.js", root)))) {
+      const text = typeof drawn === "string" ? drawn : typeof drawn === "object" ? JSON.stringify(drawn) : "";
+      assert.doesNotMatch(text, /NaN|undefined|\[object/, name + ": " + what);
+    }
+  }
+});
+
+test("the drawings that change while you play stay whole in every state", async () => {
+  const art = name => import(new URL("choi/doc-sach/" + name + "/art.js", root));
+  const whole = (svg, what) => { assert.ok(svg.startsWith("<svg") && svg.endsWith("</svg>"), what); assert.doesNotMatch(svg, /NaN|undefined|\[object/, what); };
+  const [blanket, tea, road, market, evening] = await Promise.all(["solving-the-procrastination-puzzle", "the-ritual-effect", "wisest-one-in-the-room", "dollars-and-sense", "behind-their-screens"].map(art));
+  for (let grown = 0; grown < 4; grown++) for (let open = 0; open <= grown + 1; open++) for (const signed of [false, true]) {
+    const svg = blanket.scene(grown, open, signed);
+    whole(svg, `blanket ${grown} ${open}`);
+    assert.equal(svg.includes('class="lump"'), open <= grown, "the thing is gone once every part has been explained");
+  }
+  for (const move of ["", "go", "xoay", "chao", "nap", "uong"]) for (const duck of [false, true]) whole(tea.scene(move, duck), "tea " + move);
+  for (const id of ["turtle", "rabbit", "toad", "hen"]) for (const [faster, same] of [[true, false], [false, true], [false, false]]) whole(road.passing(id, faster, same), "road " + id);
+  for (const id of Object.keys(market.ART)) for (const phoned of [false, true]) whole(market.stall(id, phoned), "market " + id);
+  for (const at of [0, 1, 2]) for (const held of [false, true]) whole(evening.seen(held, at), "evening " + at);
+});
