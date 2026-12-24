@@ -35,7 +35,7 @@
 .shelf::after{margin:0 -12px 0 0}
 .sp{position:relative;display:flex;align-items:center;justify-content:center;width:max(44px,var(--w));height:calc(var(--h) * 1.14);padding:0;border:3px solid var(--ink);border-bottom:0;border-radius:0;background:linear-gradient(transparent 10px,var(--ink) 10px 13px,transparent 13px),linear-gradient(0deg,transparent 10px,var(--ink) 10px 13px,transparent 13px),var(--c);color:var(--t);cursor:pointer;
   transform-origin:50% 100%;transform:rotate(var(--lean,0deg));transition:transform .3s cubic-bezier(.3,1.5,.4,1)}
-.shelf:not(.settled) .sp{animation:arrive .6s cubic-bezier(.2,1.3,.4,1) both;animation-delay:calc(.2s + var(--k) * 30ms)}
+.shelf:not(.settled) .sp{animation:arrive .6s cubic-bezier(.2,1.3,.4,1) backwards;animation-delay:calc(.2s + var(--k) * 30ms)}
 .sp span{writing-mode:vertical-rl;transform:rotate(180deg);max-height:calc(100% - 30px);overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font:700 13.5px/1.15 var(--font)}
 .sp:hover,.sp:focus-visible{transform:translateY(-10px) rotate(var(--lean,0deg))}
 .sp:focus-visible{outline:4px solid var(--shout);outline-offset:-1px;z-index:1}
@@ -92,6 +92,10 @@ legend{margin:0 0 var(--gap);padding:3px 10px 5px;border:2px solid var(--ink);ba
 .turn{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .85s cubic-bezier(.3,1.25,.4,1)}
 .book.turned .turn{transform:rotateY(180deg)}
 .face{position:absolute;inset:0;margin:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border:5px solid var(--ink);overflow:hidden;color:var(--ink)}
+/* halfway through the turn one side takes over from the other: Safari does not always hide the back by itself */
+.face.slip,.book.turned .face.cover{visibility:hidden}
+.book.turned .face.slip{visibility:visible}
+.face{transition:visibility 0s .2s}
 .face.cover{border-left-width:14px;background:var(--c)}
 .cover svg{position:absolute;inset:0;width:100%;height:100%}
 .lbl{position:absolute;left:7%;right:7%;bottom:6%;padding:10px 12px 12px;border:4px solid var(--ink);background:#fff}
