@@ -31,6 +31,7 @@ body{color:var(--ink);font:500 17px/1.38 var(--font)}
 .top > .back:hover{background:none;color:var(--ink);text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:5px}
 .top :is(.season-btn,.season-music){border:3px solid var(--ink);border-radius:0;font-weight:700}
 .top :is(.season-btn,.season-music[aria-pressed=true]){background:var(--shout);color:#fff}
+.top .season-music:not([aria-pressed=true]){background:#fff}
 [data-season=nam-moi] .top .season-btn{background:var(--yellow);color:var(--ink)}
 .top .season-orn{left:-15px;top:-13px;width:34px}
 
