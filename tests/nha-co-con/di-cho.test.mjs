@@ -1,11 +1,11 @@
-// Để con đi chợ (/nha-co-con/di-cho/): node --test tests/di-cho.test.mjs
+// Để con đi chợ (/nha-co-con/di-cho/): node --test tests/nha-co-con/di-cho.test.mjs
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync, readdirSync, statSync } from "node:fs";
-import { GOODS, TET, TRIPS, BUDGET, beforeTet, total, askPrice, buyAll, verdict, toHash, fromHash } from "../nha-co-con/di-cho/rules.js";
-import { PICTURES } from "../nha-co-con/di-cho/art.js";
+import { GOODS, TET, TRIPS, BUDGET, beforeTet, total, askPrice, buyAll, verdict, toHash, fromHash } from "../../nha-co-con/di-cho/rules.js";
+import { PICTURES } from "../../nha-co-con/di-cho/art.js";
 
-const at = p => new URL("../nha-co-con/di-cho/" + p, import.meta.url), read = p => readFileSync(at(p), "utf8");
+const at = p => new URL("../../nha-co-con/di-cho/" + p, import.meta.url), read = p => readFileSync(at(p), "utf8");
 const html = read("index.html"), script = read("page.js") + read("rules.js") + read("art.js") + read("../chung.js");
 const all = [...GOODS, ...TET];
 

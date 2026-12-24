@@ -18,8 +18,7 @@ export const TABLES = [
 // [price, what the child hands over], from easy to hard
 export const SUMS = [[10000, 20000], [15000, 20000], [30000, 50000], [12000, 20000], [25000, 50000], [18000, 50000], [35000, 50000], [40000, 100000], [28000, 50000], [45000, 100000]];
 
-export const money = amount => String(amount).replace(/\B(?=(\d{3})+$)/g, ".");
-export const big = words => words[0].toUpperCase() + words.slice(1);
+export { money, big } from "../nha-co-con/chung.js";
 export const orderOne = drink => `Dạ, cho con một ly ${drink.vi} ạ.`;
 export const orderEnglish = drink => `One ${drink.en}, please.`;
 export function orderAll(table) {
