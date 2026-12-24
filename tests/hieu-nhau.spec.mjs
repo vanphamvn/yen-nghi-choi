@@ -450,7 +450,7 @@ for (const [name, start, first, second] of [
   await check(page, 320, "secrets-skips-" + name.replaceAll(/[ ,]+/g, "-"));
 });
 
-for (const [width, height] of SIZES) {
+for (const [width, height] of [...SIZES, [640, 360], [667, 375]]) { // and small phones held sideways
   test("the menu: every group fits, the start button stays in view and in place, and Tết comes and goes, " + width + "px", async ({ page }) => {
     await page.setViewportSize({ width, height });
     for (const [day, tet] of [["2027-02-06T09:00:00", true], ["2027-02-20T23:00:00", true], ["2027-02-21T00:01:00", false]]) {
@@ -465,8 +465,8 @@ for (const [width, height] of SIZES) {
         await expect(page.locator(".pack input").first()).toBeChecked();
         await check(page, width, "menu " + title + " " + day);
         await expect(page.locator("#two")).toBeInViewport({ ratio: 1 });
-        // two rows on a phone, one on anything wider; no pack alone on a row
-        expect(await rowsOf(page)).toEqual(width >= 700 ? [packs.length] : { 4: [2, 2], 5: [3, 2], 6: [3, 3] }[packs.length]);
+        // two rows on a phone, one on anything wider and on a phone held sideways; no pack alone on a row
+        expect(await rowsOf(page)).toEqual(width >= 700 || width > height ? [packs.length] : { 4: [2, 2], 5: [3, 2], 6: [3, 3] }[packs.length]);
         places.push(Math.round((await page.locator("#two").boundingBox()).y + await page.evaluate(() => scrollY)));
       }
       expect(Math.max(...places) - Math.min(...places), "the start button does not jump between groups").toBeLessThanOrEqual(2);
