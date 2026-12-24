@@ -63,3 +63,10 @@ test("the main button does not move on hover: it would slip away from a pointer 
   assert.match(html, /\.go:hover\{/);
   assert.doesNotMatch(html, /\.go:hover\{[^}]*(transform|translate|margin|top:)/);
 });
+
+test("the page wears the comic kit of the play corner, loaded after the shared sheet, and only its font", () => {
+  assert.ok(html.indexOf('href="/choi/choi.css"') > 0 && html.indexOf('href="/choi/choi.css"') < html.indexOf('href="/choi/truyen-tranh/truyen-tranh.css"'));
+  assert.ok(html.indexOf('href="/choi/truyen-tranh/truyen-tranh.css"') < html.indexOf("<style>"), "the page's own rules come last");
+  assert.match(html, /family=Shantell\+Sans/);
+  assert.doesNotMatch(html, /Fraunces|Be\+Vietnam/);
+});
