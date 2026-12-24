@@ -92,7 +92,12 @@
   const quiet = (is) => { hush = is; breathe(); }; // the invitation has its own sound
   window.YenMusic.player = { set, playing: () => on, quiet };
   // back to where the music started, or forward again; true when handled here (season.js reloads otherwise)
-  window.YenMusic.moved = () => { if (location.pathname === own) { close(); return true; } if (!on) return false; open(location.href, false); return true; };
+  // Taking the frame away skips the browser's own "leave this page?", so a page that would ask it (a game in progress) is asked here.
+  const stays = () => { if (!frame) return false; let w; const leave = new Event('beforeunload', { cancelable: true });
+    try { w = frame.contentWindow; w.dispatchEvent(leave); } catch { return false; }
+    if (!leave.defaultPrevented || confirm('Rời trang này hả? Đang chơi dở là mất ván.')) return false;
+    history.pushState(null, '', w.location.href); return true; }; // the address has already gone back
+  window.YenMusic.moved = () => { if (location.pathname === own) { if (!stays()) close(); return true; } if (!on) return false; open(location.href, false); return true; };
 
   document.addEventListener('visibilitychange', breathe);
   addEventListener('pagehide', () => set(false));
