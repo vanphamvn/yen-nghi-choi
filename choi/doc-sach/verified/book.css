@@ -1,0 +1,48 @@
+/* Verified: inside its own frame a page can shine as much as it likes. Leave it, and it is a small thing that others talk about */
+#start{--chu:clamp(58px,18vw,130px);--nen:url(/choi/truyen-tranh/tranh/xay.webp);--nen-at:0% 70%}
+#site-title{margin:0;font-size:18px}
+#site .tt-panel{flex:1 1 auto;padding:0;background:#fff}
+.browser{flex:1 1 auto;display:flex;flex-direction:column}
+.address{margin:0;padding:7px 14px 8px 62px;border-bottom:4px solid var(--ink);background:radial-gradient(circle at 20px 50%,var(--shout) 0 7px,var(--ink) 7.5px 9.5px,transparent 10px),radial-gradient(circle at 43px 50%,var(--yellow) 0 7px,var(--ink) 7.5px 9.5px,transparent 10px),#d9d6e2;font-weight:700;font-size:16px}
+.web{flex:1 1 auto;display:flex;flex-direction:column;align-items:center;justify-content:space-evenly;gap:8px;padding:10px 14px 16px;text-align:center}
+.mark{flex:1 1 90px;align-self:stretch;min-height:90px;max-height:270px;position:relative}
+.mark svg{position:absolute;inset:0;width:100%;height:100%}
+.web h2{font:800 clamp(27px,8.4vw,60px)/1.05 var(--font);text-wrap:balance}
+.web > p,.web > b{margin:0;font-size:clamp(17px,4.9vw,24px);line-height:1.3;font-weight:700;text-wrap:balance}
+.spots{align-self:stretch;display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.spots button{min-height:52px;padding:4px 6px;border:4px solid var(--ink);border-radius:0;background:#fff;color:var(--ink);font:800 19px/1.15 var(--font);cursor:pointer}
+.spots .seen{background:var(--ink);color:var(--yellow)}
+@media (hover:hover){.spots button:hover:not(.seen){background:var(--sky)}}
+.shiny .web{background:repeating-conic-gradient(from 3deg at 50% 32%,#ff9d00 0 5deg,#ffdf3d 5.1deg 9deg,#ff9d00 9.1deg 11deg,#ffdf3d 11.1deg 18deg)}
+.shiny h2{color:var(--yellow);text-shadow:var(--letter-edge),.1em .1em var(--shout)}
+.shiny .web > p{padding:3px 12px 6px;border:3px solid var(--ink);background:#fff}
+.plain .web{background:#eceaf0}
+.plain h2{font-size:clamp(22px,6.6vw,42px);font-weight:700;color:#1c3fc4;text-decoration:underline;text-decoration-thickness:2px}
+.plain .web > p{font-weight:500}
+.plain .spots button{border-width:2px;font-weight:500}
+#found{min-height:1.4em;font-weight:700}
+/* outside: the page hangs there, small, and the others stand around it */
+#outside .tt-panel{flex:1 1 auto;gap:12px;--nen:url(/choi/truyen-tranh/tranh/vuon.webp);--nen-at:20% 60%}
+.mini{flex:1 1 110px;min-height:104px;position:relative}
+.mini .browser{position:absolute;left:50%;top:50%;width:min(230px,62%);height:min(96%,190px);border:4px solid var(--ink);transform:translate(-50%,-50%) rotate(-4deg);overflow:hidden;background:#fff}
+.mini .address{padding:1px 6px 2px 40px;border-bottom-width:3px;font-size:12px;white-space:nowrap;background:radial-gradient(circle at 11px 50%,var(--shout) 0 4px,var(--ink) 4.5px 6px,transparent 6.5px),radial-gradient(circle at 27px 50%,var(--yellow) 0 4px,var(--ink) 4.5px 6px,transparent 6.5px),#d9d6e2}
+.mini .web{gap:2px;padding:4px 6px 6px;min-height:0}
+.mini .mark{min-height:0;flex-basis:20px}
+.mini strong{font-size:16px;line-height:1.2}
+.voices .voice p{font-size:clamp(17px,4.8vw,24px)}
+#reply{font-weight:700;font-size:clamp(18px,5vw,24px)}
+#end .wall{--nen:url(/choi/truyen-tranh/tranh/vuon.webp);--nen-at:20% 60%}
+@media (max-width:899px) and (max-height:700px){.mark{min-height:44px;flex-basis:44px}.web{padding:6px 10px 10px;gap:5px}.spots button{min-height:46px;font-size:17px}.spots{gap:7px}.mini{min-height:70px;flex-basis:70px}.mini .browser{width:74%}.voices{gap:14px}.voices .voice p{font-size:16px}#outside .tt-panel{gap:8px}}
+@media (min-width:900px){
+  .spots{grid-template-columns:repeat(auto-fit,minmax(160px,1fr));width:min(100%,900px);align-self:center}
+  .plain .spots{width:min(100%,460px)}.spots button{font-size:23px;min-height:60px}
+  .web{padding:14px 30px 22px}.address{font-size:19px}
+  #outside .tt-panel{display:grid;grid-template:auto 1fr/40% minmax(0,1fr);padding:20px;gap:14px 26px}
+  #outside .tt-caption{justify-self:start;grid-column:1/3}.mini{align-self:stretch}.mini .browser{width:88%;height:min(82%,320px)}.mini strong{font-size:27px}.mini .address{font-size:16px}.voices{align-self:center;gap:28px}
+}
+@media (orientation:landscape) and (max-height:480px){
+  .mark{min-height:0;flex-basis:30px}.web{padding:4px 10px 8px;gap:4px}.web h2{font-size:24px}.web > p{font-size:16px}.spots button{min-height:44px;font-size:16px}.address{padding-block:2px 3px}
+  .shiny .spots{grid-template-columns:repeat(4,1fr)}
+  #outside .tt-panel{display:grid;grid-template:auto 1fr/30% minmax(0,1fr);gap:8px 12px}#outside .tt-caption{justify-self:start;grid-column:1/3}
+  .mini .browser{width:96%;height:120px}.voices{align-self:center}.voices .voice p{font-size:15px}
+}

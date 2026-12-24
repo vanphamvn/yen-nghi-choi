@@ -36,22 +36,25 @@
   </section>
 
   <section id="site" hidden>
-    <div class="wall"><p class="who" id="site-title" tabindex="-1"></p></div>
-      <div class="browser" id="browser"><p class="address" id="address"></p><div class="web" id="web"></div></div>
-      <p class="slip" id="found" role="status"></p>
-      <div class="actions"><button class="go" id="leave" type="button">Mở trang khác</button></div>
+    <p class="tt-caption" id="site-title" tabindex="-1"></p>
+    <article class="tt-panel"><div class="browser" id="browser"><p class="address" id="address"></p><div class="web" id="web"></div></div></article>
+    <p class="slip" id="found" role="status"></p>
+    <div class="actions"><button class="go" id="leave" type="button">Mở trang khác</button></div>
   </section>
 
   <section id="outside" hidden>
-    <div class="wall"><p class="who" id="outside-title" tabindex="-1">Người ngoài nói gì?</p></div>
+    <article class="tt-panel">
+      <p class="tt-caption" id="outside-title" tabindex="-1">Người ngoài nói gì?</p>
+      <div class="mini" id="mini" aria-hidden="true"></div>
       <div class="voices" id="voices"></div>
-      <div class="options" id="trust" role="group" aria-label="Tin trang này không?"><button class="option choice" id="yes" type="button">Tin được</button><button class="option choice" id="no" type="button">Không tin</button></div>
-      <p class="slip" id="reply" role="status" hidden></p>
-      <div class="actions"><button class="go" id="next" type="button" hidden></button></div>
+    </article>
+    <div class="tt-pair doi" id="trust" role="group" aria-label="Tin trang này không?"><button id="yes" type="button"><span>Tin được</span></button><button id="no" type="button"><span>Không tin</span></button></div>
+    <p class="slip" id="reply" role="status" hidden></p>
+    <div class="actions"><button class="go" id="next" type="button" hidden></button></div>
   </section>
 
   <section id="end" hidden>
-    <div class="wall"><h2 id="end-title" tabindex="-1"></h2></div>
+    <div class="wall"><h2 id="end-title" tabindex="-1"></h2><span class="tranh" id="small" aria-hidden="true"></span></div>
       <div class="bill">
         <p id="result"></p>
         <h3>Muốn biết một trang, hãy rời trang đó.</h3>

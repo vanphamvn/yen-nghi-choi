@@ -36,22 +36,31 @@
   </section>
 
   <section id="write" hidden>
-    <div class="wall"><p class="who" id="write-title" tabindex="-1">Gắn ba chiêu cho tin này nổ.</p></div>
-      <article class="card news"><p class="fine">Báo Làng</p><h2 id="headline" aria-live="polite"></h2><span class="art" id="news-art" aria-hidden="true"></span><p class="crowd" id="crowd"></p></article>
-      <div class="chips" id="chips" role="group" aria-label="Các chiêu"></div>
-      <div class="actions"><button class="go" id="publish" type="button" hidden>Đăng lên</button></div>
+    <article class="tt-panel news" id="news" data-loud="0">
+      <p class="tt-caption" id="write-title" tabindex="-1">Gắn ba chiêu cho tin này nổ.</p>
+      <p class="paper-name">Báo Làng</p>
+      <h2 id="headline" aria-live="polite"></h2>
+      <p class="crowd" id="crowd"></p>
+      <span class="tranh" id="news-art" aria-hidden="true"></span>
+    </article>
+    <div class="chips" id="chips" role="group" aria-label="Các chiêu"></div>
+    <div class="actions"><button class="go" id="publish" type="button" hidden>Đăng lên</button></div>
   </section>
 
   <section id="spot" hidden>
-    <div class="wall"><p class="who">Giờ tới lượt người khác gạt bạn. Chiêu gì đây?</p><div class="steps"><p class="count" id="count"></p><span class="leaves" id="leaves" aria-hidden="true"></span></div></div>
-      <article class="card news"><p class="fine" id="by"></p><h2 id="post" tabindex="-1"></h2></article>
-      <div class="chips" id="answers" role="group" aria-labelledby="post"></div>
-      <p class="slip" id="reply" role="status" hidden></p>
-      <div class="actions"><button class="go" id="next" type="button" hidden></button></div>
+    <article class="tt-panel news" id="met" data-loud="3">
+      <p class="tt-caption"><b id="count"></b> <span>Giờ tới lượt người khác gạt bạn. Chiêu gì đây?</span></p>
+      <p class="paper-name" id="by"></p>
+      <h2 id="post" tabindex="-1"></h2>
+      <span class="tranh" id="post-art" aria-hidden="true"></span>
+    </article>
+    <div class="chips" id="answers" role="group" aria-labelledby="post"></div>
+    <p class="slip" id="reply" role="status" hidden></p>
+    <div class="actions"><button class="go" id="next" type="button" hidden></button></div>
   </section>
 
   <section id="end" hidden>
-    <div class="wall"><h2 id="end-title" tabindex="-1"></h2></div>
+    <div class="wall"><h2 id="end-title" tabindex="-1"></h2><span class="tranh" id="calm" aria-hidden="true"></span></div>
       <div class="bill">
         <p id="result"></p>
         <h3>Biết chiêu trước thì dễ nhận ra hơn.</h3>

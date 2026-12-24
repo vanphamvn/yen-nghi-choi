@@ -36,21 +36,25 @@
   </section>
 
   <section id="pay" hidden>
-    <div class="wall"><p class="who" id="way"></p><div class="steps"><p class="count" id="count"></p><span class="leaves" id="leaves" aria-hidden="true"></span></div></div>
-      <article class="card stall"><span class="art" id="art" aria-hidden="true"></span><div><h2 id="thing" tabindex="-1"></h2><p class="cost" id="cost"></p></div></article>
-      <div class="cash" id="cash"><p class="slip" id="given" role="status"></p><div class="piles" id="piles" role="group" aria-label="Chọn tiền"></div></div>
-      <div class="actions"><button class="go" id="hand" type="button" hidden>Đưa tiền</button><button class="go beep" id="beep" type="button" hidden>Tít!</button></div>
+    <article class="tt-panel stall">
+      <p class="tt-caption"><b id="count"></b> <span id="way"></span></p>
+      <h2 id="thing" tabindex="-1"></h2>
+      <p class="cost" id="cost"></p>
+      <span class="tranh" id="art" aria-hidden="true"></span>
+    </article>
+    <div class="cash" id="cash"><p class="slip" id="given" role="status"></p><div class="piles" id="piles" role="group" aria-label="Chọn tiền"></div></div>
+    <div class="actions"><button class="go" id="hand" type="button" hidden>Đưa tiền</button><button class="go beep" id="beep" type="button" hidden>Tít!</button></div>
   </section>
 
   <section id="guess" hidden>
-    <div class="wall"><p class="who" id="guess-title" tabindex="-1">Hết chợ. Mỗi lượt xài hết bao nhiêu?</p></div>
+    <article class="tt-panel"><p class="tt-caption" id="guess-title" tabindex="-1">Hết chợ. Mỗi lượt xài hết bao nhiêu?</p><span class="tranh" id="both" aria-hidden="true"></span></article>
       <div class="slip pull"><label for="paper">Lượt tiền mặt <output id="paper-out" for="paper"></output></label><input id="paper" type="range" min="0" max="150" step="5" value="75"></div>
       <div class="slip pull"><label for="phone">Lượt “tít” <output id="phone-out" for="phone"></output></label><input id="phone" type="range" min="0" max="150" step="5" value="75"></div>
       <div class="actions"><button class="go" id="count-up" type="button">Tính tiền</button></div>
   </section>
 
   <section id="end" hidden>
-    <div class="wall"><h2 id="end-title" tabindex="-1"></h2></div>
+    <div class="wall"><h2 id="end-title" tabindex="-1"></h2><span class="tranh" id="spent" aria-hidden="true"></span></div>
       <div class="receipts" id="receipts"></div>
       <div class="bill">
         <p id="result"></p>

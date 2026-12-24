@@ -36,24 +36,29 @@
   </section>
 
   <section id="evening" hidden>
-    <div class="wall"><p class="who" id="when"></p><div class="steps"><p class="count" id="count"></p><span class="leaves" id="leaves" aria-hidden="true"></span></div></div>
-      <article class="card evening"><span class="art" id="art" aria-hidden="true"></span><div class="buzz"><span class="face" id="from-face" aria-hidden="true"></span><div><b id="from"></b><h2 id="message" tabindex="-1"></h2></div></div></article>
-      <div class="options two" id="choices" role="group" aria-labelledby="message"><button class="option" id="answer" type="button">Trả lời</button><button class="option" id="down" type="button">Úp điện thoại</button></div>
-      <div class="voices" id="voices" role="status"></div>
-      <div class="actions"><button class="go" id="next" type="button" hidden></button></div>
+    <article class="tt-panel" id="room">
+      <p class="tt-caption"><b id="count"></b> <span id="when"></span></p>
+      <span class="tranh" id="art" aria-hidden="true"></span>
+      <div class="may" id="may"><b id="from"></b><h2 id="message" tabindex="-1"></h2></div>
+    </article>
+    <div class="tt-pair doi" id="choices" role="group" aria-labelledby="message"><button id="answer" type="button"><span>Trả lời</span></button><button id="down" type="button"><span>Úp điện thoại</span></button></div>
+    <div class="voices" id="voices" role="status"></div>
+    <div class="actions"><button class="go" id="next" type="button" hidden></button></div>
   </section>
 
   <section id="mum" hidden>
-    <div class="wall"><p class="who" id="mum-title" tabindex="-1">Giờ làm mẹ Vịt. Tối nay mẹ thấy gì?</p></div>
+    <article class="tt-panel">
+      <p class="tt-caption" id="mum-title" tabindex="-1">Giờ làm mẹ Vịt. Tối nay mẹ thấy gì?</p>
       <div class="backs" id="backs" role="img" aria-label="Ba tấm hình: Vịt và cái lưng điện thoại"></div>
-      <p class="slip" id="mum-sees">Ba lần, toàn thấy cái lưng điện thoại. Mẹ nói gì đây?</p>
-      <div class="options" id="lines" role="group" aria-labelledby="mum-sees"></div>
-      <div class="voices" id="duck-says" role="status"></div>
-      <div class="actions"><button class="go" id="done" type="button" hidden>Hết một tối</button></div>
+    </article>
+    <p class="slip" id="mum-sees">Ba lần, toàn thấy cái lưng điện thoại. Mẹ nói gì đây?</p>
+    <div class="options" id="lines" role="group" aria-labelledby="mum-sees"></div>
+    <div class="voices" id="duck-says" role="status"></div>
+    <div class="actions"><button class="go" id="done" type="button" hidden>Hết một tối</button></div>
   </section>
 
   <section id="end" hidden>
-    <div class="wall"><h2 id="end-title" tabindex="-1"></h2></div>
+    <div class="wall"><h2 id="end-title" tabindex="-1"></h2><span class="tranh" id="told" aria-hidden="true"></span></div>
       <div class="bill">
         <p id="result"></p>
         <h3>Đứng ngoài chỉ thấy cái lưng điện thoại. Muốn biết thì hỏi.</h3>

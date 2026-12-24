@@ -1,7 +1,7 @@
 // Dollars and Sense: pay for four things note by note, four more with one tap each, then guess both totals.
 // Amounts are in thousands of đồng.
-import { element, leaves, show, shuffle } from "/choi/doc-sach/sach.js";
-import { PICTURES, wallet } from "/choi/mot-tuan/art.js";
+import { element, show, shuffle } from "/choi/doc-sach/sach.js";
+import { stall, hero, both } from "./art.js";
 import { money } from "/choi/mot-tuan/rules.js";
 
 const THINGS = [
@@ -30,8 +30,7 @@ function pose() {
   given = [];
   element("way").textContent = ROUNDS[Number(phone)].way;
   element("count").textContent = `Món ${turn % EACH + 1}/${EACH}`;
-  element("leaves").innerHTML = leaves(EACH, turn % EACH);
-  element("art").innerHTML = PICTURES[picture];
+  element("art").innerHTML = stall(picture, phone);
   element("thing").textContent = name;
   element("cost").textContent = money(cost);
   element("cash").hidden = phone;
@@ -94,4 +93,6 @@ for (const { guess } of ROUNDS) element(guess).addEventListener("input", dial);
 element("count-up").addEventListener("click", finish);
 element("begin").addEventListener("click", start);
 element("again").addEventListener("click", start);
-element("hero").innerHTML = `<svg viewBox="0 0 320 180" aria-hidden="true"><path transform="translate(80 42)" d="M24 0A6.9 6.9 0 0 1 20.8 12A6.9 6.9 0 0 1 12 20.8A6.9 6.9 0 0 1 0 24A6.9 6.9 0 0 1 -12 20.8A6.9 6.9 0 0 1 -20.8 12A6.9 6.9 0 0 1 -24 0A6.9 6.9 0 0 1 -20.8 -12A6.9 6.9 0 0 1 -12 -20.8A6.9 6.9 0 0 1 -0 -24A6.9 6.9 0 0 1 12 -20.8A6.9 6.9 0 0 1 20.8 -12A6.9 6.9 0 0 1 24 0Z" fill="#40561f" stroke="#fffdf6" stroke-width="4"/><path transform="translate(128 44)" d="M24 0A6.9 6.9 0 0 1 20.8 12A6.9 6.9 0 0 1 12 20.8A6.9 6.9 0 0 1 0 24A6.9 6.9 0 0 1 -12 20.8A6.9 6.9 0 0 1 -20.8 12A6.9 6.9 0 0 1 -24 0A6.9 6.9 0 0 1 -20.8 -12A6.9 6.9 0 0 1 -12 -20.8A6.9 6.9 0 0 1 -0 -24A6.9 6.9 0 0 1 12 -20.8A6.9 6.9 0 0 1 20.8 -12A6.9 6.9 0 0 1 24 0Z" fill="#a3202b" stroke="#fffdf6" stroke-width="4"/>${wallet.replace("<svg ", '<svg x="20" y="46" width="170" height="112" style="width:170px;height:112px" ')}<g transform="rotate(10 244 92)"><rect x="210" y="34" width="68" height="118" rx="10" fill="#171a1c"/><rect x="216" y="44" width="56" height="96" rx="3" fill="#a9c4e2"/><text x="244" y="100" font-size="24" font-weight="700" text-anchor="middle" fill="#6a2028">Tít!</text></g><path d="M284 34q14 8 16 26M294 18q22 12 24 40" stroke="#6a2028" stroke-width="5" fill="none" stroke-linecap="round"/></svg>`;
+element("hero").innerHTML = hero;
+element("both").innerHTML = both;
+element("spent").innerHTML = both;

@@ -22,7 +22,7 @@ export const belly = full => `<svg viewBox="0 0 96 84" aria-hidden="true">${cord
 
 /** The cover: his small story, and your big one in front of it. */
 export const hero = tranh(320, 200, put(84, 158, sandal(), 1.1, -6) + speech(96, 74, 62, "#fff", put(0, 0, sandal(), .7))
-  + put(214, 104, shape("M-96 8A24 24 0 0 1 -80 -34 30 30 0 0 1 -34 -62 34 34 0 0 1 26 -64 30 30 0 0 1 76 -40 26 26 0 0 1 98 4 26 26 0 0 1 72 44 32 32 0 0 1 22 62 34 34 0 0 1 -36 62 28 28 0 0 1 -80 44 22 22 0 0 1 -96 8Z", YELLOW) + dot(74, 78, 11, YELLOW) + dot(92, 98, 7, YELLOW) + put(0, 0, sandal("#ff5b6e") + put(26, 32, sandal("#ff5b6e"), 1, 8), 1.05)));
+  + put(214, 104, shape("M-96 8A24 24 0 0 1 -80 -34 30 30 0 0 1 -34 -62 34 34 0 0 1 26 -64 30 30 0 0 1 76 -40 26 26 0 0 1 98 4 26 26 0 0 1 72 44 32 32 0 0 1 22 62 34 34 0 0 1 -36 62 28 28 0 0 1 -80 44 22 22 0 0 1 -96 8Z", YELLOW) + dot(74, 78, 11, YELLOW) + dot(92, 98, 7, YELLOW) + sign("Mình cũng", 0, -30, 25) + sign("vậy nè!", 0, -4, 25) + put(0, 34, sandal("#ff5b6e"), .95)));
 
 /** The end: the four parts in a row. A part that was talked over stays covered. */
 export const strip = heard => Object.values(STORY).map(({ draw, place, at, tint = "transparent" }, index) => `<span class="${heard[index] ? "" : "lost"}" style="--nen:url(/choi/truyen-tranh/tranh/${place}.webp);--nen-at:${at};--nen-phu:${tint}">${heard[index] ? tranh(320, 200, draw()) : ""}</span>`).join("");
