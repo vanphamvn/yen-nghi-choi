@@ -82,3 +82,8 @@ test("the season music waits for a tap, uses no files, and every bar adds up", (
   }
   assert.doesNotMatch(code, /localStorage|sessionStorage|fetch\(|\.mp3|\.ogg|<audio/);
 });
+
+test("the main button does not move on hover: it would slip away from a pointer on its bottom edge and flicker", () => {
+  assert.match(html, /\.cta:hover\{/);
+  assert.doesNotMatch(html, /\.cta:hover\{[^}]*(transform|translate|margin|top:)/);
+});

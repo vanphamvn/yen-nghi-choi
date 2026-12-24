@@ -27,7 +27,7 @@ h1 .w{display:inline-block;margin-right:.16em;transform:rotate(var(--r));animati
 @keyframes drop{from{opacity:0;transform:translateY(-50vh) rotate(calc(var(--r) * 8))}55%{opacity:1}to{opacity:1;transform:rotate(var(--r))}}
 .lede{margin:.4em 0 0;font:italic 400 clamp(16px,2.2vh,20px)/1.4 var(--serif)}
 .go{display:inline-flex;align-items:center;justify-content:center;gap:.6em;min-height:52px;padding:.5em 1.5em;border:0;border-radius:999px;background:var(--burg);color:#f8efe0;font-weight:700;font-size:18px;cursor:pointer;text-decoration:none;box-shadow:0 8px 18px rgba(60,20,24,.26);transition:transform .16s ease-out,box-shadow .16s ease-out}
-.go:hover{transform:translateY(-2px);box-shadow:0 12px 22px rgba(60,20,24,.3)}
+.go:hover{box-shadow:0 12px 22px rgba(60,20,24,.3)}
 .go:active{transform:translateY(1px)}
 .go[disabled]{opacity:.55;cursor:default;transform:none}
 .row{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
