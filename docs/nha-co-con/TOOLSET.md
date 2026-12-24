@@ -1,6 +1,6 @@
 # Nhà có con: the toolset
 
-Status, 24/12/2026: the owner asked to build this plan, and then to build **several tools side by side** instead of one at a time. Who builds what, and how: [BUILD-GUIDE.md](BUILD-GUIDE.md). Tools 1 to 7 are online. The wording of each tool still needs the owner's approval before it is published.
+Status, 24/12/2026: the owner asked to build this plan, and then to build **several tools side by side** instead of one at a time. Who builds what, and how: [BUILD-GUIDE.md](BUILD-GUIDE.md). Tools 1 to 8 are online. The wording of each tool still needs the owner's approval before it is published.
 
 ## The idea: "Để con…"
 Each tool takes **one thing parents usually do for the child** and hands it over. The family practises on the page, then the child does it for real. Each page also asks the parent to hold back one thing.

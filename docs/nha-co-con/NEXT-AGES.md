@@ -1,6 +1,6 @@
 # Nhà có con: the ages the first plan misses
 
-Status, 24/12/2026: tools 6 and 7 are online, tool 8 is a draft: the owner asked for several tools side by side ([BUILD-GUIDE.md](BUILD-GUIDE.md)). Tool 9 and "Để con chọn đường" wait for someone who can check the facts. It follows [TOOLSET.md](TOOLSET.md).
+Status, 24/12/2026: tools 6, 7 and 8 are online: the owner asked for several tools side by side ([BUILD-GUIDE.md](BUILD-GUIDE.md)). Tool 9 and "Để con chọn đường" wait for someone who can check the facts. It follows [TOOLSET.md](TOOLSET.md).
 
 ## How the first plan covers the ages
 Counting the steps a child of that age would really use, not only the "from" age of each tool.
