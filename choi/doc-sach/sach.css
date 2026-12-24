@@ -136,10 +136,10 @@ button.spot{cursor:pointer}
 .cash[hidden]{display:none}
 .cash .slip{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;min-height:58px;font-weight:600}
 .handed{display:flex;flex-wrap:wrap;gap:4px}
-.bank{display:grid;place-items:center;border:3px solid #fffdf6;color:#fffdf6;font:900 17px/1 var(--serif);font-style:normal;box-shadow:-2px 4px 0 rgba(50,22,8,.32)}
-.handed .bank{width:44px;height:28px;border-width:2px;font-size:15px;animation:lay .2s ease-out}
+.bank{display:grid;place-items:center;border-radius:50%;border:3px solid #fffdf6;color:#fffdf6;font:900 17px/1 var(--serif);font-style:normal;box-shadow:-2px 4px 0 rgba(50,22,8,.32)}
+.handed .bank{width:36px;height:36px;border-width:2px;font-size:15px;animation:lay .2s ease-out}
 .piles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-.piles .bank{height:64px;font-size:26px;cursor:pointer;border-radius:0}
+.piles .bank{width:76px;height:76px;justify-self:center;font-size:26px;cursor:pointer}
 .piles .bank:active{transform:translateY(-5px) rotate(-2deg)}
 .bank.n5{background:#47525a}.bank.n10{background:#8d4d24}.bank.n20{background:#3f6f9a}
 #page .beep{min-width:150px;font-size:26px}

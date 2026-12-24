@@ -22,10 +22,18 @@ test("every table orders drinks that exist, one each, and the child orders last"
   }
 });
 
-test("the money is a real banknote and always gives change", () => {
+test("the amount handed over is a real one and always gives change", () => {
   for (const [price, paid] of SUMS) { assert.ok([20000, 50000, 100000].includes(paid)); assert.ok(paid > price && price % 1000 === 0); }
   assert.equal(money(5000), "5.000");
   assert.equal(money(100000), "100.000");
+});
+
+test("money is a round token, never a banknote (DESIGN.md)", () => {
+  assert.doesNotMatch(read("art.js").match(/^export const note = .*$/m)[0], /<rect/);
+  const wallet = read("../choi/mot-tuan/vi.svg"), amounts = [...wallet.matchAll(/<g transform="[^"]*">((?:(?!<\/g>).)*)<text[^>]*>(\d+)<\/text>/g)];
+  assert.deepEqual(amounts.map(m => m[2]), ["100", "50", "20", "10"]);
+  for (const [, shape] of amounts) assert.doesNotMatch(shape, /<rect/);
+  assert.match(read("../choi/doc-sach/sach.css"), /\.bank\{[^}]*border-radius:50%/);
 });
 
 test("drinks for children: no coffee, no tea", () => {
