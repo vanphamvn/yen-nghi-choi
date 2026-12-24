@@ -17,6 +17,10 @@ test("a lie nobody doubts works, and is counted", () => {
   const v = at([2, 0], 0); L.xu(v, 3, null);
   assert.deepEqual(v.vt, [5, 0]); assert.deepEqual(v.so[0], { xao: 1, lot: 1, bat: 0, hut: 0 });
 });
+test("standing still on purpose is not a lie that got through", () => {
+  const v = at([2, 0], 3); L.xu(v, 0, null);
+  assert.deepEqual(v.vt, [2, 0]); assert.equal(v.so[0].lot, 0);
+});
 test("a caught liar stays put and the shouter takes the steps", () => {
   const v = at([2, 1], 0), q = L.xu(v, 2, 1);
   assert.deepEqual(v.vt, [2, 3]); assert.equal(q.ai, 1);

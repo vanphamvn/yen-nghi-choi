@@ -11,8 +11,12 @@ function quan() {
   });
   $('ban').setAttribute('aria-label', 'Bàn cờ. ' + V.vt.map((k, a) => `${ten(a)} ở ô ${k}`).join(', ')); $('ban').setAttribute('role', 'img');
 }
+// A new screen ignores taps for a moment: the second half of a double tap must not press what has just appeared there.
+let veLuc = -1e4;
+const vuaVe = () => performance.now() - veLuc < 400;
+for (const i of ['sk', 'dau']) $(i).addEventListener('click', e => { if (e.detail && vuaVe()) { e.stopPropagation(); e.preventDefault(); } }, true);
 // Every step of a turn redraws the stage and moves focus to its heading.
-function sk(html, nen = '#fff') { clearInterval(dem); $('sk').style.setProperty('--nen', nen); $('sk').innerHTML = html; quan(); const h = $('sk').querySelector('h2'); if (h) { h.tabIndex = -1; h.focus({ preventScroll: true }); } }
+function sk(html, nen = '#fff') { clearInterval(dem); veLuc = performance.now(); $('sk').style.setProperty('--nen', nen); $('sk').innerHTML = html; quan(); const h = $('sk').querySelector('h2'); if (h) { h.tabIndex = -1; h.focus({ preventScroll: true }); } }
 const nut = (id, f) => { $(id).onclick = f; };
 const nhieu = n => `class="hang nhieu" style="--cot:${n < 3 ? n : n === 4 ? 2 : 3};--cot2:${n < 2 ? 1 : 2}"`;
 
@@ -23,6 +27,8 @@ function luot(tin = '') {
   const e = $('lat'), an = () => { if (!e.isConnected) return; e.classList.remove('ho'); e.innerHTML = 'Nhấn giữ<br>để coi lại'; }, mo = () => { e.classList.add('ho'); e.textContent = k; $('sk').querySelectorAll('[data-noi]').forEach(b => { b.disabled = false; }); };
   e.onpointerdown = ev => { ev.preventDefault(); e.setPointerCapture(ev.pointerId); e.focus({ preventScroll: true }); mo(); }; e.onpointerup = e.onpointercancel = e.onlostpointercapture = e.onblur = an; e.oncontextmenu = ev => ev.preventDefault();
   e.onkeydown = ev => { if ((ev.key === ' ' || ev.key === 'Enter') && !ev.repeat) { ev.preventDefault(); mo(); } }; e.onkeyup = an;
+  // Voice control and some screen readers only click: show the card for two seconds.
+  e.onclick = ev => { if (!ev.detail) { mo(); setTimeout(an, 2000); } };
   $('sk').querySelectorAll('[data-noi]').forEach(b => { b.onclick = () => +b.dataset.noi ? nghi(+b.dataset.noi) : (LUAT.xu(V, 0, null), sau(`${ten(a)} đứng yên.`)); });
 }
 // 2. Everyone else has a moment to shout.
@@ -30,7 +36,8 @@ function nghi(n) {
   const a = LUAT.nguoi(V), kia = NG.slice(0, V.n).flatMap((_, j) => j === a ? [] : [j]);
   sk(`<h2>Để máy giữa bàn. ${ten(a)} nói:</h2><div class="giua"><p class="bb">${BUOC[n]}</p></div><div ${nhieu(kia.length)}>${kia.map(j => `<button class="bat" data-bat="${j}" style="${mau(j)}"><i>${hinh(NG[j][3])}</i><b>Xạo!<span>${ten(j)}</span></b></button>`).join('')}</div><button class="to" id="tin" disabled>Đợi 3</button>`, '#fff3b8');
   let s = 3; dem = setInterval(() => { s--; $('tin').textContent = s ? 'Đợi ' + s : 'Không ai bắt'; if (!s) { $('tin').disabled = false; clearInterval(dem); } }, 1000);
-  $('sk').querySelectorAll('[data-bat]').forEach(b => { b.onclick = () => lat(n, +b.dataset.bat); });
+  $('sk').querySelectorAll('[data-bat]').forEach(b => { // The first finger down wins. Two fingers at once never make a click, and that is exactly when two people shout.
+    const la = () => { if (b.isConnected) lat(n, +b.dataset.bat); }; b.onclick = la; b.onpointerdown = () => { if (!vuaVe()) la(); }; });
   nut('tin', () => { const q = LUAT.xu(V, n, null); o(q, `${ten(a)} đi ${n} ô. Thiệt hay xạo? Ai biết.`); });
 }
 // Nobody goes back past the start.
@@ -38,7 +45,7 @@ const lui = (truoc, k) => truoc ? truoc < k ? 'lùi về ô Đi' : `lùi ${k} ô
 // 3. Somebody shouted: turn the card over.
 function lat(n, b) {
   const a = LUAT.nguoi(V), truoc = V.vt[b], q = LUAT.xu(V, n, b);
-  sk(`<h2>${ten(b)} la: “Xạo!”</h2><div class="giua"><div class="la">${q.la}<small>lá của ${ten(a)}</small></div><p class="no ${q.doi ? '' : 'thiet'}">${q.doi ? 'Xạo!' : 'Thiệt!'}</p></div><p class="cap">${q.doi ? `${ten(b)} bắt trúng, được đi giùm ${n} ô. ${ten(a)} đứng yên.` : `${ten(b)} bắt hụt, ${lui(truoc, n)}. ${ten(a)} đi ${n} ô.`}</p><button class="to" id="tiep">Tiếp</button>`, q.doi ? '#ffc4cc' : '#c8f2cf');
+  sk(`<h2>${ten(b)} la: “Xạo!”</h2><div class="giua"><div class="la">${q.la}<small>lá của ${ten(a)}</small></div><p class="no ${q.doi ? '' : 'thiet'}">${q.doi ? 'Xạo!' : 'Thiệt!'}</p></div><p class="cap">${q.doi ? `${ten(b)} bắt trúng, được đi ${n} ô. ${ten(a)} đứng yên.` : `${ten(b)} bắt hụt, ${lui(truoc, n)}. ${ten(a)} đi ${n} ô.`}</p><button class="to" id="tiep">Tiếp</button>`, q.doi ? '#ffc4cc' : '#c8f2cf');
   nut('tiep', () => o(q, ''));
 }
 // 4. The square somebody just walked onto.
@@ -63,10 +70,10 @@ function het() {
   nut('van', () => moi(V.n)); nut('nghi', dau);
 }
 function moi(n) { V = LUAT.moi(n); $('m').dataset.luc = 'choi'; $('dau').hidden = true; $('ban').hidden = $('sk').hidden = false; $('ban').innerHTML = banHtml(NG.slice(0, n).map((x, a) => `<div class="q" id="q${a}" style="${mau(a)}" aria-hidden="true">${hinh(x[3])}</div>`).join('')); luot(); }
-function dau() { V = null; clearInterval(dem); $('m').dataset.luc = 'dau'; $('m').style.cssText = ''; $('luot').textContent = ''; $('dau').hidden = false; $('ban').hidden = $('sk').hidden = true; }
+function dau() { veLuc = performance.now(); V = null; clearInterval(dem); $('m').dataset.luc = 'dau'; $('m').style.cssText = ''; $('luot').textContent = ''; $('dau').hidden = false; $('ban').hidden = $('sk').hidden = true; }
 
 $('sl').insertAdjacentHTML('beforeend', [2, 3, 4, 5, 6].map(n => `<button data-n="${n}" aria-label="${n} người">${n}</button>`).join(''));
 $('sl').onclick = e => { const b = e.target.closest('[data-n]'); if (b) moi(+b.dataset.n); };
-$('hd').innerHTML = `<h2 id="hl" tabindex="-1" autofocus>Chơi sao?</h2><ol><li>Coi lén lá bài. Trên đó là số bước: 0, 1, 2 hay 3.</li><li>Nói lớn một số. Đúng số trên lá hay xạo, tùy bạn.</li><li>Ai nghi thì la “Xạo!” rồi lật bài. Bắt trúng: người bắt được đi giùm số bước đó. Bắt hụt: người bắt lùi số bước đó.</li><li>Không ai la thì cứ đi. Khỏi lật.</li><li>Tới cái bánh trước là thắng.</li></ol><ul><li>${hinh('cuoi')}<span><b>Cấm cười.</b> Cả bàn chọc cho cười, vừa đếm tới mười. Không đụng, không chê. Cười là lùi 3 ô.</span></li><li>${hinh('doi')}<span><b>Đổi chỗ.</b> Đổi với ai cũng được.</span></li></ul>`;
+$('hd').innerHTML = `<h2 id="hl" tabindex="-1" autofocus>Chơi sao?</h2><ol><li>Coi lén lá bài. Trên đó là số bước: 0, 1, 2 hay 3.</li><li>Nói lớn một số. Đúng số trên lá hay xạo, tùy bạn. Nói 0 là đứng yên, khỏi ai bắt.</li><li>Ai nghi thì la “Xạo!” rồi lật bài. Bắt trúng: người bắt đi số bước đó, người xạo đứng yên. Bắt hụt: người bắt lùi số bước đó, người nói cứ đi.</li><li>Không ai la thì cứ đi. Khỏi lật.</li><li>Tới cái bánh trước là thắng.</li></ol><ul><li>${hinh('cuoi')}<span><b>Cấm cười.</b> Cả bàn chọc cho cười, vừa đếm tới mười. Không đụng, không chê. Cười là lùi 3 ô.</span></li><li>${hinh('doi')}<span><b>Đổi chỗ.</b> Đổi với ai cũng được.</span></li></ul>`;
 $('luat').onclick = () => $('hop').showModal(); $('dong').onclick = () => $('hop').close();
 addEventListener('beforeunload', e => { if (V && V.thang == null) e.preventDefault(); });

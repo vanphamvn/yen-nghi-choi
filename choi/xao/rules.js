@@ -18,7 +18,7 @@
     const a = nguoi(v), doi = noi !== v.la, kq = { a, noi, la: v.la, bat, doi, ai: null, o: null };
     if (doi) v.so[a].xao++;
     if (bat != null && doi) { v.so[bat].bat++; di(v, bat, noi, kq); return kq; }
-    if (bat != null) { v.so[bat].hut++; lui(v, bat, noi); } else if (doi) v.so[a].lot++;
+    if (bat != null) { v.so[bat].hut++; lui(v, bat, noi); } else if (doi && noi) v.so[a].lot++; // a false 0 fools nobody: it cannot be doubted
     di(v, a, noi, kq); return kq;
   }
   const cuoi = (v, a) => lui(v, a, PHAT_CUOI);
