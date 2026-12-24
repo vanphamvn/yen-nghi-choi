@@ -5,7 +5,7 @@ import { readFileSync, readdirSync, statSync } from "node:fs";
 import { DRINKS, TABLES, SUMS, money, orderOne, orderEnglish, orderAll } from "../goi-nuoc/rules.js";
 
 const at = p => new URL("../goi-nuoc/" + p, import.meta.url), read = p => readFileSync(at(p), "utf8");
-const html = read("index.html"), script = read("page.js") + read("rules.js") + read("art.js");
+const html = read("index.html"), script = read("page.js") + read("rules.js") + read("art.js") + read("../nha-co-con/chung.js");
 
 test("what the child says is whole and polite", () => {
   assert.equal(orderOne(DRINKS[0]), "Dạ, cho con một ly nước cam ạ.");

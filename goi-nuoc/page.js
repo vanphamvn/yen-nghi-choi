@@ -2,10 +2,7 @@
 // Everything is in memory only. The one download after a tap is the short English voice.
 import { DRINKS, TABLES, SUMS, money, big, orderOne, orderEnglish, orderAll } from "./rules.js";
 import { SELLER, glass, note } from "./art.js";
-
-const $ = id => document.getElementById(id);
-const make = (tag, props = {}, ...children) => { const node = Object.assign(document.createElement(tag), props); node.append(...children); return node; };
-const line = (words, lang = "vi") => make("p", { className: "line", lang }, `“${words}”`);
+import { $, make, line, button, voice, shareButton } from "/nha-co-con/chung.js";
 
 const HINTS = {
   chi: "Con chỉ món nào, ba mẹ nói tên món đó. Con nói theo được thì nói. Chừng 2 tuổi là thử được.",
@@ -17,31 +14,7 @@ const HINTS = {
 let step = "chi", drink = 0, said = false, tableAt = 0, sumAt = 0;
 let picked = false; // step 1 starts with an empty counter
 
-const voice = new Audio();
-voice.preload = "none";
-// the season's music box is quiet while the voice speaks (this page may itself lie in the music's frame, see /season/music.js)
-const hush = is => {
-  let music = window.YenMusic && window.YenMusic.player;
-  try { music = music || window.parent.YenMusic.player; } catch { /* no music on this page */ }
-  if (music) music.quiet(is);
-};
-function listen(file, button) {
-  voice.src = `/goi-nuoc/tieng/${file}.m4a`;
-  button.textContent = "Nghe";
-  hush(true);
-  voice.play().catch(error => {
-    hush(false);
-    if (error.name !== "AbortError") button.textContent = "Chưa có tiếng, bấm lại nha";
-  });
-}
-voice.addEventListener("ended", () => hush(false));
-function silence() { voice.pause(); hush(false); }
-
-function button(words, act, quiet) {
-  const node = make("button", { type: "button", className: quiet ? "back" : "go", textContent: words });
-  node.addEventListener("click", () => act(node));
-  return node;
-}
+const { listen, silence } = voice("/goi-nuoc/tieng/");
 const speak = words => { $("bubble").textContent = words; $("bubble").lang = step === "anh" ? "en" : "vi"; };
 const show = (who, line, ...actions) => { $("who").textContent = who; $("line").replaceChildren(...line); $("actions").replaceChildren(...actions); };
 const serve = pictures => { $("served").innerHTML = pictures.join(""); };
@@ -112,18 +85,7 @@ for (const input of document.querySelectorAll("[name=step]")) {
   input.addEventListener("change", () => { step = input.value; said = false; picked = false; draw(); });
   if (input.checked) step = input.value; // the browser may bring back the last choice after a reload
 }
-addEventListener("pagehide", silence);
 $("play").hidden = false;
 draw();
 
-const share = { title: "Để con gọi nước", text: "Bữa sau ghé Yên, để con gọi nước nha. Ở nhà chơi thử trước nè:", url: "https://yencafeday.com/goi-nuoc/" };
-if (navigator.share || navigator.clipboard) $("share").hidden = false;
-$("share").addEventListener("click", async () => {
-  try {
-    if (navigator.share) return await navigator.share(share);
-    await navigator.clipboard.writeText(share.url);
-    $("sent").textContent = "Chép link rồi đó. Dán vô Zalo là gửi được.";
-  } catch (error) {
-    if (error.name !== "AbortError") $("sent").textContent = "Máy này chưa gửi được. Chép giùm: yencafeday.com/goi-nuoc";
-  }
-});
+shareButton({ title: "Để con gọi nước", text: "Bữa sau ghé Yên, để con gọi nước nha. Ở nhà chơi thử trước nè:", url: "https://yencafeday.com/goi-nuoc/" });

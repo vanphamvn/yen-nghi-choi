@@ -4,7 +4,7 @@ const external = process.env.GOI_NUOC_BASE_URL;
 const port = Number(process.env.GOI_NUOC_PORT || 4624);
 export default defineConfig({
   testDir: "./tests",
-  testMatch: ["goi-nuoc.spec.mjs", "nha-co-con.spec.mjs"],
+  testMatch: ["goi-nuoc.spec.mjs", "nha-co-con.spec.mjs", "di-cho.spec.mjs"],
   timeout: 60_000,
   retries: 0,
   fullyParallel: true,

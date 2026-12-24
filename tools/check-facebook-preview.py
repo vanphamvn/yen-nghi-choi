@@ -17,7 +17,7 @@ BUILD_INFO = "/build-info.json"
 META = "facebookexternalhit/1.1 (+http://www.facebook.com/externalhit_uatext.php)"
 AGENTS = ("facebookexternalhit", "Facebot")
 PUBLIC = ("/", "/?v=1", "/index.html", "/index.html?v=1", "/og-preview.png", "/og-preview.png?v=1", "/robots.txt")
-SHARED = ("/goi-nuoc/", "/goi-nuoc/chia-se.jpg", "/goi-nuoc/?fbclid=1", "/nha-co-con/", "/nha-co-con/chia-se.jpg")
+SHARED = ("/goi-nuoc/", "/goi-nuoc/chia-se.jpg", "/goi-nuoc/?fbclid=1", "/nha-co-con/", "/nha-co-con/chia-se.jpg", "/nha-co-con/di-cho/", "/nha-co-con/di-cho/chia-se.jpg")
 GOOGLE = ("/", "/choi/", "/choi/doc-sach/", "/choi/hieu-nhau/", "/soon/", "/doc-gi/", "/sitemap.xml")
 PRIVATE = ("/admin", "/admin/hr/", "/sop", "/sop/cafe/", "/lab/", "/og-preview.png/other", "/index.html/other")
 
