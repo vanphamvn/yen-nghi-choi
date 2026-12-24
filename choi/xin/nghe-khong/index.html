@@ -25,17 +25,42 @@
   <header class="top"><a class="home" href="/" aria-label="Yên Coffee &amp; Tea, về trang chủ"><span class="logo"></span></a><a class="back" data-tool="" href="/choi/xin/">Bốn trò</a></header>
 
   <section id="start">
-    <div class="wall"><h1 tabindex="-1">Nghe chữ “không”</h1><p class="lede">Không là sao? Nói lại một câu thôi.</p></div>
+    <div class="wall"><h1 tabindex="-1">Nghe chữ “không”</h1><p class="lede">Nghe câu nào thì bấm câu đó.</p></div>
     <div class="floor"><div class="set"><i class="chair far"></i><i class="chair near"></i><div class="table">
       <div class="pick" id="pick"></div>
-      <div class="actions" id="begin"></div>
-      <noscript><p class="slip">Trang này cần JavaScript để chạy. @@ Viết thêm một câu dùng được ngay.</p></noscript>
+      <div class="heard" id="heard" role="group" aria-label="Câu nghe được"></div>
+      <p class="fine" id="quiet" hidden></p>
+      <noscript><p class="slip">Trang này cần JavaScript để chạy. Còn câu này dùng được liền: “Dạ. Con hỏi một câu thôi: mẹ lo nhất chỗ nào?” Hỏi xong thì thôi, vẫn ăn cơm chung.</p></noscript>
+    </div></div></div>
+  </section>
+
+  <section id="guess" hidden>
+    <div class="wall"><h2 tabindex="-1" id="question"></h2></div>
+    <div class="floor"><div class="set"><i class="chair far"></i><i class="chair near"></i><div class="table">
+      <p class="speech adult" id="front"></p>
+      <div class="options" id="choices"></div>
+      <div class="actions" id="skip"></div>
+    </div></div></div>
+  </section>
+
+  <section id="back" hidden>
+    <div class="wall"><h2 tabindex="-1">Có thể là vầy</h2></div>
+    <div class="floor"><div class="set"><i class="chair far"></i><i class="chair near"></i><div class="table">
+      <p class="slip" id="chosen" hidden></p>
+      <div class="slip turned"><p class="said" id="said"></p><p id="may"></p><p id="also"></p></div>
+      <p class="speech child"><small>Nói lại một câu thôi</small><span id="reply"></span></p>
+      <p class="slip"><b>Hỏi lại khi nào?</b> <span id="again"></span></p>
+      <div class="actions" id="on"></div>
     </div></div></div>
   </section>
 
   <section id="end" hidden>
-    <div class="wall"><h2 tabindex="-1">@@</h2></div>
+    <div class="wall"><h2 tabindex="-1" id="rule"></h2><p class="lede" id="dinner"></p></div>
     <div class="floor"><div class="set"><i class="chair far"></i><i class="chair near"></i><div class="table">
+      <p class="speech child"><small>Câu của bạn tối nay</small><span id="tonight"></span></p>
+      <div class="slip"><h3>Hỏi lại khi nào?</h3><ul class="when" id="when"></ul></div>
+      <p class="slip honest" id="honest"></p>
+      <div class="actions" id="more"></div>
       <ul class="others"><li><a data-tool="noi-thu" href="/choi/xin/noi-thu/">Nói thử</a></li><li><a data-tool="soan-cau" href="/choi/xin/soan-cau/">Soạn câu xin</a></li><li><a data-tool="giu-keo" href="/choi/xin/giu-keo/">Giữ kèo</a></li></ul>
       <p class="fine">Không lưu, không gửi gì hết.</p>
     </div></div></div>
