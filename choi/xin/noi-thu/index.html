@@ -22,20 +22,69 @@
 </head>
 <body>
 <main class="page" id="page">
-  <header class="top"><a class="home" href="/" aria-label="Yên Coffee &amp; Tea, về trang chủ"><span class="logo"></span></a><a class="back" data-tool="" href="/choi/xin/">Bốn trò</a></header>
+  <header class="top"><a class="home" href="/" aria-label="Yên Coffee &amp; Tea, về trang chủ"><span class="logo"></span></a><a class="back" id="hub" data-tool="" href="/choi/xin/">Bốn trò</a><button class="back" id="quit" type="button" hidden>Thoát</button></header>
 
   <section id="start">
-    <div class="wall"><h1 tabindex="-1">Nói thử</h1><p class="lede">Một đứa làm mẹ, một đứa xin.</p></div>
+    <div class="wall"><h1 tabindex="-1">Nói thử</h1><p class="lede" id="lede">Một đứa làm mẹ, một đứa xin. Khoảng 2 phút.</p></div>
     <div class="floor"><div class="set"><i class="chair far"></i><i class="chair near"></i><div class="table">
       <div class="pick" id="pick"></div>
       <div class="actions" id="begin"></div>
-      <noscript><p class="slip">Trang này cần JavaScript để chạy. @@ Viết thêm một câu dùng được ngay.</p></noscript>
+      <noscript><p class="slip">Trang này cần JavaScript để chạy. Không có thì vẫn tập được: một đứa làm mẹ, nghĩ trong bụng một chuyện mẹ lo, rồi nói “Không”. Đứa kia xin, và hỏi cho ra chuyện đó.</p></noscript>
+    </div></div></div>
+  </section>
+
+  <section id="pass" hidden>
+    <div class="wall"><h2 id="pass-title" tabindex="-1"></h2></div>
+    <div class="floor"><div class="set turning"><i class="chair far"></i><i class="chair near"></i><div class="table">
+      <span class="envelope" aria-hidden="true"><i class="flap"></i><i class="seal"></i></span>
+      <p class="slip" id="pass-note"></p>
+      <div class="actions" id="pass-go"></div>
+    </div></div></div>
+  </section>
+
+  <section id="secret" hidden>
+    <div class="wall"><h2 id="secret-title" tabindex="-1"></h2><p class="lede">Đừng cho người kia thấy màn hình.</p></div>
+    <div class="floor"><div class="set"><i class="chair far"></i><i class="chair near"></i><div class="table">
+      <div class="card belly"><p class="fine" id="belly-label"></p><p class="worry" id="worry"></p><p id="hint"></p></div>
+      <p class="slip">Chờ người kia xin xong, rồi nói lớn câu này:</p>
+      <p class="speech adult" id="first"></p>
+      <div class="actions" id="secret-go"></div>
+    </div></div></div>
+  </section>
+
+  <section id="listen" hidden>
+    <div class="wall"><h2 tabindex="-1">Nghe được gì thì bấm</h2><p class="lede" id="listen-note"></p></div>
+    <div class="floor"><div class="set"><i class="chair far"></i><i class="chair near"></i><div class="table">
+      <div class="options taps" id="taps" role="group" aria-label="Những câu nghe được"></div>
+      <details class="slip" id="again"><summary>Coi lại bí mật</summary><p id="again-text"></p></details>
+      <div class="actions" id="listen-go"></div>
+    </div></div></div>
+  </section>
+
+  <section id="decide" hidden>
+    <div class="wall"><h2 id="decide-title" tabindex="-1"></h2><p class="lede">Bấm một cái, rồi nói lớn lên.</p></div>
+    <div class="floor"><div class="set"><i class="chair far"></i><i class="chair near"></i><div class="table">
+      <div class="options" id="decisions" role="group" aria-labelledby="decide-title"></div>
+      <div class="actions" id="decide-go"></div>
+    </div></div></div>
+  </section>
+
+  <section id="alone" hidden>
+    <div class="wall"><p class="who" id="turn"></p><p class="lede" id="practice">Đây là bản tập một mình. Rủ được ai nói ra miệng thì hay hơn.</p></div>
+    <div class="floor"><div class="set"><i class="chair far"></i><i class="chair near"></i><div class="table">
+      <p class="speech child" id="mine"></p>
+      <h2 class="speech adult" id="theirs" tabindex="-1"></h2>
+      <div class="options replies" id="replies" role="group" aria-label="Bạn nói gì?"></div>
+      <div class="actions" id="alone-go"></div>
     </div></div></div>
   </section>
 
   <section id="end" hidden>
-    <div class="wall"><h2 tabindex="-1">@@</h2></div>
+    <div class="wall"><h2 id="decision" tabindex="-1"></h2><p class="lede" id="after"></p></div>
     <div class="floor"><div class="set"><i class="chair far"></i><i class="chair near"></i><div class="table">
+      <div class="bill"><p class="fine" id="end-label"></p><p class="worry" id="end-worry"></p><p class="line" id="line"></p></div>
+      <p class="speech child" id="tonight"></p>
+      <div class="actions" id="end-go"></div>
       <ul class="others"><li><a data-tool="soan-cau" href="/choi/xin/soan-cau/">Soạn câu xin</a></li><li><a data-tool="nghe-khong" href="/choi/xin/nghe-khong/">Nghe chữ “không”</a></li><li><a data-tool="giu-keo" href="/choi/xin/giu-keo/">Giữ kèo</a></li></ul>
       <p class="fine">Không lưu, không gửi gì hết.</p>
     </div></div></div>
