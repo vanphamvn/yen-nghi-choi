@@ -87,6 +87,7 @@ addEventListener('popstate', () => {
   history.go(1); // onto the step made by a tap again: browsers may skip a new one made without a tap
   if (!$('bo').open) { if ($('hop').open) $('hop').close(); $('bo').showModal(); }
 });
+for (const i of ['bo', 'hop']) $(i).addEventListener('close', () => { veLuc = performance.now(); }); // nor may a double tap press what was under a box
 $('choitiep').onclick = () => $('bo').close();
 $('bovan').onclick = () => { $('bo').close(); V = null; veDau(); };
 // Reloading or closing the page: only the browser can ask.

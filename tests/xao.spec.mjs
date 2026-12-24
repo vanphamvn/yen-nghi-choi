@@ -118,3 +118,9 @@ test("with music on, a page in the frame can still ask before back closes it", a
   await goBack(page); await expect.poll(() => asked).toBe(1); await expect.poll(() => pathOf(page)).toBe("/choi/keo-tuan/"); await expect(page.locator(".season-page")).toHaveCount(1);
   answer = true; await goBack(page); await expect(page.locator(".season-page")).toHaveCount(0); expect(pathOf(page)).toBe("/choi/");
 });
+test("a double tap on “Chơi tiếp” does not shout “Xạo!” underneath", async ({ page }) => {
+  await say(page, 0, 1, 3); await goBack(page); await expect(page.locator("#bo")).toBeVisible();
+  const press = () => page.evaluate(() => { document.querySelector("[data-bat]").dispatchEvent(new PointerEvent("pointerdown", { bubbles: true })); return !!document.querySelector("[data-bat]"); });
+  await page.locator("#choitiep").click(); expect(await press(), "still waiting for a shout").toBe(true);
+  await page.clock.runFor(450); expect(await press(), "a later press counts").toBe(false);
+});
