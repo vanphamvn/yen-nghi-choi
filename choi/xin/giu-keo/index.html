@@ -25,17 +25,78 @@
   <header class="top"><a class="home" href="/" aria-label="Yên Coffee &amp; Tea, về trang chủ"><span class="logo"></span></a><a class="back" data-tool="" href="/choi/xin/">Bốn trò</a></header>
 
   <section id="start">
-    <div class="wall"><h1 tabindex="-1">Giữ kèo</h1><p class="lede">Hai bên hứa gì, ghi lại.</p></div>
+    <div class="wall"><h1 tabindex="-1" id="start-title">Giữ kèo</h1><p class="lede" id="start-how">Được rồi hả? Hai bên hứa gì thì ghi lại.</p></div>
     <div class="floor"><div class="set"><i class="chair far"></i><i class="chair near"></i><div class="table">
       <div class="pick" id="pick"></div>
       <div class="actions" id="begin"></div>
-      <noscript><p class="slip">Trang này cần JavaScript để chạy. @@ Viết thêm một câu dùng được ngay.</p></noscript>
+      <noscript><p class="slip">Trang này cần JavaScript để chạy. Không có cũng được: lấy tờ giấy, ghi bốn dòng. Kèo gì, con giữ gì, người lớn giữ gì, thử bao lâu.</p></noscript>
+    </div></div></div>
+  </section>
+
+  <section id="child" hidden>
+    <div class="wall"><h2 tabindex="-1" id="child-title"></h2><p class="lede" id="child-how"></p></div>
+    <div class="floor"><div class="set"><i class="chair far"></i><i class="chair near"></i><div class="table">
+      <fieldset class="promises" id="child-list" aria-labelledby="child-title" aria-describedby="child-how"></fieldset>
+      <p class="slip note" id="child-note" role="status"></p>
+      <div class="actions" id="child-go"></div>
+    </div></div></div>
+  </section>
+
+  <section id="adult" hidden>
+    <div class="wall"><h2 tabindex="-1" id="adult-title"></h2><p class="lede" id="adult-how"></p></div>
+    <div class="floor"><div class="set"><i class="chair far"></i><i class="chair near"></i><div class="table">
+      <fieldset class="promises" id="adult-list" aria-labelledby="adult-title" aria-describedby="adult-how"></fieldset>
+      <p class="slip note" id="adult-note" role="status"></p>
+      <div class="actions" id="adult-go"></div>
+    </div></div></div>
+  </section>
+
+  <section id="trial" hidden>
+    <div class="wall"><h2 tabindex="-1" id="trial-title"></h2><p class="lede" id="trial-how"></p></div>
+    <div class="floor"><div class="set"><i class="chair far"></i><i class="chair near"></i><div class="table">
+      <fieldset class="promises" id="trial-list" aria-labelledby="trial-title" aria-describedby="trial-how"></fieldset>
+      <p class="slip note" id="trial-note" role="status"></p>
+      <div class="actions" id="trial-go"></div>
+    </div></div></div>
+  </section>
+
+  <section id="deal" hidden>
+    <div class="wall"><h2 tabindex="-1" id="deal-title">Kèo đây</h2><p class="lede" id="deal-how">Bốn dòng, hai bên. Chỗ trống thì điền tay.</p></div>
+    <div class="floor"><div class="set"><i class="chair far"></i><i class="chair near"></i><div class="table">
+      <div class="bill"><dl class="lines" id="lines"></dl></div>
+      <div class="actions" id="keep"></div>
+      <p class="slip note" id="saved" role="status"></p>
+      <img class="picture" id="picture" alt="" width="900" height="1200" hidden>
+      <p class="speech child"><small>Tối nay nói một câu:</small><span id="tonight"></span></p>
+      <p class="slip">Trang này không nhớ kèo giùm đâu, nên lưu hình hay chép ra giấy nha. Tới hẹn thì mở lại, bấm “Tới hẹn rồi”.</p>
+      <ul class="others"><li><a data-tool="noi-thu" href="/choi/xin/noi-thu/">Nói thử</a></li><li><a data-tool="soan-cau" href="/choi/xin/soan-cau/">Soạn câu xin</a></li><li><a data-tool="nghe-khong" href="/choi/xin/nghe-khong/">Nghe chữ “không”</a></li></ul>
+    </div></div></div>
+  </section>
+
+  <section id="paper" hidden>
+    <div class="wall"><h2 tabindex="-1" id="paper-title">Chép ra giấy</h2><p class="lede" id="paper-how"></p></div>
+    <div class="floor"><div class="set"><i class="chair far"></i><i class="chair near"></i><div class="table">
+      <dl class="sheet" id="sheet"></dl>
+      <p class="slip">Dán lên tủ lạnh, chỗ ai lấy nước cũng thấy.</p>
+      <div class="actions" id="paper-go"></div>
+    </div></div></div>
+  </section>
+
+  <section id="due" hidden>
+    <div class="wall"><h2 tabindex="-1" id="due-title">Giữ được không?</h2><p class="lede" id="due-how"></p></div>
+    <div class="floor"><div class="set"><i class="chair far"></i><i class="chair near"></i><div class="table">
+      <div class="options" id="answers"></div>
+      <div class="actions" id="due-go"></div>
     </div></div></div>
   </section>
 
   <section id="end" hidden>
-    <div class="wall"><h2 tabindex="-1">@@</h2></div>
+    <div class="wall"><h2 tabindex="-1" id="end-title"></h2></div>
     <div class="floor"><div class="set"><i class="chair far"></i><i class="chair near"></i><div class="table">
+      <p class="slip" id="before"></p>
+      <p class="speech child" id="speech"></p>
+      <p class="slip" id="after"></p>
+      <div class="actions" id="again"></div>
       <ul class="others"><li><a data-tool="noi-thu" href="/choi/xin/noi-thu/">Nói thử</a></li><li><a data-tool="soan-cau" href="/choi/xin/soan-cau/">Soạn câu xin</a></li><li><a data-tool="nghe-khong" href="/choi/xin/nghe-khong/">Nghe chữ “không”</a></li></ul>
       <p class="fine">Không lưu, không gửi gì hết.</p>
     </div></div></div>
