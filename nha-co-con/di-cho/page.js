@@ -2,7 +2,7 @@
 // Everything is in memory only; the list to carry is in the address of the page.
 import { GOODS, TET, TRIPS, BUDGET, MOST, beforeTet, money, big, total, askPrice, buyAll, verdict, toHash, fromHash } from "./rules.js";
 import { SELLER, PICTURES } from "./art.js";
-import { $, make, line, button, voice, shareButton } from "/nha-co-con/chung.js";
+import { $, make, line, button, stage, picture as frame, pick, voice, shareButton } from "/nha-co-con/chung.js";
 
 const HINTS = {
   tim: "Ba mẹ đọc tên món, con chỉ. Con nói theo được thì nói. Chừng 3 tuổi là thử được.",
@@ -12,20 +12,17 @@ const HINTS = {
   giay: "Cộng tiền hàng trước, rồi mới trừ. Viết thẳng hàng như ở lớp. Chừng 7, 8 tuổi là thử được.",
   anh: "Ba mẹ không biết tiếng Anh cũng được. Bấm nghe, rồi cả nhà nói theo. Tuổi nào thích thì thử."
 };
-let step = "tim", said = false, at = 0, trip = 0;
+let at = 0, trip = 0;
 let picked = []; // what the child has tapped on the stall
 let paid = null; // the shopping from step 4, to be written down in step 5
 
 const { listen, silence } = voice("/nha-co-con/di-cho/tieng/");
-const picture = it => make("span", { className: "pic", innerHTML: PICTURES[it.id] });
-const speak = words => { $("bubble").textContent = words; $("bubble").lang = step === "anh" ? "en" : "vi"; };
-const show = (who, lines, ...actions) => { $("who").textContent = who; $("line").replaceChildren(...lines); $("actions").replaceChildren(...actions); };
+const picture = it => frame(PICTURES[it.id]);
 const row = (goods, priced) => make("ul", { className: "buys" }, ...goods.map(it => make("li", {}, picture(it), make("b", { textContent: big(it.vi) }), priced ? make("span", { textContent: money(it.price) + "đ" }) : "")));
 const sum = (rows, sign, end) => make("div", { className: "sum" }, ...rows.map((n, i) => make("span", { textContent: (i === rows.length - 1 ? sign + " " : "") + money(n) })), make("b", { textContent: money(end) }));
 
-// after a tap the old button is gone, so the focus goes to the button in its place
-function then(change) { return () => { change(); draw(); $("actions").querySelector("button")?.focus({ preventScroll: true }); }; }
-const again = change => then(() => { change(); said = false; picked = []; });
+const { now, speak, show, draw, then, open } = stage({ hints: HINTS, paint, silence, reset() { picked = []; } });
+const again = change => then(() => { change(); now.said = false; picked = []; });
 
 const DRAW = {
   tim() {
@@ -36,71 +33,61 @@ const DRAW = {
   },
   nho() {
     const goods = TRIPS[trip], next = button("Ba món khác", again(() => { trip = (trip + 1) % TRIPS.length; }), true);
-    if (said === "all") { speak("Dạ, có liền!"); return show("Con nói", [line(buyAll(goods)), row(goods)], next); }
-    speak(said ? "Con mua gì nè?" : "Nhớ kỹ nha con.");
-    if (said) return show("Con nói lại, hay bấm lên sạp", [make("p", { className: "line" }, "Ba món gì ta?")], button("Coi lại", then(() => { said = "all"; })));
-    show("Coi hình một lần", [row(goods)], button("Nhớ rồi", then(() => { said = true; picked = []; })));
+    if (now.said === "all") { speak("Dạ, có liền!"); return show("Con nói", [line(buyAll(goods)), row(goods)], next); }
+    speak(now.said ? "Con mua gì nè?" : "Nhớ kỹ nha con.");
+    if (now.said) return show("Con nói lại, hay bấm lên sạp", [make("p", { className: "line" }, "Ba món gì ta?")], button("Coi lại", then(() => { now.said = "all"; })));
+    show("Coi hình một lần", [row(goods)], button("Nhớ rồi", then(() => { now.said = true; picked = []; })));
   },
   gia() {
     const it = picked[0] || GOODS[2];
-    speak(said ? `${money(it.price)}đ nha con.` : "Con mua gì nè?");
-    show("Con nói", [line(said ? "Dạ, con lấy. Con cảm ơn cô." : askPrice(it))], said ? button("Làm lại", then(() => { said = false; }), true) : button("Con hỏi rồi", then(() => { said = true; })));
+    speak(now.said ? `${money(it.price)}đ nha con.` : "Con mua gì nè?");
+    show("Con nói", [line(now.said ? "Dạ, con lấy. Con cảm ơn cô." : askPrice(it))], now.said ? button("Làm lại", then(() => { now.said = false; }), true) : button("Con hỏi rồi", then(() => { now.said = true; })));
   },
   tien() {
     if (!picked.length) { speak("Con lựa đi."); return show(`Con có ${money(BUDGET)}đ. Bấm lên sạp để mua`, []); }
-    speak(said ? verdict(picked) : "Con đủ tiền không?");
-    const short = said && total(picked) > BUDGET;
-    if (said && !short) paid = [...picked];
-    show(short ? "Bỏ lại món nào? Bấm món đó thêm lần nữa" : `Con có ${money(BUDGET)}đ`, [row(picked, true)], ...(said ? [] : [button("Coi đủ không", then(() => { said = true; }))]), button("Lựa lại", again(() => {}), true));
+    speak(now.said ? verdict(picked) : "Con đủ tiền không?");
+    const short = now.said && total(picked) > BUDGET;
+    if (now.said && !short) paid = [...picked];
+    show(short ? "Bỏ lại món nào? Bấm món đó thêm lần nữa" : `Con có ${money(BUDGET)}đ`, [row(picked, true)], ...(now.said ? [] : [button("Coi đủ không", then(() => { now.said = true; }))]), button("Lựa lại", again(() => {}), true));
   },
   giay() {
     const goods = paid || TRIPS[trip], cost = total(goods);
-    speak(said ? `Dạ, thối con ${money(BUDGET - cost)}đ.` : "Con tính giùm cô nha.");
+    speak(now.said ? `Dạ, thối con ${money(BUDGET - cost)}đ.` : "Con tính giùm cô nha.");
     const next = button("Câu khác", again(() => { if (paid) paid = null; else trip = (trip + 1) % TRIPS.length; }), true);
-    if (!said) return show(`Con đưa ${money(BUDGET)}đ. Thối lại nhiêu?`, [row(goods, true)], button("Coi đáp số", then(() => { said = true; })));
+    if (!now.said) return show(`Con đưa ${money(BUDGET)}đ. Thối lại nhiêu?`, [row(goods, true)], button("Coi đáp số", then(() => { now.said = true; })));
     const sums = make("div", { className: "sums" }, ...(goods.length > 1 ? [sum(goods.map(it => it.price), "+", cost)] : []), sum([BUDGET, cost], "−", BUDGET - cost));
     show("Giờ viết ra giấy", [sums], next);
   },
   anh() {
-    speak(said ? "Here you are." : "Hello!");
-    const hear = button("Nghe", node => listen(said ? "cam-on" : "bao-nhieu", node), true);
-    show("Con nói", [line(said ? "Thank you." : "How much is this?", "en"), make("p", { className: "means" }, said ? "Con cảm ơn." : "Cái này bao nhiêu tiền?")],
-      said ? button("Làm lại", then(() => { said = false; })) : button("Con nói rồi", then(() => { said = true; })), hear);
+    speak(now.said ? "Here you are." : "Hello!");
+    const hear = button("Nghe", node => listen(now.said ? "cam-on" : "bao-nhieu", node), true);
+    show("Con nói", [line(now.said ? "Thank you." : "How much is this?", "en"), make("p", { className: "means" }, now.said ? "Con cảm ơn." : "Cái này bao nhiêu tiền?")],
+      now.said ? button("Làm lại", then(() => { now.said = false; })) : button("Con nói rồi", then(() => { now.said = true; })), hear);
   }
 };
 
-function draw() {
-  silence();
-  $("play").dataset.step = step;
-  $("hint").textContent = HINTS[step];
+function paint(step) {
   DRAW[step]();
   const shown = step === "gia" && !picked.length ? [GOODS[2]] : picked;
   [...$("goods").children].forEach((node, i) => {
     node.setAttribute("aria-pressed", shown.includes(GOODS[i]));
-    node.disabled = step === "giay" || step === "nho" && said !== true;
+    node.disabled = step === "giay" || step === "nho" && now.said !== true;
     node.querySelector(".price").hidden = step !== "tien";
   });
 }
 
 $("seller").innerHTML = SELLER;
 $("goods").append(...GOODS.map(it => {
-  const node = make("button", { type: "button", className: "good" }, picture(it), make("span", { className: "name", textContent: big(it.vi) }), make("span", { className: "price", textContent: money(it.price), hidden: true }));
-  node.addEventListener("click", () => {
-    const many = step === "tien" || step === "nho";
-    const short = step === "tien" && total(picked) > BUDGET; // putting things back: the seller keeps counting aloud
+  return pick(PICTURES[it.id], big(it.vi), () => {
+    const many = now.step === "tien" || now.step === "nho";
+    const short = now.step === "tien" && total(picked) > BUDGET; // putting things back: the seller keeps counting aloud
     if (many) picked = picked.includes(it) ? picked.filter(other => other !== it) : [...picked, it]; else picked = [it];
-    if (step !== "nho" && !short) said = false;
-    if (step === "nho" && picked.length > 3) picked = picked.slice(1);
+    if (now.step !== "nho" && !short) now.said = false;
+    if (now.step === "nho" && picked.length > 3) picked = picked.slice(1);
     draw();
-  });
-  return node;
+  }, it.price);
 }));
-for (const input of document.querySelectorAll("[name=step]")) {
-  input.addEventListener("change", () => { step = input.value; said = false; picked = []; draw(); });
-  if (input.checked) step = input.value; // the browser may bring back the last choice after a reload
-}
-$("play").hidden = false;
-draw();
+open();
 
 // "Bữa nay con lo ba món": three pictures to carry on the parent's phone
 const tet = beforeTet(new Date()), all = tet ? [...TET, ...GOODS] : GOODS;

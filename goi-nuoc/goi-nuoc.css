@@ -1,65 +1,9 @@
-/* Để con gọi nước: Yên's own counter (brown slats, a puppy behind it) and a sheet of paper with what the child says.
-   Shared look: /choi/choi.css. */
-.page{gap:clamp(16px,2.4vh,26px)}
-.page > *{max-width:680px}
-.intro h1{max-width:12ch}
-@media (min-width:480px){.intro h1{max-width:none}}
-.play{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
-
-.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(4px,1.4vw,10px);margin:0;padding:0;border:0;min-width:0}
-.steps legend{margin-bottom:10px;padding:0;font-weight:600;text-wrap:balance}
-.steps label{position:relative;cursor:pointer}
-.steps input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
-.steps span{display:grid;justify-items:center;align-content:start;gap:2px;height:100%;min-height:76px;padding:6px 2px 8px;background:var(--paper);text-align:center;font-size:14px;font-weight:600;line-height:1.25;box-shadow:0 2px 0 #e4dfd0,0 6px 12px rgba(30,22,16,.16)}
-.steps b{font:900 22px/1.1 var(--serif);color:var(--burg)}
-.steps input:checked + span{background:var(--burg);color:#fbf5e8}
-.steps input:checked + span b{color:inherit}
-.steps input:focus-visible + span{outline:3px solid #a64b1d;outline-offset:3px}
-
-.counter{background:#eadfc9;box-shadow:0 14px 26px rgba(30,22,16,.22)}
-.behind{position:relative;height:clamp(150px,24dvh,200px);overflow:hidden}
-.seller{position:absolute;left:0;bottom:0;height:100%;width:100%}
-.seller svg{display:block;height:100%;width:auto}
-.cut{filter:drop-shadow(-1.500px 2.500px 0 rgba(40,18,10,.26))}
-.bubble{position:absolute;right:clamp(10px,4vw,28px);top:50%;width:max-content;max-width:min(46%,280px);margin:0;padding:10px 14px;transform:translateY(-50%);background:var(--paper);border-radius:16px;font:600 clamp(18px,5vw,24px)/1.3 var(--serif);text-wrap:balance}
-.bubble::before{content:"";position:absolute;left:-13px;top:calc(50% - 9px);border:9px solid transparent;border-right-color:var(--paper);border-left:0;border-right-width:14px}
-.top-of-counter{min-height:132px;display:grid;align-items:end;border-top:10px solid #d08a52;padding:10px clamp(6px,2.500vw,16px) 12px;background:repeating-linear-gradient(90deg,#8f4a2a 0 9px,#6f351c 9px 12px)}
+/* Để con gọi nước: the glasses on Yên's own counter. Everything else: /nha-co-con/chung.css. */
 .drinks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(5px,1.6vw,12px)}
 .drink{display:grid;justify-items:center;align-content:end;gap:4px;min-height:104px;padding:8px 2px;border:0;border-radius:4px;background:var(--paper);font-size:14px;font-weight:600;line-height:1.25;cursor:pointer;transition:transform .16s ease-out}
 .drink svg{height:52px}
 .drink[aria-pressed=true]{transform:translateY(-10px);outline:3px solid var(--burg);box-shadow:0 10px 12px rgba(20,8,2,.4)}
 .served{display:flex;align-items:end;justify-content:center;gap:14px}
 .served svg{height:74px}
-
-.paper{display:grid;gap:12px;padding:16px clamp(14px,4vw,24px) 18px;background:var(--paper);box-shadow:0 2px 0 #e4dfd0,0 14px 26px rgba(30,22,16,.18)}
-.paper p{margin:0}
-.who{color:var(--soft);font-weight:600}
-#line{display:grid;gap:4px}
-#line:empty{display:none}
-.line{font:600 clamp(24px,6.800vw,36px)/1.25 var(--serif);color:var(--burg);text-wrap:balance}
-.means{color:var(--soft)}
-#actions:empty{display:none}
-.hint{padding-top:12px;border-top:1px dashed #b9b19f}
 .order{display:grid;gap:2px;margin:0;padding:0;list-style:none;font:400 clamp(20px,5.600vw,26px)/1.4 var(--serif)}
 .order b{display:inline-block;min-width:4.6em;font-weight:600;color:var(--burg)}
-.sum{justify-self:start;display:grid;justify-items:end;font:600 clamp(26px,7.200vw,36px)/1.3 var(--sans);font-variant-numeric:tabular-nums}
-.sum b{width:100%;padding-top:2px;border-top:3px solid var(--black);text-align:right;color:var(--burg)}
-
-.visit{display:grid;gap:14px;margin-top:14px}
-.visit img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border:7px solid var(--paper);box-shadow:0 2px 0 #e4dfd0,0 14px 26px rgba(30,22,16,.2)}
-h2{margin:0 0 .4em;font:900 clamp(26px,7.200vw,38px)/1.1 var(--serif);color:var(--burg)}
-.visit ul{display:grid;gap:10px;margin:0;padding:0 0 0 1.1em}
-.visit li::marker{color:var(--burg)}
-.send{display:grid;gap:10px;margin-top:6px}
-.send .fine a{display:inline-flex;align-items:center;min-height:44px;font-weight:600}
-#sent:empty{display:none}
-.send .back{min-height:52px;font-size:17px}
-
-@media (min-width:900px){
-  .page > *{max-width:980px}
-  .play{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:start}
-  .steps{grid-column:1/-1}
-  .counter{display:grid;grid-template-rows:1fr auto}
-  .behind{height:auto;min-height:230px}
-  .visit{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:32px;align-items:center}
-}

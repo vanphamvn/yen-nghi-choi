@@ -1,6 +1,6 @@
 # Nhà có con: the toolset
 
-Status, 24/12/2026: the owner asked to build this plan. Tool 1 is online; tool 2 is next. The wording of each tool still needs the owner's approval before it is published.
+Status, 24/12/2026: the owner asked to build this plan, and then to build **several tools side by side** instead of one at a time. Who builds what, and how: [BUILD-GUIDE.md](BUILD-GUIDE.md). Tools 1, 2, 3, 6 and 7 are online. The wording of each tool still needs the owner's approval before it is published.
 
 ## The idea: "Để con…"
 Each tool takes **one thing parents usually do for the child** and hands it over. The family practises on the page, then the child does it for real. Each page also asks the parent to hold back one thing.
@@ -36,7 +36,7 @@ There is no separate English tool. English is the last step of each one: a sente
 | Late March | 4. Dạy lại | Before the end-of-year tests. |
 | June | 5. Đọc cho nghe | Summer: no school, long evenings. |
 
-**This order can change.** While families try "Để con gọi nước", ask them the two questions in [DE-CON-GOI-NUOC.md](DE-CON-GOI-NUOC.md). If most name homework, tool 4 goes before tool 3. Build one at a time.
+**This order can change.** While families try "Để con gọi nước", ask them the two questions in [DE-CON-GOI-NUOC.md](DE-CON-GOI-NUOC.md). If most name homework, publish tool 4 before tool 3. The months say when to **publish**; building is done ahead of them.
 
 ## Tool 2, the next one: "Để con đi chợ"
 A market stall in the style of the drinks counter. Prices are invented, and the page says so.
@@ -78,8 +78,8 @@ From about 12, Góc chơi already has the videos, "Hiểu nhau cỡ nào?" and "
 
 ## How we know a tool works
 The site counts nobody, so the only evidence is what families say. Two weeks after each release, ask three to five families: "Bé làm thử chưa? Có làm lại lần nào không?"
-- **Build the next one** if at least two families did it again without being asked.
-- **Otherwise** find out why, and fix that tool first.
+- **Good enough** if at least two families did it again without being asked.
+- **Otherwise** find out why, and fix that tool before publishing another one of its kind.
 
 ## What the evidence allows us to say
 - **Markets and maths.** In India, children who sold at markets solved 95 to 98% of money problems by the second try, but only 32% could do a school division. [1] So tools 1 and 2 always end on paper. That step is our own idea and has not been tested.

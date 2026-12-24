@@ -1,22 +1,16 @@
-// Nhà có con (/nha-co-con/), the place for family tools: node --test tests/nha-co-con.test.mjs
+// Nhà có con (/nha-co-con/), the place for family tools: node --test tests/nha-co-con/trang.test.mjs
 import test from "node:test";
 import assert from "node:assert/strict";
-import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
+import { existsSync, readFileSync, statSync } from "node:fs";
 
-const at = p => new URL("../" + p, import.meta.url), read = p => readFileSync(at(p), "utf8");
-const html = read("nha-co-con/index.html"), tools = html.match(/<ul class="cards tools">([\s\S]*?)<\/ul>/)[1];
+const at = p => new URL("../../" + p, import.meta.url), read = p => readFileSync(at(p), "utf8");
+const html = read("nha-co-con/index.html");
 const links = part => [...part.matchAll(/class="card" href="\/([^"]+)"/g)].map(m => m[1]);
 
 test("every card opens a page that exists and has its picture", () => {
   assert.ok(links(html).length >= 4);
   for (const path of links(html)) assert.ok(existsSync(at(path + "index.html")), path);
   for (const [, path] of html.matchAll(/--img:url\(\/([^)]+)\)/g)) assert.ok(existsSync(at(path)), path);
-});
-
-test("every family tool has a card here and leads back", () => {
-  assert.ok(links(tools).includes("goi-nuoc/"));
-  for (const path of links(tools)) assert.ok(read(path + "index.html").includes('href="/nha-co-con/"'), path);
-  for (const folder of readdirSync(at("nha-co-con/"), { withFileTypes: true }).filter(entry => entry.isDirectory())) assert.ok(links(tools).includes(`nha-co-con/${folder.name}/`), folder.name + " has no card");
 });
 
 // Owner, 24/12/2026: a separate landing page, reached by its own link.

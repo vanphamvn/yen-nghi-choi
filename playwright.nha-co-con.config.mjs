@@ -1,15 +1,15 @@
 import { defineConfig } from "@playwright/test";
 
-const external = process.env.GOI_NUOC_BASE_URL;
-const port = Number(process.env.GOI_NUOC_PORT || 4624);
+const external = process.env.NHA_CO_CON_BASE_URL;
+const port = Number(process.env.NHA_CO_CON_PORT || 4624);
 export default defineConfig({
-  testDir: "./tests",
-  testMatch: ["goi-nuoc.spec.mjs", "nha-co-con.spec.mjs", "di-cho.spec.mjs"],
+  testDir: "./tests/nha-co-con",
+  testMatch: "*.spec.mjs",
   timeout: 60_000,
   retries: 0,
   fullyParallel: true,
   workers: 3,
-  outputDir: "test-results/goi-nuoc",
+  outputDir: "test-results/nha-co-con",
   reporter: [["list"]],
   use: {
     baseURL: external || "http://127.0.0.1:" + port,

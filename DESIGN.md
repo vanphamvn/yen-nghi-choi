@@ -107,6 +107,8 @@ A timed breathing guide must use unambiguous pacing and stop controls, never pre
 
 Reuse approved Yên branding; do not confuse it with the archived Phaser sprite-art policy. For *new* illustrations, define composition, palette, material and style up front. Visual polish needs real browser inspection at actual runtime scale; successful tests alone do not certify aesthetics. Avoid stock-looking placeholder imagery and copying competitors' assets.
 
+**Never draw money as a banknote (owner decision 2026-12-24).** No note shape, frame or pattern, real or cartoon, in any picture, button or video. Show a plain round or scalloped token with the amount, or just write the amount. Vietnamese rules on images of money carry fines and also name its layout and patterns.
+
 ## Interaction patterns
 
 - Each mini tool has: plain-language name; one-line purpose; expected duration; optional intro; clear start, pause/exit and completion; optional reflection; explicit reset.

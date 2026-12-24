@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f2f1ea">
+<meta name="description" content="Tối nay để con dọn cơm, ba mẹ khoan làm cho lẹ. Chơi thử trước: lau bàn, phát muỗng, đếm chén.">
+<meta name="referrer" content="no-referrer">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Để con dọn cơm">
+<meta property="og:description" content="Tối nay để con dọn cơm, ba mẹ khoan làm cho lẹ. Chơi thử trước: lau bàn, phát muỗng, đếm chén.">
+<meta property="og:url" content="https://yencafeday.com/nha-co-con/don-com/">
+<meta property="og:site_name" content="Yên Coffee &amp; Tea">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:image" content="https://yencafeday.netlify.app/nha-co-con/don-com/chia-se.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Một đứa nhỏ ôm chồng chén đứng bên bàn ăn, bên cạnh là dòng chữ Để con dọn cơm.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,900;1,9..144,400&display=swap">
+<link rel="stylesheet" href="/choi/choi.css">
+<link rel="stylesheet" href="/nha-co-con/chung.css">
+<link rel="stylesheet" href="/nha-co-con/don-com/don-com.css">
+<title>Để con dọn cơm | Yên Coffee &amp; Tea</title>
+<link rel="canonical" href="https://yencafeday.com/nha-co-con/don-com/">
+<link rel="stylesheet" href="/season/season.css">
+<script src="/season/season.js"></script>
+</head>
+<body>
+<main class="page">
+  <header class="top"><a class="home" href="/" aria-label="Yên Coffee &amp; Tea, về trang chủ"><span class="logo"></span></a><a class="back" href="/nha-co-con/">Nhà có con</a></header>
+  <div class="intro">
+    <h1>Để con dọn cơm</h1>
+    <p class="lede">Tối nay, ba mẹ khoan làm cho lẹ. Để con.</p>
+  </div>
+
+  <section class="play" id="play" aria-label="Chơi thử ở nhà" hidden>
+    <fieldset class="steps">
+      <legend>Ở nhà chơi thử trước. Người lớn đọc, con bấm.</legend>
+      <label><input type="radio" name="step" value="lau" checked><span><b>1</b>Lau bàn</span></label>
+      <label><input type="radio" name="step" value="muong"><span><b>2</b>Phát muỗng</span></label>
+      <label><input type="radio" name="step" value="chen"><span><b>3</b>Đếm chén</span></label>
+      <label><input type="radio" name="step" value="ban"><span><b>4</b>Dọn cả bàn</span></label>
+      <label><input type="radio" name="step" value="giay"><span><b>5</b>Viết ra giấy</span></label>
+      <label><input type="radio" name="step" value="anh"><span><b>6</b>Tiếng Anh</span></label>
+    </fieldset>
+
+    <div class="counter room">
+      <div class="reads"><p class="bubble" id="bubble" role="status"></p></div>
+      <div class="scene-top" id="scene">
+        <svg id="table" viewBox="0 0 360 320" aria-hidden="true"></svg>
+        <button class="wipe" id="wipe" type="button" aria-label="Lau bàn"></button>
+        <span class="cloth" id="cloth" aria-hidden="true"></span>
+        <div id="places" role="group" aria-label="Mấy cái ghế quanh bàn"></div>
+      </div>
+      <div class="shelf" id="take" role="group" aria-label="Lấy chén">
+        <button class="thing" id="stack" type="button"><span class="pic"></span><span>Lấy một cái</span></button>
+        <div class="hand" id="hand" aria-hidden="true"></div>
+        <button class="back" id="back" type="button">Trả lại</button>
+      </div>
+      <div class="shelf four" id="things" role="group" aria-label="Đồ dọn cơm"></div>
+    </div>
+
+    <div class="paper">
+      <div class="house" id="house">
+        <p id="house-words">Nhà mình mấy người?</p>
+        <div role="group" aria-labelledby="house-words"><button type="button" id="less" aria-label="Bớt một người">−</button><output id="many"></output><button type="button" id="more" aria-label="Thêm một người">+</button></div>
+        <p class="full" id="full" role="status"></p>
+      </div>
+      <p class="who" id="who"></p>
+      <div id="line" aria-live="polite"></div>
+      <div class="row" id="actions"></div>
+      <p class="hint" id="hint"></p>
+    </div>
+  </section>
+
+  <noscript>
+    <div class="paper">
+      <p class="who">Mấy câu để con tập</p>
+      <p class="line">“Mỗi người một cái muỗng.”</p>
+      <p class="line">“Nhà mình mấy người? Lấy mấy cái chén?”</p>
+      <p class="line">“Con mời cả nhà ăn cơm.”</p>
+      <p class="line" lang="en">“One, two, three, four bowls.”</p>
+    </div>
+  </noscript>
+
+  <section class="advice" aria-labelledby="real">
+    <h2 id="real">Tối nay làm thiệt, vầy nè</h2>
+    <dl class="ages">
+      <div><dt>2 tuổi</dt><dd>Đưa khăn ẩm vắt sẵn. Lau hoài một chỗ cũng kệ.</dd></div>
+      <div><dt>3 tuổi</dt><dd>Đưa nắm muỗng. Mỗi người một cái.</dd></div>
+      <div><dt>4 tuổi</dt><dd>Chén nhựa hay chén inox, đem từng cái một.</dd></div>
+      <div><dt>5, 6 tuổi</dt><dd>Hết cả mâm: chén, đũa, muỗng, nước mắm rót sẵn chút xíu.</dd></div>
+    </dl>
+    <div class="cards-two">
+      <div><h3>Chờ con</h3>
+        <ul>
+          <li>Kêu con sớm mười phút, lúc cả nhà chưa đói.</li>
+          <li>Thấy thiếu cũng khoan nói. Ngồi vô bàn, ai không có chén là biết liền.</li>
+          <li>Bày lệch, bày ngược, ăn vẫn được. Khoan sửa.</li>
+          <li>Bữa nay con không chịu? Người lớn dọn. Bữa khác rủ lại.</li>
+        </ul>
+      </div>
+      <div><h3>Rớt, đổ</h3>
+        <ul>
+          <li>Rớt muỗng: con lượm, con rửa, con đặt lại.</li>
+          <li>Đổ nước: đưa con cái khăn. Khúc này con biết làm rồi.</li>
+          <li>Lỡ bể chén: con đứng yên, người lớn hốt.</li>
+        </ul>
+      </div>
+      <div><h3>Phần người lớn</h3>
+        <ul>
+          <li>Dao, nồi nóng, tô canh nóng, đồ thủy tinh: người lớn lo.</li>
+          <li>Bếp còn nấu thì con đứng ngoài.</li>
+          <li>Cầm đũa thì đi, khoan chạy.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="mat">Nhà dọn mâm dưới chiếu cũng y vậy. Đếm người thay đếm ghế.</p>
+  </section>
+
+  <section class="send">
+    <div class="row"><button class="go" id="share" type="button" hidden>Gửi cho nhà khác</button></div>
+    <p class="fine" id="sent" role="status"></p>
+    <p class="fine">Số tuổi là Yên đoán. Con mình tới đâu, nhà mình biết rõ hơn. Giọng tiếng Anh là giọng máy. Trang này không lưu gì hết.</p>
+    <p class="fine">Ăn cơm xong, thèm ly nước thì ghé Yên: Láng Dài, Đất Đỏ. 6:00 – 22:00 mỗi ngày.</p>
+  </section>
+</main>
+<script type="module" src="/nha-co-con/don-com/page.js"></script>
+</body>
+</html>

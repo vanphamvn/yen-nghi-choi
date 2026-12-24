@@ -1,6 +1,6 @@
 // Để con đi chợ: the stall, the sums and the list to carry. Prices are made up; the real ones are at the market.
-import { money } from "../../goi-nuoc/rules.js";
-export { money, big } from "../../goi-nuoc/rules.js";
+import { money, TET as FIRST_DAY } from "../chung.js";
+export { money, big } from "../chung.js";
 
 // of: how it is asked for at the market
 export const GOODS = [
@@ -15,7 +15,7 @@ export const GOODS = [
 ];
 // Only on the list to carry, and only until the first day of Tết (Đinh Mùi: 6 February 2027)
 export const TET = [{ id: "dua-hau", vi: "dưa hấu" }, { id: "mut", vi: "bánh mứt" }, { id: "li-xi", vi: "bao lì xì" }];
-export const beforeTet = now => now < new Date(2027, 1, 6);
+export const beforeTet = now => now < FIRST_DAY[0];
 
 const by = id => GOODS.find(it => it.id === id);
 export const TRIPS = [["trung", "ca-chua", "hanh"], ["ca", "rau", "chuoi"], ["ca-rot", "xoai", "trung"], ["chuoi", "hanh", "ca-chua"], ["rau", "ca-rot", "xoai"]].map(trip => trip.map(by));
