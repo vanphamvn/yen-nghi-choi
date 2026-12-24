@@ -77,33 +77,44 @@ test("the card can be read with a plain click, and hides itself again", async ({
   await expect(page.locator("#lat")).toHaveText(card); await expect(page.locator('[data-noi="1"]')).toBeEnabled();
   await page.clock.runFor(2100); await expect(page.locator("#lat")).not.toHaveText(card);
 });
-// With music on, the game is a frame on top of the play corner, and Back takes that frame away.
-test("back asks before it ends a game while the music plays", async ({ page }) => {
-  const back = () => page.evaluate(() => { setTimeout(() => history.back()); }), path = () => new URL(page.url()).pathname, asked = []; let answer = false;
-  page.on("dialog", dialog => { asked.push(dialog.type()); return answer ? dialog.accept() : dialog.dismiss(); });
-  await page.goto("/choi/?theme=noel"); await page.click(".season-music"); await page.click('a[href="/choi/xao/"]');
-  const game = page.frameLocator(".season-page"), card = () => page.evaluate(() => document.querySelector(".season-page").contentWindow.eval("V.la + ':' + V.bai.length"));
-  await expect(game.locator('[data-n="2"]')).toBeVisible(); await expect.poll(path).toBe("/choi/xao/"); await page.waitForTimeout(450);
-  // nothing to lose yet: no question
-  await back(); await expect(page.locator(".season-page")).toHaveCount(0); expect(asked).toEqual([]);
-  await page.click('a[href="/choi/xao/"]'); await expect(game.locator('[data-n="2"]')).toBeVisible(); await expect.poll(path).toBe("/choi/xao/"); await page.waitForTimeout(450);
-  await game.locator('[data-n="2"]').click(); const before = await card();
-  // stay, twice: same game, same address, music still on
-  for (const times of [1, 2]) {
-    await back(); await expect.poll(() => asked.length).toBe(times); await expect.poll(path).toBe("/choi/xao/");
-    expect(await card()).toBe(before); await expect(page).toHaveTitle(/Xạo!/); await expect(game.locator(".season-music")).toHaveText("Tắt nhạc");
-  }
-  answer = true; await back(); await expect(page.locator(".season-page")).toHaveCount(0);
-  expect(asked).toEqual(["confirm", "confirm", "confirm"]); expect(path()).toBe("/choi/"); await expect(page.locator(".season-music")).toHaveText("Tắt nhạc");
+// Back during a game. An iPhone never shows the browser's own "leave this page?", so the game asks by itself.
+// silent: a browser like that one. The page's leave handler is kept from running at all.
+const silent = page => page.addInitScript(() => addEventListener("beforeunload", e => e.stopImmediatePropagation(), true));
+const goBack = page => page.evaluate(() => { setTimeout(() => history.back()); });
+const pathOf = page => new URL(page.url()).pathname;
+for (const [from, how] of [["/choi/", "no music"], ["/choi/", "music"], ["/", "music"]]) {
+  test(`back asks before it ends a game: from ${from}, ${how}`, async ({ page }) => {
+    const music = how === "music", native = []; page.on("dialog", d => { native.push(d.type()); return d.accept(); });
+    await silent(page); await page.goto(from + "?theme=noel"); if (music) await page.click(".season-music");
+    const game = music ? page.frameLocator(".season-page") : page, inside = code => music ? page.evaluate(c => document.querySelector(".season-page").contentWindow.eval(c), code) : page.evaluate(code);
+    if (from === "/") { await page.locator('a[href="/choi/"]').first().click(); await game.locator('a[href="/choi/xao/"]').click(); } else await page.click('a[href="/choi/xao/"]');
+    await expect(game.locator('[data-n="2"]')).toBeVisible(); await expect.poll(() => pathOf(page)).toBe("/choi/xao/"); await page.waitForTimeout(450);
+    await game.locator('[data-n="2"]').click(); const card = await inside("V.la + ':' + V.bai.length");
+    // stay, three times in a row: the same game every time
+    for (let k = 0; k < 3; k++) {
+      await goBack(page); await expect(game.locator("#bo")).toBeVisible(); await page.waitForTimeout(150); await game.locator("#choitiep").click(); await expect(game.locator("#bo")).toBeHidden();
+      expect(await inside("V.la + ':' + V.bai.length")).toBe(card); expect(pathOf(page)).toBe("/choi/xao/"); if (music) await expect(game.locator(".season-music")).toHaveText("Tắt nhạc");
+    }
+    // give up: the first screen, and one more Back leaves without a question
+    await goBack(page); await game.locator("#bovan").click(); await expect(game.locator("h1")).toBeVisible(); await expect(game.locator("#sk")).toBeHidden(); await page.waitForTimeout(450);
+    // a second game asks too, and "Nghỉ" at the end leaves no extra step behind
+    await game.locator('[data-n="2"]').click(); await goBack(page); await expect(game.locator("#bo")).toBeVisible(); await page.waitForTimeout(150); await game.locator("#choitiep").click();
+    await inside("V.thang = 0, het()"); await page.waitForTimeout(450); await game.locator("#nghi").click(); await expect(game.locator("h1")).toBeVisible(); await page.waitForTimeout(200);
+    await goBack(page); await expect.poll(() => pathOf(page)).toBe("/choi/"); expect(native).toEqual([]);
+  });
+}
+test("back from the win screen goes to the first screen without a question, and a reload does not break it", async ({ page }) => {
+  page.on("dialog", d => d.accept()); await page.goto("/choi/"); await page.click('a[href="/choi/xao/"]'); await page.waitForTimeout(450); await page.click('[data-n="2"]');
+  await page.evaluate("V.thang = 0, het()"); await goBack(page); await expect(page.locator("h1")).toBeVisible(); await expect(page.locator("#bo")).toBeHidden(); await page.waitForTimeout(450);
+  await page.click('[data-n="2"]'); await page.reload(); await expect(page.locator("h1")).toBeVisible(); await page.waitForTimeout(450); await page.click('[data-n="2"]');
+  await goBack(page); await expect(page.locator("#bo")).toBeVisible();
 });
-// Music from the homepage: the play corner and the game share one frame, and the browser asks by itself.
-test("back also asks when the music was started on the homepage", async ({ page }) => {
-  const back = () => page.evaluate(() => { setTimeout(() => history.back()); }), path = () => new URL(page.url()).pathname; let asked = 0, answer = false;
-  page.on("dialog", dialog => { asked++; return answer ? dialog.accept() : dialog.dismiss(); });
-  await page.goto("/?theme=noel"); await page.click(".season-music"); await page.locator('a[href="/choi/"]').first().click();
-  const game = page.frameLocator(".season-page"), card = () => page.evaluate(() => document.querySelector(".season-page").contentWindow.eval("V.la + ':' + V.bai.length"));
-  await game.locator('a[href="/choi/xao/"]').click(); await expect(game.locator('[data-n="2"]')).toBeVisible(); await expect.poll(path).toBe("/choi/xao/"); await page.waitForTimeout(450);
-  await game.locator('[data-n="2"]').click(); const before = await card();
-  await back(); await expect.poll(() => asked).toBe(1); await expect.poll(path).toBe("/choi/xao/"); expect(await card()).toBe(before);
-  answer = true; await back(); await expect.poll(() => asked).toBe(2); await expect.poll(path).not.toBe("/choi/xao/");
+// The shared music code asks for any other page that has something to lose.
+test("with music on, a page in the frame can still ask before back closes it", async ({ page }) => {
+  let answer = false, asked = 0; page.on("dialog", d => { asked++; return answer ? d.accept() : d.dismiss(); });
+  await page.goto("/choi/?theme=noel"); await page.click(".season-music"); await page.locator('a[href="/choi/keo-tuan/"]').click(); await expect.poll(() => pathOf(page)).toBe("/choi/keo-tuan/");
+  await expect(page.frameLocator(".season-page").locator(".season-music")).toBeVisible();
+  await page.evaluate(() => document.querySelector(".season-page").contentWindow.addEventListener("beforeunload", e => e.preventDefault()));
+  await goBack(page); await expect.poll(() => asked).toBe(1); await expect.poll(() => pathOf(page)).toBe("/choi/keo-tuan/"); await expect(page.locator(".season-page")).toHaveCount(1);
+  answer = true; await goBack(page); await expect(page.locator(".season-page")).toHaveCount(0); expect(pathOf(page)).toBe("/choi/");
 });
