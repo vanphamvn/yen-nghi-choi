@@ -7,8 +7,8 @@ import { readFileSync, existsSync, statSync } from "node:fs";
 const read = p => readFileSync(new URL("../" + p, import.meta.url), "utf8");
 const GAMES = [
   { dir: "quet-la", pic: "san.jpg", title: "Quét lá sân Yên" },
-  { dir: "meo-ngu", pic: "quan.jpg", title: "Mèo ngủ ở đâu?" },
-  { dir: "ve-mai", pic: "mai.jpg", title: "Vẽ lên mái nhà Yên" },
+  { dir: "meo-ngu", pic: "quan.webp", title: "Mèo ngủ ở đâu?" },
+  { dir: "ve-mai", pic: "mai.webp", title: "Vẽ lên mái nhà Yên" },
 ];
 const hub = read("choi/index.html");
 
