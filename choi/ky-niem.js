@@ -172,8 +172,13 @@ function composeComic(pen, { gate, logo }, { eyebrow, title, line, date }, photo
   pen.fillStyle = COMIC.yellow;
   pen.fillText(title, EDGE + 22, base);
 
+  // the bottom row: date, name, the café's sign. A long name takes the whole row, and the date goes above the sign.
+  const logoWidth = 190, logoHeight = Math.round(logoWidth * 585 / 1450), plaqueLeft = WIDTH - EDGE - logoWidth - 44, plaqueTop = HEIGHT - 40 - logoHeight - 28;
+  const boxWidth = (words, size) => { pen.font = "700 " + size + "px " + font; return pen.measureText(words).width + 32; };
+  const bottom = HEIGHT - 94, left = EDGE + 2, space = plaqueLeft - 14 - left, long = boxWidth(date, 32) + 14 + boxWidth(eyebrow, 32) > space;
+
   // the words: a bubble whose tail points off the page, to whoever played
-  const bubbleTop = top + size * .42 + 46, bubbleBottom = HEIGHT - 156, room = bubbleBottom - bubbleTop, middle = WIDTH / 2, half = INSIDE / 2 - 3;
+  const bubbleTop = top + size * .42 + 46, bubbleBottom = HEIGHT - (long ? 196 : 156), room = bubbleBottom - bubbleTop, middle = WIDTH / 2, half = INSIDE / 2 - 3;
   const bubble = grow => { pen.beginPath(); pen.ellipse(middle, bubbleTop + room / 2, half + grow, room / 2 + grow, 0, 0, 7); };
   pen.fillStyle = "#fff"; pen.strokeStyle = ink; pen.lineWidth = 7;
   pen.beginPath(); pen.moveTo(250, bubbleBottom - 40); pen.lineTo(EDGE + 60, bubbleBottom + 42); pen.lineTo(330, bubbleBottom - 24); pen.fill(); pen.stroke();
@@ -187,9 +192,14 @@ function composeComic(pen, { gate, logo }, { eyebrow, title, line, date }, photo
   lines.forEach((part, at) => pen.fillText(part, middle, bubbleTop + room / 2 + letters * .36 + (at - (lines.length - 1) / 2) * letters * 1.25, INSIDE * .84));
   pen.textAlign = "start";
 
-  caption(eyebrow, caption(date, EDGE + 2, HEIGHT - 94, 32, COMIC.caption) + 14, HEIGHT - 94, 32, "#fff");
-  const logoWidth = 190, logoHeight = Math.round(logoWidth * 585 / 1450);
-  panel(WIDTH - EDGE - logoWidth - 44, HEIGHT - 40 - logoHeight - 28, logoWidth + 44, logoHeight + 28, COMIC.plaque);
+  if (!long) caption(eyebrow, caption(date, left, bottom, 32, COMIC.caption) + 14, bottom, 32, "#fff");
+  else {
+    let small = 32;
+    while (boxWidth(eyebrow, small) > space && small > 20) small--;
+    caption(eyebrow, left, bottom, small, "#fff");
+    caption(date, WIDTH - EDGE - 2 - boxWidth(date, 32), plaqueTop - 62, 32, COMIC.caption);
+  }
+  panel(plaqueLeft, plaqueTop, logoWidth + 44, logoHeight + 28, COMIC.plaque);
   pen.drawImage(tinted(logo, logoWidth * 2, logoHeight * 2, "#fff"), WIDTH - EDGE - logoWidth - 22, HEIGHT - 40 - logoHeight - 14, logoWidth, logoHeight);
 }
 
