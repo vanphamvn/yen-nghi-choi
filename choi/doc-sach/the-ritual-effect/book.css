@@ -3,8 +3,8 @@
 .bia,.ban,#end .wall{--nen:url(/choi/truyen-tranh/tranh/ban-tra.webp);--nen-at:50% 40%}
 /* the cover: grey on the left, coloured on the right */
 .bia::before{content:"";position:absolute;z-index:-1;inset:0 50% 0 0;background:inherit;filter:grayscale(1)}
-.bia .hero svg:first-child{filter:grayscale(1);clip-path:inset(-400px 50% -400px -400px)}
-.bia .hero svg:last-child{clip-path:inset(-400px -400px -400px 50%)}
+.bia .hero svg:first-child{filter:grayscale(1);clip-path:inset(-400px 50% -400px -1600px)}
+.bia .hero svg:last-child{clip-path:inset(-400px -1600px -400px 50%)}
 /* the kit makes .set a mere wrapper; here it is the panel that loses and gets its colours */
 #tea .set{display:flex;flex:1 1 auto;width:auto;max-width:none;margin:0;transition:filter 1s ease-out}
 #page[data-colour="0"] #tea .set{filter:grayscale(1)}

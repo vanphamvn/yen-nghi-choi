@@ -21,9 +21,9 @@ export const hero = tranh(320, 260, cups(96).replace(/<text(?=[^>]*>Trà)[^<]*<\
 export const wholeCups = base => ({
   near: [0, 100, base, 100 + (100 - base) * .5], far: [0, 100, -16, 126], up: true,
   draw({ X, Y, t, W, H }) {
-    const wide = X(34) - X(8), foot = Y(0);
+    const wide = X(34) - X(8), foot = Y(0), size = Math.min(17, wide * .3, (H - foot) * .6);
     return `<rect x="0" y="${foot}" width="${W}" height="${Math.max(0, H - foot)}" fill="${WOOD}" stroke="${INK}" stroke-width="4"/>` + CUPS.map(([name, count, fill, slice], index) => { const x = X(18 + index * 40), top = Y(count);
-      return cord(`M${x + wide * .6} ${top + 4}L${x + wide * .85} ${top - 28}`, "#2f9e5f", 5) + box(x, top, wide, foot - top, fill) + stroke(`M${x + 10} ${top + 14}V${foot - 12}`, 5, "#ffffffcc") + dot(x + 4, top + 2, wide * .2, slice) + big(count, x + wide / 2, top + (foot - top) * .5 * t + 30 * (1 - t), wide * .42) + sign(name, x + wide / 2, foot + 20, Math.min(17, wide * .3)); }).join("")
+      return cord(`M${x + wide * .6} ${top + 4}L${x + wide * .85} ${top - 28}`, "#2f9e5f", 5) + box(x, top, wide, foot - top, fill) + stroke(`M${x + 10} ${top + 14}V${foot - 12}`, 5, "#ffffffcc") + dot(x + 4, top + 2, wide * .2, slice) + big(count, x + wide / 2, top + (foot - top) * .5 * t + 30 * (1 - t), wide * .42) + sign(name, x + wide / 2, (foot + H) / 2 + size * .35, size); }).join("")
       + (t > .15 && base ? `<rect x="6" y="${Y(100) - 12}" width="${W - 12}" height="${Y(base) - Y(100) + 12}" fill="none" stroke="${SHOUT}" stroke-width="4" stroke-dasharray="10 7" opacity="${Math.min(1, t * 2)}"/>` : "");
   }
 });

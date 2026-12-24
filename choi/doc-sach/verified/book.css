@@ -32,7 +32,8 @@
 .voices .voice p{font-size:clamp(17px,4.8vw,24px)}
 #reply{font-weight:700;font-size:clamp(18px,5vw,24px)}
 #end .wall{--nen:url(/choi/truyen-tranh/tranh/vuon.webp);--nen-at:20% 60%}
-@media (max-width:899px) and (max-height:700px){.mark{min-height:44px;flex-basis:44px}.web{padding:6px 10px 10px;gap:5px}.spots button{min-height:46px;font-size:17px}.spots{gap:7px}.mini{min-height:70px;flex-basis:70px}.mini .browser{width:74%}.voices{gap:14px}.voices .voice p{font-size:16px}#outside .tt-panel{gap:8px}}
+@media (max-width:899px) and (max-height:700px){.mark{min-height:44px;flex-basis:44px}.web{padding:6px 10px 10px;gap:5px}.spots button{min-height:46px;font-size:17px}.spots{gap:7px}.mini{min-height:70px;flex-basis:70px}.mini .browser{width:74%}.voices{gap:12px}.voices .voice p{font-size:16px;line-height:1.2}#outside .tt-panel{gap:6px;padding:8px}}
+@media (max-width:374px){.mini{min-height:62px;flex-basis:62px}.mini .mark{display:none}.voices .voice{padding-block:5px 6px}.voices .voice p{font-size:15px}#reply{padding-block:6px;font-size:17px}}
 @media (min-width:900px){
   .spots{grid-template-columns:repeat(auto-fit,minmax(160px,1fr));width:min(100%,900px);align-self:center}
   .plain .spots{width:min(100%,460px)}.spots button{font-size:23px;min-height:60px}
