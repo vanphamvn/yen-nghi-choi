@@ -96,3 +96,14 @@ test("back asks before it ends a game while the music plays", async ({ page }) =
   answer = true; await back(); await expect(page.locator(".season-page")).toHaveCount(0);
   expect(asked).toEqual(["confirm", "confirm", "confirm"]); expect(path()).toBe("/choi/"); await expect(page.locator(".season-music")).toHaveText("Tắt nhạc");
 });
+// Music from the homepage: the play corner and the game share one frame, and the browser asks by itself.
+test("back also asks when the music was started on the homepage", async ({ page }) => {
+  const back = () => page.evaluate(() => { setTimeout(() => history.back()); }), path = () => new URL(page.url()).pathname; let asked = 0, answer = false;
+  page.on("dialog", dialog => { asked++; return answer ? dialog.accept() : dialog.dismiss(); });
+  await page.goto("/?theme=noel"); await page.click(".season-music"); await page.locator('a[href="/choi/"]').first().click();
+  const game = page.frameLocator(".season-page"), card = () => page.evaluate(() => document.querySelector(".season-page").contentWindow.eval("V.la + ':' + V.bai.length"));
+  await game.locator('a[href="/choi/xao/"]').click(); await expect(game.locator('[data-n="2"]')).toBeVisible(); await expect.poll(path).toBe("/choi/xao/"); await page.waitForTimeout(450);
+  await game.locator('[data-n="2"]').click(); const before = await card();
+  await back(); await expect.poll(() => asked).toBe(1); await expect.poll(path).toBe("/choi/xao/"); expect(await card()).toBe(before);
+  answer = true; await back(); await expect.poll(() => asked).toBe(2); await expect.poll(path).not.toBe("/choi/xao/");
+});
