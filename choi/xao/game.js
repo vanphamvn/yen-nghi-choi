@@ -67,13 +67,29 @@ function het() {
   const t = V.thang, lot = Math.max(...V.so.map(x => x.lot)), vua = V.so.flatMap((x, a) => lot && x.lot === lot ? [ten(a)] : []);
   $('m').dataset.luc = 'ket'; $('m').style.cssText = ''; $('luot').textContent = 'Hết bánh!';
   sk(`<h2>${ten(t)}: “Bánh này của tui!”</h2><p class="cap">${vua.length ? `Xạo trót lọt nhiều nhất: ${vua.join(', ')} (${lot} lần).` : 'Ván này không ai xạo lọt hết.'}</p><ol id="kq" tabindex="0" aria-label="Ai xạo bao nhiêu">${V.so.map((x, a) => [x, a]).sort((p, q) => V.vt[q[1]] - V.vt[p[1]]).map(([x, a]) => `<li style="${mau(a)}"><i>${hinh(NG[a][3])}</i><span><b>${ten(a)}</b> xạo ${x.xao}, lọt ${x.lot}, bắt trúng ${x.bat}</span></li>`).join('')}</ol><div class="hang"><button id="van" style="background:var(--muc);color:var(--vang)">Ván nữa</button><button id="nghi">Nghỉ</button></div>`, '#ffec8a');
-  nut('van', () => moi(V.n)); nut('nghi', dau);
+  nut('van', () => moi(V.n)); nut('nghi', veDau);
 }
-function moi(n) { V = LUAT.moi(n); $('m').dataset.luc = 'choi'; $('dau').hidden = true; $('ban').hidden = $('sk').hidden = false; $('ban').innerHTML = banHtml(NG.slice(0, n).map((x, a) => `<div class="q" id="q${a}" style="${mau(a)}" aria-hidden="true">${hinh(x[3])}</div>`).join('')); luot(); }
+function moi(n) { V = LUAT.moi(n); if (!trongVan()) history.pushState({ xao: 1 }, ''); $('m').dataset.luc = 'choi'; $('dau').hidden = true; $('ban').hidden = $('sk').hidden = false; $('ban').innerHTML = banHtml(NG.slice(0, n).map((x, a) => `<div class="q" id="q${a}" style="${mau(a)}" aria-hidden="true">${hinh(x[3])}</div>`).join('')); luot(); }
 function dau() { veLuc = performance.now(); V = null; clearInterval(dem); $('m').dataset.luc = 'dau'; $('m').style.cssText = ''; $('luot').textContent = ''; $('dau').hidden = false; $('ban').hidden = $('sk').hidden = true; }
 
 $('sl').insertAdjacentHTML('beforeend', [2, 3, 4, 5, 6].map(n => `<button data-n="${n}" aria-label="${n} người">${n}</button>`).join(''));
 $('sl').onclick = e => { const b = e.target.closest('[data-n]'); if (b) moi(+b.dataset.n); };
 $('hd').innerHTML = `<h2 id="hl" tabindex="-1" autofocus>Chơi sao?</h2><ol><li>Coi lén lá bài. Trên đó là số bước: 0, 1, 2 hay 3.</li><li>Nói lớn một số. Đúng số trên lá hay xạo, tùy bạn. Nói 0 là đứng yên, khỏi ai bắt.</li><li>Ai nghi thì la “Xạo!” rồi lật bài. Bắt trúng: người bắt đi số bước đó, người xạo đứng yên. Bắt hụt: người bắt lùi số bước đó, người nói cứ đi.</li><li>Không ai la thì cứ đi. Khỏi lật.</li><li>Tới cái bánh trước là thắng.</li></ol><ul><li>${hinh('cuoi')}<span><b>Cấm cười.</b> Cả bàn chọc cho cười, vừa đếm tới mười. Không đụng, không chê. Cười là lùi 3 ô.</span></li><li>${hinh('doi')}<span><b>Đổi chỗ.</b> Đổi với ai cũng được.</span></li></ul>`;
-$('luat').onclick = () => $('hop').showModal(); $('dong').onclick = () => $('hop').close();
-addEventListener('beforeunload', e => { if (V && V.thang == null) e.preventDefault(); });
+// A double tap must not press what was under a box either. Counted from the tap: the box's own close event can come much later.
+const dong = id => { veLuc = performance.now(); $(id).close(); };
+$('luat').onclick = () => $('hop').showModal(); $('dong').onclick = () => dong('hop');
+
+// Back during a game. An iPhone never shows the browser's own "leave this page?", so a game is one step of history on top of
+// the first screen: Back takes that step off, and the page asks. The box is our own because some in-app browsers block confirm().
+const trongVan = () => !!(history.state && history.state.xao), dangChoi = () => V && V.thang == null;
+const veDau = () => trongVan() ? history.back() : dau();
+addEventListener('popstate', () => {
+  if (trongVan()) return;
+  if (!dangChoi()) { dau(); return; }
+  history.go(1); // onto the step made by a tap again: browsers may skip a new one made without a tap
+  if (!$('bo').open) { if ($('hop').open) $('hop').close(); $('bo').showModal(); }
+});
+$('choitiep').onclick = () => dong('bo');
+$('bovan').onclick = () => { $('bo').close(); V = null; veDau(); };
+// Reloading or closing the page: only the browser can ask.
+addEventListener('beforeunload', e => { if (dangChoi()) e.preventDefault(); });
