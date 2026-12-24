@@ -671,18 +671,20 @@ async function scribble(page, points) {
   for (const point of points.slice(1)) await page.mouse.move(...at(point), { steps: 3 });
   await page.mouse.up();
 }
-// Saves by press and hold, then gives the file's own bytes and some of its pixels, as "red", "blue" or numbers.
+// Saves by press and hold, then gives the file's own bytes and some of its pixels, as "red", "blue", "nothing" or numbers.
+// The pixels come from the file's bytes, not from the image on the page: just after it appears, Safari's engine sometimes copies
+// nothing from it, also after decode(), although the file is right.
 async function saved(page, spots = []) {
   await page.locator(".kn-save").click();
   await expect(page.locator(".kn-image")).toBeVisible();
-  const { base64, colours } = await page.locator(".kn-image").evaluate(async (image, spots) => {
-    await image.decode();
+  const { base64, colours } = await page.locator(".kn-image").evaluate(async (shown, spots) => {
+    const bytes = new Uint8Array(await (await fetch(shown.src)).arrayBuffer());
+    const image = await createImageBitmap(new Blob([bytes], { type: "image/jpeg" }));
     const canvas = document.createElement("canvas");
-    [canvas.width, canvas.height] = [image.naturalWidth, image.naturalHeight];
+    [canvas.width, canvas.height] = [image.width, image.height];
     const pen = canvas.getContext("2d");
     pen.drawImage(image, 0, 0);
-    const colours = spots.map(([x, y]) => { const [r, g, b] = pen.getImageData(x, y, 1, 1).data; return r > 200 && g < 60 && b < 60 ? "red" : b > 200 && r < 60 && g < 60 ? "blue" : [r, g, b]; });
-    const bytes = new Uint8Array(await (await fetch(image.src)).arrayBuffer());
+    const colours = spots.map(([x, y]) => { const [r, g, b, solid] = pen.getImageData(x, y, 1, 1).data; return !solid ? "nothing" : r > 200 && g < 60 && b < 60 ? "red" : b > 200 && r < 60 && g < 60 ? "blue" : [r, g, b]; });
     canvas.width = canvas.height = 0;
     let text = ""; for (const byte of bytes) text += String.fromCharCode(byte);
     return { base64: btoa(text), colours };
