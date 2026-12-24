@@ -1,6 +1,6 @@
 # Nhà có con: the toolset
 
-Status, 24/12/2026: the owner asked to build this plan, and then to build **several tools side by side** instead of one at a time. Who builds what, and how: [BUILD-GUIDE.md](BUILD-GUIDE.md). Tools 1, 2, 3, 6 and 7 are online. The wording of each tool still needs the owner's approval before it is published.
+Status, 24/12/2026: the owner asked to build this plan, and then to build **several tools side by side** instead of one at a time. Who builds what, and how: [BUILD-GUIDE.md](BUILD-GUIDE.md). Tools 1 to 7 are online. The wording of each tool still needs the owner's approval before it is published.
 
 ## The idea: "Để con…"
 Each tool takes **one thing parents usually do for the child** and hands it over. The family practises on the page, then the child does it for real. Each page also asks the parent to hold back one thing.
@@ -60,7 +60,7 @@ A market stall in the style of the drinks counter. Prices are invented, and the 
 
 **4. Để con dạy lại.** The child is the teacher and the parent the pupil. The page gives the parent three questions: "Khúc này là sao cô?", "Cho ví dụ đi.", "Đổi số này thì sao?" Parents do not need to know the answer. If the child gets stuck: "Mai hỏi cô, rồi dạy tiếp." It asks nothing else of a parent who left school early, which is why it matters here.
 
-**5. Để con đọc cho nghe.** Four short picture stories to start, each in Vietnamese and English. The listener has one job: ask one question at the end. The stories come from StoryWeaver, which is free to reuse with credit; the licence and the wording of each one need checking. This is the biggest job of the five.
+**5. Để con đọc cho nghe.** Four short picture stories to start, each in Vietnamese and English. The listener has one job: ask one question at the end. The four online are our own. More could come from StoryWeaver, which is free to reuse with credit; the licence and the wording of each one need checking. This is the biggest job of the five.
 
 ## For older children
 From about 12, Góc chơi already has the videos, "Hiểu nhau cỡ nào?" and "Một tuần 200.000đ", and the page links to them. Do not build more here.
