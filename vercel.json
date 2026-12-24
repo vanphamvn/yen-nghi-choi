@@ -19,7 +19,7 @@
       ]
     },
     {
-      "source": "/((?!(?:choi|soon|doc-gi|meo-ngu|tim-khac|ve-mai|season|assets/quan)(?:/|$)|sitemap\\.xml$).+)",
+      "source": "/((?!(?:choi|goi-nuoc|soon|doc-gi|meo-ngu|tim-khac|ve-mai|season|assets/quan)(?:/|$)|sitemap\\.xml$).+)",
       "headers": [
         {
           "key": "X-Robots-Tag",
