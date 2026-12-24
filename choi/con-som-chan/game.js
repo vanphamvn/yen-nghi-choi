@@ -1,6 +1,6 @@
 import { BAGS, THINGS, STEPS, RESULT, CHEAT, HONEST, IDEA } from "./story.js";
 import { pack, tap, tickets, receipt, time, kind, off, compare } from "./rules.js";
-import { draw, floor, cover, pen } from "./art.js";
+import { draw, cover, packed, pen, strip, guessed, COLOURS } from "./art.js";
 import { element, show } from "/choi/doc-sach/sach.js";
 
 // Everything lives here, in memory only. Time is measured quietly: there is no ticking clock and no limit.
@@ -17,14 +17,15 @@ const buttons = Object.fromEntries(Object.entries(NAMES).map(([thing, name]) => 
   button.addEventListener("click", event => touch(thing, event.detail === 0));
   return [thing, button];
 }));
-element("room").innerHTML = floor;
 element("room").append(...["sach", "tap", "meo", "binh", "ao", "goi", "non", "dep", "mau", "cap"].map(thing => buttons[thing]));
 
 const line = words => Object.assign(document.createElement("li"), { innerHTML: words });
 
 function ask(id, last) {
-  element(id).replaceChildren(...tickets(last).map(seconds => {
+  const all = tickets(last);
+  element(id).replaceChildren(...all.map(seconds => {
     const button = Object.assign(document.createElement("button"), { type: "button", className: "ticket", textContent: time(seconds) });
+    button.style.setProperty("--n", seconds / Math.max(...all));
     button.addEventListener("click", () => begin(seconds));
     return button;
   }));
@@ -32,7 +33,7 @@ function ask(id, last) {
 
 function first() {
   runs = [];
-  element("things").replaceChildren(...BAGS[0].map(item => line(`<span aria-hidden="true">${item === "but" ? pen : draw[item](pack(0))}</span>${THINGS[item]}`)));
+  element("things").replaceChildren(...BAGS[0].map(item => line(`<span aria-hidden="true">${item === "but" ? pen : draw[item](pack(0))}</span><b>${THINGS[item]}</b>`)));
   ask("tickets-1", 0);
   show("guess", "guess-title");
 }
@@ -82,11 +83,13 @@ function touch(thing, keys) {
   if (keys && buttons[thing].hidden) (thing === "meo" || !state.left.size ? buttons.cap : Object.values(buttons).find(button => !button.hidden)).focus({ preventScroll: true });
 }
 
+// A panel is as wide as the time it took, on the same scale as the guess above it.
 const bars = run => {
   const most = Math.max(run.guess, run.total);
-  return `<p class="bar guess" style="--n:${run.guess / most}"><span>Bạn đoán</span><b>${time(run.guess)}</b></p><p class="bar real" style="--n:${run.total / most}"><span>Thiệt ra</span><b>${time(run.total)}</b></p>`;
+  const bar = (name, seconds, panels) => `<p class="bar"><span>${name}</span><b>${time(seconds)}</b></p><div class="strip" style="--n:${seconds / most}" aria-hidden="true">${panels}</div>`;
+  return bar("Bạn đoán", run.guess, guessed) + bar("Thiệt ra", run.total, strip(run.rows));
 };
-const rows = list => list.map(({ step, seconds }) => line(`<span>${STEPS[step]}</span><b>${seconds == null ? "chưa biết" : seconds ? time(seconds) : "dưới 1 giây"}</b>`));
+const rows = list => list.map(({ step, seconds }) => line(`<span style="--c:${COLOURS[step]}">${STEPS[step]}</span><b>${seconds == null ? "chưa biết" : seconds ? time(seconds) : "dưới 1 giây"}</b>`));
 
 function result() {
   const run = Object.assign(runs.at(-1), receipt(spent));
@@ -102,7 +105,9 @@ function second() {
   const [run] = runs;
   const known = run.rows.map(row => [row.step, row.seconds]);
   known.splice(-1, 0, ["mau", null]);
-  element("steps").replaceChildren(...rows(known.map(([step, seconds]) => ({ step, seconds }))));
+  const steps = known.map(([step, seconds]) => ({ step, seconds }));
+  element("last").innerHTML = strip(steps);
+  element("steps").replaceChildren(...rows(steps));
   [...element("steps").children].forEach((entry, at) => entry.style.setProperty("--i", at));
   ask("tickets-2", run.total);
   show("again-guess", "steps-title");
@@ -119,6 +124,7 @@ function finish() {
 }
 
 element("cover").innerHTML = cover;
+element("shut").innerHTML = packed;
 element("idea").textContent = IDEA;
 element("begin").addEventListener("click", first);
 element("tomorrow").addEventListener("click", second);

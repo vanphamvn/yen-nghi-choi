@@ -4,6 +4,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync, readdirSync, existsSync } from "node:fs";
 import { MINE, THEIRS, NAMES, IDEA, BOOK, AUTHOR } from "../choi/sau-tam-hinh/scenes.js";
+import { photo, scene as picture, sketch } from "../choi/sau-tam-hinh/art.js";
 import { WIDE, HIGH, FRAME, clamp, inside, found, comments, share } from "../choi/sau-tam-hinh/rules.js";
 
 const root = new URL("../", import.meta.url);
@@ -46,6 +47,15 @@ test("the neighbours comment on what the photo shows", () => {
   assert.deepEqual(comments(room, room.start), [[room.mess[0].who, room.mess[0].says]]);
   for (const scene of MINE) for (const spot of everywhere) assert.ok(comments(scene, spot).length <= 2);
   assert.deepEqual(clamp([-50, 999]), [0, HIGH - FRAME]);
+});
+
+test("outside the frame is only paper and ink; the photo has the colours", () => {
+  const colours = svg => [...new Set([...svg.matchAll(/(?:fill|stroke)="(#[0-9a-f]+)"/g)].map(([, colour]) => colour))].sort();
+  for (const { id } of [...MINE, ...THEIRS]) {
+    assert.deepEqual(colours(sketch(id)).filter(colour => !["#1a0e2c", "#fff", "#cbc6d8"].includes(colour)), [], id);
+    assert.ok(colours(picture(id)).length > 6, id);
+    assert.ok(photo(id, [10, 20], FRAME).startsWith('<svg viewBox="10 20 120 120"'));
+  }
 });
 
 test("no camera, nothing stored, sent or typed, and every local file exists", () => {

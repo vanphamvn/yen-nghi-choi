@@ -3,15 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#f2f1ea">
+<meta name="theme-color" content="#ffffff">
 <meta name="description" content="Một tuần 200.000đ. Xài hết tuần rồi đoán coi còn bao nhiêu.">
 <meta name="referrer" content="no-referrer">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,900;1,9..144,400&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shantell+Sans:wght@500;700;800&display=swap">
 <link rel="stylesheet" href="/choi/choi.css">
 <link rel="stylesheet" href="/choi/hieu-nhau/hieu-nhau.css">
+<link rel="stylesheet" href="/choi/truyen-tranh/truyen-tranh.css">
 <link rel="stylesheet" href="/choi/mot-tuan/mot-tuan.css">
 <title>Một tuần 200.000đ | Góc chơi</title>
 <link rel="canonical" href="https://yencafeday.com/choi/mot-tuan/">
@@ -24,47 +25,40 @@
   <header class="top"><a class="home" href="/" aria-label="Yên Coffee &amp; Tea, về trang chủ"><span class="logo"></span></a><a class="back" href="/choi/">Góc chơi</a></header>
 
   <section id="start">
-    <div class="wall"><h1 id="start-title" tabindex="-1">Một tuần 200.000đ</h1><p class="lede">Tiền đi đâu hết rồi ta?</p></div>
-    <div class="floor"><div class="set"><i class="chair far"></i><i class="chair near"></i><div class="table">
-      <div class="card purse" aria-hidden="true"><div class="notes" id="purse"></div><span class="wallet big"></span></div>
-      <div class="slip deal"><p>Ví có 200.000đ, xài từ thứ Hai tới Chủ nhật. Trong tuần không được mở ví ra đếm.</p></div>
-      <div class="actions"><button class="go" id="begin" type="button" disabled>Bắt đầu tuần</button></div>
-      <noscript><p class="slip">Trò này cần JavaScript để chạy.</p></noscript>
-    </div></div>
-    <p class="fine">Chuyện và giá là Yên bịa.</p></div>
+    <div class="wall"><h1 id="start-title" tabindex="-1">Một tuần 200.000đ</h1><div class="purse" id="purse" aria-hidden="true"></div><p class="lede">Tiền đi đâu hết rồi ta?</p></div>
+    <div class="slip deal"><p>Ví có 200.000đ, xài từ thứ Hai tới Chủ nhật. Trong tuần không được mở ví ra đếm.</p></div>
+    <div class="actions"><button class="go" id="begin" type="button" disabled>Bắt đầu tuần</button></div>
+    <noscript><p class="slip">Trò này cần JavaScript để chạy.</p></noscript>
+    <p class="fine">Chuyện và giá là Yên bịa.</p>
   </section>
 
   <section id="play" hidden>
-    <div class="wall"><h2 id="day"></h2><div class="steps"><p class="count" id="count"></p><span class="leaves" id="leaves" aria-hidden="true"></span></div></div>
-    <div class="floor"><div class="set"><i class="chair far"></i><i class="chair near"></i><div class="table">
-      <article class="card"><span class="art" id="art" aria-hidden="true"></span><h2 id="ask" tabindex="-1"></h2></article>
-      <div class="options" id="options" role="group" aria-labelledby="ask"></div>
-      <div class="paid" id="paid" role="status"></div>
-      <div class="actions" id="after" hidden><button class="go" id="next" type="button"></button></div>
-    </div></div></div>
+    <article class="tt-panel" id="scene">
+      <p class="tt-caption"><b id="count"></b> <span id="day"></span></p>
+      <h2 class="tt-bubble" id="ask" tabindex="-1"></h2>
+      <div class="view" id="art" aria-hidden="true"></div>
+      <span class="wallet" aria-hidden="true"></span>
+    </article>
+    <div class="options" id="options" role="group" aria-labelledby="ask"></div>
+    <div class="paid" id="paid" role="status"></div>
+    <div class="actions" id="after" hidden><button class="go" id="next" type="button"></button></div>
   </section>
 
   <section id="guess" hidden>
-    <div class="wall"><h2 id="guess-title" tabindex="-1">Hết tuần rồi.</h2><p class="lede">Đoán coi ví còn bao nhiêu?</p></div>
-    <div class="floor"><div class="set"><i class="chair far"></i><i class="chair near"></i><div class="table">
-      <span class="wallet big" aria-hidden="true"></span>
-      <div class="slip dial"><label for="amount">Tôi đoán còn</label><output id="amount-out" for="amount"></output><input id="amount" type="range" min="0" max="200" step="5" value="100"></div>
-      <div class="actions"><button class="go" id="open" type="button">Mở ví</button></div>
-    </div></div></div>
+    <div class="wall front"><h2 id="guess-title" tabindex="-1">Hết tuần rồi.</h2><p class="lede">Đoán coi ví còn bao nhiêu?</p><div class="zip" aria-hidden="true"></div></div>
+    <div class="slip dial"><label for="amount">Tôi đoán còn</label><output id="amount-out" for="amount"></output><input id="amount" type="range" min="0" max="200" step="5" value="100"></div>
+    <div class="actions"><button class="go" id="open" type="button">Mở ví</button></div>
   </section>
 
   <section id="end" hidden>
-    <div class="wall"><h2 id="score" tabindex="-1"></h2></div>
-    <div class="floor"><div class="set"><i class="chair far"></i><i class="chair near"></i><div class="table">
-      <div class="notes" id="notes" aria-hidden="true"></div>
-      <div class="bill">
-        <p class="line" id="line"></p>
-        <p id="leak"></p>
-        <details><summary>Tiền đi đâu?</summary><ol id="list"></ol></details>
-      </div>
-      <div class="idea"><span class="cover" aria-hidden="true"></span><div><p id="idea"></p><p class="fine">Muốn đọc thêm: <cite id="book"></cite>, <span id="author"></span></p><a class="back" id="try" href="/choi/doc-sach/dollars-and-sense/">Thử cuốn này</a></div></div>
-      <div class="actions"><button class="go" id="again" type="button">Tuần khác</button></div>
-    </div></div></div>
+    <div class="wall front open"><h2 id="score" tabindex="-1"></h2><div class="zip" aria-hidden="true"></div><div class="notes" id="notes" aria-hidden="true"></div></div>
+    <div class="bill">
+      <p class="line" id="line"></p>
+      <p id="leak"></p>
+      <details><summary>Tiền đi đâu?</summary><ol id="list"></ol></details>
+    </div>
+    <div class="idea"><span class="cover" aria-hidden="true"></span><div><p id="idea"></p><p class="fine">Muốn đọc thêm: <cite id="book"></cite>, <span id="author"></span></p><a class="back" id="try" href="/choi/doc-sach/dollars-and-sense/">Thử cuốn này</a></div></div>
+    <div class="actions"><button class="go" id="again" type="button">Tuần khác</button></div>
   </section>
 </main>
 <script type="module" src="/choi/mot-tuan/game.js"></script>

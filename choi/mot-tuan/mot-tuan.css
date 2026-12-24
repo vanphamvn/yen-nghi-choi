@@ -1,46 +1,81 @@
-/* Một tuần 200.000đ: a week of small choices with the wallet shut.
-   Wall, courtyard, table and papers come from /choi/hieu-nhau/hieu-nhau.css. */
-#play .wall{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:2px 16px;padding-bottom:12px}
-#play .steps{margin:0}
-#play .leaves svg{width:18px;height:11px}
-#play .leaves{gap:2px}
-.wallet{display:block;width:104px;flex:none}
-.wallet svg{display:block;width:100%}
-.wallet.big{width:min(62%,250px);justify-self:center;transform:rotate(-4deg)}
-.purse{justify-items:center;padding:16px 10px 18px;background:#e9cda6}
-.purse .notes{flex-wrap:nowrap;justify-content:center;gap:0;min-height:0;margin-bottom:-24px}
-.purse .notes i{margin:0 -3px;animation:none}
-.purse .wallet{position:relative}
-.deal{padding:12px 14px}
-.deal p{margin:0;font-weight:600;line-height:1.45}
+/* Một tuần 200.000đ: a week of small choices with the wallet shut. A paid token drops out of the panel; at the end the panel
+   itself is the wallet, and its zip opens. Panels, bubbles and boxes come from /choi/truyen-tranh/truyen-tranh.css. */
+#start .wall{flex:1;min-height:clamp(330px,56dvh,560px);--nen:url(/choi/truyen-tranh/tranh/ban-tra.webp);--nen-at:50% 60%;--nen-phu:#fff2}
+.purse{flex:1;align-self:stretch;position:relative;min-height:120px;margin:0 -12px}
+.purse svg{position:absolute;inset:0;width:100%;height:100%}
+#start .wall .lede{margin:0}
+.deal p{margin:0;font-weight:700}
 
-/* price tags on the choices, both the same size: neither is the clever one */
+/* the scene of the day: whoever speaks stands outside, and the shut wallet hangs in the corner */
+#play{overflow-x:clip}
+#scene{flex:1}
+.view{flex:1;position:relative;min-height:150px;max-height:430px;margin:auto -4px -12px}
+.view svg{position:absolute;inset:0;width:100%;height:100%}
+#scene > .wallet{position:absolute;right:8px;top:7px;width:66px;transform:rotate(6deg)}
+.wallet svg{display:block;width:100%;overflow:visible}
+/* both prices look the same: neither is the clever one */
 .option{grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px}
-.price{padding:3px 10px;background:#f0c877;color:#3b2114;font-size:16px;font-weight:700;white-space:nowrap;clip-path:polygon(9px 0,100% 0,100% 100%,9px 100%,0 50%);padding-left:17px}
+.price{padding:4px 12px 6px;border:3px solid var(--ink);border-radius:99px;background:var(--yellow);font-size:17px;font-weight:800;white-space:nowrap}
+@media (hover:hover){.option:hover .price{background:#fff}}
+
+/* the token that was just paid: it falls out of the wallet, over the edge of the panel */
 .paid:empty{display:none}
-.paid{display:grid;justify-items:start;gap:10px;padding:14px 16px;background:var(--paper);box-shadow:-3px 5px 0 rgba(50,22,8,.28);transform:rotate(.5deg)}
-.paid p{margin:0;font:600 clamp(19px,5.2vw,24px)/1.35 var(--serif);text-wrap:balance}
-.gone{padding:2px 14px;background:var(--burg);color:#fbf5e8;font-size:20px;animation:leave .4s ease-out}
-.gone.free{background:var(--leaf)}
-@keyframes leave{from{opacity:0;transform:translateY(-34px) rotate(-9deg)}}
+.paid{position:relative;display:flex;align-items:center;gap:14px;min-height:104px;padding:12px 14px;border:4px solid var(--ink);background:var(--caption)}
+.paid p{margin:0;font:800 clamp(19px,5.3vw,28px)/1.28 var(--font);text-wrap:balance}
+.gone{flex:none;display:grid;place-items:center;width:112px;height:112px;margin:-44px 0 -4px;border:4px solid var(--ink);border-radius:50%;background:var(--yellow);box-shadow:inset 0 0 0 6px var(--yellow),inset 0 0 0 8px #1a0e2c66;font-size:17px;font-weight:800;text-align:center;line-height:1.15;transform:rotate(-7deg);animation:fall .55s cubic-bezier(.5,0,.8,.6)}
+@keyframes fall-sideways{from{transform:translate(-22vw,-30px) rotate(-200deg) scale(.5)}80%{transform:translate(0,4px) rotate(-7deg)}}
+.gone.free{width:auto;max-width:118px;height:auto;margin:0;padding:8px 12px 10px;border-radius:0;background:#7fe0a4;box-shadow:none;animation:none}
+@keyframes fall{from{transform:translate(58vw,-52dvh) rotate(200deg) scale(.5)}80%{transform:translate(0,6px) rotate(-7deg)}}
 
-.dial label{font-weight:600}
-.dial output{display:block;color:var(--burg);font:900 clamp(36px,11vw,54px)/1.15 var(--serif)}
-.dial input{display:block;width:100%;height:48px;margin:0;background:none;cursor:grab;-webkit-appearance:none;appearance:none}
-.dial input::-webkit-slider-runnable-track{height:10px;border-radius:9px;background:#d8ceb4}
-.dial input::-moz-range-track{height:10px;border-radius:9px;background:#d8ceb4}
-.dial input::-webkit-slider-thumb{-webkit-appearance:none;width:44px;height:44px;margin-top:-17px;border:5px solid #fffdf6;border-radius:50%;background:var(--burg);box-shadow:-1px 3px 5px rgba(40,18,10,.5)}
-.dial input::-moz-range-thumb{width:34px;height:34px;border:5px solid #fffdf6;border-radius:50%;background:var(--burg);box-shadow:-1px 3px 5px rgba(40,18,10,.5)}
+/* the front of the wallet fills the panel */
+.wall.front{position:relative;isolation:isolate;overflow:hidden;flex:1;min-height:clamp(280px,46dvh,470px);background:#c9622b}
+.wall.front::before{content:"";position:absolute;z-index:-1;inset:9px;border:3px dashed #ffe0b8;border-radius:16px}
+.zip{position:absolute;z-index:-1;left:0;right:0;bottom:12px;height:54%}
+.zip svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.mouth{transform-box:fill-box;transform-origin:center;transform:scaleY(.001)}
+.zip .pull{inset:50% auto auto 8%;width:44px;height:72px;margin-top:-15px}
+#guess .lede{margin:0}
+.open .mouth{transform:none;animation:unzip .7s .15s ease-in-out backwards}
+.open .zip .pull{left:calc(100% - 50px);transform:rotate(-34deg);animation:pull .7s .1s ease-in-out backwards}
+@keyframes unzip{from{transform:scaleY(.001)}}
+@keyframes pull{from{left:8%;transform:none}}
+.notes{position:absolute;left:12%;right:12%;bottom:12px;height:54%;display:flex;flex-wrap:wrap;align-items:center;align-content:center;justify-content:center;gap:0 2px}
+.notes i{width:clamp(58px,17vw,104px);transform:rotate(var(--turn,-6deg));animation:pop .4s calc(.65s + var(--i)*110ms) ease-out backwards}
+.notes i:nth-child(even){--turn:7deg}
+.notes svg{display:block;width:100%}
+.notes b{padding:4px 14px 6px;border:3px solid var(--ink);background:#fff;font-size:22px;animation:pop .4s .75s backwards}
+@keyframes pop{from{opacity:0;transform:translateY(46px) scale(.4)}}
 
-/* play money: plain paper with a number, nothing like a real note */
-.notes{display:flex;flex-wrap:wrap;align-items:center;gap:8px;min-height:62px}
-.notes i{display:grid;place-items:center;width:58px;height:36px;border:3px solid #fffdf6;background:var(--c,#7d8f3a);color:#fffdf6;font:900 18px/1 var(--serif);box-shadow:-2px 4px 0 rgba(50,22,8,.32);animation:out .4s calc(.15s + var(--i)*90ms) ease-out backwards}
-.notes i:nth-child(odd){transform:rotate(-5deg)}.notes i:nth-child(even){transform:rotate(4deg)}
-.n100{--c:#40561f}.n50{--c:#a3202b}.n20{--c:#3f6f9a}.n10{--c:#8d4d24}.n5{--c:#47525a}
-.notes b{padding:4px 14px;background:var(--paper);transform:rotate(-2deg)}
-@keyframes out{from{opacity:0;transform:translateX(-70px) rotate(-30deg)}}
-#leak{margin:0;font-weight:600;color:var(--burg)}
+/* the guess */
+.dial{padding:12px 14px 6px;border-width:4px}
+.dial label{font-weight:700}
+.dial output{display:block;color:var(--yellow);font:800 clamp(42px,13vw,68px)/1.15 var(--font);text-shadow:var(--letter-edge)}
+.dial input{display:block;width:100%;height:52px;margin:0;background:none;cursor:grab;-webkit-appearance:none;appearance:none}
+.dial input::-webkit-slider-runnable-track{height:14px;border:3px solid var(--ink);background:#fff}
+.dial input::-moz-range-track{height:8px;border:3px solid var(--ink);background:#fff}
+.dial input::-webkit-slider-thumb{-webkit-appearance:none;width:46px;height:46px;margin-top:-19px;border:4px solid var(--ink);border-radius:50%;background:var(--yellow)}
+.dial input::-moz-range-thumb{width:38px;height:38px;border:4px solid var(--ink);border-radius:50%;background:var(--yellow)}
+#leak{margin:0;font-weight:700}
+#idea{margin:0}
 #page #list li{display:flex;justify-content:space-between;gap:14px;padding:7px 0}
 #page #list b{white-space:nowrap}
-@media (max-height:700px){.wallet.big{width:150px}#end .wallet{width:80px}}
-@media (max-height:480px){#play .set,#guess .set,#start .set{padding-top:8px}#play .chair,#guess .chair{display:none}#play .table{grid-template-columns:minmax(0,1fr) auto;align-items:center}#play .card,#play .options{grid-column:1/-1}.paid{grid-template-columns:auto minmax(0,1fr);align-items:center;padding:8px 14px}#start .table,#guess .table{grid-template-columns:auto minmax(0,1fr);align-items:center}#start .actions,#guess .actions,#start noscript{grid-column:2}.purse{display:grid;grid-template-columns:1fr;padding:10px}#start .table > .purse{grid-row:1/span 2}#guess .table > .wallet{grid-row:1/span 2}.dial{padding:4px 14px}.dial output{font-size:32px}#guess .wall{display:flex;align-items:baseline;gap:16px}}
+@media (max-width:350px),(max-height:700px){.view{min-height:120px}#start .wall{min-height:0}.wall.front{min-height:210px}.option:is(:nth-child(1),:nth-child(2),:nth-child(n)){min-height:62px}.paid{min-height:92px}}
+@media (min-width:900px){
+  .paid{min-height:124px;padding:16px 24px;gap:24px}.gone{width:136px;height:136px;font-size:21px}.gone.free{width:auto;max-width:none;font-size:22px}
+  #scene > .wallet{width:112px;right:18px;top:16px}
+  .price{font-size:20px}
+  #start .wall .lede{font-size:20px}
+  .notes i{width:112px}
+  .wall.front{min-height:min(400px,40dvh)}
+}
+/* a phone held sideways: the panel on the left */
+@media (orientation:landscape) and (max-height:480px){
+  #page > section:not([hidden]){grid-template-rows:repeat(7,auto) 1fr}
+  .view{min-height:0}
+  #start .wall,.wall.front{min-height:calc(100dvh - 78px)}
+  .paid{flex-direction:column;align-items:flex-start;min-height:0;gap:8px;padding:10px}.gone{width:96px;height:96px;margin:-4px 0 0;font-size:15px}.paid p{font-size:18px}
+  .deal p{font-size:16px}
+  .gone:not(.free){animation-name:fall-sideways}
+  .dial output{font-size:38px}
+  .notes i{width:62px}
+}
