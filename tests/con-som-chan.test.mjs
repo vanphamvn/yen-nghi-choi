@@ -4,6 +4,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync, readdirSync, existsSync } from "node:fs";
 import * as story from "../choi/con-som-chan/story.js";
+import { draw, strip } from "../choi/con-som-chan/art.js";
 import { pack, tap, tickets, receipt, time, kind, compare } from "../choi/con-som-chan/rules.js";
 
 const root = new URL("../", import.meta.url);
@@ -74,6 +75,13 @@ test("slow players get tickets that fit", () => {
   assert.equal(Math.max(...tickets(0)), 180);
   assert.equal(Math.max(...tickets(400)), 600);
   for (const last of [0, 400]) assert.equal(tickets(last).length, 8);
+});
+
+test("the strip has one panel for every step, as wide as its seconds, and every thing has a drawing", () => {
+  const rows = story.ORDER.map((step, at) => ({ step, seconds: at === 5 ? null : at * 3 }));
+  assert.deepEqual([...strip(rows).matchAll(/<i class="(\w*)" style="--s:(\d+)/g)].map(([, name, seconds]) => name || Number(seconds)), [0, 3, 6, 9, 12, "unknown", 18]);
+  const state = pack(1);
+  for (const [thing, picture] of Object.entries(draw)) assert.match(picture(state), /^<svg viewBox=/, thing);
 });
 
 test("no visible clock, nothing stored, sent or typed, and every local file exists", () => {
