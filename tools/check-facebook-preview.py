@@ -17,6 +17,7 @@ BUILD_INFO = "/build-info.json"
 META = "facebookexternalhit/1.1 (+http://www.facebook.com/externalhit_uatext.php)"
 AGENTS = ("facebookexternalhit", "Facebot")
 PUBLIC = ("/", "/?v=1", "/index.html", "/index.html?v=1", "/og-preview.png", "/og-preview.png?v=1", "/robots.txt")
+SHARED = ("/goi-nuoc/", "/goi-nuoc/chia-se.jpg", "/goi-nuoc/?fbclid=1")
 GOOGLE = ("/", "/choi/", "/choi/doc-sach/", "/choi/hieu-nhau/", "/soon/", "/doc-gi/", "/sitemap.xml")
 PRIVATE = ("/admin", "/admin/hr/", "/sop", "/sop/cafe/", "/lab/", "/og-preview.png/other", "/index.html/other")
 
@@ -66,6 +67,12 @@ def google_check(policy):
     for path in PRIVATE + ("/trang-chu.html", "/quet-la/", "/admin/hr-shared/", "/sop/checklist/"):
         assert not allowed(policy, "Googlebot", path), ("Googlebot", path, "must disallow")
 
+def shared_check(policy):
+    # Repository file only, like google_check.
+    for agent in AGENTS + ("Googlebot",):
+        for path in SHARED:
+            assert allowed(policy, agent, path), (agent, path, "must allow")
+
 class Tags(HTMLParser):
     def __init__(self):
         super().__init__()
@@ -110,6 +117,7 @@ def main():
     args = parser.parse_args()
     policy_check((ROOT / "robots.txt").read_text())
     google_check((ROOT / "robots.txt").read_text())
+    shared_check((ROOT / "robots.txt").read_text())
     html_check((ROOT / "index.html").read_bytes())
     png_check((ROOT / "og-preview.png").read_bytes())
     print("Static checks passed")

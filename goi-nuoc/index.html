@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f2f1ea">
+<meta name="description" content="Bữa sau ghé Yên, để con gọi nước. Ở nhà chơi thử trước: con làm khách, ba mẹ bán.">
+<meta name="referrer" content="no-referrer">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Để con gọi nước">
+<meta property="og:description" content="Bữa sau ghé Yên, để con gọi nước. Ở nhà chơi thử trước: con làm khách, ba mẹ bán.">
+<meta property="og:url" content="https://yencafeday.com/goi-nuoc/">
+<meta property="og:site_name" content="Yên Coffee &amp; Tea">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:image" content="https://yencafeday.netlify.app/goi-nuoc/chia-se.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Chú cún đứng sau quầy nước, bên cạnh là dòng chữ Để con gọi nước.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,900;1,9..144,400&display=swap">
+<link rel="stylesheet" href="/choi/choi.css">
+<link rel="stylesheet" href="/goi-nuoc/goi-nuoc.css">
+<title>Để con gọi nước | Yên Coffee &amp; Tea</title>
+<link rel="canonical" href="https://yencafeday.com/goi-nuoc/">
+<link rel="stylesheet" href="/season/season.css">
+<script src="/season/season.js"></script>
+</head>
+<body>
+<main class="page">
+  <header class="top"><a class="home" href="/" aria-label="Yên Coffee &amp; Tea, về trang chủ"><span class="logo"></span></a></header>
+  <div class="intro">
+    <h1>Để con gọi nước</h1>
+    <p class="lede">Bữa sau ghé Yên, ba mẹ khoan nói. Để con.</p>
+  </div>
+
+  <section class="play" id="play" aria-label="Chơi thử ở nhà" hidden>
+    <fieldset class="steps">
+      <legend>Ở nhà chơi thử trước. Con làm khách, ba mẹ bán.</legend>
+      <label><input type="radio" name="step" value="chi" checked><span><b>1</b>Chỉ món</span></label>
+      <label><input type="radio" name="step" value="cau"><span><b>2</b>Nói một câu</span></label>
+      <label><input type="radio" name="step" value="ban"><span><b>3</b>Gọi cả bàn</span></label>
+      <label><input type="radio" name="step" value="tien"><span><b>4</b>Trả tiền</span></label>
+      <label><input type="radio" name="step" value="anh"><span><b>5</b>Tiếng Anh</span></label>
+    </fieldset>
+
+    <div class="counter">
+      <div class="behind"><div class="seller" id="seller" aria-hidden="true"></div><p class="bubble" id="bubble" role="status"></p></div>
+      <div class="top-of-counter"><div class="drinks" id="drinks" role="group" aria-label="Chọn món"></div><div class="served" id="served" aria-hidden="true"></div></div>
+    </div>
+
+    <div class="paper">
+      <p class="who" id="who"></p>
+      <div id="line" aria-live="polite"></div>
+      <div class="row" id="actions"></div>
+      <p class="hint" id="hint"></p>
+    </div>
+  </section>
+
+  <noscript>
+    <div class="paper">
+      <p class="who">Mấy câu để con tập</p>
+      <p class="line">“Dạ, cho con một ly nước cam ạ.”</p>
+      <p class="line">“Dạ, con cảm ơn.”</p>
+      <p class="line" lang="en">“One orange juice, please. Thank you.”</p>
+    </div>
+  </noscript>
+
+  <section class="visit">
+    <img src="/assets/quan/quay-ke-sach.webp" width="640" height="480" alt="Quầy của Yên: quầy gỗ nâu, máy pha cà phê và một con cún bông." loading="lazy">
+    <div>
+      <h2>Tới quán, vầy nè</h2>
+      <ul>
+        <li>Nói với quầy: “Bữa nay để con gọi.” Rồi đứng kế bên con.</li>
+        <li>Con nói nhỏ, nói lộn, cũng khoan nhắc. Quầy chờ được.</li>
+        <li>Kêu con hỏi: “Dạ, món nào không có cà phê, không có trà ạ?”</li>
+        <li>Nước nóng với ly thủy tinh, để quán bưng.</li>
+        <li>Quán đang đông, hay con đổi ý? Ba mẹ gọi như mọi bữa. Bữa khác thử lại.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="send">
+    <div class="row">
+      <button class="go" id="share" type="button" hidden>Gửi cho nhà khác</button>
+      <a class="back" href="https://maps.app.goo.gl/ikdsGnpXakZt47of8" target="_blank" rel="noopener noreferrer">Đường tới Yên</a>
+    </div>
+    <p class="fine" id="sent" role="status"></p>
+    <p class="fine">Láng Dài, Đất Đỏ. 6:00 – 22:00 mỗi ngày. Gọi quán: <a href="tel:+84775722586">0775 722 586</a></p>
+    <p class="fine">Món với giá trong trò này là Yên bịa cho con tập. Quán có gì, tới hỏi quầy nha. Giọng tiếng Anh là giọng máy. Trang này không lưu gì hết.</p>
+  </section>
+</main>
+<script type="module" src="/goi-nuoc/page.js"></script>
+</body>
+</html>

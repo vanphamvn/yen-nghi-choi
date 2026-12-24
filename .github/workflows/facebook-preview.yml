@@ -8,7 +8,9 @@ on:
       - sitemap.xml
       - vercel.json
       - choi/**
+      - goi-nuoc/**
       - tests/search-pages.test.mjs
+      - tests/goi-nuoc.test.mjs
       - index.html
       - og-preview.png
       - tools/check-facebook-preview.py
@@ -19,7 +21,9 @@ on:
       - sitemap.xml
       - vercel.json
       - choi/**
+      - goi-nuoc/**
       - tests/search-pages.test.mjs
+      - tests/goi-nuoc.test.mjs
       - index.html
       - og-preview.png
       - tools/check-facebook-preview.py
@@ -33,7 +37,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: python3 tools/check-facebook-preview.py
-      - run: node --test tests/search-pages.test.mjs
+      - run: node --test tests/search-pages.test.mjs tests/goi-nuoc.test.mjs
   production-diagnostics:
     runs-on: ubuntu-latest
     timeout-minutes: 6

@@ -1,11 +1,12 @@
 # Google may read the visitor pages (owner decision 2026-12-23). Staff, HR and archived pages stay closed.
-# Facebook may read the link preview only. All other crawlers remain blocked.
+# Facebook may read the link preview only, and /goi-nuoc/, which is made to be shared with families. All other crawlers remain blocked.
 # robots.txt is not an access-control mechanism.
 User-agent: Googlebot
 Allow: /$
 Allow: /choi/
 Allow: /soon/
 Allow: /doc-gi/
+Allow: /goi-nuoc/
 Allow: /meo-ngu/
 Allow: /tim-khac/
 Allow: /ve-mai/
@@ -25,6 +26,7 @@ Allow: /index.html$
 Allow: /index.html?
 Allow: /og-preview.png$
 Allow: /og-preview.png?
+Allow: /goi-nuoc/
 Allow: /robots.txt$
 Disallow: /
 
@@ -35,6 +37,7 @@ Allow: /index.html$
 Allow: /index.html?
 Allow: /og-preview.png$
 Allow: /og-preview.png?
+Allow: /goi-nuoc/
 Allow: /robots.txt$
 Disallow: /
 
