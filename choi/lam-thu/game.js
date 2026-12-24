@@ -1,13 +1,13 @@
 // Làm thử một ca: pick two jobs by name, try them, keep one, swap one, then pick again.
 // No clock, no score, and no advice on what suits anyone.
-import { element, hold, leaves, show } from "/choi/doc-sach/sach.js";
+import { element, hold, show } from "/choi/doc-sach/sach.js";
 import { JOBS } from "/choi/lam-thu/jobs.js";
 import { ICONS, PICTURES, cover } from "/choi/lam-thu/art.js";
 import { ending } from "/choi/lam-thu/rules.js";
 
 const TURNS = 4;
 let plan = []; // the jobs of this shift, in order: two picked by name, the one that stays, the new one
-let told = []; // what happened in each turn
+let told = []; // what happened in each turn, in words and as a picture
 let at = 0;
 let now = null;
 let pouring = 0;
@@ -15,13 +15,18 @@ let held = false; // a finger or mouse already pressed "do", so its click must n
 
 function draw() { element("art").innerHTML = PICTURES[plan[at]](now); }
 
+// The shift as a comic strip: every turn that is done leaves its last picture in the next frame.
+const strip = now => Array.from({ length: TURNS }, (_, turn) => `<li class="${turn === now ? "now" : ""}" data-job="${told[turn] ? plan[turn] : ""}">${told[turn]?.picture || ""}</li>`).join("");
+
 function work() {
   const job = JOBS[plan[at]];
   now = job.turn(plan.indexOf(plan[at]) < at);
   held = false;
   element("job-name").textContent = job.name;
   element("count").textContent = `Lượt ${at + 1}/${TURNS}`;
-  element("leaves").innerHTML = leaves(TURNS, at);
+  element("shift").innerHTML = strip(at);
+  element("work").dataset.job = plan[at];
+  element("work").classList.remove("told");
   element("words").textContent = now.words;
   element("next").hidden = true;
   element("art").className = now.draws ? "art draws" : now.slides ? "art still" : "art";
@@ -52,8 +57,10 @@ function finish() {
   letGo();
   element("art").className = "art still";
   element("dial").hidden = true;
+  element("work").classList.add("told");
   element("words").textContent = now.result();
-  told.push(now.result());
+  told.push({ words: now.result(), picture: PICTURES[plan[at]](now) });
+  element("shift").innerHTML = strip(at);
   const next = element("next");
   next.hidden = false;
   next.textContent = at === 0 || at === 2 ? "Việc kế tiếp" : at === 1 ? "Đổi việc" : "Hết ca";
@@ -116,7 +123,7 @@ function ask(next) {
   const offered = { first: all, keep: plan.slice(0, 2), swap: all.filter(id => !plan.includes(id)), last: [...new Set(plan), ""] }[step];
   element("ask").textContent = ASK[step][0];
   element("ask-more").textContent = ASK[step][1];
-  element("jobs").innerHTML = offered.map(id => id ? `<button class="job" type="button" data-id="${id}"${step === "first" ? ' aria-pressed="false"' : ""}><span class="art" aria-hidden="true">${ICONS[id]}</span>${JOBS[id].name}</button>` : '<button class="job none" type="button" data-id="">Chưa biết nữa</button>').join("");
+  element("jobs").innerHTML = offered.map(id => id ? `<button class="job" type="button" data-id="${id}" data-job="${id}"${step === "first" ? ' aria-pressed="false"' : ""}><span class="art" aria-hidden="true">${ICONS[id]}</span>${JOBS[id].name}</button>` : '<button class="job none" type="button" data-id="">Chưa biết nữa</button>').join("");
   element("picked").hidden = step !== "first";
   element("picked").disabled = true;
   show("pick", "ask");
@@ -147,7 +154,8 @@ function end(last) {
     unsure: "Mới thử có ba việc à."
   }[how];
   element("choices").innerHTML = `<dt>Nghe tên</dt><dd>${names(first)}</dd><dt>Làm rồi</dt><dd>${last ? JOBS[last].name : "Chưa biết nữa"}</dd><dt>Chưa thử</dt><dd>${names(Object.keys(JOBS).filter(id => !plan.includes(id)))}</dd>`;
-  element("list").innerHTML = plan.map((id, turn) => `<li><b>${JOBS[id].name}</b><span>${told[turn]}</span></li>`).join("");
+  element("list").innerHTML = plan.map((id, turn) => `<li><b>${JOBS[id].name}</b><span>${told[turn].words}</span></li>`).join("");
+  element("whole").innerHTML = strip(-1);
   element("end").querySelector("details").open = false;
   show("end", "end-title");
 }

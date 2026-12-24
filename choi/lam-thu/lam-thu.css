@@ -1,51 +1,98 @@
-/* Làm thử một ca: four small café jobs. Wall, courtyard, table and papers come from /choi/hieu-nhau/hieu-nhau.css. */
-.deal p{margin:0;font-weight:600;line-height:1.45}
-#job .wall{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:2px 16px;padding-bottom:12px}
-#job .wall h2{font-size:clamp(26px,7vw,40px)}
-#job .steps{margin:0}
-#page .work .art,#page #cover{height:auto;overflow:hidden}
-#page .work .art{background:var(--paper)}
-.work .art svg,#cover svg{display:block;width:100%;height:auto;max-height:36dvh}
-#cover svg{max-height:30dvh}
-.work .art{touch-action:manipulation;cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+/* Làm thử một ca: a shift is a comic strip. Four empty frames at the start; every turn that is done fills the next one.
+   Panels, bubbles and buttons come from /choi/truyen-tranh/truyen-tranh.css. */
+[data-job=tea]{--nen:url(/choi/truyen-tranh/tranh/quay-keo.webp);--nen-at:0% 20%}
+[data-job=board]{--nen:url(/choi/truyen-tranh/tranh/sach.webp);--nen-at:30% 30%}
+[data-job=table]{--nen:url(/choi/truyen-tranh/tranh/ngay.webp);--nen-at:50% 80%;--nen-phu:#ffffff66}
+[data-job=calm]{--nen:url(/choi/truyen-tranh/tranh/xay.webp);--nen-at:20% 60%;--nen-phu:#ffffff40}
+#cover svg,.work .art svg,.shift svg{display:block;overflow:visible}
+
+#start .wall{flex:1;overflow:clip;min-height:clamp(230px,50dvh,560px);--nen:url(/choi/truyen-tranh/tranh/may.webp);--nen-at:60% 50%;--nen-phu:#ffffff33}
+.cover-art{flex:1;align-self:stretch;display:grid;place-items:end center;min-height:0;margin:-46px 0 -18px}
+#cover svg{width:100%;height:clamp(150px,36dvh,390px)}
+#start h1,#start .lede{position:relative;z-index:1}
+.deal{padding:8px 14px 10px}.deal p{margin:0;font-weight:700;font-size:18px;line-height:1.4}
+
+#pick .wall{--nen-at:50% 90%;min-height:clamp(150px,24dvh,300px)}
+#pick .wall h2{margin-top:auto}#pick .wall .lede{align-self:center;margin:0 0 auto}
+.jobs{flex:1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gap)}
+.job{display:grid;grid-template-rows:minmax(0,1fr) auto;min-height:64px;padding:0;border:4px solid var(--ink);border-radius:0;background:#fff;color:var(--ink);font:800 clamp(19px,5.6vw,28px)/1.15 var(--font);text-align:center;cursor:pointer;overflow:hidden}
+.job .art{display:grid;place-items:end center;height:auto;min-height:clamp(72px,14dvh,220px);padding:8px 8px 0;border-bottom:4px solid var(--ink);background:linear-gradient(var(--nen-phu),var(--nen-phu)),var(--nen) var(--nen-at)/cover no-repeat}
+.job .art svg{display:block;width:100%;height:clamp(64px,13dvh,190px)}
+.job{padding-bottom:9px}.job .art{margin-bottom:7px}
+.job.none{grid-template-rows:auto;align-content:center;padding:8px;background:var(--caption)}
+@media (hover:hover){.job:hover{background:var(--yellow)}}
+.job[aria-pressed=true]{background:var(--ink);color:var(--yellow)}
+.job:focus-visible{outline-offset:1px}
+#picked[disabled]{opacity:1;background:#6b6180;color:#fff}
+
+/* the strip */
+.shift{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:0;padding:0;list-style:none}
+.shift li{position:relative;overflow:hidden;height:clamp(34px,6.4dvh,76px);border:3px solid var(--ink);background:#fff}
+.shift li:not([data-job=""]){background:linear-gradient(var(--nen-phu),var(--nen-phu)),var(--nen) var(--nen-at)/cover no-repeat}
+.shift li.now[data-job=""]{background:var(--yellow)}
+.shift svg{width:100%;height:100%}
+.shift.whole{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gap)}
+.shift.whole li{height:auto;aspect-ratio:16/11;border-width:4px}
+
+/* one turn */
+.work{flex:1 1 auto;padding:10px}
+.work .tt-caption #job-name{position:static;margin:0;padding:0;border:0;border-radius:0;background:none;font:inherit}
+.work .tt-caption #job-name::after{content:none}
+.spoke{position:relative;z-index:1;display:grid;justify-items:center;margin-bottom:auto}
+#words{margin:8px 0 24px;padding:15px 28px 18px;font-size:clamp(20px,5.8vw,34px)}
+#words:focus{outline:0}
+#note{margin:0;padding:2px 10px 4px;border:2px solid var(--ink);background:var(--caption);font-weight:700;font-size:16px}
+#note:empty{display:none}
+/* what came of it is told, not said: a caption box in place of the bubble */
+.told #words{max-width:none;width:100%;margin:8px 0 10px;padding:9px 14px 12px;border-radius:0;background:var(--caption);text-align:left;font-size:clamp(19px,5.2vw,28px);line-height:1.25}
+.told #words::after{content:none}
+.work .art{display:block;height:auto;margin:8px -10px -10px;touch-action:manipulation;cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.work .art svg{width:100%;height:auto;aspect-ratio:16/9;max-height:42dvh}
+.work .art .sign,.shift .sign{font-family:var(--font);font-weight:800;text-anchor:middle}
 .work .art.draws{touch-action:none;cursor:crosshair}
 .work .art.still{cursor:default}
 #do{touch-action:manipulation;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
-#words{font-size:clamp(20px,5.6vw,28px)}
-#note{margin:4px 0 0;padding:0 6px;min-height:1.55em}
 #next,#do{scroll-margin:14px}
-#page .table #do.go{min-width:7em}
-.jobs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.job{display:grid;align-content:start;gap:6px;min-height:64px;padding:6px 6px 12px;border:0;background:var(--paper);color:var(--burg);font:600 clamp(19px,5.4vw,25px)/1.2 var(--serif);text-align:center;cursor:pointer;box-shadow:-3px 5px 0 rgba(50,22,8,.28),-5px 9px 12px rgba(40,18,6,.28)}
-#page .jobs:has(> :nth-child(2):last-child){grid-template-columns:repeat(2,minmax(0,1fr))}
-.job:nth-child(odd){transform:rotate(-1.100deg)}.job:nth-child(even){transform:rotate(.9deg)}
-.job .art{height:clamp(76px,15dvh,140px)}
-.job[data-id=board] .art{background:#cfd6ac}.job[data-id=table] .art{background:#c2d5e3}.job[data-id=calm] .art{background:#eac3b4}
-.job.none{align-content:center}
-.job[aria-pressed=true]{outline:4px solid var(--burg);background:var(--burg);color:#fbf5e8}
-.job:focus-visible{outline:4px solid var(--black);outline-offset:3px}
-#picked[disabled]{opacity:1;background:#5d4a3e!important}
-#lift{display:block;width:100%;height:44px;margin:0;background:none;cursor:grab;-webkit-appearance:none;appearance:none;touch-action:pan-y}
-#lift::-webkit-slider-runnable-track{height:10px;border-radius:9px;background:#d8ceb4}
-#lift::-moz-range-track{height:10px;border-radius:9px;background:#d8ceb4}
-#lift::-webkit-slider-thumb{-webkit-appearance:none;width:44px;height:44px;margin-top:-17px;border:5px solid #fffdf6;border-radius:50%;background:var(--burg);box-shadow:-1px 3px 5px rgba(40,18,10,.5)}
-#lift::-moz-range-thumb{width:34px;height:34px;border:5px solid #fffdf6;border-radius:50%;background:var(--burg)}
-.dial{font-weight:600}
+
+.dial{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:14px;padding:4px 14px;font-weight:700}
+#lift{display:block;width:100%;height:46px;margin:0;background:none;cursor:grab;-webkit-appearance:none;appearance:none;touch-action:pan-y}
+#lift::-webkit-slider-runnable-track{height:12px;border:3px solid var(--ink);background:#fff}
+#lift::-moz-range-track{height:8px;border:3px solid var(--ink);background:#fff}
+#lift::-webkit-slider-thumb{-webkit-appearance:none;width:44px;height:44px;margin-top:-19px;border:4px solid var(--ink);border-radius:50%;background:var(--shout)}
+#lift::-moz-range-thumb{width:36px;height:36px;border:4px solid var(--ink);border-radius:50%;background:var(--shout)}
+
+#end .wall{--nen:url(/choi/truyen-tranh/tranh/den.webp);--nen-at:60% 70%}
 #choices{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;margin:10px 0 0}
-#choices dt{color:var(--soft)}#choices dd{margin:0;font-weight:600}
-@media (min-width:700px){.jobs{grid-template-columns:repeat(4,minmax(0,1fr))}}
-@media (max-height:760px) and (min-width:900px){.set{padding:20px 0 30px}.work .art svg{max-height:32dvh}}
-@media (max-height:480px){
-  .set{padding:8px 0 16px}
-  #job .chair{display:none}
-  #job .table{grid-template-columns:300px minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto auto;gap:6px 12px}
-  #job .work{grid-area:1/1/4/3;grid-template-columns:276px minmax(0,1fr);align-items:start;animation:none;transform:none}
-  #job .dial{grid-area:2/2;position:relative;z-index:1;padding:0 12px;margin-right:8px;box-shadow:none}
-  #job .actions{grid-area:3/2;margin-bottom:8px}
-  #dial label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-  #job .table:has(#dial:not([hidden])) .work{min-height:200px}
-  #words{font-size:20px}
-  .job .art{height:64px}
-  #start .table{grid-template-columns:230px minmax(0,1fr);align-items:center}
-  #start .card{grid-row:1/3;grid-template-columns:minmax(0,1fr)}
+#choices dt{color:var(--soft)}#choices dd{margin:0;font-weight:700}
+#list li{padding:8px 0}
+
+@media (max-height:700px) and (orientation:portrait){#words{margin:5px 0 19px;padding:10px 22px 12px;font-size:19px}.told #words{font-size:18px}#note{font-size:15px}}
+@media (min-width:700px){.jobs:not(:has(> :nth-child(2):last-child)){grid-template-columns:repeat(4,minmax(0,1fr))}.shift.whole{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (min-width:900px){
+  .deal p{font-size:21px}
+  /* the words on the left, the picture on the right */
+  .work{display:grid;grid-template:auto minmax(0,1fr)/minmax(0,2fr) minmax(0,3fr);padding:18px;column-gap:18px}
+  .spoke{align-self:center}
+  .work .art{grid-area:1/2/3/3;align-self:end;margin:0 -18px -18px 0}
+  .work .art svg{max-height:min(54dvh,560px)}
+  #note{font-size:20px}
+}
+/* a phone held sideways: the picture and its words on the left, the strip and the buttons on the right */
+@media (orientation:landscape) and (max-height:480px){
+  .cover-art{margin:-30px 0 -24px}#cover svg{height:50dvh}
+  .deal p{font-size:16px}
+  #pick .wall h2{margin-top:auto}
+  .jobs,.jobs:not(:has(> :nth-child(2):last-child)){grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+  .job{font-size:17px;padding-bottom:4px}.job .art{min-height:0;margin-bottom:3px}.job .art svg{height:clamp(44px,17dvh,80px)}
+  #page > #job:not([hidden]){grid-template-rows:auto minmax(0,1fr) auto auto;align-content:stretch}
+  #page #job .work{grid-row:1/span 4;padding:7px}
+  .shift{grid-row:1}.shift li{height:34px}
+  .dial{grid-row:3;grid-template-columns:minmax(0,1fr);gap:0;padding:2px 12px}
+  #job .actions{grid-row:4;align-self:end}
+  #words{margin:3px 0 15px;padding:6px 24px 8px;border-radius:44px/50%;font-size:18px}
+  .told #words{margin:5px 0 4px;padding:4px 10px 6px;font-size:16px}
+  #note{font-size:14px;padding:0 8px 2px}
+  .work .art{margin:4px -7px -7px}
+  .work .art svg{max-height:none;height:calc(100dvh - 214px)}
+  .shift.whole{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.shift.whole li{height:auto}
 }
