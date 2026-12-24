@@ -1,6 +1,6 @@
 # "Soạn câu xin": wording to approve
 
-For the owner. Nothing here is approved or published. The sentences below are produced by the tool itself, and a test fails if this page and the tool differ.
+**Approved by the owner on 24/12/2026.** Decisions: [DUYET.md](DUYET.md). The sentences below are produced by the tool itself, and a test fails if this page and the tool differ.
 `{ai}` becomes mẹ, ba or bà. `___` stays blank: the teenager says that part, nothing is typed.
 
 ## Every page
@@ -163,35 +163,36 @@ Look again: Trời tối mà tự đạp xe về thì mẹ sẽ lo khúc đó nh
 | Ai cho mèo ăn, ai dọn? | Mình lo hết · Chia với anh chị em · Có bữa phải nhờ {ai} · Chưa biết | {Ai} sẽ hỏi câu này đầu tiên, vì sợ người đó là {ai}. |
 | Tối mèo ngủ ở đâu? | Trong nhà · Trong phòng mình · Ngoài hiên · Chưa biết | Con mèo sẽ tự chọn chỗ. Mình nên chọn trước nó. |
 | Cả nhà đi vắng thì ai coi mèo? | Nhờ hàng xóm · Nhờ bạn mình · Nhờ cô chú · Chưa biết | Nhà đi chơi thì mèo vẫn đói đúng giờ. Hỏi trước coi ai giúp được. |
+| Tiền đồ ăn, tiền thú y thì sao? | Hỏi giá rồi · Mình góp một phần · Phải nhờ {ai} · Chưa biết | {Ai} sẽ hỏi câu này sớm lắm. Hỏi giá đồ ăn với tiền chích ngừa trước đi. |
 
 **Timing:** Nói trước mấy ngày, bữa nào {ai} rảnh. Đừng ôm con mèo về rồi mới xin.
 
-**When something is open, sentence 2 ends with:** Còn … thì con chưa tính xong. Tính xong con nói {ai} nghe. In place of the dots: ai cho mèo ăn · mèo ngủ ở đâu · ai coi mèo lúc cả nhà đi vắng
+**When something is open, sentence 2 ends with:** Còn … thì con chưa tính xong. Tính xong con nói {ai} nghe. In place of the dots: ai cho mèo ăn · mèo ngủ ở đâu · ai coi mèo lúc cả nhà đi vắng · tốn bao nhiêu
 
-**Buttons to change an answer:** Ai cho ăn: … · Ngủ ở đâu: … · Đi vắng: …
+**Buttons to change an answer:** Ai cho ăn: … · Ngủ ở đâu: … · Đi vắng: … · Tiền nuôi: …
 
 **I do it all** (mẹ)
 
 > Mẹ ơi, con xin nuôi một con mèo.
-> Con lo cho mèo ăn với dọn dẹp mỗi ngày. Tối mèo ngủ trong nhà. Bữa nào cả nhà đi vắng, con tính nhờ cô chú coi giùm.
+> Con lo cho mèo ăn với dọn dẹp mỗi ngày. Tối mèo ngủ trong nhà. Bữa nào cả nhà đi vắng, con tính nhờ cô chú coi giùm. Tiền đồ ăn với thú y con hỏi rồi, chừng ___ một tháng.
 > Mẹ ngại nhất chuyện gì thì nói con nghe nha.
 
 **Needs help some days** (mẹ)
 
 > Mẹ ơi, con xin nuôi một con mèo.
-> Con lo cho mèo ăn với dọn dẹp, mà bữa nào con đi học cả ngày thì phải nhờ mẹ. Tối mèo ngủ trong phòng con. Bữa nào cả nhà đi vắng, con tính nhờ hàng xóm coi giùm.
+> Con lo cho mèo ăn với dọn dẹp, mà bữa nào con đi học cả ngày thì phải nhờ mẹ. Tối mèo ngủ trong phòng con. Bữa nào cả nhà đi vắng, con tính nhờ hàng xóm coi giùm. Tiền đồ ăn với thú y thì con phải nhờ mẹ giúp.
 > Mẹ ngại nhất chuyện gì thì nói con nghe nha.
 
 **Shared with siblings** (ba)
 
 > Ba ơi, con xin nuôi một con mèo.
-> Con với anh chị em chia nhau cho mèo ăn, dọn dẹp. Tối mèo ngủ ngoài hiên. Bữa nào cả nhà đi vắng, con tính nhờ bạn con coi giùm.
+> Con với anh chị em chia nhau cho mèo ăn, dọn dẹp. Tối mèo ngủ ngoài hiên. Bữa nào cả nhà đi vắng, con tính nhờ bạn con coi giùm. Tiền đồ ăn với thú y con xin góp một phần.
 > Ba ngại nhất chuyện gì thì nói con nghe nha.
 
 **One thing still open** (bà)
 
 > Bà ơi, con xin nuôi một con mèo.
-> Con lo cho mèo ăn với dọn dẹp mỗi ngày. Tối mèo ngủ trong nhà. Còn ai coi mèo lúc cả nhà đi vắng thì con chưa tính xong. Tính xong con nói bà nghe.
+> Con lo cho mèo ăn với dọn dẹp mỗi ngày. Tối mèo ngủ trong nhà. Còn ai coi mèo lúc cả nhà đi vắng, tốn bao nhiêu thì con chưa tính xong. Tính xong con nói bà nghe.
 > Bà ngại nhất chuyện gì thì nói con nghe nha.
 
 <details><summary>Every other clause that can appear</summary>
@@ -202,6 +203,9 @@ Look again: Trời tối mà tự đạp xe về thì mẹ sẽ lo khúc đó nh
 - Trong nhà: “tối mèo ngủ trong nhà”
 - Trong phòng mình: “tối mèo ngủ trong phòng con”
 - Ngoài hiên: “tối mèo ngủ ngoài hiên”
+- Hỏi giá rồi: “tiền đồ ăn với thú y con hỏi rồi, chừng ___ một tháng”
+- Mình góp một phần: “tiền đồ ăn với thú y con xin góp một phần”
+- Phải nhờ {ai}: “tiền đồ ăn với thú y thì con phải nhờ {ai} giúp”
 - Nhờ hàng xóm: “bữa nào cả nhà đi vắng, con tính nhờ hàng xóm coi giùm”
 - Nhờ bạn mình: “bữa nào cả nhà đi vắng, con tính nhờ bạn con coi giùm”
 - Nhờ cô chú: “bữa nào cả nhà đi vắng, con tính nhờ cô chú coi giùm”
@@ -385,7 +389,7 @@ Look again: Không kịp làm bài mà giờ đó để chơi thì mẹ sẽ h�
 2. **“Bữa ___ này”** replaces “thứ Bảy này”, because the party is not always on a Saturday. It adds one more blank.
 3. **Unknown things are said out loud** (“Còn ai chở thì con chưa biết. Con hỏi bạn rồi nói mẹ liền.”). Leaving them out would hide them from the adult.
 4. **The fee question** for the class (“___ một tháng”). It asks for the price of the class, never what the family can afford. It can go.
-5. **What a cat costs** (food, vet) is not a question yet. Many parents may ask that first.
+5. **What a cat costs** (food, vet) is now a question of its own.
 6. **“Gõ cửa”:** changing clothes is a very common real reason. I left it out because the guide keeps bodies out.
 7. **Bà is never asked to drive.** That answer is not offered for her.
 8. **Without JavaScript** the ready sentence always says “Mẹ”.

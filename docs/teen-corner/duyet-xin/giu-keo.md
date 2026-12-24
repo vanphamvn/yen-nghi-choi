@@ -1,6 +1,6 @@
 # Giữ kèo: every sentence, for the owner to approve
 
-Written 24/12/2026. Nothing here is approved or published. The words are in `choi/xin/giu-keo/rules.js` and `index.html`.
+Written 24/12/2026. **Approved by the owner on 24/12/2026.** Decisions: [DUYET.md](DUYET.md). The words are in `choi/xin/giu-keo/rules.js` and `index.html`.
 
 `{ai}` and `{Ai}` become mẹ, ba or bà. \_\_\_ is a blank to fill in by hand; the page draws it as a line.
 
@@ -71,7 +71,7 @@ A third promise is not taken: **Hai cái thôi. Kèo ngắn dễ giữ hơn.**
 - Cho mèo một chỗ nằm trong nhà, chỗ \_\_\_.
 - Muốn vuốt mèo thì cứ vuốt, khỏi giấu.
 
-**Thử:** Hai tuần · Một tháng. Under it: “Thử là thử kèo thôi. Con mèo thì ở luôn.”
+**Thử:** Hai tuần · Một tháng. Under it: “Rước mèo về là chuyện lâu dài. Tính kỹ rồi hãy rước.”
 
 ### Học đàn, vẽ hay võ
 **Kèo:** Học \_\_\_, thứ \_\_\_ mỗi tuần.
@@ -190,7 +190,7 @@ What goes into those sentences:
 ## What I am unsure about
 1. **“Kèo” said to mẹ or bà.** The word fits the page and teenagers. A grandmother may hear betting in it. The softer word is “chuyện mình hẹn”.
 2. **The adult is not there.** Then the teenager picks a promise for them “tạm” and asks later. The evening sentence is that question.
-3. **Con mèo: “Giận con thì nói con, không đòi cho mèo đi.”** and **“Thử là thử kèo thôi. Con mèo thì ở luôn.”** Both take the cat's side. A parent may want the option to give the cat back.
+3. **Con mèo: “Giận con thì nói con, không đòi cho mèo đi.”** and **“Thử là thử kèo thôi. Con mèo thì ở luôn.”** Both took the cat's side. Decided: the first stays, the second became “Rước mèo về là chuyện lâu dài. Tính kỹ rồi hãy rước.”
 4. **Gõ cửa: “Đóng cửa thôi, không khóa.”** Some teenagers will not like it. I kept it as a choice because it answers a real worry.
 5. **Bớt học thêm: “chưa bắt học lại liền”.** It asks the parent to wait after one low mark. Is that fair enough?
 6. **“Giữ được” asks for a little more.** For the cat it is sleeping in the bedroom, for coming home late one more evening a week. Are these steps small enough?

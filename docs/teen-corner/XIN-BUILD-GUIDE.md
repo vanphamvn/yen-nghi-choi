@@ -1,6 +1,6 @@
 # "Xin sao cho được?": how the four tools are built
 
-For every session that builds a tool. What each tool is and why: [XIN-SAO-CHO-DUOC.md](XIN-SAO-CHO-DUOC.md). The owner asked on 24/12/2026 to build the set side by side, not one after another. **The owner has not approved any wording yet, and nothing is published.**
+For every session that builds a tool. What each tool is and why: [XIN-SAO-CHO-DUOC.md](XIN-SAO-CHO-DUOC.md). The owner asked on 24/12/2026 to build the set side by side, not one after another. The owner approved the wording on the same day; see [duyet-xin/DUYET.md](duyet-xin/DUYET.md). New sentences need a new yes.
 
 ## Who does what
 One session builds one tool. One coordinator joins them.

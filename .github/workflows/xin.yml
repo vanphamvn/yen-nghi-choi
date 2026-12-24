@@ -1,0 +1,39 @@
+name: Xin sao cho được
+# The four asking tools in Góc chơi: the sentences, then the pages in a real browser.
+on:
+  pull_request:
+    paths: &paths
+      - choi/xin/**
+      - choi/choi.css
+      - choi/hieu-nhau/hieu-nhau.css
+      - season/**
+      - docs/teen-corner/duyet-xin/**
+      - tests/xin/**
+      - playwright.xin.config.mjs
+      - .github/workflows/xin.yml
+  push:
+    branches: [main]
+    paths: *paths
+permissions:
+  contents: read
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test tests/xin/*.test.mjs
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-audit --no-fund
+      - run: npx playwright install --with-deps chromium
+      - run: npx playwright test -c playwright.xin.config.mjs --project=chromium

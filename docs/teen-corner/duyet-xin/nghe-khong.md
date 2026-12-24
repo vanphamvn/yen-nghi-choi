@@ -1,13 +1,13 @@
 # Nghe chữ “không”: every sentence, for the owner to approve
 
-Tool 3 of [Xin sao cho được?](../XIN-SAO-CHO-DUOC.md), at `/choi/xin/nghe-khong/`. Written 24/12/2026. **Nothing here is approved or published yet.**
+Tool 3 of [Xin sao cho được?](../XIN-SAO-CHO-DUOC.md), at `/choi/xin/nghe-khong/`. Written 24/12/2026. **Approved by the owner on 24/12/2026.** Decisions: [DUYET.md](DUYET.md).
 The sentences live in `choi/xin/nghe-khong/rules.js`; this list was made from that file. Below, mẹ is the one who said it. For ba and bà the word changes everywhere.
 
-## Needs your yes first: one line
+## The line for homes that are not safe
 
 > Nếu ở nhà mà mở miệng ra là sợ bị đánh, thì đây không phải chuyện nói khéo. Tìm một người lớn mình tin.
 
-- **Not approved yet.** It is small and quiet, under the ten sentences on the first screen, and nowhere else.
+- **Approved, stays.** It is small and quiet, under the ten sentences on the first screen, and nowhere else.
 - To take it out: make `QUIET_LINE` in `rules.js` empty (`""`). Nothing else has to change.
 - Possible addition, if you want it: “…đây không phải chuyện nói khéo, **cũng không phải lỗi của bạn**.”
 

@@ -1,6 +1,6 @@
 # "Nói thử": every sentence, for the owner to approve
 
-Status 24/12/2026: draft, **not approved, not published**. Page: `/choi/xin/noi-thu/`. The words live in `choi/xin/noi-thu/rules.js` and `index.html`.
+**Approved by the owner on 24/12/2026.** Decisions: [DUYET.md](DUYET.md). Page: `/choi/xin/noi-thu/`. The words live in `choi/xin/noi-thu/rules.js` and `index.html`.
 Written here with **mẹ**. On the page the same sentences also appear with **ba** and **bà**.
 
 ## 1. Screens for two people, in order

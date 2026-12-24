@@ -126,26 +126,14 @@ It would also help fill ages 11 to 18, which that series still lacks. It should 
 
 ## 6. Order and cost
 
-| Step | What | Done when |
-|---|---|---|
-| 1 | Wording for tool 1: six requests, five worries each | You approve it |
-| 2 | Shared base: the six requests and the page, plus tool 1 | Two people finish without help, on phones and computers |
-| 3 | Three pairs try it at the café | At least two pairs swap roles without being told |
-| 4 | Tools 2, 3 and 4 side by side, on the same base | You approve the wording of each |
-| 5 | The parents' page | After the first four |
+All four tools were built side by side on 24/12/2026, as the owner asked, and the wording was approved the same day ([decisions](duyet-xin/DUYET.md)).
 
-If step 3 fails, tools 2 and 3 can still stand alone: they need no partner.
+Still open: three pairs try "Nói thử" at the café (good if at least two pairs swap roles without being told), and the parents' page, which belongs to Nhà có con.
 
-**Cost to Yên:** 0đ, no staff work, nothing that repeats. From you: about 30 minutes to read tool 1's wording, and watching three pairs.
+**Cost to Yên:** 0đ, no staff work, nothing that repeats. From you: watching three pairs.
 **Tết:** 6 February. Tool 2 is useful before it, because that is when they ask to go out most (my guess).
 
 **Book at the end (candidate):** *Getting to Yes*, Roger Fisher and William Ury. Its idea: look for the reason behind what someone says, not only what they say. I have only read summaries. It must be checked in the book first.
-
-## 7. For you to decide
-
-1. Start with tool 1, "Nói thử"?
-2. Are these the right six requests? What do teenagers at your café really ask for?
-3. Keep the line about homes that are not safe?
 
 ## Sources
 

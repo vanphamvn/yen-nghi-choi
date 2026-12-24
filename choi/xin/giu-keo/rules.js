@@ -30,7 +30,7 @@ export const DEALS = {
     deal: "Nuôi một con mèo, tên ___.",
     child: ["Cho mèo ăn, thay nước mỗi ngày, không đợi nhắc.", "Dọn khay cát mỗi ngày, kể cả ngày làm biếng.", "Mèo làm bể đồ thì ra dọn, không đứng cười.", "Đi chơi xa thì nhờ trước người cho mèo ăn."],
     adult: ["Thấy con quên thì nhắc một câu, không làm giùm luôn.", "Giận con thì nói con, không đòi cho mèo đi.", "Cho mèo một chỗ nằm trong nhà, chỗ ___.", "Muốn vuốt mèo thì cứ vuốt, khỏi giấu."],
-    trials: ["hai-tuan", "thang"], note: "Thử là thử kèo thôi. Con mèo thì ở luôn.",
+    trials: ["hai-tuan", "thang"], note: "Rước mèo về là chuyện lâu dài. Tính kỹ rồi hãy rước.",
     about: "con mèo", next: "cho mèo vô phòng con ngủ"
   },
   "hoc-dan": {

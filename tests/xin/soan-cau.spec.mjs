@@ -85,7 +85,7 @@ for (const [name, prepare] of [["is refused", page => clipboard(page, false)], [
   await prepare(page);
   await page.goto(url("nuoi-meo"));
   await press(page, "Soạn thử");
-  for (const answer of ["Mình lo hết", "Trong nhà", "Nhờ cô chú"]) await press(page, answer);
+  for (const answer of ["Mình lo hết", "Trong nhà", "Nhờ cô chú", "Mình góp một phần"]) await press(page, answer);
   await expect(page.locator("#blank")).toBeHidden(); // no ___ in these sentences
   await press(page, "Chép câu này");
   await expect(page.locator("#copied")).toContainText("Máy này không cho chép tự động");

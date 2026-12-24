@@ -84,9 +84,15 @@ export const PLANS = {
         { id: "hang-xom", label: "Nhờ hàng xóm", says: "bữa nào cả nhà đi vắng, con tính nhờ hàng xóm coi giùm" },
         { id: "ban", label: "Nhờ bạn mình", says: "bữa nào cả nhà đi vắng, con tính nhờ bạn con coi giùm" },
         { id: "co-chu", label: "Nhờ cô chú", says: "bữa nào cả nhà đi vắng, con tính nhờ cô chú coi giùm" }
+      ]),
+      // the price of a cat, never what the family can pay
+      question("tien", "Tiền nuôi", "Tiền đồ ăn, tiền thú y thì sao?", "tốn bao nhiêu", "{Ai} sẽ hỏi câu này sớm lắm. Hỏi giá đồ ăn với tiền chích ngừa trước đi.", [
+        { id: "biet", label: "Hỏi giá rồi", says: "tiền đồ ăn với thú y con hỏi rồi, chừng ___ một tháng" },
+        { id: "gop", label: "Mình góp một phần", says: "tiền đồ ăn với thú y con xin góp một phần" },
+        { id: "nho", label: "Phải nhờ {ai}", says: "tiền đồ ăn với thú y thì con phải nhờ {ai} giúp" }
       ])
     ],
-    groups: [["an"], ["ngu"], ["vang"]],
+    groups: [["an"], ["ngu"], ["vang"], ["tien"]],
     unsure: "chưa tính xong. Tính xong con nói {ai} nghe.",
     last: "{Ai} ngại nhất chuyện gì thì nói con nghe nha.",
     timing: "Nói trước mấy ngày, bữa nào {ai} rảnh. Đừng ôm con mèo về rồi mới xin."

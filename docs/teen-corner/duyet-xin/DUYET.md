@@ -1,6 +1,6 @@
-# Xin sao cho được?: what needs your yes
+# Xin sao cho được?: what the owner approved
 
-24/12/2026. The four tools are joined and tested on the local branch `claude/xin-base`. **Not published. No wording is approved yet.** The sentences are written with mẹ; on the page they also appear with ba and bà.
+**The owner approved all nine suggestions on 24/12/2026** (“Ok hết”), and with them the wording of the four tools. The sentences are written with mẹ; on the page they also appear with ba and bà.
 
 ## 1. The first page (`/choi/xin/`)
 
@@ -16,8 +16,6 @@
 The six requests: Đi sinh nhật bạn · Về trễ một tiếng · Nuôi một con mèo · Học đàn, vẽ hay võ · Bớt một buổi học thêm · Vô phòng thì gõ cửa
 
 ## 2. Decisions
-If you agree with every suggestion, "ok hết" is enough.
-
 | # | Question | Suggestion |
 |---|---|---|
 | 1 | Are the six requests what teenagers here really ask for? They are a guess. | Keep, and change after the first teenagers have tried it |
@@ -33,7 +31,4 @@ If you agree with every suggestion, "ok hết" is enough.
 Smaller doubts are at the end of each of the four documents.
 
 ## 3. Not tested
-No teenager or parent has used it. No real phone, screen reader or chat app. The suggestions in rows 3 and 8 are not built yet.
-
-## 4. After your yes
-The changes from the table, the tools lose their `noindex`, one card in Góc chơi, the sitemap, then publishing.
+No teenager or parent has used it. No real phone, screen reader or chat app. Three pairs at the café should still try Nói thử.

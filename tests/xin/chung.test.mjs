@@ -27,3 +27,11 @@ test("nothing is stored, sent, timed or scored, and no mascot", () => {
     assert.doesNotMatch(read(path), /cục yên|cuc-yen|xếp hạng|điểm số/i, path);
   }
 });
+test("the play corner offers the set, and Google may show every page", () => {
+  const site = path => readFileSync(new URL("../../" + path, import.meta.url), "utf8");
+  assert.ok(site("choi/index.html").includes('href="/choi/xin/"'));
+  for (const path of ["", ...TOOLS.map(tool => tool.id + "/")]) {
+    assert.ok(site("sitemap.xml").includes(`https://yencafeday.com/choi/xin/${path}</loc>`), path);
+    assert.doesNotMatch(read(path + "index.html"), /noindex/, path);
+  }
+});
