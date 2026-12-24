@@ -40,6 +40,7 @@ h2{margin:0;font:600 clamp(24px,6.8vw,36px)/1.2 var(--serif);text-wrap:balance;c
 #page[data-pack=ba-me]{--tint:#eac3b4}
 #page[data-pack=tet]{--tint:#f3d68c}
 #page[data-pack=than-tho]{--tint:#d8cce0}
+#page[data-pack=con-nha-nguoi-ta]{--tint:#b9d9cd}
 @keyframes lay{from{opacity:0;transform:translateY(-16px) rotate(2deg)}}
 .options{display:grid;gap:12px}
 .option{position:relative;display:grid;align-content:center;min-height:64px;padding:10px 18px;border:0;border-radius:3px;text-align:left;font-size:18px;font-weight:600;line-height:1.35;cursor:pointer}
@@ -101,17 +102,26 @@ h2{margin:0;font:600 clamp(24px,6.8vw,36px)/1.2 var(--serif);text-wrap:balance;c
   #packs:has(.pack:nth-of-type(5)) .pack:nth-of-type(n+4){grid-column:span 3}
 }
 @media (min-width:700px){#packs:has(.pack:nth-of-type(5)){grid-template-columns:repeat(5,minmax(0,1fr))}}
-/* six packs: three and three on a phone, one row on anything wider */
+/* six packs: three and three on a phone, one row on anything wider. The names are longer now, so they are smaller */
 @media (max-width:699px){#packs:has(.pack:nth-of-type(6)) .pack:nth-of-type(n+4){grid-column:span 2}}
 @media (min-width:700px){#packs:has(.pack:nth-of-type(6)){grid-template-columns:repeat(6,minmax(0,1fr))}}
+#packs:has(.pack:nth-of-type(6)) .paper{font-size:15px}
+/* seven, while a seasonal one is on show: four and three on a phone, still one row on anything wider */
+@media (max-width:699px){
+  #packs:has(.pack:nth-of-type(7)){grid-template-columns:repeat(12,minmax(0,1fr));column-gap:6px}
+  #packs:has(.pack:nth-of-type(7)) .pack:nth-of-type(n){grid-column:span 3}
+  #packs:has(.pack:nth-of-type(7)) .pack:nth-of-type(n+5){grid-column:span 4}
+}
+@media (min-width:700px){#packs:has(.pack:nth-of-type(6)) .name{padding:0}#packs:has(.pack:nth-of-type(7)){grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}}
+@media (max-width:359px){#packs:has(.pack:nth-of-type(6)) .paper{font-size:14px}#packs:has(.pack:nth-of-type(6)) .name{padding:0}}
 .packs legend{margin-bottom:14px;padding:3px 14px;background:var(--paper);font-weight:600;transform:rotate(-1deg)}
 .pack{position:relative;display:block;cursor:pointer}
 .pack input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
 .pack .paper{display:grid;align-content:start;gap:8px;height:100%;padding:6px 6px 12px;color:var(--burg);font:600 clamp(17px,4.8vw,25px)/1.15 var(--serif);transition:transform .16s ease-out}
-.pack:nth-of-type(1) .paper{transform:rotate(-1.600deg)}.pack:nth-of-type(2) .paper{transform:rotate(1deg)}.pack:nth-of-type(3) .paper{transform:rotate(-.7deg)}.pack:nth-of-type(4) .paper{transform:rotate(1.3deg)}.pack:nth-of-type(5) .paper{transform:rotate(-1deg)}.pack:nth-of-type(6) .paper{transform:rotate(.8deg)}
+.pack:nth-of-type(1) .paper{transform:rotate(-1.600deg)}.pack:nth-of-type(2) .paper{transform:rotate(1deg)}.pack:nth-of-type(3) .paper{transform:rotate(-.7deg)}.pack:nth-of-type(4) .paper{transform:rotate(1.3deg)}.pack:nth-of-type(5) .paper{transform:rotate(-1deg)}.pack:nth-of-type(6) .paper{transform:rotate(.8deg)}.pack:nth-of-type(7) .paper{transform:rotate(-.8deg)}
 .pack .art{height:clamp(84px,14dvh,140px)}
 .pack:nth-of-type(1) .art{background:#e9cda6}.pack:nth-of-type(2) .art{background:#cfd6ac}.pack:nth-of-type(3) .art{background:#c2d5e3}.pack:nth-of-type(4) .art{background:#eac3b4}.pack:nth-of-type(5) .art{background:#f3d68c}
-.pack:has([value=than-tho]) .art{background:#d8cce0} /* by name: it moves up a place when Tết leaves */
+.pack:has([value=than-tho]) .art{background:#d8cce0}.pack:has([value=con-nha-nguoi-ta]) .art{background:#b9d9cd} /* by name: they move up a place when Tết leaves */
 .pack .name{padding:0 4px}
 .pack .seal{display:none;position:absolute;right:-4px;top:-10px;width:44px;height:44px}
 .pack input:checked + .paper{transform:translateY(-7px);outline:3px solid var(--burg)}
@@ -160,6 +170,7 @@ summary{display:flex;align-items:center;min-height:44px;font-weight:600;cursor:p
   .card{grid-template-columns:120px minmax(0,1fr);align-items:center;padding:6px}
   .card .art,.pack .art{height:64px}
   #packs .art{height:52px}#packs .paper{gap:4px;padding-bottom:6px;font-size:20px}#packs legend{margin-bottom:8px;padding:0 12px}
+  #packs:has(.pack:nth-of-type(6)) .paper{font-size:14px}
   .option{min-height:60px}
   .envelope.small{display:none}
   .card:has(.envelope:not([hidden])) .art svg{width:90%;justify-self:center}

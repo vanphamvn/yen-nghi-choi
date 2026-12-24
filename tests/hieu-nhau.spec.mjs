@@ -54,7 +54,7 @@ for (const [width, height] of SIZES) {
   test.describe(width + "px", () => {
     const touch = width < 900;
     test.use({ viewport: { width, height }, isMobile: touch, hasTouch: touch });
-    for (const [at, name] of ["Bạn bè", "Đi học", "Điện thoại", "Ba mẹ", "Tết", "Than thở"].entries()) test(name + ": two people play, and every screen fits", async ({ page }) => {
+    for (const [at, name] of ["Bạn bè", "Đi học", "Điện thoại", "Ba mẹ", "Tết", "Than thở", "Con nhà người ta"].entries()) test(name + ": two people play, and every screen fits", async ({ page }) => {
       const problems = [];
       await phone(page, null, { noDownload: true });
       page.on("console", message => { if (["error", "warning"].includes(message.type())) problems.push(message.text()); });
@@ -293,16 +293,16 @@ test("with the Than thở pack, playing alone means guessing a close friend, and
 for (const [width, height] of [[320, 640], [390, 844], [844, 390], [1280, 720]]) {
   test("Tết comes and goes by itself, " + width + "px", async ({ page }) => {
     await page.setViewportSize({ width, height });
-    for (const [day, packs] of [["2027-02-06T09:00:00", 6], ["2027-02-20T23:00:00", 6], ["2027-02-21T00:01:00", 5]]) {
+    for (const [day, packs] of [["2027-02-06T09:00:00", 7], ["2027-02-20T23:00:00", 7], ["2027-02-21T00:01:00", 6]]) {
       await page.clock.setFixedTime(new Date(day));
       await page.goto(URL_PATH);
       await expect(page.locator(".pack")).toHaveCount(packs);
-      await expect(page.locator(".pack", { hasText: "Tết" })).toHaveCount(packs - 5);
+      await expect(page.locator(".pack", { hasText: "Tết" })).toHaveCount(packs - 6);
       await check(page, width, "start " + day);
       await expect(page.locator("#two")).toBeInViewport({ ratio: 1 });
       // two rows on a phone, one on anything wider; no pack alone on a row
       const rows = await page.locator(".pack").evaluateAll(all => { const tops = all.map(node => Math.round(node.getBoundingClientRect().top)); return [...new Set(tops)].map(top => tops.filter(other => other === top).length); });
-      expect(rows).toEqual(width >= 700 ? [packs] : packs === 6 ? [3, 3] : [3, 2]);
+      expect(rows).toEqual(width >= 700 ? [packs] : packs === 7 ? [4, 3] : [3, 3]);
     }
   });
 }

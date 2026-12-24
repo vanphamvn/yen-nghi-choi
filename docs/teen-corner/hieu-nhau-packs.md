@@ -3,7 +3,8 @@
 Status: packs 1 to 3 approved by the owner, 23/12/2026. Released at `/choi/hieu-nhau/` and linked from Góc chơi by owner decision, 23/12/2026, before the test with customers.
 Pack 4 (Ba mẹ): wording approved and release decided by the owner, 23/12/2026, before any test with customers.
 Pack 5 (Tết): wording approved and release decided by the owner, 23/12/2026, before any test with customers.
-Pack 6 (Than thở): built 23/12/2026, wording approved by the owner, 23/12/2026. Not released, not tested with teenagers.
+Pack 6 (Than thở): wording approved by the owner, 23/12/2026. Release decided by the owner, 24/12/2026, before any test with customers.
+Pack 7 (Con nhà người ta): wording approved by the owner, 23/12/2026. Release decided by the owner, 24/12/2026, before any test with customers.
 Still open: check the *Make It Stick* and *Irresistible* ideas in the books themselves.
 **No real teenager has checked this wording yet.**
 
@@ -174,7 +175,7 @@ Small moments every family has at Tết. The other player may be a friend, a cou
 | Playing alone, list at the end | Đoán người nhà chọn: … |
 
 **When it is shown:** from its release until the end of 20/02/2027 (Rằm tháng Giêng), by the clock of the phone. Then it leaves by itself
-and the game has four packs again. For the next Tết, change `until` in `choi/hieu-nhau/packs/tet.js`.
+and the game has six packs instead of seven. For the next Tết, change `until` in `choi/hieu-nhau/packs/tet.js`.
 
 Left out on purpose: lì xì, marks, weight, partners and marriage. "Thử cuốn này" opens the book, which stays on the shelf all year.
 
@@ -213,6 +214,38 @@ playable book: ask one more question instead of turning the talk to yourself. Th
 The "Ba mẹ" pack ends with the same book and another idea; that is intended.
 
 Left out on purpose: marks, dating, looks, family money, violence and any serious trouble. Only small complaints: this is not counselling. Nothing says who is right.
+
+## Pack 7: Con nhà người ta
+
+Being compared, asking to go out, and being praised, seen as small everyday moments. It is for two friends, so it uses the game's usual lines.
+
+| No. | Question | Option 1 | Option 2 |
+|---|---|---|---|
+| CN1 | Ba mẹ vừa nhắc tới "con nhà người ta". | Im, ăn cơm tiếp | "Rủ bạn đó qua chơi đi!" |
+| CN2 | Muốn xin đi chơi thứ Bảy. | Xin từ thứ Hai | Chờ lúc ba mẹ vui |
+| CN3 | Được đi, mà 8 giờ phải có mặt ở nhà. | Về sớm cho chắc | Đúng 8 giờ mới tới cửa |
+| CN4 | Có trò mình giỏi mà cả nhà chưa biết. | Khoe liền | Để từ từ rồi biết |
+| CN5 | Tự nhiên được khen trước mặt bà con. | Cười, nhận luôn | Kiếm cớ xuống bếp |
+| CN6 | Bạn thân mình là "con nhà người ta". | Nhờ chỉ bài | Chọc tới hết năm |
+| CN7 (spare) | Đang vui thì ở nhà gọi: "Về chưa?" | Về liền | Xin thêm 15 phút |
+| CN8 (spare) | Cả nhóm được đi, có mình là không. | Nhờ gửi hình về coi | Khỏi coi, đi ngủ |
+
+**Endings**
+
+| Matches | Line |
+|---|---|
+| 0–1 | Trật gần hết. Thôi, khỏi so với ai hết. |
+| 2–3 | Trúng vài câu. Vậy được rồi, khỏi hơn ai. |
+| 4–5 | Trúng gần hết. Khoe được đó, khoe nhỏ nhỏ thôi. |
+| 6 | Trúng hết. Giờ tới lượt hai đứa làm "con nhà người ta". |
+
+**Idea**
+
+> Có nhóm nghiên cứu hỏi học sinh và phụ huynh ở Hà Nội. Bên nào cũng chấm "cái tôi" của bên kia cao hơn của mình.
+>
+> Muốn đọc thêm: *The Wisest One in the Room*, Thomas Gilovich và Lee Ross
+
+Left out on purpose: marks, punishment, dating, looks and family money. It never teaches lying to parents, and nothing says who is right.
 
 ## Interface lines
 
@@ -321,7 +354,10 @@ souvenir.close(); // on replay: empties the element, and drops the photo and the
 | *Irresistible* (2017) | **The author's own talk**, not the book: [TED, 2017](https://www.ted.com/talks/adam_alter_why_our_screens_make_us_less_happy/transcript), transcript read on 23/12/2026. Also an author quote in [NYU Stern news](https://www.stern.nyu.edu/experience-stern/news/professor-adam-alter-shares-how-design-social-media-platforms-encourages-excessive-use-his-book.md). Still to be checked in the book. | Endless scrolling removes the signals that tell us to move on. |
 | *You're Not Listening* (2020) | **Not the book.** An [interview-based article](https://experiencelife.lifetime.life/article/5-tips-to-become-a-better-listener/) says the book covers this study. The study was read in the [University of Chicago's report](https://news.uchicago.edu/story/couples-sometimes-communicate-no-better-strangers-study-finds). | People expected a husband, wife or friend to understand their everyday two-way sentences better than a stranger would. Husbands and wives did no better than strangers. |
 | *The Ritual Effect* (2024) | **An interview with the author**, not the book: [Greater Good Magazine](https://greatergood.berkeley.edu/article/item/how_everyday_rituals_can_add_meaning_to_your_life). Also the abstract, not the paper, of a [study he co-wrote](https://ideas.repec.org/a/ucp/jacres/doi10.1086-688495.html) on family rituals at Christmas and New Year's Eve. | Look at what you already do instead of inventing new rituals. If you think you have none, ask your family. |
+| *The Wisest One in the Room* (2015) | **The free sample of chapter 1**, not the whole book: [the publisher's page](https://www.simonandschuster.net/books/The-Wisest-One-in-the-Room/Thomas-Gilovich/9781451677553). The line itself rests on a [study in Tạp chí Giáo dục, 2025](https://tcgd.tapchigiaoduc.edu.vn/index.php/tapchi/article/view/2943); its method and scores were read in the paper itself. | Book: we judge others from our own seat. Study, out of 5: pupils gave parents' "cái tôi" 3.53 and their own 3.04; parents gave their children's 3.40 and their own 3.01. |
 
+- The "Con nhà người ta" study asked 510 high-school pupils and 510 parents in Hà Nội, online, with a convenience sample. So the line says
+  only what they answered, not what all families are like, and nobody under high-school age was asked. The book does not cover this study; putting the two together is ours.
 - *The Ritual Effect*: the author says they do not know whether rituals make families close, or close families make rituals. So the
   game does not promise a happier Tết. Neither source is about Tết; that step is ours.
 - The *You're Not Listening* study was on 24 married couples and 60 students in the United States, not on parents and teenagers.
@@ -341,6 +377,7 @@ souvenir.close(); // on replay: empties the element, and drops the photo and the
 7. **BM4** ("thiệt", "đoán đi"): southern speech, as in the café. Check that it sounds natural written down.
 8. **TE2** ("Lớp mấy rồi?"): checks nothing about marks, but some pupils may still hear school in it. TE7 is the safe swap.
 9. **TE5** (karaoke) and **TE6** (bánh tét): southern Tết. A northern family says "bánh chưng".
+10. **CN1** ("con nhà người ta"): being compared can sting if it just happened at home. "Bỏ qua" helps; CN7 is the safe swap.
 
 From the plan's four samples: "tao ổn" and "quên rủ" stayed with small changes, "mai kiểm tra" now has a time, and
 "5% pin" lost "nhắn cho ai đó" because it was vague.
