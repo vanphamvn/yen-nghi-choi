@@ -26,9 +26,10 @@ test("videos stay light enough for a phone, and start before they are fully load
   }
 });
 
-// Owner's plan, 24/12/2026: burns, bleeding, oil fire, emergency numbers, scams, food safety, medicine and papers wait for an expert or a check by phone.
-test("the videos that wait for an expert are not published", () => {
-  assert.deepEqual([...ids].sort(), ["dut-nut", "giat-do", "goi-dien", "muon-tien", "noi-com", "tien-bay", "vet-do", "xin-loi"]);
+// Owner's rule, 24/12/2026: no first aid, fire, food safety, medicine, emergency numbers, laws or official steps. Each video is approved by the owner before it is added here.
+test("only the videos the owner approved, and no official facts", () => {
+  assert.deepEqual([...ids].sort(), ["di-cho", "di-kham", "dung-gio", "dut-nut", "giat-do", "giay-uot", "goi-dien", "ket-day-keo", "mat-do", "muon-tien", "noi-com", "noi-khong", "rua-chen", "tien-bay", "vet-do", "viec-nhe", "vo-quan", "xin-loi"]);
+  assert.doesNotMatch(html, /căn cước|công an|nghị định|cấp cứu|kháng sinh|\b11[1345]\b/i);
 });
 
 test("nothing loads before a tap, nothing is stored or sent, no mascot", () => {
