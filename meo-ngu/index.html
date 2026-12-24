@@ -3,68 +3,107 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#f2f1ea">
+<meta name="theme-color" content="#ffffff">
 <meta name="description" content="Mèo ngủ ở đâu? Con mèo của Yên trốn đâu đó trong quán để ngủ. Tìm thử coi.">
 <meta name="referrer" content="no-referrer">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,900;1,9..144,400&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shantell+Sans:wght@500;700;800&display=swap">
 <link rel="stylesheet" href="/choi/choi.css">
+<link rel="stylesheet" href="/choi/hieu-nhau/hieu-nhau.css">
+<link rel="stylesheet" href="/choi/truyen-tranh/truyen-tranh.css">
 <title>Mèo ngủ ở đâu? | Yên Coffee &amp; Tea</title>
 <link rel="canonical" href="https://yencafeday.com/meo-ngu/">
 <style>
-.scene{touch-action:manipulation;cursor:pointer}
-.replay-veil{position:absolute;inset:0;z-index:4;background:var(--stucco);backdrop-filter:blur(12px);pointer-events:none}
+/* The whole game is one big comic panel. Whoever finds the cat gets the next panel: the picture moves in on it. */
+#page > .game:not([hidden]){display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto auto 1fr;justify-items:center;align-content:start}
+.game > .wall,.game > .scene,.game > .told{grid-area:1/1}
+.game > .wall{z-index:3;align-self:start;min-height:0;padding:8px 10px;border:0;background:none;pointer-events:none}
+.wall,.told{width:min(100%,var(--wide))}
+.game{--wide:clamp(250px,calc((100dvh - 226px) * .75),560px)}
+h1{font-size:clamp(32px,10.4vw,62px)}
+.scene{width:min(100%,var(--wide));max-width:none;border:4px solid var(--ink);border-radius:0;box-shadow:none;background:#1f8efa;touch-action:manipulation;cursor:pointer}
+.told{z-index:3;align-self:end;padding:0 10px 12px;pointer-events:none}
+.told .lede,.told .say:not(:empty){margin:0;padding:4px 10px 6px;border:3px solid var(--ink);background:var(--caption);font:700 16px/1.32 var(--font)}
+.told .say{width:auto;min-height:0;margin:0}
+.told:has(.say:not(:empty)) .lede{display:none}
+.row{gap:8px;width:min(100%,560px)}
+.play-clock{color:var(--ink);font-weight:800;margin-right:auto}
+#page .game .go{flex:1 1 auto}
+#page .game .row .back[disabled]{display:none}
+@media (max-width:374px){.play-clock{min-width:0}#page .game .row .back{padding:4px 10px}}
+.world{position:absolute;inset:0;transform-origin:0 0}
+.world.near{transform:translate(var(--mx),var(--my)) scale(2);transition:transform .45s cubic-bezier(.3,.9,.3,1)}
+.replay-veil{position:absolute;inset:0;z-index:4;background:#fff;backdrop-filter:blur(12px);pointer-events:none}
 .replay-veil:not([hidden]){animation:replay-reveal 460ms ease-out both}
 @keyframes replay-reveal{
   0%,30%{opacity:1}
-  55%{opacity:.85;background:rgba(242,241,234,.55)}
-  100%{opacity:0;background:rgba(242,241,234,.55)}
+  55%{opacity:.85;background:rgba(255,255,255,.55)}
+  100%{opacity:0;background:rgba(255,255,255,.55)}
 }
-/* the cat: a real button at least 44px across, with the small paper cat inside it */
+/* the cat: a real button at least 44px across, with the small ink cat inside it */
 .cat{position:absolute;left:calc(var(--x) * 100%);top:calc(var(--y) * 100%);width:max(44px,calc(var(--w) * 100%));aspect-ratio:1;transform:translate(-50%,-78%);display:grid;place-items:end center;padding:0;border:0;background:transparent;cursor:pointer;z-index:2}
-.cat svg{width:var(--cw);max-width:none;height:auto;overflow:visible;filter:drop-shadow(1px 2px 1px rgba(20,24,18,.35));transform-origin:50% 100%;transition:transform .45s cubic-bezier(.3,1.6,.4,1)}
-.cat .coat{fill:var(--coat,#171a1c)}
-.cat .eye{opacity:0;transition:opacity .2s}
-.cat.found svg{transform:scale(2.1) translateY(-6%)}
-.cat.found .eye{opacity:1}.cat.found .shut{opacity:0}
-.cat.found::after{content:'Meo.';position:absolute;left:50%;bottom:calc(100% + 6px);transform:translateX(-50%) rotate(-3deg);padding:.15em .6em;background:var(--paper);font:600 15px/1.3 var(--sans);white-space:nowrap;box-shadow:0 2px 8px rgba(20,24,28,.3);animation:pop .4s cubic-bezier(.3,1.6,.4,1) both}
-@keyframes pop{from{opacity:0;transform:translateX(-50%) scale(.4)}to{opacity:1;transform:translateX(-50%) rotate(-3deg)}}
-.puff{position:absolute;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;border:3px solid var(--paper);pointer-events:none;animation:puff .6s ease-out forwards}
-@keyframes puff{from{opacity:.95;transform:scale(.3)}to{opacity:0;transform:scale(1.5)}}
-.ring{position:absolute;left:calc(var(--x) * 100%);top:calc(var(--y) * 100%);width:46%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;border:4px dashed var(--paper);box-shadow:0 0 0 3px rgba(23,26,28,.35),inset 0 0 0 3px rgba(23,26,28,.35);pointer-events:none;animation:ring 2.6s ease-in-out forwards}
+.cat svg{width:var(--cw);max-width:none;height:auto;overflow:visible;transform-origin:50% 100%}
+.cat .coat{fill:var(--coat,#1a0e2c);stroke:var(--ink);stroke-width:var(--line);stroke-linejoin:round;paint-order:stroke}
+.cat .eye,.cat .star{opacity:0}
+.cat.found{z-index:3}
+.cat.found svg{transform:scale(var(--grow))}
+.cat.found :is(.eye,.star){opacity:1}.cat.found .shut{opacity:0}
+.cat.found::after{content:'Meo.';position:absolute;left:calc(50% + var(--lean,0px));bottom:calc(100% + 9px);transform:translateX(-50%);padding:3px 9px 4px;border:1.5px solid var(--ink);border-radius:50%/48%;background:#fff;font:800 14px/1.2 var(--font);white-space:nowrap}
+.cat.found::before{content:'';position:absolute;z-index:1;left:calc(50% - 8px);bottom:calc(100% + .5px);width:11px;height:10.4px;background:var(--tail) center/100% no-repeat}
+.puff{position:absolute;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;border:4px solid var(--ink);box-shadow:inset 0 0 0 3px #fff;pointer-events:none;animation:puff .6s ease-out forwards}
+@keyframes puff{from{opacity:1;transform:scale(.3)}to{opacity:0;transform:scale(1.5)}}
+.ring{position:absolute;left:calc(var(--x) * 100%);top:calc(var(--y) * 100%);width:46%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;border:5px dashed var(--yellow);box-shadow:0 0 0 4px var(--ink),inset 0 0 0 4px var(--ink);pointer-events:none;animation:ring 2.6s ease-in-out forwards}
 .ring.tight{width:20%;animation-duration:3.2s}
 @keyframes ring{0%{opacity:0;transform:translate(-50%,-50%) scale(1.3)}15%,75%{opacity:1;transform:translate(-50%,-50%)}100%{opacity:0;transform:translate(-50%,-50%)}}
 @media (prefers-reduced-motion:reduce){.puff{display:none}.ring{opacity:1}}
+/* wide screens and a phone held sideways: the picture on the left, the words and buttons on the right */
+@media (min-width:900px),(orientation:landscape) and (max-height:480px){
+  #page > .game:not([hidden]){--wide:clamp(250px,calc((100dvh - 126px) * .75),560px);grid-template-columns:var(--wide) minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto auto auto;justify-items:stretch;column-gap:var(--gap)}
+  #page .game > .scene{grid-area:1/1/span 4/1;width:auto;align-self:start}
+  #page section.game > .wall:has(h1){grid-area:1/2;top:auto;position:static;align-self:stretch;width:auto;min-height:0;padding:20px;border:4px solid var(--ink);background:#fff var(--nen) var(--nen-at)/cover no-repeat;--nen:url(/choi/truyen-tranh/tranh/hoa.webp)}
+  #page .game > .told{grid-area:2/2;width:auto;padding:0}
+  .told .lede,.told .say:not(:empty){padding:12px 16px 14px;border-width:4px;font-size:24px}
+  #page .game > .row{grid-area:3/2;width:auto}#page .game > .fine{grid-area:4/2}
+}
+@media (min-width:900px){h1{font-size:84px}}
+@media (orientation:landscape) and (max-height:480px){
+  #page > .game:not([hidden]){--wide:clamp(250px,calc((100dvh - 64px) * .75),560px)}
+  #page section.game > .wall:has(h1){padding:8px 10px}h1{font-size:34px}
+  .told .lede,.told .say:not(:empty){padding:5px 10px 7px;border-width:3px;font-size:17px}
+}
 </style>
 <link rel="stylesheet" href="/season/season.css">
 <script src="/season/season.js"></script>
 </head>
 <body>
-<main class="page">
+<main class="page" id="page">
   <header class="top">
     <a class="home" href="/" aria-label="Yên Coffee &amp; Tea, về trang chủ"><span class="logo"></span></a>
-    <a class="back" href="/choi/">← Góc chơi</a>
+    <a class="back" href="/choi/">Góc chơi</a>
   </header>
-  <div>
-    <h1 aria-label="Mèo ngủ ở đâu?"><span class="w" aria-hidden="true" style="--i:0;--r:-2deg">Mèo</span><span class="w" aria-hidden="true" style="--i:1;--r:1.5deg">ngủ</span><span class="w" aria-hidden="true" style="--i:2;--r:-1deg">ở</span><span class="w" aria-hidden="true" style="--i:3;--r:2deg">đâu?</span></h1>
-    <p class="lede">Con mèo của Yên kiếm được chỗ ngủ rồi. Chạm vô chỗ bạn nghĩ nó đang nằm.</p>
-  </div>
 
-  <div class="scene" id="scene">
-    <img class="bg" src="quan.jpg" width="900" height="1200" alt="Quán Yên nhìn từ ngoài đường: cây lớn che sân, tường trắng có chữ Yên, cổng có tấm biển đỏ, một bộ bàn ghế ngoài sân.">
-    <div class="replay-veil" id="replay-veil" aria-hidden="true" hidden></div>
-  </div>
-
-  <div class="row">
-    <span class="play-clock" id="clock" aria-label="Thời gian" aria-live="off">0.000 s</span>
-    <button class="go" id="next" type="button" hidden>Trốn chỗ khác</button>
-    <button class="back" id="hint" type="button">Gợi ý</button>
-    <button class="back" id="show" type="button">Chỉ cho tôi</button>
-  </div>
-  <p class="say" id="say" role="status" aria-live="polite"></p>
-  <p class="fine">Không tính điểm, không lưu gì hết. Tìm không ra thì bấm “Chỉ cho tôi”.</p>
+  <section class="game">
+    <div class="wall"><h1>Mèo ngủ ở đâu?</h1></div>
+    <div class="scene" id="scene">
+      <div class="world" id="world">
+        <img class="bg" src="quan.webp" width="900" height="1200" alt="Quán Yên nhìn từ ngoài đường: cây lớn che sân, tường trắng có chữ Yên, cổng có tấm biển đỏ, một bộ bàn ghế ngoài sân.">
+      </div>
+      <div class="replay-veil" id="replay-veil" aria-hidden="true" hidden></div>
+    </div>
+    <div class="told">
+      <p class="lede">Con mèo của Yên kiếm được chỗ ngủ rồi. Chạm vô chỗ bạn nghĩ nó đang nằm.</p>
+      <p class="say" id="say" role="status" aria-live="polite"></p>
+    </div>
+    <div class="row">
+      <span class="play-clock" id="clock" aria-label="Thời gian" aria-live="off">0.000 s</span>
+      <button class="go" id="next" type="button" hidden>Trốn chỗ khác</button>
+      <button class="back" id="hint" type="button">Gợi ý</button>
+      <button class="back" id="show" type="button">Chỉ cho tôi</button>
+    </div>
+    <p class="fine">Không tính điểm, không lưu gì hết. Tìm không ra thì bấm “Chỉ cho tôi”.</p>
+  </section>
 </main>
 
 <script src="/choi/clock.js"></script>
@@ -72,7 +111,7 @@
 (() => {
   'use strict';
   const $ = (s) => document.querySelector(s);
-  const scene = $('#scene'), say = $('#say'), next = $('#next'), hint = $('#hint'), show = $('#show');
+  const scene = $('#scene'), world = $('#world'), say = $('#say'), next = $('#next'), hint = $('#hint'), show = $('#show');
   const veil = $('#replay-veil');
   const clock = createPlayClock($('#clock'));
   // hiding places, measured on the picture: x, y = where the cat's paws touch (fractions of the picture), w = how wide the cat is,
@@ -89,26 +128,30 @@
     { x: .76, y: .506, w: .042, o: 'trên bệ cửa sổ' },
     { x: .385, y: .76, w: .08, o: 'ngoài lề đường, trước cổng' }
   ];
-  const CAT = '<svg viewBox="0 0 100 62" aria-hidden="true"><g class="coat"><path d="M92 44c10-4 9-22-4-22-6 0-8 6-4 8 5 2 6 8-1 9z"/><ellipse cx="54" cy="42" rx="38" ry="19"/><circle cx="24" cy="34" r="16"/><path d="M10 26l2-17 13 10zM27 18l12-10 2 17z"/></g><g class="shut" fill="none" stroke="#f6e7c1" stroke-width="2" stroke-linecap="round"><path d="M15 35q4 3 7 0M26 35q4 3 7 0"/></g><g class="eye" fill="#e9a23b"><circle cx="18.5" cy="34" r="3"/><circle cx="29.5" cy="34" r="3"/></g></svg>';
+  const star = Array.from({ length: 26 }, (_, i) => { const a = i / 26 * 6.2832, r = i % 2 ? 52 : 74; return (50 + Math.cos(a) * r * 1.15).toFixed(1) + ' ' + (34 + Math.sin(a) * r * .86).toFixed(1); }).join(' ');
+  const CAT = '<svg viewBox="0 0 100 62" aria-hidden="true"><path class="star" d="M' + star + 'Z" fill="#ffd21a" stroke="#1a0e2c" stroke-width="3" stroke-linejoin="round"/><g class="coat"><path d="M92 44c10-4 9-22-4-22-6 0-8 6-4 8 5 2 6 8-1 9z"/><ellipse cx="54" cy="42" rx="38" ry="19"/><circle cx="24" cy="34" r="16"/><path d="M10 26l2-17 13 10zM27 18l12-10 2 17z"/></g><g class="shut" fill="none" stroke="#f6e7c1" stroke-width="2" stroke-linecap="round"><path d="M15 35q4 3 7 0M26 35q4 3 7 0"/></g><g class="eye"><circle cx="18" cy="33" r="4.4" fill="#ffd21a"/><circle cx="30" cy="33" r="4.4" fill="#ffd21a"/><path d="M18 30.500v5M30 30.500v5" stroke="#1a0e2c" stroke-width="2.4" stroke-linecap="round"/><ellipse cx="24" cy="42" rx="3" ry="3.600" fill="#d8102b"/><path d="M12 40 0 38M12 43 1 46M36 40l11-2M36 43l10 3" stroke="#1a0e2c" stroke-width="1.6" stroke-linecap="round"/></g></svg>';
   const WRONG = { far: ['Lạnh tanh. Chỗ này chỉ có gió.', 'Xa lắm. Mèo không ưa chỗ này.', 'Không có. Thử chỗ khác coi.'], warm: ['Ấm ấm rồi đó.', 'Hơi gần rồi. Ngó quanh coi.'], hot: ['Nóng lắm rồi! Sát bên luôn.', 'Gần xịt. Nhìn kỹ chút nữa.'] };
   const any = (a) => a[Math.floor(Math.random() * a.length)];
-  const COATS = ['#171a1c', '#a65b30', '#5b6b7a', '#795047', '#d9c39e'];
+  const COATS = ['#332a4d', '#b8683a', '#66718a', '#7d5247', '#f7e3b6'];
   let cur = -1, found = false, cat = null, coat = 0;
 
+  // the ink line keeps its thickness on the screen, however small the cat is; once found, every cat grows to the same size
+  const size = (el, s) => { const cw = Math.max(18, s.w * scene.clientWidth), c = el.querySelector('svg'); c.style.width = cw + 'px'; el.style.setProperty('--line', 100 / cw * 1.2); el.style.setProperty('--grow', Math.max(1, scene.clientWidth * .13 / cw)); if (s.cut && !el.classList.contains('found')) c.style.clipPath = `inset(-20% -20% ${s.cut * 100}% -20%)`; };
+  const moveIn = (s) => { const to = (v) => Math.min(0, Math.max(-1, .5 - v * 2)) * 100 + '%'; world.style.setProperty('--mx', to(s.x)); world.style.setProperty('--my', to(s.y - .03)); world.classList.add('near'); };
   const place = () => { let i; do { i = Math.floor(Math.random() * SPOTS.length); } while (i === cur && SPOTS.length > 1); cur = i; found = false;
-    scene.querySelectorAll('.cat,.ring,.puff').forEach((e) => e.remove()); const s = SPOTS[i]; cat = document.createElement('button'); cat.type = 'button'; cat.className = 'cat'; cat.setAttribute('aria-label', 'Con mèo đang ngủ');
-    cat.style.cssText = `--x:${s.x};--y:${s.y};--w:${s.w};--coat:${COATS[coat]}`; cat.innerHTML = CAT; scene.appendChild(cat);
-    const fit = () => { const sw = scene.clientWidth, c = cat.querySelector('svg'); c.style.setProperty('--cw', Math.max(18, s.w * sw) + 'px'); c.style.width = Math.max(18, s.w * sw) + 'px'; if (s.cut) c.style.clipPath = `inset(0 0 ${s.cut * 100}% 0)`; }; fit(); cat._fit = fit;
+    world.classList.remove('near'); world.querySelectorAll('.cat,.ring,.puff').forEach((e) => e.remove()); const s = SPOTS[i]; cat = document.createElement('button'); cat.type = 'button'; cat.className = 'cat'; cat.setAttribute('aria-label', 'Con mèo đang ngủ');
+    cat.style.cssText = `--x:${s.x};--y:${s.y};--w:${s.w};--coat:${COATS[coat]}`; cat.innerHTML = CAT; world.appendChild(cat);
+    const fit = () => size(cat, s); fit(); cat._fit = fit;
     next.hidden = true; hint.disabled = false; show.disabled = false; say.textContent = ''; };
-  const win = (how) => { if (found || !veil.hidden) return; found = true; clock.stop(); cat.classList.add('found'); cat.setAttribute('aria-label', 'Con mèo, thấy rồi'); const c = cat.querySelector('svg'); c.style.clipPath = 'none';
+  const win = (how) => { if (found || !veil.hidden) return; found = true; clock.stop(); cat.classList.add('found'); world.querySelectorAll('.ring').forEach((e) => e.remove()); moveIn(SPOTS[cur]); cat.setAttribute('aria-label', 'Con mèo, thấy rồi'); const c = cat.querySelector('svg'); c.style.clipPath = 'none';
     say.textContent = (how === 'shown' ? 'Đây nè. Nó nằm ' : 'Thấy rồi! Nó ngủ ') + SPOTS[cur].o + '.'; next.hidden = false; hint.disabled = true; show.disabled = true; next.focus({ preventScroll: true }); };
 
   scene.addEventListener('click', (e) => { if (found || !veil.hidden) return; if (e.target.closest('.cat')) return win('found');
     const r = scene.getBoundingClientRect(), px = (e.clientX - r.left) / r.width, py = (e.clientY - r.top) / r.height, s = SPOTS[cur], d = Math.hypot(px - s.x, (py - (s.y - .02)) * (r.height / r.width));
-    const p = document.createElement('i'); p.className = 'puff'; p.style.left = px * 100 + '%'; p.style.top = py * 100 + '%'; scene.appendChild(p); setTimeout(() => p.remove(), 650);
+    const p = document.createElement('i'); p.className = 'puff'; p.style.left = px * 100 + '%'; p.style.top = py * 100 + '%'; world.appendChild(p); setTimeout(() => p.remove(), 650);
     say.textContent = any(d < .13 ? WRONG.hot : d < .3 ? WRONG.warm : WRONG.far); });
-  const ring = (tight) => { scene.querySelectorAll('.ring').forEach((e) => e.remove()); const s = SPOTS[cur], g = document.createElement('i'); g.className = 'ring' + (tight ? ' tight' : '');
-    const off = tight ? 0 : .09, ox = s.x + (Math.random() - .5) * off * 2, oy = s.y - .02 + (Math.random() - .5) * off * 2; g.style.cssText = `--x:${Math.min(.8, Math.max(.2, ox))};--y:${Math.min(.86, Math.max(.16, oy))}`; if (tight) g.style.cssText = `--x:${s.x};--y:${s.y - .02}`; scene.appendChild(g); setTimeout(() => g.remove(), tight ? 3300 : 2700); };
+  const ring = (tight) => { world.querySelectorAll('.ring').forEach((e) => e.remove()); const s = SPOTS[cur], g = document.createElement('i'); g.className = 'ring' + (tight ? ' tight' : '');
+    const off = tight ? 0 : .09, ox = s.x + (Math.random() - .5) * off * 2, oy = s.y - .02 + (Math.random() - .5) * off * 2; g.style.cssText = `--x:${Math.min(.8, Math.max(.2, ox))};--y:${Math.min(.86, Math.max(.16, oy))}`; if (tight) g.style.cssText = `--x:${s.x};--y:${s.y - .02}`; world.appendChild(g); setTimeout(() => g.remove(), tight ? 3300 : 2700); };
   hint.addEventListener('click', () => { if (found || !veil.hidden) return; ring(false); say.textContent = 'Nó nằm đâu đó trong vòng này.'; });
   show.addEventListener('click', () => { if (found || !veil.hidden) return; ring(true); win('shown'); });
   next.addEventListener('click', () => {
@@ -135,7 +178,7 @@
     photo.addEventListener('error', startClock, { once: true });
   }
   // for checking the hiding places: /meo-ngu/?tatca shows a cat on every one of them
-  if (/[?&]tatca\b/.test(location.search)) SPOTS.forEach((s) => { const b = document.createElement('i'); b.className = 'cat'; b.style.cssText = `--x:${s.x};--y:${s.y};--w:${s.w};pointer-events:none`; b.innerHTML = CAT; scene.appendChild(b); const c = b.querySelector('svg'); c.style.width = Math.max(18, s.w * scene.clientWidth) + 'px'; if (s.cut) c.style.clipPath = `inset(0 0 ${s.cut * 100}% 0)`; });
+  if (/[?&]tatca\b/.test(location.search)) SPOTS.forEach((s) => { const b = document.createElement('i'); b.className = 'cat'; b.style.cssText = `--x:${s.x};--y:${s.y};--w:${s.w};pointer-events:none`; b.innerHTML = CAT; world.appendChild(b); size(b, s); });
 })();
 </script>
 </body>
