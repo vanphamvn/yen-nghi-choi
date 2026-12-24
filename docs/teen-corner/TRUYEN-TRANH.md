@@ -194,3 +194,12 @@ Do not name a file or folder `anh`: a test of "Tin hay xạo?" looks for that wo
 - Keyboard only, reduced motion, buttons at least 44 px.
 - `node --test tests/truyen-tranh.test.mjs`, the game's own node test, and its Playwright config with `--workers=2` and a free port in its `…_PORT` variable.
 - A test on behaviour, wording, privacy or accessibility stays as it is. Only a test on the old look may change.
+
+## The videos of "Chưa ai chỉ hả?"
+
+The owner approved all 18 videos in the comic look on 24/12/2026, including the big cartoon eyes in "Vô quán một mình" (they show the fear of being stared at). What holds for the next videos:
+
+- The animals stay hidden, also from behind. A coloured name tab at the edge of the picture stands for each of them.
+- A shop with made-up prices is an unnamed shop, never Yên: no logo, sign or recognisable shopfront.
+- Money is a round token with the amount.
+- The owner approves every new video before it is added to the page.
