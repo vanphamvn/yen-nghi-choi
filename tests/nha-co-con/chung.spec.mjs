@@ -5,7 +5,7 @@ import { tools } from "../../tools/nha-co-con.mjs";
 const live = process.env.NHA_CO_CON_BASE_URL; // a live site has only the published tools
 const test = base.extend({
   // real fonts are wider than the fallback: NHA_CO_CON_FONTS=1 measures with them (needs the internet)
-  context: async ({ context }, use) => { if (!process.env.NHA_CO_CON_FONTS) await context.route(/^https:\/\/fonts\./, route => route.fulfill({ contentType: "text/css", body: "" })); await use(context); },
+  context: async ({ context }, use) => { if (!process.env.NHA_CO_CON_FONTS) await context.route(/^https:\/\/fonts\./, route => route.fulfill({ contentType: "text/css", body: ":root{--sans:Verdana,'DejaVu Sans',sans-serif!important}" })); await use(context); },
   page: async ({ page }, use) => {
     const errors = [];
     page.on("pageerror", error => errors.push(String(error)));

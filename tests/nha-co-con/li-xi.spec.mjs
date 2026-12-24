@@ -4,7 +4,7 @@ import { test as base, expect } from "@playwright/test";
 
 const PAGE = "/nha-co-con/li-xi/";
 const test = base.extend({
-  context: async ({ context }, use) => { if (!process.env.NHA_CO_CON_FONTS) await context.route(/^https:\/\/fonts\./, route => route.fulfill({ contentType: "text/css", body: "" })); await use(context); },
+  context: async ({ context }, use) => { if (!process.env.NHA_CO_CON_FONTS) await context.route(/^https:\/\/fonts\./, route => route.fulfill({ contentType: "text/css", body: ":root{--sans:Verdana,'DejaVu Sans',sans-serif!important}" })); await use(context); },
   page: async ({ page }, use) => {
     const errors = [];
     page.on("pageerror", error => errors.push(String(error)));

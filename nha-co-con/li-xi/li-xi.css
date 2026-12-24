@@ -11,7 +11,7 @@
    so draw no banknotes here, not even simplified ones,
    and keep the colours away from those of the real notes. */
 .tokens{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px clamp(6px,2.4vw,16px)}
-.token{display:grid;place-items:center;flex:none;width:clamp(72px,21.5vw,84px);aspect-ratio:1;border:4px solid #fffdf6;border-radius:50%;background:var(--c);color:#fffdf6;font:700 clamp(14px,4.1vw,16px)/1 var(--sans);letter-spacing:-.02em;box-shadow:-2px 4px 0 rgba(50,22,8,.3)}
+.token{display:grid;place-items:center;flex:none;width:clamp(78px,23vw,88px);aspect-ratio:1;border:4px solid #fffdf6;border-radius:50%;background:var(--c);color:#fffdf6;font:700 clamp(14px,3.9vw,16px)/1 var(--sans);letter-spacing:-.04em;box-shadow:-2px 4px 0 rgba(50,22,8,.3)}
 .n5{--c:#40561f}.n10{--c:#2b6282}.n20{--c:#a03e58}.n50{--c:#86601a}.n100{--c:#5b4a7a}
 button.token{position:relative;cursor:pointer;transition:transform .16s ease-out}
 .token[aria-pressed=true]{transform:translateY(5px);box-shadow:none}
