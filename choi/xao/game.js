@@ -75,7 +75,9 @@ function dau() { veLuc = performance.now(); V = null; clearInterval(dem); $('m')
 $('sl').insertAdjacentHTML('beforeend', [2, 3, 4, 5, 6].map(n => `<button data-n="${n}" aria-label="${n} người">${n}</button>`).join(''));
 $('sl').onclick = e => { const b = e.target.closest('[data-n]'); if (b) moi(+b.dataset.n); };
 $('hd').innerHTML = `<h2 id="hl" tabindex="-1" autofocus>Chơi sao?</h2><ol><li>Coi lén lá bài. Trên đó là số bước: 0, 1, 2 hay 3.</li><li>Nói lớn một số. Đúng số trên lá hay xạo, tùy bạn. Nói 0 là đứng yên, khỏi ai bắt.</li><li>Ai nghi thì la “Xạo!” rồi lật bài. Bắt trúng: người bắt đi số bước đó, người xạo đứng yên. Bắt hụt: người bắt lùi số bước đó, người nói cứ đi.</li><li>Không ai la thì cứ đi. Khỏi lật.</li><li>Tới cái bánh trước là thắng.</li></ol><ul><li>${hinh('cuoi')}<span><b>Cấm cười.</b> Cả bàn chọc cho cười, vừa đếm tới mười. Không đụng, không chê. Cười là lùi 3 ô.</span></li><li>${hinh('doi')}<span><b>Đổi chỗ.</b> Đổi với ai cũng được.</span></li></ul>`;
-$('luat').onclick = () => $('hop').showModal(); $('dong').onclick = () => $('hop').close();
+// A double tap must not press what was under a box either. Counted from the tap: the box's own close event can come much later.
+const dong = id => { veLuc = performance.now(); $(id).close(); };
+$('luat').onclick = () => $('hop').showModal(); $('dong').onclick = () => dong('hop');
 
 // Back during a game. An iPhone never shows the browser's own "leave this page?", so a game is one step of history on top of
 // the first screen: Back takes that step off, and the page asks. The box is our own because some in-app browsers block confirm().
@@ -87,8 +89,7 @@ addEventListener('popstate', () => {
   history.go(1); // onto the step made by a tap again: browsers may skip a new one made without a tap
   if (!$('bo').open) { if ($('hop').open) $('hop').close(); $('bo').showModal(); }
 });
-for (const i of ['bo', 'hop']) $(i).addEventListener('close', () => { veLuc = performance.now(); }); // nor may a double tap press what was under a box
-$('choitiep').onclick = () => $('bo').close();
+$('choitiep').onclick = () => dong('bo');
 $('bovan').onclick = () => { $('bo').close(); V = null; veDau(); };
 // Reloading or closing the page: only the browser can ask.
 addEventListener('beforeunload', e => { if (dangChoi()) e.preventDefault(); });

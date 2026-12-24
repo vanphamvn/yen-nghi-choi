@@ -100,7 +100,8 @@ for (const [from, how] of [["/choi/", "no music"], ["/choi/", "music"], ["/", "m
     // a second game asks too, and "Nghỉ" at the end leaves no extra step behind
     await game.locator('[data-n="2"]').click(); await goBack(page); await expect(game.locator("#bo")).toBeVisible(); await page.waitForTimeout(150); await game.locator("#choitiep").click();
     await inside("V.thang = 0, het()"); await page.waitForTimeout(450); await game.locator("#nghi").click(); await expect(game.locator("h1")).toBeVisible(); await page.waitForTimeout(200);
-    await goBack(page); await expect.poll(() => pathOf(page)).toBe("/choi/"); expect(native).toEqual([]);
+    // Safari's engine puts the address right only when the framed page has loaded its last picture
+    await goBack(page); await expect.poll(() => pathOf(page), { timeout: 20_000 }).toBe("/choi/"); expect(native).toEqual([]);
   });
 }
 test("back from the win screen goes to the first screen without a question, and a reload does not break it", async ({ page }) => {
