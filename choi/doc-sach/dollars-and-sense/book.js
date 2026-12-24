@@ -10,7 +10,7 @@ const THINGS = [
 ];
 const NOTES = [5, 10, 20];
 const EACH = 4;
-const ROUNDS = [{ way: "Lượt đầu: trả bằng tiền giấy.", name: "Tiền giấy", guess: "paper" }, { way: "Lượt sau: trả bằng điện thoại.", name: "“Tít”", guess: "phone" }];
+const ROUNDS = [{ way: "Lượt đầu: trả bằng tiền mặt.", name: "Tiền mặt", guess: "paper" }, { way: "Lượt sau: trả bằng điện thoại.", name: "“Tít”", guess: "phone" }];
 let cart = [];
 let turn = 0;
 let given = [];
@@ -20,7 +20,7 @@ const note = value => `<i class="bank n${value}">${value}</i>`;
 
 function count(message = "") {
   const [, cost] = cart[turn];
-  element("given").innerHTML = given.length ? `<span class="handed" aria-hidden="true">${given.map(note).join("")}</span><span>${message || (sum(given) === cost ? "Đủ rồi." : `Mới có ${money(sum(given))}.`)}</span>` : "Chạm từng tờ để trả.";
+  element("given").innerHTML = given.length ? `<span class="handed" aria-hidden="true">${given.map(note).join("")}</span><span>${message || (sum(given) === cost ? "Đủ rồi." : `Mới có ${money(sum(given))}.`)}</span>` : "Chạm vô tiền để trả.";
   element("hand").hidden = sum(given) !== cost;
 }
 
@@ -78,12 +78,12 @@ function start() {
   pose();
 }
 
-element("piles").innerHTML = NOTES.map(value => `<button class="bank n${value}" type="button" aria-label="Tờ ${money(value)}">${value}</button>`).join("");
+element("piles").innerHTML = NOTES.map(value => `<button class="bank n${value}" type="button" aria-label="${money(value)}">${value}</button>`).join("");
 [...element("piles").children].forEach((pile, at) => pile.addEventListener("click", () => {
   const [, cost] = cart[turn];
   const room = cost - sum(given);
   if (!room) return;
-  if (NOTES[at] > room) return count("Dư rồi. Lấy tờ nhỏ hơn.");
+  if (NOTES[at] > room) return count("Dư rồi. Lấy ít hơn.");
   given.push(NOTES[at]);
   count();
   if (!element("hand").hidden) element("hand").scrollIntoView({ block: "nearest" });
@@ -94,4 +94,4 @@ for (const { guess } of ROUNDS) element(guess).addEventListener("input", dial);
 element("count-up").addEventListener("click", finish);
 element("begin").addEventListener("click", start);
 element("again").addEventListener("click", start);
-element("hero").innerHTML = `<svg viewBox="0 0 320 180" aria-hidden="true"><g transform="rotate(-9 90 60)"><rect x="54" y="26" width="74" height="42" fill="#40561f" stroke="#fffdf6" stroke-width="4"/></g><g transform="rotate(8 120 60)"><rect x="92" y="30" width="74" height="42" fill="#a3202b" stroke="#fffdf6" stroke-width="4"/></g>${wallet.replace("<svg ", '<svg x="20" y="46" width="170" height="112" style="width:170px;height:112px" ')}<g transform="rotate(10 244 92)"><rect x="210" y="34" width="68" height="118" rx="10" fill="#171a1c"/><rect x="216" y="44" width="56" height="96" rx="3" fill="#a9c4e2"/><text x="244" y="100" font-size="24" font-weight="700" text-anchor="middle" fill="#6a2028">Tít!</text></g><path d="M284 34q14 8 16 26M294 18q22 12 24 40" stroke="#6a2028" stroke-width="5" fill="none" stroke-linecap="round"/></svg>`;
+element("hero").innerHTML = `<svg viewBox="0 0 320 180" aria-hidden="true"><path transform="translate(80 42)" d="M24 0A6.9 6.9 0 0 1 20.8 12A6.9 6.9 0 0 1 12 20.8A6.9 6.9 0 0 1 0 24A6.9 6.9 0 0 1 -12 20.8A6.9 6.9 0 0 1 -20.8 12A6.9 6.9 0 0 1 -24 0A6.9 6.9 0 0 1 -20.8 -12A6.9 6.9 0 0 1 -12 -20.8A6.9 6.9 0 0 1 -0 -24A6.9 6.9 0 0 1 12 -20.8A6.9 6.9 0 0 1 20.8 -12A6.9 6.9 0 0 1 24 0Z" fill="#40561f" stroke="#fffdf6" stroke-width="4"/><path transform="translate(128 44)" d="M24 0A6.9 6.9 0 0 1 20.8 12A6.9 6.9 0 0 1 12 20.8A6.9 6.9 0 0 1 0 24A6.9 6.9 0 0 1 -12 20.8A6.9 6.9 0 0 1 -20.8 12A6.9 6.9 0 0 1 -24 0A6.9 6.9 0 0 1 -20.8 -12A6.9 6.9 0 0 1 -12 -20.8A6.9 6.9 0 0 1 -0 -24A6.9 6.9 0 0 1 12 -20.8A6.9 6.9 0 0 1 20.8 -12A6.9 6.9 0 0 1 24 0Z" fill="#a3202b" stroke="#fffdf6" stroke-width="4"/>${wallet.replace("<svg ", '<svg x="20" y="46" width="170" height="112" style="width:170px;height:112px" ')}<g transform="rotate(10 244 92)"><rect x="210" y="34" width="68" height="118" rx="10" fill="#171a1c"/><rect x="216" y="44" width="56" height="96" rx="3" fill="#a9c4e2"/><text x="244" y="100" font-size="24" font-weight="700" text-anchor="middle" fill="#6a2028">Tít!</text></g><path d="M284 34q14 8 16 26M294 18q22 12 24 40" stroke="#6a2028" stroke-width="5" fill="none" stroke-linecap="round"/></svg>`;
