@@ -70,9 +70,11 @@ for (const [width, height] of [[320, 640], [360, 800], [390, 844], [768, 1024], 
       for (const [at, spot] of HIDDEN.entries()) {
         await expect(page.locator("#seen-count")).toHaveText(`Hình hàng xóm ${at + 1}/3`);
         await expect(page.locator("#on")).toBeHidden();
+        await expect(page.locator("#dark-view > svg")).toHaveCount(0); // the rest of the scene is not on the page yet
         if (neat) await move(page, "#dark", spot, at ? "tap" : "drag");
         else await press(page, page.locator("#all"));
         await expect(page.locator("#dark")).toHaveClass(/open/);
+        await expect(page.locator("#dark-view > svg")).toHaveCount(1);
         await expect(page.locator("#truth")).toContainText(["hoạt hình", "hai mươi ba", "chìa khóa"][at]);
         await expectFits(page, width, "found " + at);
         await expect(page.locator("#on")).toBeInViewport({ ratio: 1 });
