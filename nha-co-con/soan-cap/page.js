@@ -142,7 +142,10 @@ function arrive() {
   week = fromHash(location.hash);
   day = nextSchoolDay(new Date(), week);
   drawList();
-  if (week[day] && carry(plan()).length) openList(); else if (toHash(week)) $("make-list").scrollIntoView();
+  if (week[day] && carry(plan()).length) openList(); else if (toHash(week)) {
+    history.scrollRestoration = "manual"; // or a reload may jump back to where the page was before
+    $("make-list").scrollIntoView();
+  }
 }
 $("make-list").hidden = $("jump").hidden = false;
 $("open").addEventListener("click", openList);
