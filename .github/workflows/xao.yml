@@ -1,0 +1,36 @@
+name: Xạo!
+# The lying game in Góc chơi: the rules, then whole games in a real browser.
+on:
+  pull_request:
+    paths: &paths
+      - choi/xao/**
+      - season/**
+      - tests/xao.*
+      - playwright.xao.config.mjs
+      - .github/workflows/xao.yml
+  push:
+    branches: [main]
+    paths: *paths
+permissions:
+  contents: read
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test tests/xao.test.mjs
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-audit --no-fund
+      - run: npx playwright install --with-deps chromium
+      - run: npx playwright test -c playwright.xao.config.mjs --project=chromium
