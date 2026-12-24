@@ -33,6 +33,19 @@ async function check(page, width, name) {
   }
 }
 
+// The menu: its groups, and the packs in each. Tết is on show at the date above.
+const MENU = [
+  ["Với bạn", ["Bạn bè", "Than thở", "Giận nhau rồi", "Đừng kể ai nha", "Lâu quá không gặp"]],
+  ["Ở nhà", ["Ba mẹ", "Tết", "Anh chị em", "Lớn rồi nha", "Con nhà người ta"]],
+  ["Chuyện mình", ["Đi học", "Điện thoại", "Mê dữ lắm", "Tài lẻ", "Ai nói vậy?", "Sắp đi xa"]]
+];
+async function pick(page, name) {
+  await page.locator(".group", { hasText: MENU.find(([, packs]) => packs.includes(name))[0] }).click();
+  await page.locator(".pack", { hasText: name }).click();
+  await expect(page.locator(".pack", { hasText: name }).locator("input")).toBeChecked();
+}
+const rowsOf = page => page.locator(".pack").evaluateAll(all => { const tops = all.map(node => Math.round(node.getBoundingClientRect().top)); return [...new Set(tops)].map(top => tops.filter(other => other === top).length); });
+
 const option = (page, at) => page.locator(".option").nth(at);
 async function answer(page, picks) {
   for (const [at, pick] of picks.entries()) {
@@ -54,7 +67,7 @@ for (const [width, height] of SIZES) {
   test.describe(width + "px", () => {
     const touch = width < 900;
     test.use({ viewport: { width, height }, isMobile: touch, hasTouch: touch });
-    for (const [at, name] of ["Bạn bè", "Đi học", "Điện thoại", "Ba mẹ", "Tết", "Than thở", "Con nhà người ta"].entries()) test(name + ": two people play, and every screen fits", async ({ page }) => {
+    for (const [at, name] of MENU.flatMap(([, packs]) => packs).entries()) test(name + ": two people play, and every screen fits", async ({ page }) => {
       const problems = [];
       await phone(page, null, { noDownload: true });
       page.on("console", message => { if (["error", "warning"].includes(message.type())) problems.push(message.text()); });
@@ -63,7 +76,8 @@ for (const [width, height] of SIZES) {
       await page.goto(URL_PATH);
       await check(page, width, "start");
       await expect(page.locator("#two")).toBeInViewport({ ratio: 1 });
-      await page.locator(".pack").nth(at).click();
+      await pick(page, name);
+      await check(page, width, "menu-" + at);
       await page.locator("#two").click();
       for (let question = 0; question < 6; question++) {
         await expect(page.locator("#count")).toHaveText("Câu " + (question + 1) + "/6");
@@ -210,8 +224,15 @@ test("keyboard only, with reduced motion", async ({ page, browserName }) => {
   const tab = browserName === "webkit" ? "Alt+Tab" : "Tab"; // Safari on a Mac steps over buttons with Tab alone
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto(URL_PATH);
-  await page.locator(".pack input").first().focus();
+  await page.locator(".group input").first().focus();
   await page.keyboard.press("ArrowRight");
+  await page.keyboard.press("ArrowRight");
+  await expect(page.locator(".group input").nth(2)).toBeFocused();
+  await expect(page.getByRole("radio", { name: "Đi học" })).toBeChecked();
+  await page.keyboard.press(tab);
+  await page.keyboard.press("ArrowRight");
+  await expect(page.getByRole("radio", { name: "Điện thoại" })).toBeChecked();
+  await page.keyboard.press("ArrowLeft");
   await page.keyboard.press(tab);
   await page.keyboard.press("Enter");
   await expect(page.locator("#question")).toHaveText('Thầy cô hỏi: "Ai xung phong?"');
@@ -233,7 +254,7 @@ test("leaving in the middle forgets the answers", async ({ page }) => {
 
 test("the end screen opens its book, but never through a double tap", async ({ page }) => {
   await page.goto(URL_PATH);
-  await page.locator(".pack").nth(1).click();
+  await pick(page, "Đi học");
   await page.locator("#two").click();
   await answer(page, [0, 0, 0, 0, 0, 0]);
   await page.locator("#ready").click();
@@ -250,7 +271,7 @@ test("the end screen opens its book, but never through a double tap", async ({ p
 
 test("with the parents pack, no line calls the other player a friend", async ({ page }) => {
   await page.goto(URL_PATH);
-  await page.locator(".pack").nth(3).click();
+  await pick(page, "Ba mẹ");
   await page.locator("#one").click();
   await expect(page.locator("#who")).toHaveText("Câu này nghĩa là sao?");
   await answer(page, [0, 0, 0, 0, 0, 0]);
@@ -265,7 +286,7 @@ test("with the parents pack, no line calls the other player a friend", async ({ 
 
 test("with the Tết pack, playing alone means guessing someone in the family", async ({ page }) => {
   await page.goto(URL_PATH);
-  await page.locator(".pack").nth(4).click();
+  await pick(page, "Tết");
   await page.locator("#one").click();
   await answer(page, [0, 0, 0, 0, 0, 0]);
   await expect(page.locator("#who")).toHaveText("Còn một người trong nhà thì chọn gì? Đoán thử.");
@@ -279,7 +300,7 @@ test("with the Tết pack, playing alone means guessing someone in the family", 
 
 test("with the Than thở pack, playing alone means guessing a close friend, and the end opens its book", async ({ page }) => {
   await page.goto(URL_PATH);
-  await page.locator(".pack", { hasText: "Than thở" }).click();
+  await pick(page, "Than thở");
   await page.locator("#one").click();
   await answer(page, [0, 0, 0, 0, 0, 0]);
   await expect(page.locator("#who")).toHaveText("Còn đứa bạn thân thì chọn gì? Đoán thử.");
@@ -290,22 +311,190 @@ test("with the Than thở pack, playing alone means guessing a close friend, and
   await expect(page.locator("h1")).toHaveText("You're Not Listening");
 });
 
-for (const [width, height] of [[320, 640], [390, 844], [844, 390], [1280, 720]]) {
-  test("Tết comes and goes by itself, " + width + "px", async ({ page }) => {
+test("with the Lớn rồi nha pack, playing alone means guessing a close friend, and the end opens its book", async ({ page }) => {
+  await page.goto(URL_PATH);
+  await pick(page, "Lớn rồi nha");
+  await page.locator("#one").click();
+  await answer(page, [0, 0, 0, 0, 0, 0]);
+  await expect(page.locator("#who")).toHaveText("Còn đứa bạn thân thì chọn gì? Đoán thử.");
+  await answer(page, [1, 1, 1, 1, 1, 1]);
+  await expect(page.locator("#end")).toContainText("Đoán đứa bạn chọn: Xin qua mâm người lớn");
+  await page.locator("#try").click();
+  await expect(page).toHaveURL(/doc-sach\/wisest-one-in-the-room\/$/);
+  await expect(page.locator("h1")).toHaveText("The Wisest One in the Room");
+});
+
+test("with the Anh chị em pack, playing alone means guessing a brother, sister or cousin, and the end opens its book", async ({ page }) => {
+  await page.goto(URL_PATH);
+  await pick(page, "Anh chị em");
+  await page.locator("#one").click();
+  await answer(page, [0, 0, 0, 0, 0, 0]);
+  await expect(page.locator("#who")).toHaveText("Còn anh chị em, ruột hay họ, thì chọn gì? Đoán thử.");
+  await answer(page, [1, 1, 1, 1, 1, 1]);
+  await expect(page.locator("#end")).toContainText("Đoán anh chị em chọn: Cầm remote đi tắm luôn");
+  await expect(page.locator("#end")).not.toContainText("đứa bạn");
+  await page.locator("#try").click();
+  await expect(page).toHaveURL(/doc-sach\/mindwise\/$/);
+  await expect(page.locator("h1")).toHaveText("Mindwise");
+});
+
+test("with the quarrel pack, a low score is nobody's fault, and the end opens its book", async ({ page }) => {
+  await page.goto(URL_PATH);
+  await pick(page, "Giận nhau rồi");
+  await page.locator("#two").click();
+  await answer(page, [0, 0, 0, 0, 0, 0]);
+  await page.locator("#ready").click();
+  await expect(page.locator("#who")).toHaveText("Đoán coi người kia chọn gì?");
+  await guessAll(page, [1, 1, 1, 1, 1, 1]);
+  await expect(page.locator("#line")).toHaveText("Trật gần hết. Tại câu hỏi khó, không tại ai hết.");
+  await page.locator("#other").click();
+  await page.locator("#one").click();
+  await answer(page, [0, 0, 0, 0, 0, 0]);
+  await expect(page.locator("#who")).toHaveText("Còn đứa bạn thân thì chọn gì? Đoán thử.");
+  await answer(page, [1, 1, 1, 1, 1, 1]);
+  await expect(page.locator("#end")).toContainText("Đoán đứa bạn chọn: Quét chung, khỏi nói");
+  await page.locator("#try").click();
+  await expect(page).toHaveURL(/doc-sach\/mindwise\/$/);
+  await expect(page.locator("h1")).toHaveText("Mindwise");
+});
+
+test("with the Mê dữ lắm pack, playing alone means guessing a close friend, and the end opens its book", async ({ page }) => {
+  await page.goto(URL_PATH);
+  await pick(page, "Mê dữ lắm");
+  await page.locator("#one").click();
+  await answer(page, [0, 0, 0, 0, 0, 0]);
+  await expect(page.locator("#who")).toHaveText("Còn đứa bạn thân thì chọn gì? Đoán thử.");
+  await answer(page, [1, 1, 1, 1, 1, 1]);
+  await expect(page.locator("#end")).toContainText("Đoán đứa bạn chọn: Chưa coi, sợ hết");
+  await expect(page.locator("#idea-text")).toContainText("Khúc nào hay nhất?");
+  await page.locator("#try").click();
+  await expect(page).toHaveURL(/doc-sach\/youre-not-listening\/$/);
+  await expect(page.locator("h1")).toHaveText("You're Not Listening");
+});
+
+test("with the Ai nói vậy? pack, playing alone means guessing a close friend, and the end opens its book", async ({ page }) => {
+  await page.goto(URL_PATH);
+  await pick(page, "Ai nói vậy?");
+  await page.locator("#one").click();
+  await answer(page, [0, 0, 0, 0, 0, 0]);
+  await expect(page.locator("#who")).toHaveText("Còn đứa bạn thân thì chọn gì? Đoán thử.");
+  await answer(page, [1, 1, 1, 1, 1, 1]);
+  await expect(page.locator("#end")).toContainText("Đoán đứa bạn chọn: Đổ thừa máy lạnh");
+  await page.locator("#try").click();
+  await expect(page).toHaveURL(/doc-sach\/foolproof\/$/);
+  await expect(page.locator("h1")).toHaveText("Foolproof");
+});
+
+test("with the leaving pack, playing alone means guessing a close friend, and the end opens its book", async ({ page }) => {
+  await page.goto(URL_PATH);
+  await pick(page, "Sắp đi xa");
+  await page.locator("#one").click();
+  await answer(page, [0, 0, 0, 0, 0, 0]);
+  await expect(page.locator("#who")).toHaveText("Còn đứa bạn thân thì chọn gì? Đoán thử.");
+  await answer(page, [1, 1, 1, 1, 1, 1]);
+  await expect(page.locator("#end")).toContainText("Đoán đứa bạn chọn: Đổi tên thành cháo");
+  await expect(page.locator("#idea-text")).toContainText("Đi hay ở");
+  await page.locator("#try").click();
+  await expect(page).toHaveURL(/doc-sach\/range\/$/);
+  await expect(page.locator("h1")).toHaveText("Range");
+});
+
+// Safety: a pack about keeping secrets must always say, in full, that danger goes straight to an adult.
+async function wholeDangerLine(page) {
+  const idea = page.locator("#idea-text");
+  await expect(idea).toHaveText(/Riêng chuyện nguy hiểm thì kể người lớn liền, khỏi hỏi\.$/);
+  await idea.scrollIntoViewIfNeeded();
+  await expect(idea).toBeInViewport({ ratio: .99 }); // the paper lies slightly askew, so 1 is a rounding matter
+  // every line of the text itself lies inside its paper and the screen, and nothing lies on top of it
+  expect(await idea.evaluate(node => {
+    const range = document.createRange();
+    range.selectNodeContents(node);
+    const paper = node.closest(".idea").getBoundingClientRect();
+    return [...range.getClientRects()].filter(line => line.left < Math.max(0, paper.left) || line.right > Math.min(innerWidth, paper.right) || line.top < paper.top || line.bottom > paper.bottom
+      || !node.contains(document.elementFromPoint(line.left + line.width / 2, line.top + line.height / 2))).length;
+  })).toBe(0);
+}
+for (const [width, height] of [[320, 568], [390, 844], [1440, 900]]) for (const alone of [false, true]) {
+  test("the secrets pack shows its whole line about danger, " + width + "px, " + (alone ? "alone" : "two players"), async ({ page }) => {
     await page.setViewportSize({ width, height });
-    for (const [day, packs] of [["2027-02-06T09:00:00", 7], ["2027-02-20T23:00:00", 7], ["2027-02-21T00:01:00", 6]]) {
+    await page.goto(URL_PATH);
+    await pick(page, "Đừng kể ai nha");
+    await page.locator(alone ? "#one" : "#two").click();
+    await answer(page, [0, 0, 0, 0, 0, 0]);
+    if (alone) await answer(page, [1, 1, 1, 1, 1, 1]);
+    else { await page.locator("#ready").click(); await guessAll(page, [0, 0, 0, 1, 1, 1]); }
+    await expect(page.locator("#end")).toBeVisible();
+    await wholeDangerLine(page);
+    await check(page, width, "secrets-" + (alone ? "alone" : "two"));
+  });
+}
+
+// first: what is picked in round 1; second: in round 2, for the questions that are left. null is "Bỏ qua".
+for (const [name, start, first, second] of [
+  ["two players skip everything", "#two", [null, null, null, null, null, null], []],
+  ["two players answer only two", "#two", [0, 1, null, null, null, null], [0, 1]],
+  ["alone, everything skipped", "#one", [null, null, null, null, null, null], []],
+  ["alone, every guess skipped", "#one", [0, 0, 0, 0, 0, 0], [null, null, null, null, null, null]]
+]) test("the secrets pack shows its line about danger after too many skips, 320px: " + name, async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 568 });
+  await page.goto(URL_PATH);
+  await pick(page, "Đừng kể ai nha");
+  await page.locator(start).click();
+  await answer(page, first);
+  if (second.length && start === "#two") await page.locator("#ready").click();
+  if (second.length) await (start === "#two" ? guessAll : answer)(page, second);
+  await expect(page.locator("#score")).toHaveText("Bỏ qua hơi nhiều, chưa đoán được gì. Chơi lại không?");
+  await wholeDangerLine(page);
+  await expect(page.locator("#bill")).toBeHidden();
+  await expect(page.locator(".kn-save")).toHaveCount(0);
+  await check(page, 320, "secrets-skips-" + name.replaceAll(/[ ,]+/g, "-"));
+});
+
+for (const [width, height] of [...SIZES, [640, 360], [667, 375]]) { // and small phones held sideways
+  test("the menu: every group fits, the start button stays in view and in place, and Tết comes and goes, " + width + "px", async ({ page }) => {
+    await page.setViewportSize({ width, height });
+    for (const [day, tet] of [["2027-02-06T09:00:00", true], ["2027-02-20T23:00:00", true], ["2027-02-21T00:01:00", false]]) {
       await page.clock.setFixedTime(new Date(day));
       await page.goto(URL_PATH);
-      await expect(page.locator(".pack")).toHaveCount(packs);
-      await expect(page.locator(".pack", { hasText: "Tết" })).toHaveCount(packs - 6);
-      await check(page, width, "start " + day);
-      await expect(page.locator("#two")).toBeInViewport({ ratio: 1 });
-      // two rows on a phone, one on anything wider; no pack alone on a row
-      const rows = await page.locator(".pack").evaluateAll(all => { const tops = all.map(node => Math.round(node.getBoundingClientRect().top)); return [...new Set(tops)].map(top => tops.filter(other => other === top).length); });
-      expect(rows).toEqual(width >= 700 ? [packs] : packs === 7 ? [4, 3] : [3, 3]);
+      await expect(page.locator(".group")).toHaveText(MENU.map(([title]) => title));
+      const places = [];
+      for (const [title, all] of MENU) {
+        const packs = all.filter(name => tet || name !== "Tết");
+        await page.locator(".group", { hasText: title }).click();
+        await expect(page.locator(".pack .name")).toHaveText(packs);
+        await expect(page.locator(".pack input").first()).toBeChecked();
+        await check(page, width, "menu " + title + " " + day);
+        await expect(page.locator("#two")).toBeInViewport({ ratio: 1 });
+        // two rows on a phone, one on anything wider and on a phone held sideways; no pack alone on a row
+        expect(await rowsOf(page)).toEqual(width >= 700 || width > height ? [packs.length] : { 4: [2, 2], 5: [3, 2], 6: [3, 3] }[packs.length]);
+        places.push(Math.round((await page.locator("#two").boundingBox()).y + await page.evaluate(() => scrollY)));
+      }
+      expect(Math.max(...places) - Math.min(...places), "the start button does not jump between groups").toBeLessThanOrEqual(2);
     }
   });
 }
+
+test("\"Bốc đại\" always picks another pack, shows its group and says its name, and that pack starts", async ({ page }) => {
+  await page.goto(URL_PATH);
+  let before = "Bạn bè";
+  const seen = new Set();
+  for (let turn = 0; turn < 25; turn++) {
+    await page.locator("#any").click();
+    const name = await page.locator(".pack", { has: page.locator("input:checked") }).locator(".name").innerText();
+    expect(name).not.toBe(before);
+    await expect(page.locator("#drawn")).toHaveText("Bốc trúng: " + name);
+    const group = MENU.find(([, packs]) => packs.includes(name))[0];
+    await expect(page.getByRole("radio", { name: group })).toBeChecked();
+    await expect(page.locator(".pack .name")).toHaveText(MENU.find(([title]) => title === group)[1]);
+    seen.add(group);
+    before = name;
+  }
+  expect(seen.size, "25 draws reach more than one group").toBeGreaterThan(1);
+  await page.locator("#two").click();
+  await expect(page.locator("#question")).toBeVisible();
+  await page.locator("#quit").click();
+  await expect(page.locator(".pack", { has: page.locator("input:checked") }).locator(".name")).toHaveText(before);
+});
 
 // ── "Giữ làm kỷ niệm". The share sheet itself belongs to the phone, so here it is a stand-in.
 // answer: "ok", or the name of the error the phone gives; null for a browser that cannot share pictures.

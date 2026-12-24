@@ -1,16 +1,10 @@
-import friends from "./packs/ban-be.js";
-import school from "./packs/di-hoc.js";
-import phone from "./packs/dien-thoai.js";
-import parents from "./packs/ba-me.js";
-import tet from "./packs/tet.js";
-import venting from "./packs/than-tho.js";
-import othersChild from "./packs/con-nha-nguoi-ta.js";
+import { GROUPS as EVERY_GROUP } from "./packs/all.js";
 import { tally, endingIndex, nextToGuess, onShow, souvenirText } from "./rules.js";
 import { PICTURES, branch, smallLeaf, leafShadows } from "./art.js";
 import { openSouvenir } from "../ky-niem.js";
 
-const PACKS = [friends, school, phone, parents, tet, venting, othersChild].filter(item => onShow(item, new Date()));
-const COVERS = [0, 2, 2, 2, 2, 2, 2]; // the picture that stands for each pack
+const GROUPS = EVERY_GROUP.map(group => ({ ...group, packs: group.packs.filter(item => onShow(item, new Date())) }));
+const cover = item => PICTURES[item.id][item.id === "ban-be" ? 0 : 2]; // the picture that stands for a pack
 const TOO_FEW = "Bỏ qua hơi nhiều, chưa đoán được gì. Chơi lại không?";
 const PICKED_MS = 220; // long enough to see the choice, and it swallows a double tap
 const HOLD_MS = 350; // after each change, so a double tap cannot also press the button that took its place
@@ -21,7 +15,8 @@ const buttons = () => document.querySelectorAll("section button, section a"); //
 const options = [...element("options").children];
 
 // Everything lives here, in memory only.
-let pack = PACKS[0];
+let group = GROUPS[0];
+let pack = group.packs[0];
 let alone = false;
 let guessing = false;
 let index = 0;
@@ -186,7 +181,7 @@ function finish() {
   element("branch").innerHTML = alone || tooFew ? "" : branch(answers.map((answer, at) => answer === null || guesses[at] === null ? "skip" : answer === guesses[at] ? "on" : "off"));
   element("review").hidden = tooFew;
   element("review").open = alone;
-  element("idea").hidden = tooFew;
+  element("idea").hidden = tooFew && !pack.ideaAlways;
   element("idea-text").textContent = pack.idea;
   element("book").textContent = pack.book;
   element("try").hidden = !pack.shelf;
@@ -209,24 +204,63 @@ function finish() {
   show("end", "score");
 }
 
-PACKS.forEach((item, at) => {
+// The menu: a native radio button under every tab and every card, so arrow keys and screen readers work by themselves.
+function radio(name, className, checked, change) {
   const label = document.createElement("label");
-  label.className = "pack";
+  label.className = className;
   const input = document.createElement("input");
   input.type = "radio";
-  input.name = "pack";
-  input.value = item.id;
-  input.checked = at === 0;
+  input.name = name;
+  input.checked = checked;
   input.autocomplete = "off";
-  input.addEventListener("change", () => { pack = item; element("page").dataset.pack = item.id; });
-  const paper = document.createElement("span");
-  paper.className = "paper";
-  paper.innerHTML = `<span class="art">${PICTURES[item.id][COVERS[at]]}</span><span class="name"></span><i class="seal"></i>`;
-  paper.querySelector(".name").textContent = item.title;
-  label.append(input, paper);
-  element("packs").append(label);
+  input.addEventListener("change", change);
+  label.append(input);
+  return label;
+}
+
+function choosePack(item) {
+  pack = item;
+  element("page").dataset.pack = item.id;
+}
+
+// Lays the cards of the chosen group on the table; the chosen pack is always one of them.
+function deal() {
+  element("packs").replaceChildren(...group.packs.map(item => {
+    const label = radio("pack", "pack", item === pack, () => choosePack(item));
+    label.dataset.pack = item.id;
+    const paper = document.createElement("span");
+    paper.className = "paper";
+    paper.innerHTML = `<span class="art">${cover(item)}</span><span class="name"></span><i class="seal"></i>`;
+    paper.querySelector(".name").textContent = item.title;
+    label.append(paper);
+    return label;
+  }));
+}
+
+function openGroup(next, item = next.packs[0]) {
+  group = next;
+  choosePack(item);
+  deal();
+}
+
+GROUPS.forEach(item => {
+  const label = radio("group", "group", item === group, () => { element("drawn").textContent = ""; openGroup(item); });
+  const tab = document.createElement("span");
+  tab.textContent = item.title;
+  label.append(tab);
+  element("groups").append(label);
 });
-element("page").dataset.pack = pack.id;
+
+// "Bốc đại": any other pack, from any group.
+element("any").addEventListener("click", () => {
+  const others = GROUPS.flatMap(from => from.packs.map(item => [from, item])).filter(([, item]) => item !== pack);
+  const [from, item] = others[Math.floor(Math.random() * others.length)];
+  openGroup(from, item);
+  element("groups").querySelectorAll("input")[GROUPS.indexOf(from)].checked = true;
+  element("drawn").textContent = "Bốc trúng: " + item.title;
+});
+
+openGroup(group);
 element("shade").innerHTML = leafShadows();
 seat();
 
@@ -248,4 +282,4 @@ element("other").addEventListener("click", home);
 element("quit").addEventListener("click", home);
 // Coming back with the browser's back button must not bring old answers back.
 addEventListener("pageshow", event => { if (event.persisted) home(); });
-element("two").disabled = element("one").disabled = false;
+element("two").disabled = element("one").disabled = element("any").disabled = false;

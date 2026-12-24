@@ -33,7 +33,13 @@
       <p class="lede">Hai người, một điện thoại, khoảng 2 phút.</p>
     </div>
     <div class="floor"><div class="set"><i class="chair far"></i><i class="chair near"></i><div class="table">
-      <fieldset class="packs" id="packs"><legend>Chọn chủ đề</legend></fieldset>
+      <div class="menu">
+        <p class="choose" id="choose">Chọn chủ đề</p>
+        <button class="back" id="any" type="button" disabled>Bốc đại</button>
+        <p class="spoken" id="drawn" role="status"></p>
+        <div class="groups" id="groups" role="radiogroup" aria-label="Nhóm chủ đề"></div>
+        <div class="packs" id="packs" role="radiogroup" aria-labelledby="choose"></div>
+      </div>
       <div class="actions">
         <button class="go" id="two" type="button" disabled>Chơi hai người</button>
         <button class="back" id="one" type="button" disabled>Chơi một mình</button>

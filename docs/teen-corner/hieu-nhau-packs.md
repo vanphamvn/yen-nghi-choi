@@ -5,6 +5,15 @@ Pack 4 (Ba mẹ): wording approved and release decided by the owner, 23/12/2026,
 Pack 5 (Tết): wording approved and release decided by the owner, 23/12/2026, before any test with customers.
 Pack 6 (Than thở): wording approved by the owner, 23/12/2026. Release decided by the owner, 24/12/2026, before any test with customers.
 Pack 7 (Con nhà người ta): wording approved by the owner, 23/12/2026. Release decided by the owner, 24/12/2026, before any test with customers.
+Pack 8 (Lâu quá không gặp): release decided by the owner, 24/12/2026, before any test with customers. The owner has not checked this wording line by line.
+Pack 9 (Tài lẻ): release decided by the owner, 24/12/2026, before any test with customers. The owner has not checked this wording line by line.
+Pack 10 (Đừng kể ai nha): release decided by the owner, 24/12/2026, before any test with customers. The owner has not checked this wording line by line.
+Pack 11 (Lớn rồi nha): release decided by the owner, 24/12/2026, before any test with customers. The owner has not checked this wording line by line.
+Pack 12 (Anh chị em): release decided by the owner, 24/12/2026, before any test with customers. The owner has not checked this wording line by line.
+Pack 13 (Giận nhau rồi): release decided by the owner, 24/12/2026, before any test with customers. The owner has not checked this wording line by line.
+Pack 14 (Mê dữ lắm): release decided by the owner, 24/12/2026, before any test with customers. The owner has not checked this wording line by line.
+Pack 15 (Ai nói vậy?): release decided by the owner, 24/12/2026, before any test with customers. The owner has not checked this wording line by line.
+Pack 16 (Sắp đi xa): release decided by the owner, 24/12/2026, before any test with customers. The owner has not checked this wording line by line.
 Still open: check the *Make It Stick* and *Irresistible* ideas in the books themselves.
 **No real teenager has checked this wording yet.**
 
@@ -175,7 +184,7 @@ Small moments every family has at Tết. The other player may be a friend, a cou
 | Playing alone, list at the end | Đoán người nhà chọn: … |
 
 **When it is shown:** from its release until the end of 20/02/2027 (Rằm tháng Giêng), by the clock of the phone. Then it leaves by itself
-and the game has six packs instead of seven. For the next Tết, change `until` in `choi/hieu-nhau/packs/tet.js`.
+and "Ở nhà" has four packs instead of five. For the next Tết, change `until` in `choi/hieu-nhau/packs/tet.js`.
 
 Left out on purpose: lì xì, marks, weight, partners and marriage. "Thử cuốn này" opens the book, which stays on the shelf all year.
 
@@ -247,6 +256,371 @@ Being compared, asking to go out, and being praised, seen as small everyday mome
 
 Left out on purpose: marks, punishment, dating, looks and family money. It never teaches lying to parents, and nothing says who is right.
 
+## Pack 8: Lâu quá không gặp
+
+Old friends, new classmates, and the message nobody has sent yet. For two friends, so it keeps the usual lines above the questions.
+
+| No. | Question | Option 1 | Option 2 |
+|---|---|---|---|
+| LG1 | Bạn cũ tự nhiên nhắn: "Ê, khỏe không?" | Nhắn lại một tràng | "Khỏe. Mà ai đây?" |
+| LG2 | Nhớ ra cả tháng chưa nhắn cho đứa bạn. | Nhắn liền | Chờ có cớ rồi nhắn |
+| LG3 | Muốn nhắn mà không biết mở đầu sao. | Gửi hình con mèo | "Ê." |
+| LG4 | Gặp bạn hồi lớp Một, quên mất tên. | Hỏi lại luôn | Cười cho qua |
+| LG5 | Bạn mới vô lớp, ngồi ăn một mình. | Qua ngồi chung | Rủ lại bàn mình |
+| LG6 | Cả nhóm cười, mình không hiểu gì. | "Gì vậy, gì vậy?" | Cười theo cái đã |
+| LG7 (spare) | Rủ ba lần, lần nào đứa bạn cũng bận. | Rủ lần thứ tư | Chờ nó rủ lại |
+| LG8 (spare) | Chuyển trường rồi, nhóm cũ vẫn còn đó. | Vô kể chuyện trường mới | Đọc thôi, khỏi nhắn |
+
+**Endings**
+
+| Matches | Line |
+|---|---|
+| 0–1 | Trật gần hết. Chắc lâu quá chưa ngồi nói chuyện. |
+| 2–3 | Trúng vài câu. Ngồi thêm chút nữa là nhớ ra. |
+| 4–5 | Trúng gần hết. Xa mấy bữa cũng chưa quên. |
+| 6 | Trúng hết. Vậy mà cứ than "lâu quá không gặp". |
+
+**Idea**
+
+> Nhắn hỏi thăm một câu, người nhận thường vui hơn mình tưởng. Nhất là khi họ không ngờ tới.
+>
+> Muốn đọc thêm: *Mindwise*, Nicholas Epley
+
+"Bạn bè" ends with the same book and another idea. That is intended.
+
+Left out on purpose: writing to strangers online, being pushed out of a group on purpose, marks, dating, looks and money. Nothing says which
+choice is better.
+
+## Pack 9: Tài lẻ
+
+**Two endings, 0–1 and 4–5, were rewritten after the owner asked for softer lines on 23/12/2026. Released on 24/12/2026 without a separate yes to the new ones.** For two friends, with the usual lines.
+
+| No. | Question | Option 1 | Option 2 |
+|---|---|---|---|
+| TL1 | Tự nhiên nói chuyện được với gà. | Hỏi sao gáy sớm vậy | Im, kẻo nó nhờ hoài |
+| TL2 | Được chọn liền một tài lẻ. | Vẽ gì cũng giống | Nấu gì cũng ngon |
+| TL3 | Cây dù mở hoài không lên. | Ngồi sửa tới cùng | Lấy cặp che đỡ |
+| TL4 | Lần đầu làm bánh, bánh cháy đen. | Làm lại cái khác | Cạo bớt, ăn tiếp |
+| TL5 | Đứa bạn mò hoài không ra, mình biết làm. | Chỉ từng bước | Làm giùm luôn |
+| TL6 | Hai đứa thi coi ai làm được lâu hơn. | Đứng một chân | Nhịn cười |
+| TL7 (spare) | Tập cả tháng mới làm được một trò. | Khoe cả xóm | Tập thêm cho chắc |
+| TL8 (spare) | Đứa bạn hát dở mà hát hăng lắm. | Vô hát dở chung | Vỗ tay theo |
+
+**Endings**
+
+| Matches | Line |
+|---|---|
+| 0–1 | Trật gần hết. Đứa kia còn giấu nghề nhiều lắm. |
+| 2–3 | Trúng vài câu. Tập thêm vài bữa là lên tay. |
+| 4–5 | Trúng gần hết. Đứa kia giấu nghề không kỹ rồi. |
+| 6 | Trúng hết. Tài này trường đâu có dạy. |
+
+**Idea**
+
+> Học được gì ở chỗ này, có khi xài được ở chỗ khác. Tài lẻ cũng vậy, cứ giữ đó.
+>
+> Muốn đọc thêm: *Range*, David Epstein
+
+- **Rests on:** the [interview with David Epstein](https://knowledge.wharton.upenn.edu/article/generalists-vs-specialists/) already used for the playable book. It is about learning and careers; "tài lẻ" is ours.
+- **Care:** nobody is told what they are good at, and no option is shown as the right one.
+
+## Pack 10: Đừng kể ai nha
+
+Silly secrets between two friends.
+
+| No. | Question | Option 1 | Option 2 |
+|---|---|---|---|
+| BK1 | Đứa bạn dặn: "Đừng kể ai nha." | Im thiệt | Kể đúng một đứa |
+| BK2 | Tiệc bất ngờ mà đứa bạn nghi, hỏi tới. | "Tiệc gì đâu!" | "Kìa, con mèo!" |
+| BK3 | Đứa bạn kể bí mật mình biết từ trước. | "Ủa, thiệt hả?" | "Biết lâu rồi." |
+| BK4 | Lỡ miệng kể mất chuyện của đứa bạn. | Khai liền | Mời ly nước rồi khai |
+| BK5 | Cho đứa bạn coi hình, nó lướt tiếp. | Giựt máy lại | Kệ, coi đi |
+| BK6 | Có bí mật muốn kể cho một đứa. | Gặp mới kể | Nhắn rồi thu hồi |
+| BK7 (spare) | Máy đứa bạn sáng lên, có tin nhắn mới. | Quay mặt đi | Lỡ đọc mất rồi |
+| BK8 (spare) | Đứa bạn quên mất đã kể mình bí mật đó. | Nhắc cho nhớ | Im luôn cho lành |
+
+**Endings**
+
+| Matches | Line |
+|---|---|
+| 0–1 | Trật gần hết. Bí mật vẫn còn nguyên. |
+| 2–3 | Trúng vài câu. Mấy câu trật thì khỏi khai. |
+| 4–5 | Trúng gần hết. Còn giữ được một, hai chuyện. |
+| 6 | Trúng hết. Vậy là hết bí mật với nhau rồi. |
+
+**Idea**
+
+> Muốn kể lại chuyện của bạn mình thì hỏi trước. Riêng chuyện nguy hiểm thì kể người lớn liền, khỏi hỏi.
+>
+> Muốn đọc thêm: *Behind Their Screens*, Emily Weinstein và Carrie James
+
+**Safety:** the last sentence of the idea, about danger, must stay whole. A pack about keeping secrets could otherwise teach a child to keep
+a harmful one. A test fails if the sentence is changed or removed, and a browser test checks that it is shown in full at the end of a round.
+After too many skips the game hides the idea of every other pack. This one still shows it, for two players and alone, because of
+`ideaAlways: true` in its pack file (asked for by the owner, 23/12/2026). The sentence is not on the "Giữ làm kỷ niệm" picture.
+
+**Rests on:** the [ODI report](https://cdn.odi.org/media/documents/ODI-Botnar-Baseline_VietNam-Report-March22.pdf), where one group of 15-year-old
+girls in Vinh said they do not tell even close friends everything, in case it spreads. One group is not a survey. The advice is ours, not
+the book's; the book is about teenagers and their phones.
+
+Left out on purpose: marks, dating, looks, family money, violence, and anything about hiding things from parents. Only silly secrets. Nothing says who is right.
+
+## Pack 11: Lớn rồi nha
+
+Being too big for some things and too small for others. Two friends play, so the usual guess lines stay.
+Best for ages 12 to 13, but the website never says so.
+
+| No. | Question | Option 1 | Option 2 |
+|---|---|---|---|
+| LR1 | Đám giỗ, được xếp ngồi mâm con nít. | Ngồi luôn, làm trùm | Xin qua mâm người lớn |
+| LR2 | Bị kêu tên ở nhà trước mặt tụi bạn. | Dạ một tiếng thiệt to | "Ủa, kêu ai vậy?" |
+| LR3 | Sáng nói "lớn rồi", chiều nói "còn nhỏ". | "Vậy trưa thì sao?" | Bên nào lợi thì theo |
+| LR4 | Lần đầu được ở nhà một mình. | Mở nhạc, nhảy khắp nhà | Mở tủ lạnh mười lần |
+| LR5 | Đang ngủ, sấm nổ cái đùng. | Trùm mền kín đầu | Ôm gối qua ngủ ké |
+| LR6 | Được giao giữ chìa khóa nhà. | Đeo vô cổ cho chắc | Rờ túi năm phút một lần |
+| LR7 (spare) | Xích đu trống, mà cả đám đang ngó. | Nhảy lên đu liền | Chờ vắng người mới đu |
+| LR8 (spare) | Cả nhà kể chuyện hồi nhỏ của mình. | Kể tiếp cho đủ bộ | "Ai ăn xoài không?" |
+
+**Endings**
+
+| Matches | Line |
+|---|---|
+| 0–1 | Trật gần hết. Lớn rồi, khó đoán hơn hồi nhỏ. |
+| 2–3 | Trúng vài câu. Còn lại để tới đám giỗ sau. |
+| 4–5 | Trúng gần hết. Vậy biết luôn tên ở nhà chưa? |
+| 6 | Trúng hết. Cỡ này ngồi mâm nào cũng được. |
+
+**Idea**
+
+> Ai nói "lớn rồi" hay "còn nhỏ" cũng là nhìn từ chỗ họ. Kế em bé thì mình lớn, kế ông nội thì nhỏ xíu.
+>
+> Muốn đọc thêm: *The Wisest One in the Room*, Thomas Gilovich và Lee Ross
+
+Left out on purpose: bodies and puberty, clothes that no longer fit, marks, money, going out alone, cooking alone, and hiding things from parents.
+In LR5 both answers are scared, so nobody is the brave one, and going to someone for company is as good as staying put.
+
+## Pack 12: Anh chị em
+
+Small things between people who grow up around each other. The other player may be a brother, a sister,
+a cousin or a friend, older or younger, and an only child can play it with cousins in mind.
+
+| No. | Question | Option 1 | Option 2 |
+|---|---|---|---|
+| AC1 | Chia bánh: một đứa cắt, một đứa lựa. | Cắt, canh cho thiệt đều | Lựa, lấy miếng bự hơn |
+| AC2 | Kiếm áo cả buổi, ra là có người mặc. | Đòi lại liền | Thôi, mượn lại món khác |
+| AC3 | Một cái remote, hai người hai ý. | Oẳn tù tì | Cầm remote đi tắm luôn |
+| AC4 | Đang nằm thì bị sai đi mua nước mắm. | "Sao lại là con?" | Đi, xin thêm cây kem |
+| AC5 | Đang cãi nhau, câu nào linh hơn? | "Ở đây ai lớn hơn?" | "Méc à nha!" |
+| AC6 | Được lựa: làm đứa lớn hay đứa nhỏ? | Đứa lớn, tha hồ sai vặt | Đứa nhỏ, hay được nhường |
+| AC7 (spare) | Được dặn kỹ: "Đừng đụng đồ tui nha." | Không đụng thiệt | Đụng xong để y chỗ cũ |
+| AC8 (spare) | Ly chè để dành trong tủ lạnh biến mất. | Mở cuộc điều tra | Lần sau ghi tên lên ly |
+
+**Endings**
+
+| Matches | Line |
+|---|---|
+| 0–1 | Trật gần hết. Thôi, miếng bánh đó chia lại đi. |
+| 2–3 | Trúng vài câu. Mấy câu trật thì oẳn tù tì. |
+| 4–5 | Trúng gần hết. Chắc tại giành đồ với nhau hoài. |
+| 6 | Trúng hết. Giờ giấu bánh ở đâu cũng bị kiếm ra. |
+
+**Idea**
+
+> Quen lâu cỡ nào cũng có lúc đoán trật. Khỏi đoán người kia thích miếng nào, hỏi trước rồi hãy cắt.
+>
+> Muốn đọc thêm: *Mindwise*, Nicholas Epley
+
+**Lines that replace the usual ones in this pack**
+
+| Where | Line |
+|---|---|
+| Playing alone, round 2 | Còn anh chị em, ruột hay họ, thì chọn gì? Đoán thử. |
+| Playing alone, list at the end | Đoán anh chị em chọn: … |
+
+**Both sides:** AC5 gives the older one's line and the younger one's line. AC6 asks which one you would rather be. In the other questions
+either of them can be in either place. No line says "nó" or "đứa kia": that would sound rude about someone older, so the player would have to be the older one.
+
+Left out on purpose: hitting, a favourite child, marks, family money, and being compared ("Con nhà người ta" has that).
+
+Written and dropped, six of fourteen:
+
+- "Nghe hoài câu nào muốn thuộc luôn?" ("Lớn rồi, nhường đi." · "Nhỏ mà biết gì."): can sting, and belongs to "Lớn rồi nha".
+- "Đi chơi mà có đuôi đòi theo.": the player has to be the older one.
+- "Bể cái ly, hai đứa nhìn nhau.": leads to blame, punishment and hiding things from parents.
+- "Ngủ chung phòng, một đứa sợ tối.": the night belongs to "Lớn rồi nha", and it asks who sleeps where.
+- "Đi xa, hai đứa giành ghế cạnh cửa sổ.": too close to DH4.
+- "Tới phiên rửa chén, ai cũng quên.": too close to TE8.
+
+## Pack 13: Giận nhau rồi
+
+Small quarrels between two friends who are equals: who speaks first, how to say sorry without saying it, the friend in the middle, a joke that went too far.
+The two players may have just quarrelled themselves.
+
+| No. | Question | Option 1 | Option 2 |
+|---|---|---|---|
+| GR1 | Giận nhau mà tới phiên trực nhật chung. | Chia đôi lớp mà quét | Quét chung, khỏi nói |
+| GR2 | Đang giận mà có chuyện hay muốn kể. | Kể luôn, lát giận tiếp | Nhịn tới mai |
+| GR3 | Đang giận thì làm gì cho hạ hỏa? | Ra ngoài đi một vòng | Ngủ một giấc |
+| GR4 | Hai đứa bạn giận nhau, nhờ mình nhắn. | Nhắn giùm, bớt gắt chút | "Hai đứa tự nói đi!" |
+| GR5 | Mình giỡn lố, đứa bạn hết cười. | Xin lỗi liền tại chỗ | Chờ nó nguội rồi xin lỗi |
+| GR6 | Muốn làm hòa mà ngại nói xin lỗi. | Dúi cho cục kẹo | Giả bộ mượn cây viết |
+| GR7 (spare) | Đang giận, đứa bạn để quên cái nón. | Chạy theo đưa | Đội tạm, mai trả |
+| GR8 (spare) | Làm hòa xong, câu đầu tiên nói gì? | "Đói chưa?" | "Có chuyện này hay lắm!" |
+
+**Endings**
+
+| Matches | Line |
+|---|---|
+| 0–1 | Trật gần hết. Tại câu hỏi khó, không tại ai hết. |
+| 2–3 | Trúng vài câu. Mấy câu trật cứ đổ thừa cây chổi. |
+| 4–5 | Trúng gần hết. Biết luôn lúc nào nên đưa kẹo. |
+| 6 | Trúng hết. Có giận cũng khỏi nhờ ai nhắn giùm. |
+
+**Idea**
+
+> Nhắn một câu giỡn, mình nghe ra giọng cười, bên kia chỉ thấy chữ. Câu nào khó nói thì gọi, hoặc gặp mà nói.
+>
+> Muốn đọc thêm: *Mindwise*, Nicholas Epley
+
+**Source:** a 2005 study by Kruger, Epley, Parker and Ng ([DOI](https://doi.org/10.1037/0022-3514.89.6.925)). **Neither the study nor the book was read**, only reports of them.
+[BPS Research Digest](https://www.bps.org.uk/research-digest/oops-how-sarcastic-emails-fall-flat) and [NYU Stern](https://www.stern.nyu.edu/experience-stern/faculty-research/justin-kruger-email-research):
+people read their own message in the tone they mean and expect the other person to hear it, more so in e-mail than in speech, even between people who know each other.
+[Psychology Today](https://www.psychologytoday.com/us/articles/201403/bookshelf-lost-in-translation) describes the study in its piece on *Mindwise*.
+"Gọi" follows Epley's own advice in [The Christian Science Monitor](https://www.csmonitor.com/2006/0515/p13s01-stct.html): emotions are better carried over the phone.
+Applying it to teenagers' chat messages and to quarrels, and "gặp mà nói", are ours. "Bạn bè" ends with the same book and another idea; that is intended.
+
+Rules for this pack, also for later changes: no question asks what the quarrel was about, who began it, or whether it is forgiven. Nothing says that you must make up.
+A low score blames the questions, never the two players.
+Left out on purpose: bullying, threats, being shut out by a group, a couple's quarrel, and who was right.
+
+Least sure about: **GR5**, if the quarrel was about exactly such a joke (GR7 is the safe swap); **GR4**, "bớt gắt"; and "hạ hỏa" in **GR3**, which may sound like an adult.
+
+## Pack 14: Mê dữ lắm
+
+What people do for a thing they love: a series, drawing, a song, a football team, stickers, a game. "Mê" is always about a hobby, never a person.
+
+| No. | Question | Option 1 | Option 2 |
+|---|---|---|---|
+| MD1 | Bộ phim mình mê còn đúng một tập. | Coi liền cho biết | Chưa coi, sợ hết |
+| MD2 | Vẽ một con mắt quá ưng. Còn con kia? | Vẽ tiếp, hên xui | Cho tóc che lại |
+| MD3 | Có một bài nghe bốn mươi lần rồi. | Nghe lần bốn mươi mốt | Nghỉ, mai nghe tiếp |
+| MD4 | Đội bóng mình mê vừa thua đậm. | Im tới sáng mai | Ngồi phân tích tới khuya |
+| MD5 | Có tấm sticker mình thích nhất. | Dán liền lên bình nước | Cất kỹ, không dám dán |
+| MD6 | Kể game mình mê, đứa bạn nghe cho có. | Nói gọn một câu | Kể tới khi nó mê theo |
+| MD7 (spare) | Máy hết chỗ, toàn hình con chó nhà. | Lựa lại vài tấm | Không xóa tấm nào |
+| MD8 (spare) | Đứa bạn hỏi: "Cái đó có gì hay?" | Cho nó coi thử liền | Kệ, mình mê là được |
+
+**Endings**
+
+| Matches | Line |
+|---|---|
+| 0–1 | Trật gần hết. Vậy chớ đứa kia mê cái gì? |
+| 2–3 | Trúng vài câu. Mấy câu kia chắc nghe mà ngáp. |
+| 4–5 | Trúng gần hết. Nghe kể hoài nên thuộc luôn. |
+| 6 | Trúng hết. Đứa kia mê gì, mình cũng rành luôn. |
+
+**Idea**
+
+> Người gom tem, người gom vỏ ốc. Ai chịu hỏi thì gom được chuyện. Hỏi thử đứa bạn: "Khúc nào hay nhất?"
+>
+> Muốn đọc thêm: *You're Not Listening*, Kate Murphy
+
+**Source:** an [article by Kate Murphy](https://nextbigideaclub.com/magazine/conversational-narcissist-heres-find/23701/), read in full on 23/12/2026, not the book. It ends by comparing
+people who ask questions, and so collect stories, with people who collect stamps, shells or coins. The question "Khúc nào hay nhất?" is ours.
+The "Ba mẹ" pack ends with the same book and another idea; that is intended.
+
+Left out on purpose: real artists, brands, games and teams, money, looks, dating, and any word that calls someone addicted or their hobby
+silly. Being good at something is another topic. Nothing says who is right.
+
+## Pack 15: Ai nói vậy?
+
+Small rules people repeat to boys and girls. Each question says the rule and then what happened anyway. The joke is the rule, never the person who
+follows it or breaks it. Two friends play, so the game's usual lines stay.
+
+| No. | Question | Option 1 | Option 2 |
+|---|---|---|---|
+| AV1 | "Con trai đâu có khóc." Cả rạp sụt sùi. | Chuyền khăn giấy | Đổ thừa máy lạnh |
+| AV2 | "Con gái đâu có sửa xe." Xe sút sên rồi. | Gắn lại, lem tay thì rửa | Rủ đứa bạn sửa chung |
+| AV3 | "Con trai may vá gì." Áo rớt cái nút. | May đại, xéo cũng được | Kẹp đỡ cây kim băng |
+| AV4 | "Con gái đừng huýt sáo." Cún chạy tới. | Huýt thêm, coi nó nhảy | Ngưng, gãi bụng nó |
+| AV5 | "Con trai ai chơi nhà chòi." Đứa nhỏ rủ. | Làm khách, đòi thêm ớt | Làm chủ quán, tính mắc |
+| AV6 | "Con gái đá banh gì." Banh lăn tới chân. | Đá trả, trật thì thôi | Lượm lên, trả tận tay |
+| AV7 (spare) | "Con trai đâu sợ gián." Mà nó biết bay. | Úp cái tô, rồi đi luôn | Mở cửa mời nó ra |
+| AV8 (spare) | "Con gái phải khéo." Gói quà méo xẹo. | Nói đó là kiểu mới | Dán thêm cái nơ to |
+
+**Endings**
+
+| Matches | Line |
+|---|---|
+| 0–1 | Trật gần hết. May là đâu có luật nào cấm. |
+| 2–3 | Trúng vài câu. Ai nói phải trúng hết mới vui? |
+| 4–5 | Trúng gần hết. Đố ai dám nói là hên. |
+| 6 | Trúng hết. Vậy ai nói người ta khó hiểu? |
+
+**Idea**
+
+> Câu gì nghe hoài cũng dễ thấy đúng hơn. Thấy hợp thì cứ theo. Chưa chắc thì hỏi thử: ai nói vậy?
+>
+> Muốn đọc thêm: *Foolproof*, Sander van der Linden
+
+**Rules for this pack.** Keep them when a line changes; the first two are tested.
+
+- Only the quoted rule says "con trai" or "con gái". Options, endings and the idea never do, so nobody picks an answer about being one.
+- Three rules about boys and three about girls in the game, and one of each as a spare.
+- Swap like for like: AV7 replaces a rule about boys, AV8 a rule about girls.
+- Nobody is named as the one who says the rule, so no parent or grandparent is laughed at.
+- Both options must be ordinary for any player, and someone who likes the old way must find one that suits.
+
+Left out on purpose: bodies, looks, love, who someone likes, religion, money, marks, and being kept at home. That last one is a real limit for some girls, not a joke.
+
+## Pack 16: Sắp đi xa
+
+Leaving home, or staying. One of the two friends may be leaving while the other stays, so every question can be answered by both,
+and neither is shown as the better choice. Some go to study, some go to work, some stay to help the family, some have not decided.
+
+| No. | Question | Option 1 | Option 2 |
+|---|---|---|---|
+| SX1 | Nồi cơm đầu tiên tự nấu, nhão nhẹt. | Gọi hỏi người nhà | Đổi tên thành cháo |
+| SX2 | Bà con hỏi: "Mai mốt tính làm gì?" | Nói đại một nghề | "Ăn xong rồi tính." |
+| SX3 | Ba lô còn nhét được đúng một món. | Cái gối ôm | Hũ mắm ở nhà |
+| SX4 | Ở lại thì sướng nhất là gì? | Bữa nào cũng cơm nhà | Quen hết mèo trong xóm |
+| SX5 | Một đứa đi xa, một đứa ở lại. | Ngày nào cũng nhắn | Để dành, gặp mới kể |
+| SX6 | Đứa bạn đi xa mới về. Dẫn nó đi đâu? | Quán quen hồi đó | Chỗ mới mở |
+| SX7 (spare) | Về nhà, chỗ mình ngủ thành chỗ để gạo. | Dời bao gạo đi | Nằm kế bao gạo luôn |
+| SX8 (spare) | Gọi về nhà, con mèo không thèm nhìn. | Kêu tới khi nó quay lại | Nhờ đưa máy cho con chó |
+
+**Endings**
+
+| Matches | Line |
+|---|---|
+| 0–1 | Trật gần hết. Khoan đi đâu, ngồi nói tiếp đã. |
+| 2–3 | Trúng vài câu. Có cớ để gọi nhau hỏi tiếp rồi đó. |
+| 4–5 | Trúng gần hết. Đi hay ở gì cũng khó giấu nhau. |
+| 6 | Trúng hết. Ba lô của nhau có gì chắc cũng biết. |
+
+**Idea**
+
+> Chưa biết mình hợp việc gì cũng đâu sao. Đi hay ở, làm thử vài việc rồi mới biết.
+>
+> Muốn đọc thêm: *Range*, David Epstein
+
+The usual lines stay, because two friends play.
+
+Left out on purpose: universities and exams, marks, which school is better, rent, debt, family money, and being lonely as a threat.
+Nobody has to explain why they stay: "Mình ở lại, ai cũng hỏi sao không đi" was written and dropped, because it can hurt.
+
+## The menu
+
+Sixteen packs do not fit on one phone screen with the start buttons, so they lie in three groups, like the tabs of a paper folder. The order and the groups are in `choi/hieu-nhau/packs/all.js`.
+
+| Group | Packs |
+|---|---|
+| Với bạn | Bạn bè, Than thở, Giận nhau rồi, Đừng kể ai nha, Lâu quá không gặp |
+| Ở nhà | Ba mẹ, Tết (until 20/02/2027), Anh chị em, Lớn rồi nha, Con nhà người ta |
+| Chuyện mình | Đi học, Điện thoại, Mê dữ lắm, Tài lẻ, Ai nói vậy?, Sắp đi xa |
+
+"Bốc đại" draws any other pack, for two people who cannot choose. The group names and "Bốc đại" were written with the menu on 24/12/2026; the owner has not checked them separately.
+
 ## Interface lines
 
 | Where | Line |
@@ -254,6 +628,8 @@ Left out on purpose: marks, punishment, dating, looks and family money. It never
 | Title | Hiểu nhau cỡ nào? |
 | Intro | Hai người, một điện thoại, khoảng 2 phút. |
 | Choose a pack | Chọn chủ đề |
+| Groups of packs | Với bạn · Ở nhà · Chuyện mình |
+| Pick one for us | Bốc đại |
 | Start buttons | Chơi hai người · Chơi một mình |
 | Above A's questions | Bạn chọn gì? Đừng cho người kia thấy. |
 | Pass the phone | Xong rồi. Đưa máy cho người kia. |
@@ -355,14 +731,29 @@ souvenir.close(); // on replay: empties the element, and drops the photo and the
 | *You're Not Listening* (2020) | **Not the book.** An [interview-based article](https://experiencelife.lifetime.life/article/5-tips-to-become-a-better-listener/) says the book covers this study. The study was read in the [University of Chicago's report](https://news.uchicago.edu/story/couples-sometimes-communicate-no-better-strangers-study-finds). | People expected a husband, wife or friend to understand their everyday two-way sentences better than a stranger would. Husbands and wives did no better than strangers. |
 | *The Ritual Effect* (2024) | **An interview with the author**, not the book: [Greater Good Magazine](https://greatergood.berkeley.edu/article/item/how_everyday_rituals_can_add_meaning_to_your_life). Also the abstract, not the paper, of a [study he co-wrote](https://ideas.repec.org/a/ucp/jacres/doi10.1086-688495.html) on family rituals at Christmas and New Year's Eve. | Look at what you already do instead of inventing new rituals. If you think you have none, ask your family. |
 | *The Wisest One in the Room* (2015) | **The free sample of chapter 1**, not the whole book: [the publisher's page](https://www.simonandschuster.net/books/The-Wisest-One-in-the-Room/Thomas-Gilovich/9781451677553). The line itself rests on a [study in Tạp chí Giáo dục, 2025](https://tcgd.tapchigiaoduc.edu.vn/index.php/tapchi/article/view/2943); its method and scores were read in the paper itself. | Book: we judge others from our own seat. Study, out of 5: pupils gave parents' "cái tôi" 3.53 and their own 3.04; parents gave their children's 3.40 and their own 3.01. |
+| *The Wisest One in the Room* (2015) | **Chapter 1 only**, not the rest of the book: the free sample on the [publisher's page](https://www.simonandschuster.net/books/The-Wisest-One-in-the-Room/Thomas-Gilovich/9781451677553), read on 23/12/2026. | We judge from where we stand and take it for how things are: a slower driver, music that is too loud, food that is too spicy. |
+| *Foolproof* (2023) | **Not the book.** A [review by Tim Harford](https://timharford.com/2023/03/foolproof-by-sander-van-der-linden/) says the book covers this effect. The study was read in two reports, not in the paper: [Vanderbilt University news](https://news.vanderbilt.edu/2020/10/06/study-shows-that-repeated-statements-are-more-often-judged-to-be-true-regardless-of-a-persons-age-or-prior-knowledge/) and part of the researchers' own [article for children](https://kids.frontiersin.org/articles/10.3389/frym.2021.582203). | 24 five-year-olds, 24 ten-year-olds and 32 adults judged repeated statements true more often, right or wrong. |
+| *Range* (2019), "Sắp đi xa" | **An interview with the author**, not the book: [Knowledge at Wharton](https://knowledge.wharton.upenn.edu/article/generalists-vs-specialists/), read on 23/12/2026. | We learn about our own interests and strengths by trying things, so a period of trying different things is useful. |
 
 - The "Con nhà người ta" study asked 510 high-school pupils and 510 parents in Hà Nội, online, with a convenience sample. So the line says
   only what they answered, not what all families are like, and nobody under high-school age was asked. The book does not cover this study; putting the two together is ours.
+- *The Wisest One in the Room*: the sample says nothing about parents and children, or about being big or small. Applying it to "lớn rồi"
+  and "còn nhỏ", with the baby and the grandfather, is ours. It explains why people say both; it does not say that a safety rule is only an opinion.
+- The *Foolproof* line: the study is by Lisa Fazio and Carrie Sherry, not by the book's author, and nobody aged 12 to 18 was tested. It used facts about nature, not rules
+  about boys and girls; that step, "thấy hợp thì cứ theo" and "ai nói vậy?" are ours. Repetition does not make a sentence wrong either, so the line does not say the rules are wrong.
+- The same effect counts against this pack: Harford's review warns that repeating a claim to correct it can strengthen it. That is why each rule appears once, and why the
+  same line goes on to undercut it. Whether that is enough is not known.
+- *Range*: the interview is about careers and sport. "Cũng đâu sao" and "đi hay ở" are ours, and so is applying it to 16 to 18-year-olds here.
 - *The Ritual Effect*: the author says they do not know whether rituals make families close, or close families make rituals. So the
   game does not promise a happier Tết. Neither source is about Tết; that step is ours.
+- "Lâu quá không gặp" rests on a study that is **not from *Mindwise***: Liu, Rim, Min and Min, 2022,
+  [The Surprise of Reaching Out](https://doi.org/10.1037/pspi0000402). It was **read only in part**. People guessed too low how much a message or
+  small gift would be appreciated, more so when it came as a surprise. They were adults and university students, mostly or all in the United
+  States, **not Vietnamese teenagers**. The link to the book is ours: we guess badly what others think.
 - The *You're Not Listening* study was on 24 married couples and 60 students in the United States, not on parents and teenagers.
   Applying it to families, and the advice to say the exact time, are ours.
 - The *Mindwise* study was on couples, not teenage friends. The game line applies the idea to friends; that step is ours.
+- "Anh chị em" uses the same excerpt, with nothing new read for it. The step from couples to brothers, sisters and cousins, and the cake, are ours.
 - No Vietnamese edition of *Mindwise* or *Irresistible* turned up in a web search. A Vietnamese title, "Bí quyết học đâu nhớ đó",
   may be *Make It Stick*, but this is not confirmed. For now "muốn đọc thêm" points to English books.
 
@@ -378,6 +769,16 @@ souvenir.close(); // on replay: empties the element, and drops the photo and the
 8. **TE2** ("Lớp mấy rồi?"): checks nothing about marks, but some pupils may still hear school in it. TE7 is the safe swap.
 9. **TE5** (karaoke) and **TE6** (bánh tét): southern Tết. A northern family says "bánh chưng".
 10. **CN1** ("con nhà người ta"): being compared can sting if it just happened at home. "Bỏ qua" helps; CN7 is the safe swap.
+11. **LR1** (mâm con nít): "Xin qua mâm người lớn" may look like the more grown-up answer. "Làm trùm" is there to balance it.
+12. **LR2** (tên ở nhà): a child with an unkind home name may not want it brought up. LR8 is the safe swap.
+13. **LR3** ("Bên nào lợi thì theo"): is it clear that adults are speaking? It may also sound cheeky to a parent. LR7 is the safe swap.
+14. **AC5** ("Méc à nha!"): meant as a joke, but in a strict home telling on someone has real results. AC7 is the safe swap.
+15. **AC6** (hay được nhường): the closest this pack comes to "who gets more". Drop it for AC8 if it sounds like that.
+16. **AC3** (remote): they may each watch their own phone and never fight over a remote.
+17. **AC1** ("lựa", "bự"): southern speech. Check that "một đứa lựa" is understood as picking a piece.
+18. **AV1** (khóc): the likeliest to be turned on someone, if a player really did cry at a film lately. AV7 is the safe swap.
+19. **AV5** (nhà chòi): a boy may be teased for playing with a small child. Some people may say "đồ hàng" instead. AV7 is the safe swap.
+20. **AV2** ("sút sên"): southern for a bicycle chain that has come off. Check that pupils say it.
 
 From the plan's four samples: "tao ổn" and "quên rủ" stayed with small changes, "mai kiểm tra" now has a time, and
 "5% pin" lost "nhắn cho ai đó" because it was vague.
