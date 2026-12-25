@@ -2,7 +2,7 @@
 
 A second group game for Góc chơi, next to "Xạo!": `/choi/di-dau-day/`. Three to five friends, one phone, about 2 minutes.
 
-**Status: finished on a local branch, not published. The owner still has to approve the text below.**
+**Status: the owner approved the text below and publishing on 25 December 2026. Not yet played by real groups or on real phones.**
 
 ## How it plays
 
