@@ -1,0 +1,55 @@
+// Chuyện ở Yên (/choi/chuyen-o-yen/): node --test tests/chuyen-o-yen.test.mjs
+import test from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync, readdirSync, statSync } from "node:fs";
+
+const at = p => new URL("../" + p, import.meta.url), read = p => readFileSync(at(p), "utf8");
+const DIR = "choi/chuyen-o-yen/", html = read(DIR + "index.html"), script = read("choi/chua-ai-chi/page.js"); // the player is shared
+const ids = [...html.matchAll(/data-video="([^"]+)"/g)].map(m => m[1]);
+
+test("every card has its video, its cover and its words, and no file is left over", () => {
+  assert.ok(ids.length > 0);
+  assert.equal(new Set(ids).size, ids.length);
+  assert.deepEqual(readdirSync(at(DIR + "video")).sort(), ids.map(id => id + ".mp4").sort());
+  assert.deepEqual(readdirSync(at(DIR + "hinh")).sort(), ids.map(id => id + ".jpg").sort());
+  const words = [...html.matchAll(/<div class="chu" hidden>(.*?)<\/div>/g)].map(m => m[1]);
+  assert.equal(words.length, ids.length);
+  for (const text of words) { assert.ok(text.length > 200); assert.ok(!text.includes("*")); }
+});
+
+test("videos stay light enough for a phone, and start before they are fully loaded", () => {
+  for (const id of ids) {
+    assert.ok(statSync(at(DIR + "video/" + id + ".mp4")).size < 4_500_000, id);
+    assert.ok(statSync(at(DIR + "hinh/" + id + ".jpg")).size < 80_000, id + " cover");
+    const start = readFileSync(at(DIR + "video/" + id + ".mp4")).toString("latin1");
+    assert.ok(start.indexOf("moov") > 0 && start.indexOf("moov") < start.indexOf("mdat"), id + ": the index comes first");
+  }
+});
+
+// The owner asked to put all of these online on 25/12/2026, and to keep the five thank-you videos ("cam-on") offline.
+test("the 21 videos the owner released, and no thank-you video", () => {
+  assert.deepEqual([...ids].sort(), ["ai-ngoi-day", "cai-ghe", "cho-cai-cong", "chup-gium", "coi-guong", "con-gi-day", "day-hay-keo", "di-dau-day", "dung-quay-lai", "goi-nuoc", "hoc-nhom", "ma-hoi", "mat-cai-gi", "may-con-gau", "mua-roi", "nang-dep", "ne-nang", "pin-4", "sang-chieu", "toi-som", "xao"]);
+  assert.doesNotMatch(html, /cam-on|tri ân/i);
+});
+
+test("open questions stay open: the written version does not give the last answer away", () => {
+  const words = id => html.match(new RegExp(`id="v-${id}">.*?<div class="chu" hidden>(.*?)</div>`, "s"))[1];
+  assert.doesNotMatch(words("mat-cai-gi"), /máy lạnh/i);
+  assert.doesNotMatch(words("sang-chieu"), /số bàn/i);
+  assert.doesNotMatch(words("con-gi-day"), /ba đứa/i);
+});
+
+test("a shared link has its picture, and search can find the page", () => {
+  assert.ok(html.includes('content="https://yencafeday.netlify.app/choi/chuyen-o-yen/chia-se.jpg"'));
+  assert.ok(statSync(at(DIR + "chia-se.jpg")).size < 300_000 && statSync(at(DIR + "san.webp")).size < 100_000);
+  assert.ok(read("sitemap.xml").includes("<loc>https://yencafeday.com/choi/chuyen-o-yen/</loc>"));
+});
+
+test("nothing loads before a tap, nothing is stored or sent, no mascot", () => {
+  assert.match(html, /<video id="film" controls playsinline preload="none"><\/video>/);
+  assert.ok(!/autoplay/.test(html));
+  assert.ok(!/localStorage|sessionStorage|document\.cookie|indexedDB|fetch\(|XMLHttpRequest|sendBeacon|WebSocket/.test(html + script));
+  assert.ok(!/cục yên/i.test(html));
+  assert.ok(html.includes("/season/season.js") && html.includes('href="/choi/"'));
+  assert.ok(read("choi/index.html").includes('href="/choi/chuyen-o-yen/"'));
+});
