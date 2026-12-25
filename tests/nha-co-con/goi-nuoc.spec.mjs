@@ -43,6 +43,8 @@ test("all five steps can be played", async ({ page }) => {
 
   await step(page, "Trả tiền");
   await expect(page.locator("#play")).not.toContainText("Dạ, thối con"); // the answer waits for the child
+  await expect(page.locator("#stage")).toHaveAttribute("data-at", "home"); // made-up prices are never in Yên's yard
+  await expect(page.locator("#scene")).toBeHidden();
   await press(page, "Coi tiền thối");
   await press(page, "Câu khác");
   await expect(says(page)).toHaveText("Con đưa 20.000đ. Thối lại nhiêu?");
@@ -50,6 +52,7 @@ test("all five steps can be played", async ({ page }) => {
   await expect(page.locator(".sum")).toHaveText("20.000− 15.0005.000");
 
   await step(page, "Tiếng Anh");
+  await expect(page.locator("#scene")).toBeVisible();
   await expect(says(page).locator("[lang=en]")).toHaveText("“One milk, please.”");
   await press(page, "Con nói rồi");
   await expect(seller(page)).toHaveText("Here you are.");
@@ -127,7 +130,7 @@ for (const [width, height] of [[320, 640], [360, 740], [390, 844], [768, 1024], 
         const report = await page.evaluate(limit => {
           const shown = [...document.querySelectorAll("main a,main button,main p,main li,h1,h2,.steps span,.served svg")].filter(node => node.getClientRects().length && node.textContent.trim());
           const name = node => node.tagName + " " + node.textContent.trim().slice(0, 30), box = node => node.getBoundingClientRect();
-          const bubble = box(document.querySelector("#bubble")), wall = box(document.querySelector(".behind"));
+          const bubble = box(document.querySelector("#bubble")), wall = box(document.querySelector(".stage"));
           return {
             page: document.documentElement.scrollWidth,
             outside: shown.filter(node => box(node).right > limit + .5 || box(node).left < -.5 || node.scrollWidth > node.clientWidth + 1 && getComputedStyle(node).display !== "inline").map(name),

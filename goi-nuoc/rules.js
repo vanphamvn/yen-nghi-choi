@@ -1,9 +1,9 @@
 // Để con gọi nước: the drinks, families and sums to practise with. All of it is made up; the real menu is at the counter.
 export const DRINKS = [
-  { id: "cam", vi: "nước cam", en: "orange juice", color: "#e8912d" },
-  { id: "dua", vi: "nước dừa", en: "coconut water", color: "#dfe8d2" },
-  { id: "sua", vi: "sữa", en: "milk", color: "#fffdf6" },
-  { id: "loc", vi: "nước lọc", en: "water", color: "#b9d9e8" }
+  { id: "cam", vi: "nước cam", en: "orange juice" },
+  { id: "dua", vi: "nước dừa", en: "coconut water" },
+  { id: "sua", vi: "sữa", en: "milk" },
+  { id: "loc", vi: "nước lọc", en: "water" }
 ];
 
 // Who sits at the table, and what each of them drinks (places in DRINKS). The child always orders for itself last.

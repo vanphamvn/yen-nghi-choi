@@ -2,6 +2,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync, readdirSync, statSync } from "node:fs";
+import { note } from "../../goi-nuoc/art.js";
 import { DRINKS, TABLES, SUMS, money, orderOne, orderEnglish, orderAll } from "../../goi-nuoc/rules.js";
 
 const at = p => new URL("../../goi-nuoc/" + p, import.meta.url), read = p => readFileSync(at(p), "utf8");
@@ -29,7 +30,8 @@ test("the amount handed over is a real one and always gives change", () => {
 });
 
 test("money is a round token, never a banknote (DESIGN.md)", () => {
-  assert.doesNotMatch(read("art.js").match(/^export const note = .*$/m)[0], /<rect/);
+  assert.match(note("20.000"), /<circle/);
+  assert.doesNotMatch(note("20.000"), /<rect/);
   const wallet = read("../choi/mot-tuan/vi.svg"), amounts = [...wallet.matchAll(/<g transform="[^"]*">((?:(?!<\/g>).)*)<text[^>]*>(\d+)<\/text>/g)];
   assert.deepEqual(amounts.map(m => m[2]), ["100", "50", "20", "10"]);
   for (const [, shape] of amounts) assert.doesNotMatch(shape, /<rect/);
