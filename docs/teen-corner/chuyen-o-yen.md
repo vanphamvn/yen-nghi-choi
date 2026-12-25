@@ -1,0 +1,17 @@
+# Chuyện ở Yên
+
+21 short videos (22 to 32 seconds) made on photos of the café: `/choi/chuyen-o-yen/`. The owner asked to put them online on 25 December 2026.
+
+**Status: online by the owner's request. Nobody has checked the sound by ear or the wording with real teenagers yet. The page's own words (title, card, written versions) were not approved line by line.**
+
+- The camera is a teenager's eyes. The place is a real photo; hands, things and speech bubbles are drawn on top. No people, prices, payment codes or Christmas things.
+- Player and cards come from `/choi/chua-ai-chi/` (`page.js`, `chua-ai-chi.css`). A change there changes both pages.
+- The five thank-you videos (`cam-on-…`) stay offline: owner, 25 December 2026.
+- "Mất cái gì?", "Sáng với chiều khác chỗ nào?" and "Con gì đây?" end with an open question. Never put the answer in the written version; a test checks this.
+
+## Add a video
+
+1. Make a web copy: 720 × 1280, under 4.5 MB, with the index at the start of the file (`video/<name>.mp4`), and a cover of 432 × 768 under 80 kB (`hinh/<name>.jpg`).
+2. Add its `<li>` to `index.html`: title, length in seconds, and the story in words. `--cat` moves the crop of the cover.
+3. Add the name to the list in `tests/chuyen-o-yen.test.mjs`. Rows are full with 21 videos; check the last row when the number changes.
+4. Run `node --test tests/chuyen-o-yen.test.mjs` and `node_modules/.bin/playwright test -c playwright.chuyen-o-yen.config.mjs` (needs the installed Google Chrome).

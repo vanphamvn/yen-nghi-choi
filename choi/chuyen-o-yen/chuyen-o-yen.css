@@ -1,0 +1,7 @@
+/* Chuyện ở Yên: 21 short videos made on photos of the café. Cards and player come from /choi/chua-ai-chi/chua-ai-chi.css. */
+.wall{--nen:url(/choi/chuyen-o-yen/san.webp);--nen-at:50% 62%}
+/* these covers have no white frame, and their words stand high or low, so they show more of the picture; --cat moves the crop */
+.card img{width:100%;margin:0;aspect-ratio:3/4;object-position:50% var(--cat,22%)}
+/* 21 videos fill every row with 3 or 7 beside each other; with 2, the last one takes a whole row */
+@media (max-width:599px){.videos li:last-child{grid-column:1/-1}.videos li:last-child img{aspect-ratio:16/10;object-position:50% 72%}}
+@media (min-width:1000px){.videos{grid-template-columns:repeat(7,minmax(0,1fr))}.card b{font-size:18px}}
