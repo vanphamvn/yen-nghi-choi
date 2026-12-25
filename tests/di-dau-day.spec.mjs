@@ -23,13 +23,14 @@ const fits = page => page.evaluate(() => {
 });
 const good = { wide: false, long: false, small: [], outside: [], cut: [], words: [], cloud: [] };
 const names = Object.values(PLACE).map(([, wish]) => wish);
+/** What somebody wants must not stand anywhere on the page, also not in a label or in the line for screen readers. */
+const hidden = async page => expect(await page.evaluate(names => names.filter(wish => document.body.outerHTML.includes(wish)), names)).toEqual([]);
 /** Holds the cloud and gives back what it said. Nothing of it may be on the page before or after. */
 async function peek(page, during) {
-  const secret = () => page.locator("#nhin").innerHTML().then(html => names.filter(wish => html.includes(wish)));
-  expect(await secret()).toEqual([]);
+  await hidden(page);
   const b = await page.locator("#bung").boundingBox(); await page.mouse.move(b.x + b.width / 2, b.y + b.height / 2); await page.mouse.down();
   await expect(page.locator("#bung b")).toBeVisible(); const words = await page.locator("#bung b").textContent(); await during?.(); await page.mouse.up();
-  expect(await secret()).toEqual([]); return words;
+  await hidden(page); return words;
 }
 
 for (const [width, height, players] of [[320, 568, 5], [320, 640, 4], [390, 844, 3], [390, 844, 5], [844, 390, 4], [844, 390, 5], [768, 1024, 4], [1440, 900, 3], [1440, 900, 5]]) {
@@ -44,14 +45,14 @@ for (const [width, height, players] of [[320, 568, 5], [320, 640, 4], [390, 844,
     expect(new Set(wants).size).toBe(players);
     let turns = 0;
     while (await page.locator(".di").count()) {
-      await settle(); await check("turn " + (turns < 3 ? turns : "later"), false); const dots = page.locator(".di"), many = await dots.count();
+      await settle(); await hidden(page); await check("turn " + (turns < 3 ? turns : "later"), false); const dots = page.locator(".di"), many = await dots.count();
       await dots.nth(turns * 5 % many).tap(); turns++; expect(turns).toBeLessThan(36);
     }
-    expect(turns).toBeGreaterThanOrEqual(players * 2); await check("stuck"); await settle();
-    const arrived = await page.locator(".toi-noi b").textContent().catch(() => null);
+    expect(turns).toBeGreaterThanOrEqual(players * 2); await check("stuck"); await hidden(page); await settle();
+    const arrived = await page.locator(".toi-noi b").count() ? await page.locator(".toi-noi b").textContent() : null; // now and then the line reaches no place
     await page.tap("#hoi"); await expect(page.locator(".doan")).toHaveCount(8);
-    for (let k = 0; k < players; k++) { await settle(); await check("guess"); await page.locator(".doan").nth(k).tap(); }
-    await check("guessed"); await settle(); await page.tap("#thiet"); await check("end");
+    for (let k = 0; k < players; k++) { await settle(); await check("guess"); await hidden(page); await page.locator(".doan").nth(k).tap(); }
+    await check("guessed"); await hidden(page); await settle(); await page.tap("#thiet"); await check("end");
     const text = await page.locator("#ket").innerText(), winner = wants.findIndex(wish => arrived && wish.endsWith(Object.values(PLACE).find(([name]) => name === arrived)[1]));
     expect(await page.locator("#bungai li").count()).toBe(players); for (const [who, wish] of wants.entries()) await expect(page.locator("#bungai li").nth(who)).toContainText(wish.replace("Muốn ", ""));
     if (winner < 0) expect(text).toMatch(/hổng ai muốn|ngồi lại Yên/); else { await expect(page.locator(".thang")).toHaveCount(1); await expect(page.locator("#bungai li").nth(winner)).toHaveClass("thang"); }
