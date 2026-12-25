@@ -129,9 +129,10 @@ for (const [width, height] of [[320, 568], [360, 740], [740, 360], [768, 1024], 
     await page.evaluate(() => document.fonts.ready);
     const check = async (where, root) => expect(await page.evaluate(root => {
       const box = node => node.getBoundingClientRect(), all = document.querySelector(root), shown = [...all.querySelectorAll("p,button,mark")].filter(node => node.getClientRects().length && node.textContent);
-      const bubble = box(document.querySelector("#bubble")), wall = box(document.querySelector(".behind"));
+      const bubble = box(document.querySelector("#bubble")), wall = box(document.querySelector("#stage"));
       return {
-        wide: Math.max(0, all.scrollWidth - all.clientWidth, document.documentElement.scrollWidth - innerWidth),
+        // the table runs to both edges of the screen, past #play; only the blackboard scrolls by itself
+        wide: Math.max(0, all.matches("dialog") ? all.scrollWidth - all.clientWidth : 0, document.documentElement.scrollWidth - innerWidth),
         cut: shown.filter(node => box(node).left < -.5 || box(node).right > innerWidth + .5 || getComputedStyle(node).display !== "inline" && node.scrollWidth > node.clientWidth + 1).map(node => node.textContent),
         small: shown.filter(node => node.matches("button") && (box(node).width < 43.5 || box(node).height < 43.5)).map(node => node.textContent),
         bubble: bubble.top >= wall.top && bubble.bottom <= wall.bottom && bubble.right <= wall.right

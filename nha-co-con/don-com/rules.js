@@ -30,9 +30,9 @@ export const SOUNDS = { 2: "hai", 3: "ba", 4: "bon", 5: "nam", 6: "sau", 7: "bay
 export const countEnglish = n => big(EN.slice(1, n + 1).join(", ")) + " bowls.";
 export const countAloud = n => big(VI.slice(1, n + 1).join(", ")) + " cái chén.";
 
-// seats at equal distances around an oval table; the first one is nearest to the child, at the bottom
-export const TABLE = { width: 360, height: 320, x: 180, y: 160 };
-export function seats(many, a = 96, b = 76) {
+// seats at equal distances around a round table; the first one is nearest to the child, at the bottom
+export const TABLE = { width: 360, height: 348, x: 180, y: 174 };
+export function seats(many, a = 84, b = 84) {
   const fine = 720, path = [0];
   const at = i => { const t = Math.PI / 2 + i / fine * 2 * Math.PI; return [Math.cos(t), Math.sin(t)]; };
   for (let i = 1; i <= fine; i++) { const [x, y] = at(i), [u, v] = at(i - 1); path.push(path[i - 1] + Math.hypot((x - u) * a, (y - v) * b)); }

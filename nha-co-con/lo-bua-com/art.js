@@ -1,29 +1,16 @@
-// The hungry one at the table and the dishes, in the paper-cut style of Góc chơi. Decoration only: the words say the same thing.
-const SKIN = "#e3ae7c", SHADE = "#cf9764", K = "#171a1c", P = "#fffdf6", G = "#40561f", L = "#7d8f3a", R = "#b8322b", Y = "#f0c14b", W = "#644629", C = "#7a3b1c", E = "#b9ad90", BLUE = "#3f6f9a", CLAY = "#d3dddb";
-const shape = (d, fill) => `<path d="${d}" fill="${fill}"/>`;
-const line = (d, stroke, width = 3) => `<path d="${d}" fill="none" stroke="${stroke}" stroke-width="${width}" stroke-linecap="round" stroke-linejoin="round"/>`;
-const oval = (x, y, a, b, fill, turn = 0) => `<ellipse cx="${x}" cy="${y}" rx="${a}" ry="${b}" fill="${fill}"${turn ? ` transform="rotate(${turn} ${x} ${y})"` : ""}/>`;
-const card = inner => `<svg viewBox="0 0 64 52" aria-hidden="true">${inner}</svg>`;
+// The dishes, seen from straight above. Decoration only: the words say the same thing.
+import { circle, ring, shape, stroke, put, plate, thing } from "../ban/ve.js";
+import { box, oval, dots, rice, omelette } from "../ban/do.js";
 
-// one hand over the mouth: whatever there is to say about the food stays in there
-export const HUNGRY = `<svg viewBox="0 0 320 190" preserveAspectRatio="xMinYMax meet">
-  <g class="cut">${shape("M10 190v-20q2-36 42-41h60q40 5 42 41v20z", BLUE)}${shape("M70 106h24v22q-12 12-24 0z", SHADE)}${shape("M58 126 82 150 66 160 50 130zM106 126 82 150 98 160 114 130z", "#cfe0ea")}</g>
-  <g class="cut">${oval(55, 86, 6, 9, SHADE)}${oval(109, 86, 6, 9, SHADE)}${oval(82, 84, 27, 31, SKIN)}</g>
-  <g class="cut">${shape("M54 80q-6-40 28-40 36 0 28 40-3-14-9-19-18 6-39-2-6 7-8 21z", K)}</g>
-  ${line("M64 73q7-5 13-2M88 71q7-3 13 2", K, 2.8)}${oval(71, 83, 2.9, 3.1, K)}${oval(94, 83, 2.9, 3.1, K)}
-  <g class="cut">${line("M138 182 104 122", "#356084", 23)}${line("M108 129 102 116", SKIN, 15)}${shape("M66 96q18-7 36-2 9 4 9 13 0 11-13 12-20 2-32-7-7-9 0-16z", SKIN)}${line("M68 103h22M69 109h21", SHADE, 1.8)}</g>
-  <g class="cut">${line("M26 186 74 178", "#356084", 22)}${oval(82, 177, 11, 9, SKIN)}</g></svg>`;
-
-const plate = inner => oval(32, 36, 29, 12, E) + oval(32, 34, 29, 12, P) + oval(32, 33.500, 22, 8, "#e9e2cd") + inner;
-const bowl = (soup, inner) => shape("M6 24h52q-2 24-18 25H24Q8 48 6 24z", CLAY) + line("M11 34q21 9 42 0", BLUE, 2.4) + oval(32, 24, 26, 9, "#f4f6f2") + oval(32, 24.500, 22.500, 6.800, soup) + inner;
-const bit = (x, y, w, h, fill, turn = 0) => `<rect x="${x - w / 2}" y="${y - h / 2}" width="${w}" height="${h}" rx="2.200" fill="${fill}" transform="rotate(${turn} ${x} ${y})"/>`;
-const dots = (list, fill, r = 1.500) => list.map(([x, y]) => oval(x, y, r, r, fill)).join("");
+const GREEN = "#3f7d3a", LIGHT = "#6da34f", RED = "#cf3a2c";
+const dish = plate(48), bowl = soup => plate(47) + circle(0, 0, 37, "#e3e8ea") + circle(0, 0, 34, soup);
+const cube = (x, y, turn, top, side) => put(x, y, turn, 1, box(-11, -9, 23, 21, side, 3) + box(-11, -11, 22, 19, top, 3));
 export const PICTURES = {
-  com: card(shape("M12 24Q14 5 32 5t20 19z", "#f1ead4") + line("M22 14l3-1M31 10l3 1M38 16l3-1M27 19l3 1M44 20l2-1", "#d8ceb4", 1.800) + shape("M6 24h52q-2 24-18 25H24Q8 48 6 24z", CLAY) + line("M6.500 25h51", "#a9b8b8", 1.500) + line("M11 34q21 9 42 0", BLUE, 2.4)),
-  "trung-chien": card(plate(shape("M9 31Q10 18 30 17q24-1 25 12 0 11-24 12Q9 41 9 31z", "#d99a2c") + shape("M9 29Q11 16 30 15q24 0 25 12 0 10-24 11Q9 38 9 29z", Y) + line("M20 23q5-3 9 0M36 30q6 2 11-2", "#d08a2a", 2.4) + [[17, 30], [27, 28], [33, 20], [42, 22], [47, 27], [24, 34]].map(([x, y], i) => bit(x, y, 4.500, 2.400, G, i * 50)).join(""))),
-  "dau-hu-sot-ca": card(plate(shape("M9 34q3-10 24-10t23 9q-2 9-24 9T9 34z", R) + bit(20, 28, 14, 11, "#d99a4a", -10) + bit(20, 26, 12, 8, "#efc98d", -10) + bit(42, 28, 14, 11, "#d99a4a", 9) + bit(42, 26, 12, 8, "#efc98d", 9) + bit(31, 20, 14, 11, "#d99a4a", 3) + bit(31, 18, 12, 8, "#f3d6a3", 3) + shape("M25 34q7-5 14 0-6 6-14 0z", "#d9503f") + dots([[15, 35], [47, 35], [32, 27]], G, 1.700))),
-  "thit-kho": card(line("M4 25h7M53 25h7", W, 5) + shape("M8 22h48q1 26-14 27H22Q7 48 8 22z", "#8a4a2a") + line("M12 38q20 8 40 0", "#6f351c", 2) + oval(32, 22, 24, 9, "#5d2c17") + oval(32, 23, 20, 6.500, "#a4572a") + bit(22, 21, 13, 8, C, -8) + bit(22, 18.500, 13, 3, "#e8bd8c", -8) + bit(41, 21, 13, 8, C, 10) + bit(41, 18.500, 13, 3, "#e8bd8c", 10) + bit(32, 17, 13, 8, "#8f4722", 0) + bit(32, 14, 13, 3, "#f0cda3", 0) + dots([[20, 23], [26, 22], [31, 19], [38, 22], [44, 23], [35, 17]], K, 1)),
-  "rau-luoc": card(plate(line("M12 33Q24 16 46 22M14 36Q30 22 52 30M16 28Q32 12 48 27M22 38Q36 30 50 34M12 31Q28 34 42 18", G, 3.800) + line("M14 34Q30 18 50 26M20 37Q34 24 46 20M18 26Q34 24 52 33", L, 3) + [[20, 21, 30], [33, 15, -8], [46, 20, 40], [51, 31, 80], [14, 30, -30]].map(([x, y, turn]) => oval(x, y, 3.600, 7, G, turn)).join(""))),
-  "canh-cai": card(bowl("#e6dfae", line("M16 24q6-7 12-2M34 27q8-7 15-3", "#cfdca0", 4) + [[17, 21, 60], [28, 19, 80], [44, 20, 105], [49, 25, 70], [24, 27, 95]].map(([x, y, turn], i) => oval(x, y, 3.800, 7, i % 2 ? L : G, turn)).join("") + dots([[35, 21], [39, 26.500], [31, 25], [17, 26]], "#a8653f", 3.200))),
-  "canh-trung": card(bowl("#e59a55", shape("M14 24q7-7 13 0-6 5-13 0zM39 21q7-6 12 2-7 4-12-2z", R) + line("M27 20q5-4 9 0t7 6M22 28q7-3 13 0M17 20q3-2 6-1", "#f7d976", 3) + dots([[33, 25], [44, 27], [24, 21], [37, 18]], G, 1.700)))
+  com: thing(rice),
+  "trung-chien": thing(dish + put(2, 0, 0, .98, omelette)),
+  "dau-hu-sot-ca": thing(dish + shape("M-35 2C-37 -20 -16 -33 4 -33C26 -32 38 -16 35 3C33 22 14 34 -4 33C-22 32 -34 20 -35 2Z", RED) + shape("M-24 14C-14 26 8 28 22 16C12 22 -10 24 -24 14Z", "#ea6d58") + cube(-14, -11, -12, "#f3d08c", "#b9782c") + cube(14, -12, 14, "#efc67c", "#b9782c") + cube(-1, 14, 5, "#f6d99c", "#b9782c") + dots([[-27, 9], [24, 11], [1, -25], [-2, 0], [28, -3]], 3.4, LIGHT)),
+  "thit-kho": thing(stroke("M-50 0H50", "#5b2e18", 13) + circle(0, 0, 43, "#7a4022") + circle(0, 0, 35, "#4d2512") + circle(0, 0, 32, "#8a4a22") + [[-13, -10, -20], [12, -12, 16], [-10, 13, 24], [14, 12, -12]].map(([x, y, turn]) => put(x, y, turn, 1, box(-10, -9, 21, 19, "#5b2712", 3) + box(-10, -10, 20, 17, "#a8552c", 3) + box(-10, -10, 20, 5, "#f0cda3", 2))).join("") + dots([[0, 0], [-24, 2], [24, 1], [1, -22], [2, 24], [-3, -9]], 2, "#1d120b")),
+  "rau-luoc": thing(dish + stroke("M-30 8C-18 -22 10 -30 30 -10M-28 -8C-10 14 14 20 32 6M-22 22C-6 0 16 -6 28 -20M-12 -28C-16 -4 0 18 18 27M-32 0C-12 -10 12 4 26 18", GREEN, 5.4) + stroke("M-20 -20C-2 -14 14 4 14 26M-26 16C-8 10 14 -12 20 -26M-6 30C2 12 20 4 33 -2", LIGHT, 4) + [[-20, -14, -40], [18, -20, 50], [22, 15, 120], [-14, 20, -140], [2, -2, 10]].map(([x, y, turn]) => oval(x, y, 5, 11, GREEN, turn)).join("")),
+  "canh-cai": thing(bowl("#e6e2b4") + [[-14, -12, -50], [12, -14, 40], [18, 10, 110], [-10, 16, -120], [0, 0, 20]].map(([x, y, turn], i) => put(x, y, turn, 1, shape("M0 14C-12 6 -11 -10 0 -17C11 -10 12 6 0 14Z", i % 2 ? LIGHT : GREEN) + stroke("M0 16V-8", "#e4efcf", 3))).join("") + dots([[0, -24], [-25, 3], [3, 25], [26, -4], [4, 13]], 4.4, "#a5643c")),
+  "canh-trung": thing(bowl("#e88f45") + [[-15, -12, -30], [15, -8, 50], [-3, 17, 160]].map(([x, y, turn]) => put(x, y, turn, 1, shape("M-12 5A13 13 0 0 1 12 5Z", RED) + shape("M-7 3A8 8 0 0 1 7 3Z", "#f0907c"))).join("") + stroke("M-28 6q8 -8 14 0t12 0M2 -24q8 6 14 2M10 14q8 -6 14 0M-10 -1q8 -6 14 0", "#f9dc7e", 5) + dots([[-24, -6], [2, 4], [25, 6], [-16, 22], [2, -14]], 3.2, LIGHT))
 };

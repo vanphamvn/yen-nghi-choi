@@ -35,12 +35,12 @@ test("wiping: one tap a stain, wherever the finger lands on the table; the keybo
 test("wiping by rubbing sideways also works, and letting go wipes nothing extra", async ({ page }) => {
   await page.goto(PAGE);
   await page.locator("#scene").scrollIntoViewIfNeeded();
-  const box = await page.locator("#scene").boundingBox(), at = (x, y) => [box.x + x / 360 * box.width, box.y + y / 320 * box.height];
+  const box = await page.locator("#scene").boundingBox(), at = (x, y) => [box.x + x / 360 * box.width, box.y + y / 348 * box.height];
   const stains = () => page.locator("#table g[transform*='scale(1.55)']").count();
   expect(await stains()).toBe(5);
-  await page.mouse.move(...at(80, 104));
+  await page.mouse.move(...at(84, 121));
   await page.mouse.down();
-  await page.mouse.move(...at(275, 104), { steps: 24 });
+  await page.mouse.move(...at(275, 121), { steps: 24 });
   await page.mouse.up();
   expect(await stains()).toBe(3); // the two at the top
 });

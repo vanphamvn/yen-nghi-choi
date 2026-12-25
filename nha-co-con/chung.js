@@ -35,7 +35,7 @@ export function stage({ hints, paint, reset = () => {}, silence = () => {} }) {
   return { now, speak, show, draw, then, open() { $("play").hidden = false; draw(); } };
 }
 
-// a card to tap on the counter: picture above, name below, and a price if the tool has one. Look: .pick in chung.css
+// a card to tap on the counter: picture above, name below, and a price if the tool has one. Look: .pick in ban/ban.css
 export const picture = svg => make("span", { className: "pic", innerHTML: svg });
 export function pick(svg, name, act, price) {
   const node = make("button", { type: "button", className: "pick" }, picture(svg), make("span", { className: "name", textContent: name }));

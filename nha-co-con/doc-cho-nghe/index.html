@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#f2f1ea">
+<meta name="theme-color" content="#4b6883">
 <meta name="description" content="Truyện ngắn có hình, tiếng Việt với tiếng Anh. Con đọc, ba mẹ ngồi nghe, khoan đọc giùm.">
 <meta name="referrer" content="no-referrer">
 <meta property="og:type" content="website">
@@ -16,14 +16,13 @@
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Một em nhỏ cầm cuốn sách đọc lớn, ba ngồi kế bên nghe, bên cạnh là dòng chữ Để con đọc cho nghe.">
+<meta property="og:image:alt" content="Cái nón lá với cuốn sách mở trên bàn tròn ngoài sân, nhìn từ trên xuống, bên cạnh là dòng chữ Để con đọc cho nghe.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,900;1,9..144,400&display=swap">
-<link rel="stylesheet" href="/choi/choi.css">
-<link rel="stylesheet" href="/nha-co-con/chung.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bevan&family=Podkova:wght@500;700;800&display=swap">
+<link rel="stylesheet" href="/nha-co-con/ban/ban.css">
 <link rel="stylesheet" href="/nha-co-con/doc-cho-nghe/doc-cho-nghe.css">
 <title>Để con đọc cho nghe | Yên Coffee &amp; Tea</title>
 <link rel="canonical" href="https://yencafeday.com/nha-co-con/doc-cho-nghe/">
@@ -39,11 +38,11 @@
   </div>
 
   <section class="start" id="shelf" aria-labelledby="shelf-title" hidden>
-    <div class="shelf">
-      <h2 id="shelf-title">Con lựa truyện</h2>
-      <p class="hint">Truyện nào cũng có tiếng Việt với tiếng Anh.</p>
+    <div class="shelf-top"><h2 id="shelf-title">Con lựa truyện</h2><p>Truyện nào cũng có tiếng Việt với tiếng Anh.</p></div>
+    <div class="stage" id="stage">
+      <div class="scene" id="scene" aria-hidden="true"></div>
       <ul class="stories" id="stories"></ul>
-      <p class="fine" id="trouble" role="status"></p>
+      <p class="trouble" id="trouble" role="status"></p>
     </div>
     <div class="paper roles">
       <p><b>Con</b> đọc lớn lên, tự lật trang.</p>

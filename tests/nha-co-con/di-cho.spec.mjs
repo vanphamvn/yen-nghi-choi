@@ -138,7 +138,7 @@ for (const [width, height] of [[320, 640], [360, 740], [390, 844], [768, 1024], 
       const report = await page.evaluate(limit => {
         const box = node => node.getBoundingClientRect(), name = node => node.tagName + " " + node.textContent.trim().slice(0, 30);
         const shown = [...document.querySelectorAll("main a,main button,main p,main li,h1,h2,h3,.steps span,.price,.name")].filter(node => node.getClientRects().length && node.textContent.trim());
-        const bubble = box(document.querySelector("#bubble")), wall = box(document.querySelector(".behind"));
+        const bubble = box(document.querySelector("#bubble")), wall = box(document.querySelector("#stage"));
         return {
           page: document.documentElement.scrollWidth,
           outside: shown.filter(node => box(node).right > limit + .5 || box(node).left < -.5 || node.scrollWidth > node.clientWidth + 1 && getComputedStyle(node).display !== "inline").map(name),

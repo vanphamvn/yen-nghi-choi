@@ -1,7 +1,8 @@
-// Để con soạn cặp: practise on a paper table, then make tomorrow's list and carry it to the real bag.
+// Để con soạn cặp: practise with things on the table, then make tomorrow's list and carry it to the real bag.
 // Everything is in memory only; the subjects of the week are in the address of the page.
 import { TABLE, MORE, REAL, SUBJECTS, SCHOOL_DAYS, DAYS, TRY, MADE_UP, EMPTY, thing, subject, dayOf, names, needed, why, carry, tapSubject, tapThing, toHash, fromHash, tomorrow, nextSchoolDay, big } from "./rules.js";
-import { PARENT, PICTURES } from "./art.js";
+import { PICTURES } from "./art.js";
+import { YARD } from "/nha-co-con/ban/ve.js";
 import { $, make, line, button, stage, voice, shareButton } from "/nha-co-con/chung.js";
 
 const HINTS = {
@@ -75,14 +76,14 @@ function paint(step) {
   for (const node of $("table").children) { node.setAttribute("aria-pressed", inBag.includes(node.dataset.id)); node.disabled = step === "giay"; }
 }
 
-// a thing on the table or on the list; once pressed it sticks out of the bag
+// a thing on the table or on the list; once pressed it lies in the open bag
 const tile = (it, act) => {
-  const node = make("button", { type: "button", className: "thing" }, make("span", { className: "pic", innerHTML: PICTURES[it.id] }), make("span", { textContent: big(it.vi) }));
+  const node = make("button", { type: "button", className: "pick thing" }, make("span", { className: "pic", innerHTML: PICTURES[it.id] }), make("span", { className: "name", textContent: big(it.vi) }));
   node.dataset.id = it.id;
   node.addEventListener("click", act);
   return node;
 };
-$("seller").innerHTML = PARENT;
+$("scene").innerHTML = YARD;
 $("table").append(...TABLE.map(({ id, vi }) => tile({ id, vi }, () => {
   tapped = id;
   if (now.step === "tim" || now.step === "anh") bag = [id];

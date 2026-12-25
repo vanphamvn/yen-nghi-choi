@@ -41,7 +41,7 @@ test("the English count has a sound for every family, and nothing is left over",
 
 test("every seat is on the picture and none covers its neighbour, up to ten people and two guests", () => {
   for (let n = FEW; n <= MANY + 2; n++) {
-    const stools = seats(n).map(it => [TABLE.x + it.x * 151, TABLE.y + it.y * 131]);
+    const stools = seats(n).map(it => [TABLE.x + it.x * 148, TABLE.y + it.y * 148]);
     assert.equal(stools.length, n);
     stools.forEach(([x, y], i) => {
       assert.ok(x > 24 && x < TABLE.width - 24 && y > 24 && y < TABLE.height - 24, `${n}: seat ${i + 1}`);

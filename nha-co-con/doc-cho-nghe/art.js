@@ -1,4 +1,5 @@
 // The people, the animals and the things in our own stories, in the paper-cut style of Góc chơi.
+// They keep that style in the yard too: picture books lying on the table (the one place in Nhà có con with people and animals).
 // Loaded together with a story, never before. Decoration only: the words tell the same story.
 export const SKIN = "#e3ae7c", SHADE = "#cf9764", K = "#171a1c", P = "#fffdf6", G = "#40561f", L = "#7d8f3a", R = "#b8322b", W = "#644629", B = "#6a2028", STRAW = "#ead9a6", REED = "#c9b06f", GREY = "#b9b6ad", PINK = "#e58fa0", ROSE = "#c4637a";
 export const shape = (d, fill) => `<path d="${d}" fill="${fill}"/>`;

@@ -1,7 +1,8 @@
-// Để con đi chợ: practise at a paper market stall, then carry a list of three pictures to the real one.
+// Để con đi chợ: practise with things on the table, then carry a list of three pictures to the real one.
 // Everything is in memory only; the list to carry is in the address of the page.
 import { GOODS, TET, TRIPS, BUDGET, MOST, beforeTet, money, big, total, askPrice, buyAll, verdict, toHash, fromHash } from "./rules.js";
-import { SELLER, PICTURES } from "./art.js";
+import { PICTURES } from "./art.js";
+import { YARD } from "/nha-co-con/ban/ve.js";
 import { $, make, line, button, stage, picture as frame, pick, voice, shareButton } from "/nha-co-con/chung.js";
 
 const HINTS = {
@@ -67,6 +68,8 @@ const DRAW = {
 };
 
 function paint(step) {
+  // the prices are made up, so those steps lie on a table at home and never in Yên's yard
+  $("stage").dataset.at = ["gia", "tien", "giay"].includes(step) ? "home" : "yard";
   DRAW[step]();
   const shown = step === "gia" && !picked.length ? [GOODS[2]] : picked;
   [...$("goods").children].forEach((node, i) => {
@@ -76,7 +79,7 @@ function paint(step) {
   });
 }
 
-$("seller").innerHTML = SELLER;
+$("scene").innerHTML = YARD;
 $("goods").append(...GOODS.map(it => {
   return pick(PICTURES[it.id], big(it.vi), () => {
     const many = now.step === "tien" || now.step === "nho";
@@ -98,7 +101,7 @@ function drawChoices() {
   $("open").disabled = !list.length;
 }
 const choice = it => {
-  const node = make("button", { type: "button", className: "choice" }, picture(it), make("span", { textContent: big(it.vi) }));
+  const node = make("button", { type: "button", className: "pick choice" }, picture(it), make("span", { className: "name", textContent: big(it.vi) }));
   node.dataset.id = it.id;
   node.addEventListener("click", () => {
     $("full").textContent = "";

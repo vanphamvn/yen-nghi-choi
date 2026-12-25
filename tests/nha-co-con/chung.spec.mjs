@@ -21,7 +21,7 @@ const report = page => page.evaluate(() => {
   const shown = [...document.querySelectorAll("main a,main button,main input,main select,main p,main li,main label,main b,h1,h2,h3")].filter(node => node.getClientRects().length && getComputedStyle(node).opacity !== "0");
   const worded = shown.filter(node => node.textContent.trim());
   const taps = [...shown.filter(node => node.matches("a,button,select,input:not([type=radio],[type=checkbox])")), ...document.querySelectorAll(".steps span")].filter(node => node.getClientRects().length && getComputedStyle(node).display !== "inline");
-  const bubble = document.querySelector("#bubble"), wall = document.querySelector(".stage,.behind");
+  const bubble = document.querySelector("#bubble"), wall = document.querySelector(".stage");
   const inside = !bubble || !wall || !bubble.getClientRects().length || box(bubble).top >= box(wall).top && box(bubble).bottom <= box(wall).bottom && box(bubble).right <= box(wall).right;
   return {
     wide: document.documentElement.scrollWidth - innerWidth,

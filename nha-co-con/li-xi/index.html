@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#f2f1ea">
+<meta name="theme-color" content="#4b6883">
 <meta name="description" content="Con đếm, chia ba bao, tính coi mấy tháng nữa đủ mua. Ba mẹ khoan “để mẹ giữ giùm cho”.">
 <meta name="referrer" content="no-referrer">
 <meta property="og:type" content="website">
@@ -16,14 +16,13 @@
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Một em nhỏ ôm bao lì xì đỏ, trước mặt là ba cái bao, bên cạnh là dòng chữ Để con giữ lì xì.">
+<meta property="og:image:alt" content="Ba cái bao lì xì với hai thẻ tiền tròn trên bàn tròn ngoài sân, nhìn từ trên xuống, bên cạnh là dòng chữ Để con giữ lì xì.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,900;1,9..144,400&display=swap">
-<link rel="stylesheet" href="/choi/choi.css">
-<link rel="stylesheet" href="/nha-co-con/chung.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bevan&family=Podkova:wght@500;700;800&display=swap">
+<link rel="stylesheet" href="/nha-co-con/ban/ban.css">
 <link rel="stylesheet" href="/nha-co-con/li-xi/li-xi.css">
 <title>Để con giữ lì xì | Yên Coffee &amp; Tea</title>
 <link rel="canonical" href="https://yencafeday.com/nha-co-con/li-xi/">
@@ -41,20 +40,18 @@
   <section class="play" id="play" aria-label="Chơi thử ở nhà" hidden>
     <fieldset class="steps">
       <legend>Tập bằng tiền Yên bịa trước. Con tính, ba mẹ ngồi coi.</legend>
-      <label><input type="radio" name="step" value="dem" checked><span><b>1</b>Đếm tiền</span></label>
-      <label><input type="radio" name="step" value="chia"><span><b>2</b>Chia ba bao</span></label>
-      <label><input type="radio" name="step" value="thang"><span><b>3</b>Mấy tháng</span></label>
-      <label><input type="radio" name="step" value="giay"><span><b>4</b>Viết ra giấy</span></label>
-      <label><input type="radio" name="step" value="anh"><span><b>5</b>Tiếng Anh</span></label>
+      <label><input type="radio" name="step" value="dem" checked><span><b>7 <i>tuổi</i></b>Đếm tiền</span></label>
+      <label><input type="radio" name="step" value="chia"><span><b>8 <i>tuổi</i></b>Chia ba bao</span></label>
+      <label><input type="radio" name="step" value="thang"><span><b>9 <i>tuổi</i></b>Mấy tháng</span></label>
+      <label><input type="radio" name="step" value="giay"><span><b>9, 10 <i>tuổi</i></b>Viết ra giấy</span></label>
+      <label><input type="radio" name="step" value="anh"><span><b>mọi <i>tuổi</i></b>Tiếng Anh</span></label>
     </fieldset>
 
-    <div class="counter home-mat">
-      <div class="behind"><div class="seller" id="seller" aria-hidden="true"></div><p class="bubble" id="bubble" role="status"></p></div>
-      <div class="top-of-counter mat">
-        <div class="tokens" id="tokens" role="group" aria-label="Thẻ tiền trên chiếu"></div>
-        <div class="bags" id="bags" role="group" aria-label="Ba cái bao" hidden></div>
-        <div class="things" id="things" role="group" aria-label="Món con muốn mua" hidden></div>
-      </div>
+    <div class="stage wide" id="stage" data-at="home">
+      <p class="bubble" id="bubble" role="status"></p>
+      <div class="tokens" id="tokens" role="group" aria-label="Thẻ tiền trên bàn"></div>
+      <div class="picks" id="bags" role="group" aria-label="Ba cái bao" hidden></div>
+      <div class="picks" id="things" role="group" aria-label="Món con muốn mua" hidden></div>
     </div>
 
     <div class="paper">

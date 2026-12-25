@@ -1,7 +1,7 @@
 // Để con giữ lì xì: count round tokens, split it into three envelopes, work out how long to save.
-// Everything is in memory only, and every amount is made up. The page never asks for a real one.
+// Everything is in memory only, and every amount is made up, so all of it lies on a table at home (data-at="home"), never in Yên's yard. The page never asks for a real one.
 import { PILES, BAGS, THINGS, money, big, total, groups, inBag, tell, missing, months, rest, grow, english, season } from "./rules.js";
-import { MOTHER, BAG_PICTURES, PICTURES } from "./art.js";
+import { BAG_PICTURES, PICTURES } from "./art.js";
 import { $, make, line, button, stage, voice, shareButton } from "/nha-co-con/chung.js";
 
 const HINTS = {
@@ -88,9 +88,8 @@ function paint(step) {
   DRAW[step]();
 }
 
-$("seller").innerHTML = MOTHER;
 $("bags").append(...BAGS.map((bag, i) => {
-  const node = make("button", { type: "button", className: "bag" }, make("span", { className: "pic", innerHTML: BAG_PICTURES[bag.id] }), make("b", { textContent: bag.vi }), make("small"));
+  const node = make("button", { type: "button", className: "pick bag" }, make("span", { className: "pic", innerHTML: BAG_PICTURES[bag.id] }), make("b", { className: "name", textContent: bag.vi }), make("small", { className: "price" }));
   node.addEventListener("click", () => {
     put.push(i);
     draw();
@@ -98,7 +97,7 @@ $("bags").append(...BAGS.map((bag, i) => {
   return node;
 }));
 $("things").append(...THINGS.map((it, i) => {
-  const node = make("button", { type: "button", className: "thing" }, make("span", { className: "pic", innerHTML: PICTURES[it.id] }), make("span", { className: "words" }, make("span", { textContent: big(it.vi) }), make("span", { className: "price", textContent: money(it.price) })));
+  const node = make("button", { type: "button", className: "pick thing" }, make("span", { className: "pic", innerHTML: PICTURES[it.id] }), make("span", { className: "name", textContent: big(it.vi) }), make("span", { className: "price", textContent: money(it.price) }));
   node.addEventListener("click", () => { wish = i; now.said = false; draw(); });
   return node;
 }));

@@ -1,7 +1,8 @@
 // Để con lo bữa cơm: choose three dishes, count, shop, plan the hour, cook, read the recipe in English.
 // Everything is in memory only; the dinner itself is in the address of the page.
 import { MAINS, GREENS, OFF, START, PEOPLE, BUDGET, DINNER, money, big, find, dishes, shopping, total, verdict, swaps, cheapest, cups, cooking, clock, timeline, toHash, fromHash } from "./rules.js";
-import { HUNGRY, PICTURES } from "./art.js";
+import { PICTURES } from "./art.js";
+import { YARD } from "/nha-co-con/ban/ve.js";
 import { $, make, line, button, stage, pick, picture, voice, shareButton } from "/nha-co-con/chung.js";
 
 const HINTS = {
@@ -124,13 +125,15 @@ async function sendList() {
 }
 
 function paint(step) {
+  // prices and a budget are made up, so those steps lie on a table at home and never in Yên's yard
+  $("stage").dataset.at = ["tien", "mua"].includes(step) ? "home" : "yard";
   $("menu").hidden = step !== "mon";
   $("order").hidden = step !== "gio" || now.said;
   $("tray").hidden = !$("menu").hidden || !$("order").hidden;
   const [main, green] = dishes(plan), all = [{ id: "com", vi: "cơm" }, main, green];
   MAINS.forEach((it, i) => $("mains").children[i].setAttribute("aria-pressed", it === main));
   GREENS.forEach((it, i) => $("greens").children[i].setAttribute("aria-pressed", it === green));
-  $("tray").replaceChildren(...all.map(it => make("li", {}, picture(PICTURES[it.id]), make("span", { textContent: big(it.vi) }))));
+  $("tray").replaceChildren(...all.map(it => make("li", { className: "pick" }, picture(PICTURES[it.id]), make("span", { className: "name", textContent: big(it.vi) }))));
   if (step === "gio") $("order").replaceChildren(...[main, green, all[0]].map(it => {
     const node = pick(PICTURES[it.id], big(it.vi), () => change("bac-" + it.id, () => { guess = it.id; now.said = it.id === "com"; }));
     node.dataset.key = "bac-" + it.id;
@@ -140,7 +143,7 @@ function paint(step) {
   DRAW[step]();
 }
 
-$("seller").innerHTML = HUNGRY;
+$("scene").innerHTML = YARD;
 for (const [part, list, box] of [["main", MAINS, "mains"], ["green", GREENS, "greens"]]) $(box).append(...list.map(it => pick(PICTURES[it.id], big(it.vi), () => { plan[part] = it.id; touched = true; bought.clear(); remember(); draw(); })));
 open();
 

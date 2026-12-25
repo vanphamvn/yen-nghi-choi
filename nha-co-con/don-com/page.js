@@ -1,7 +1,7 @@
 // Để con dọn cơm: wipe the table, one spoon each, how many bowls, one guest more. Everything is in memory only.
 // The picture is drawn again after every tap; the buttons over it stay, so the focus stays too.
 import { FEW, MANY, START, THINGS, CHANGES, SOUNDS, TABLE, big, say, count, laid, forGuest, verdict, question, sum, countEnglish, countAloud, seats } from "./rules.js";
-import { BOWL, STACK, PICTURES, TOP, EMPTY, DIRT, CLOTH, stool, hat, table, tray, middle } from "./art.js";
+import { BOWL, STACK, PICTURES, TOP, EMPTY, DIRT, CLOTH, seat, hat, tabletop, tray, middle } from "./art.js";
 import { $, make, line, button, stage, voice, shareButton } from "/nha-co-con/chung.js";
 
 const HINTS = {
@@ -33,9 +33,9 @@ function lay({ guests = 0, on = {}, middles = [], dirt = [], wait = false, numbe
   const wide = kinds.length > 1 ? 56 : kinds[0] === "muong" ? 24 : 36, most = kinds.length > 1 ? 1.3 : kinds[0] === "muong" ? 1.7 : 1.6;
   const size = Math.min(most, places[0].space / wide);
   const drop = (key, inner) => { drawn.add(key); return `<g${same && !before.has(key) ? ' class="new"' : ""}>${inner}</g>`; };
-  const sit = places.map((it, i) => drop("nguoi" + i, `<g transform="translate(${x + it.x * 151} ${y + it.y * 131})">${i < people ? stool(i) : hat}</g>`));
-  const things = places.map((it, i) => `<g transform="translate(${x + it.x * 96} ${y + it.y * 77}) rotate(${it.turn}) scale(${size})">${wait && !on.muong.includes(i) ? EMPTY : ""}${kinds.filter(id => on[id].includes(i)).map(id => drop(id + i, id === "muong" && kinds.length > 1 ? `<g transform="translate(-23 0)">${TOP.muong}</g>` : TOP[id])).join("")}${numbers ? `<text transform="rotate(${-it.turn})" text-anchor="middle" y="6.500" font-size="18" font-weight="700" fill="#6a2028">${i + 1}</text>` : ""}</g>`);
-  $("table").innerHTML = sit.join("") + table + dirt.map(i => `<g transform="translate(${DIRT[i][0]} ${DIRT[i][1]}) scale(1.55)">${DIRT[i][2]}</g>`).join("") + (middles.length ? tray + middles.map(id => drop(id, middle[id])).join("") : "") + things.join("");
+  const sit = places.map((it, i) => drop("nguoi" + i, seat(x + it.x * 148, y + it.y * 148, Math.atan2(it.x, -it.y) * 180 / Math.PI, i ? .46 : .36) + (i < people ? "" : `<g transform="translate(${x + it.x * 148} ${y + it.y * 148}) scale(.36)">${hat}</g>`)));
+  const things = places.map((it, i) => `<g transform="translate(${x + it.x * 84} ${y + it.y * 84}) rotate(${it.turn}) scale(${size})">${wait && !on.muong.includes(i) ? EMPTY : ""}${kinds.filter(id => on[id].includes(i)).map(id => drop(id + i, id === "muong" && kinds.length > 1 ? `<g transform="translate(-23 0)">${TOP.muong}</g>` : TOP[id])).join("")}${numbers ? `<text transform="rotate(${-it.turn})" text-anchor="middle" y="6.500" font-size="18" font-weight="700" fill="#8c1f2c">${i + 1}</text>` : ""}</g>`);
+  $("table").innerHTML = sit.join("") + tabletop + dirt.map(i => `<g transform="translate(${DIRT[i][0]} ${DIRT[i][1]}) scale(1.55)">${DIRT[i][2]}</g>`).join("") + (middles.length ? tray + middles.map(id => drop(id, middle[id])).join("") : "") + things.join("");
   before = drawn; seen = now.step + people;
 }
 
@@ -97,8 +97,8 @@ const DRAW = {
 // one stroke for each bowl; whoever has eaten already is crossed out
 function strokes(many, change) {
   const total = many + Math.max(0, change), at = i => 12 + i * 20 + (i >= many ? 16 : 0);
-  const marks = all(total).map(i => `<path d="M${at(i)} 8q3 18-1 36" stroke="${i >= many ? "#6a2028" : "#171a1c"}"/>`).join("");
-  const off = change < 0 ? `<path d="M${at(total - 1) - 11} 37 ${at(total - 1) + 11} 15" stroke="#6a2028"/>` : "";
+  const marks = all(total).map(i => `<path d="M${at(i)} 8q3 18-1 36" stroke="${i >= many ? "#8c1f2c" : "#1c3a5e"}"/>`).join("");
+  const off = change < 0 ? `<path d="M${at(total - 1) - 11} 37 ${at(total - 1) + 11} 15" stroke="#8c1f2c"/>` : "";
   return make("div", { className: "strokes", innerHTML: `<svg viewBox="0 0 ${at(total - 1) + 14} 52" aria-hidden="true" fill="none" stroke-width="4.500" stroke-linecap="round">${marks}${off}</svg>` });
 }
 
@@ -144,12 +144,12 @@ $("wipe").addEventListener("pointermove", event => {
 });
 for (const name of ["pointercancel", "pointerup"]) $("wipe").addEventListener(name, () => { from = null; });
 
-// step 2: one button for each person, over the stool and the place in front of it
+// step 2: one button for each person, over the chair and the place in front of it
 function chairs() {
-  const places = seats(people), size = Math.min(104, places[0].space * 1.18);
+  const places = seats(people), size = Math.min(104, places[0].space * 1.3);
   $("places").replaceChildren(...places.map((it, i) => {
     const node = make("button", { type: "button" });
-    node.style.cssText = `left:${(TABLE.x + it.x * 124) / TABLE.width * 100}%;top:${(TABLE.y + it.y * 104) / TABLE.height * 100}%;width:${size / TABLE.width * 100}%`;
+    node.style.cssText = `left:${(TABLE.x + it.x * 116) / TABLE.width * 100}%;top:${(TABLE.y + it.y * 116) / TABLE.height * 100}%;width:${size / TABLE.width * 100}%`;
     node.addEventListener("click", () => { last = done.has(i) ? "roi" : ""; done.add(i); draw(); });
     return node;
   }));
@@ -171,7 +171,7 @@ $("cloth").innerHTML = CLOTH;
 $("stack").querySelector(".pic").innerHTML = STACK;
 // step 4: a tap puts this thing on the table for everybody, or for the guest
 $("things").append(...THINGS.map(it => {
-  const node = make("button", { type: "button", className: "thing" }, make("span", { className: "pic", innerHTML: PICTURES[it.id] }), make("span", { textContent: big(it.vi) }));
+  const node = make("button", { type: "button", className: "pick thing" }, make("span", { className: "pic", innerHTML: PICTURES[it.id] }), make("span", { className: "name", textContent: big(it.vi) }));
   node.addEventListener("click", () => {
     if (now.said && EACH.every(id => done.has(id))) return; // the table is laid
     last = it.id;

@@ -180,7 +180,7 @@ for (const [width, height] of [[320, 640], [360, 740], [1440, 900]]) {
     const wrong = await page.evaluate(() => {
       const found = [], box = node => node.getBoundingClientRect(), $ = id => document.getElementById(id);
       const look = where => {
-        const words = box($("bubble")), wall = box(document.querySelector(".behind")), paper = box($("line").parentNode);
+        const words = box($("bubble")), wall = box(document.querySelector("#stage")), paper = box($("line").parentNode);
         if (words.top < wall.top || words.bottom > wall.bottom || words.right > wall.right) found.push(where + ": bubble " + $("bubble").textContent);
         for (const node of $("line").querySelectorAll("*")) if (box(node).right > paper.right + .5 || node.scrollWidth > node.clientWidth + 1 && getComputedStyle(node).display !== "inline") found.push(where + ": " + node.textContent);
         if (document.documentElement.scrollWidth > innerWidth) found.push(where + ": page");
