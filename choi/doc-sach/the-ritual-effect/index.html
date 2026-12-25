@@ -3,14 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#f2f1ea">
+<meta name="theme-color" content="#ffffff">
 <meta name="referrer" content="no-referrer">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,900;1,9..144,400&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shantell+Sans:wght@500;700;800&display=swap">
 <link rel="stylesheet" href="/choi/choi.css">
 <link rel="stylesheet" href="/choi/hieu-nhau/hieu-nhau.css">
+<link rel="stylesheet" href="/choi/truyen-tranh/truyen-tranh.css">
 <link rel="stylesheet" href="/choi/doc-sach/sach.css">
 <link rel="stylesheet" href="/choi/doc-sach/the-ritual-effect/book.css">
 <title>The Ritual Effect | Sách này chơi được</title>
@@ -24,38 +25,37 @@
   <header class="top"><a class="home" href="/" aria-label="Yên Coffee &amp; Tea, về trang chủ"><span class="logo"></span></a><a class="back" href="/choi/doc-sach/">Kệ sách</a></header>
 
   <section id="start">
-    <div class="wall"><h1 id="start-title" tabindex="-1">The Ritual Effect</h1><p class="by">Michael Norton</p></div>
-    <div class="floor"><div class="set"><i class="chair far"></i><i class="chair near"></i><div class="table">
+    <div class="wall bia">
+      <h1 id="start-title" tabindex="-1">The Ritual Effect</h1><p class="by">Michael Norton</p>
       <span class="hero" id="hero" aria-hidden="true"></span>
       <p class="slip big">Sáng nào cũng uống trà với Mèo. Chán òm, như phim trắng đen.</p>
+    </div>
       <div class="actions"><button class="go" id="begin" type="button" disabled>Uống với Mèo</button></div>
       <noscript><p class="slip">Trang này cần JavaScript để chạy.</p></noscript>
-    </div></div>
-    <p class="note" id="unofficial">Khoảng 1 phút. Yên tự làm từ một ý trong sách, không phải ấn phẩm của tác giả hay nhà xuất bản.</p></div>
+    <p class="note" id="unofficial">Khoảng 1 phút. Yên tự làm từ một ý trong sách, không phải ấn phẩm của tác giả hay nhà xuất bản.</p>
   </section>
 
   <section id="tea" hidden>
-    <div class="wall"><p class="who">Uống trà với Mèo.</p><div class="steps"><p class="count" id="count"></p><span class="leaves" id="leaves" aria-hidden="true"></span></div></div>
-    <div class="floor"><div class="set"><i class="chair far"></i><i class="chair near"></i><div class="table">
-      <article class="card morning"><span class="art" id="art" aria-hidden="true"></span><h2 id="words" tabindex="-1"></h2></article>
-      <p class="slip" id="note" role="status"></p>
-      <div class="options two" id="moves" role="group" aria-labelledby="words"></div>
-      <div class="actions"><button class="go" id="next" type="button" hidden></button></div>
-    </div></div></div>
+    <article class="tt-panel ban set">
+      <p class="tt-caption"><b id="count"></b> <span>Uống trà với Mèo.</span></p>
+      <h2 class="tt-bubble" id="words" tabindex="-1"></h2>
+      <span class="tranh" id="art" aria-hidden="true"></span>
+    </article>
+    <p class="slip" id="note" role="status"></p>
+    <div class="options two" id="moves" role="group" aria-labelledby="words"></div>
+    <div class="actions"><button class="go" id="next" type="button" hidden></button></div>
   </section>
 
   <section id="end" hidden>
-    <div class="wall"><h2 id="end-title" tabindex="-1"></h2></div>
-    <div class="floor"><div class="set"><i class="chair far"></i><i class="chair near"></i><div class="table">
+    <div class="wall"><h2 id="end-title" tabindex="-1"></h2><span class="tranh" id="last" aria-hidden="true"></span></div>
       <div class="bill">
         <p id="result"></p>
         <h3>Chuyện ngày nào cũng làm, thêm chút của riêng mình là khác liền.</h3>
         <p>Michael Norton ví thói quen như phim trắng đen, còn nghi thức thì có màu. Khỏi cần gì lớn. Có cặp đôi kia, trước khi ăn là gõ nĩa vô nhau ba cái. Nhà bạn chắc cũng có một chuyện vậy đó. Thử hỏi coi.</p>
         <details><summary>Nguồn, và phần Yên tự thêm</summary><ul><li><a href="https://nextbigideaclub.com/magazine/transform-daily-habits-life-changing-rituals-bookbite/49037/bb_michaelnorton_mix/amp/" target="_blank" rel="noopener noreferrer">Michael Norton tóm tắt sách của mình, Next Big Idea Club</a><br>Chuyện trắng đen với có màu, và chuyện gõ nĩa, nằm ở đây.</li><li><a href="https://greatergood.berkeley.edu/article/item/how_everyday_rituals_can_add_meaning_to_your_life" target="_blank" rel="noopener noreferrer">Bài phỏng vấn ông, Greater Good</a><br>Ông cũng nói: nghi thức không phải lúc nào cũng giúp, nhiều quá thì vướng.</li><li>Yên chưa đọc cuốn sách. Mèo, Vịt và mấy trò với ly trà là Yên bịa.</li></ul></details>
       </div>
-      <div class="idea"><span class="cover" aria-hidden="true"></span><p>Muốn đọc thêm: <cite>The Ritual Effect</cite>, Michael Norton</p></div>
+      <div class="idea"><img class="cover" src="/choi/doc-sach/the-ritual-effect/bia.svg" alt="" width="72" height="96"><p>Muốn đọc thêm: <cite>The Ritual Effect</cite>, Michael Norton</p></div>
       <div class="actions"><button class="go" id="again" type="button">Bày trò khác</button><a class="back" href="/choi/doc-sach/">Cuốn khác</a></div>
-    </div></div></div>
   </section>
 </main>
 <script type="module" src="/choi/doc-sach/the-ritual-effect/book.js"></script>

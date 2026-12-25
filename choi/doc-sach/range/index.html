@@ -3,14 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#f2f1ea">
+<meta name="theme-color" content="#ffffff">
 <meta name="referrer" content="no-referrer">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,900;1,9..144,400&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shantell+Sans:wght@500;700;800&display=swap">
 <link rel="stylesheet" href="/choi/choi.css">
 <link rel="stylesheet" href="/choi/hieu-nhau/hieu-nhau.css">
+<link rel="stylesheet" href="/choi/truyen-tranh/truyen-tranh.css">
 <link rel="stylesheet" href="/choi/doc-sach/sach.css">
 <link rel="stylesheet" href="/choi/doc-sach/range/book.css">
 <title>Range | Sách này chơi được</title>
@@ -19,42 +20,42 @@
 <script src="/season/season.js"></script>
 </head>
 <body>
-<main class="page" id="page" data-pack="di-hoc">
+<main class="page" id="page">
   <svg class="shade" id="shade" viewBox="0 0 600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
   <header class="top"><a class="home" href="/" aria-label="Yên Coffee &amp; Tea, về trang chủ"><span class="logo"></span></a><a class="back" href="/choi/doc-sach/">Kệ sách</a></header>
 
   <section id="start">
-    <div class="wall"><h1 id="start-title" tabindex="-1">Range</h1><p class="by">David Epstein</p></div>
-    <div class="floor"><div class="set"><i class="chair far"></i><i class="chair near"></i><div class="table">
+    <div class="wall bia">
+      <h1 id="start-title" tabindex="-1">Range</h1><p class="by">David Epstein</p>
       <span class="hero" id="hero" aria-hidden="true"></span>
       <p class="slip big">Đưa võng thì dễ ẹc. Mà biết đưa võng để làm gì?</p>
+    </div>
       <div class="actions"><button class="go" id="begin" type="button" disabled>Ra đưa võng</button></div>
       <noscript><p class="slip">Trang này cần JavaScript để chạy.</p></noscript>
-    </div></div>
-    <p class="note" id="unofficial">Khoảng 1 phút. Yên tự làm từ một ý trong sách, không phải ấn phẩm của tác giả hay nhà xuất bản.</p></div>
+    <p class="note" id="unofficial">Khoảng 1 phút. Yên tự làm từ một ý trong sách, không phải ấn phẩm của tác giả hay nhà xuất bản.</p>
   </section>
 
   <section id="place" hidden>
-    <div class="wall"><p class="who" id="where"></p><div class="steps"><p class="count" id="count"></p><span class="leaves" id="leaves" aria-hidden="true"></span></div></div>
-    <div class="floor"><div class="set"><i class="chair far"></i><i class="chair near"></i><div class="table">
-      <article class="card stuck"><div class="art" id="art" aria-hidden="true"></div><div aria-live="polite"><h2 id="words" tabindex="-1"></h2><p id="tip"></p></div></article>
-      <div class="actions moves" id="moves" role="group" aria-labelledby="words"><button class="back" id="left" type="button">Qua trái</button><button class="back" id="right" type="button">Qua phải</button><button class="back" id="pull" type="button">Kéo mạnh</button></div>
-      <div class="actions"><button class="go" id="next" type="button" hidden></button></div>
-    </div></div></div>
+    <div class="swing" id="swing"><article class="tt-panel stuck">
+      <p class="tt-caption"><b id="count"></b> <span id="where"></span></p>
+      <h2 class="tt-bubble" id="words" tabindex="-1" aria-live="polite"></h2>
+      <div class="tranh" id="art" aria-hidden="true"></div>
+    </article></div>
+    <p class="slip" id="tip" aria-live="polite"></p>
+    <div class="actions moves" id="moves" role="group" aria-labelledby="words"><button class="back" id="left" type="button">Qua trái</button><button class="back" id="right" type="button">Qua phải</button><button class="back" id="pull" type="button">Kéo mạnh</button></div>
+    <div class="actions"><button class="go" id="next" type="button" hidden></button></div>
   </section>
 
   <section id="end" hidden>
-    <div class="wall"><h2 id="end-title" tabindex="-1">Bốn chỗ, một chiêu.</h2></div>
-    <div class="floor"><div class="set"><i class="chair far"></i><i class="chair near"></i><div class="table">
+    <div class="wall"><h2 id="end-title" tabindex="-1">Bốn chỗ, một chiêu.</h2><span class="frames" id="frames" aria-hidden="true"></span></div>
       <div class="bill">
         <p id="result"></p>
         <h3>Học ở chỗ này, có khi xài được ở chỗ khác.</h3>
         <p>David Epstein nói vậy đó: học được gì ở chỗ này thì mang qua chỗ kia, đâu có uổng. Mà đâu phải chiêu nào cũng xài được khắp nơi. Cứ thử.</p>
         <details><summary>Nguồn, và phần Yên tự thêm</summary><ul><li><a href="https://knowledge.wharton.upenn.edu/article/generalists-vs-specialists/" target="_blank" rel="noopener noreferrer">David Epstein trả lời phỏng vấn, Knowledge at Wharton</a></li><li>Yên chưa đọc cuốn sách. Cái võng, củ cải, chiếc xe và hộc tủ là Yên bịa. Chơi một phút thì chưa chứng minh được gì.</li></ul></details>
       </div>
-      <div class="idea"><span class="cover" aria-hidden="true"></span><p>Muốn đọc thêm: <cite>Range</cite>, David Epstein</p></div>
+      <div class="idea"><img class="cover" src="/choi/doc-sach/range/bia.svg" alt="" width="72" height="96"><p>Muốn đọc thêm: <cite>Range</cite>, David Epstein</p></div>
       <div class="actions"><button class="go" id="again" type="button">Đưa võng lại</button><a class="back" href="/choi/doc-sach/">Cuốn khác</a></div>
-    </div></div></div>
   </section>
 </main>
 <script type="module" src="/choi/doc-sach/range/book.js"></script>

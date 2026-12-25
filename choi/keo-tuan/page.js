@@ -1,8 +1,9 @@
 import { DARES } from "./keo.js";
 import { weekAt, askedWeek, shown, nextMonday, souvenirText } from "./week.js";
-import { table } from "./art.js";
+import { table, PLACES } from "./art.js";
 import { element, hold } from "/choi/doc-sach/sach.js";
 import { openSouvenir } from "/choi/ky-niem.js";
+import { setScene } from "/choi/truyen-tranh/truyen-tranh.js";
 
 const CAMERA_MS = 600_000; // away for less than this: they were taking a photo, so it stays, even when a new week has begun
 
@@ -45,8 +46,9 @@ function ready(words, focus) {
   const dare = dares[at];
   element("which").textContent = at ? "Kèo cũ" : "Kèo tuần này";
   element("dare").textContent = dare.words;
-  element("art").innerHTML = table(DARES.indexOf(dare));
-  element("card").dataset.look = DARES.indexOf(dare) % 4;
+  const number = DARES.indexOf(dare), [place, point] = PLACES[number % PLACES.length];
+  element("art").innerHTML = table(number);
+  setScene(element("card"), place, { at: point });
   count(dare.seconds);
   state("ready", words, focus);
 }

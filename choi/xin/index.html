@@ -3,36 +3,36 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#f2f1ea">
+<meta name="theme-color" content="#ffffff">
 <meta name="description" content="Bốn trò nhỏ để xin ba mẹ một chuyện: nói thử, soạn câu, nghe chữ không, giữ kèo.">
 <meta name="referrer" content="no-referrer">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,900;1,9..144,400&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shantell+Sans:wght@500;700;800&display=swap">
 <link rel="stylesheet" href="/choi/choi.css">
 <link rel="stylesheet" href="/choi/hieu-nhau/hieu-nhau.css">
+<link rel="stylesheet" href="/choi/truyen-tranh/truyen-tranh.css">
 <link rel="stylesheet" href="/choi/xin/xin.css">
 <title>Xin sao cho được? | Góc chơi</title>
 <link rel="canonical" href="https://yencafeday.com/choi/xin/">
 <link rel="stylesheet" href="/season/season.css">
 <script src="/season/season.js"></script>
 </head>
-<body>
+<body id="hub">
 <main class="page" id="page">
   <header class="top"><a class="home" href="/" aria-label="Yên Coffee &amp; Tea, về trang chủ"><span class="logo"></span></a><a class="back" href="/choi/">Góc chơi</a></header>
 
   <section id="start">
     <div class="wall"><h1 tabindex="-1">Xin sao cho được?</h1><p class="lede">Nói khéo hơn một chút. Được hay không thì chưa biết.</p></div>
-    <div class="floor"><div class="set"><i class="chair far"></i><i class="chair near"></i><div class="table">
-      <ol class="moments">
-        <li><a data-tool="noi-thu" href="/choi/xin/noi-thu/"><small>Tập trước, hai người</small><b>Nói thử</b><span>Một đứa làm mẹ, một đứa xin.</span></a></li>
-        <li><a data-tool="soan-cau" href="/choi/xin/soan-cau/"><small>Trước khi xin</small><b>Soạn câu xin</b><span>Bấm vài cái, ra ba câu để nói.</span></a></li>
-        <li><a data-tool="nghe-khong" href="/choi/xin/nghe-khong/"><small>Bị nói “không”</small><b>Nghe chữ “không”</b><span>Không là sao? Nói lại một câu thôi.</span></a></li>
-        <li><a data-tool="giu-keo" href="/choi/xin/giu-keo/"><small>Được rồi</small><b>Giữ kèo</b><span>Hai bên hứa gì, ghi lại.</span></a></li>
-      </ol>
-      <p class="fine">Không lưu, không gửi gì hết.</p>
-    </div></div></div>
+    
+    <ol class="moments">
+      <li><a data-tool="noi-thu" href="/choi/xin/noi-thu/"><small>Tập trước, hai người</small><span class="ve" data-ve="noi-thu" aria-hidden="true"></span><b>Nói thử</b><span>Một đứa làm mẹ, một đứa xin.</span></a></li>
+      <li><a data-tool="soan-cau" href="/choi/xin/soan-cau/"><small>Trước khi xin</small><span class="ve" data-ve="soan-cau" aria-hidden="true"></span><b>Soạn câu xin</b><span>Bấm vài cái, ra ba câu để nói.</span></a></li>
+      <li><a data-tool="nghe-khong" href="/choi/xin/nghe-khong/"><small>Bị nói “không”</small><span class="ve" data-ve="nghe-khong" aria-hidden="true"></span><b>Nghe chữ “không”</b><span>Không là sao? Nói lại một câu thôi.</span></a></li>
+      <li><a data-tool="giu-keo" href="/choi/xin/giu-keo/"><small>Được rồi</small><span class="ve" data-ve="giu-keo" aria-hidden="true"></span><b>Giữ kèo</b><span>Hai bên hứa gì, ghi lại.</span></a></li>
+    </ol>
+    <p class="fine">Không lưu, không gửi gì hết.</p>
   </section>
 </main>
 <script type="module">import { chosen, links } from "/choi/xin/chung.js"; links(chosen(location.search));</script>

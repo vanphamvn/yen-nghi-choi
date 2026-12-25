@@ -1,39 +1,42 @@
-/* Tin hay xạo? One sheet of paper, folded in half, on Yên's courtyard table.
-   Wall, courtyard, table and topic cards come from /choi/hieu-nhau/hieu-nhau.css. */
-#play .wall{padding-bottom:12px}
-#play .steps{margin:0}
-#play .set{padding-top:26px}
-.post{position:relative;display:grid;grid-template-columns:minmax(0,1fr);gap:8px;padding:12px 12px 14px;background:var(--paper);box-shadow:-3px 5px 0 rgba(50,22,8,.28),-5px 9px 12px rgba(40,18,6,.28);transform:rotate(-.6deg);animation:lay .34s ease-out;scroll-margin-top:8px}
-.from{display:flex;align-items:center;gap:10px;margin:0;font-size:15px}
-.from #face{flex:none;width:40px;height:40px;border-radius:50%;background:var(--tint);overflow:hidden}
-.from svg{display:block;width:100%;height:100%}
-.post h2{font-size:clamp(21px,5.9vw,30px);line-height:1.22}
-.sheet{position:relative;perspective:900px}
-.half{background:#eed6b2}
-.half svg{display:block;width:100%}
-/* the folded edge: a second sheet peeps out below the picture */
-.sheet::after{content:"";display:block;height:9px;margin:0 5px;background:linear-gradient(#cdbf9c,#efe6cf 45%,#fffaf0);clip-path:polygon(0 0,100% 0,98.500% 100%,1.500% 100%)}
-.open .sheet::after{display:none}
-.under{border-top:2px dashed #b89f74;background:#f6e6cb;transform-origin:top;animation:unfold .55s cubic-bezier(.3,1.250,.5,1)}
-@keyframes unfold{from{transform:rotateX(-96deg)}}
-.stamp{position:absolute;right:10px;top:6px;padding:0 14px 4px;border:4px solid;border-radius:6px;background:#fffdf6e8;font:900 clamp(24px,7vw,32px)/1.15 var(--serif);transform:rotate(5deg);animation:stamp .34s .2s cubic-bezier(.3,1.500,.5,1) backwards}
-.stamp.real{color:var(--leaf)}
-.stamp.fake{color:var(--burg)}
-.told p{margin:0}
-.told:empty{display:none}
-.told .punch{font:600 clamp(19px,5.2vw,24px)/1.3 var(--serif);color:var(--burg);text-wrap:balance}
-.told .seen{margin-top:4px;line-height:1.45}
-.told .trick{display:inline-block;margin-top:8px;padding:3px 12px;background:var(--burg);color:#fbf5e8;font-size:15px;font-weight:600;transform:rotate(-1deg)}
-.verdicts{display:grid;grid-template-columns:1fr 1fr;gap:12px;justify-items:start}
-.verdict{width:100%;min-height:76px;border:0;border-radius:4px;color:#fffaf0;font:900 clamp(30px,9vw,42px)/1 var(--serif);cursor:pointer;box-shadow:-3px 6px 0 rgba(50,22,8,.38)}
-.verdict.real{background:var(--leaf);transform:rotate(-1.200deg)}
-.verdict.fake{background:var(--burg);transform:rotate(1deg)}
-.verdict:active{translate:-1px 4px;box-shadow:-1px 2px 0 rgba(50,22,8,.38)}
-.cover-art{overflow:hidden}
-#page .pack .cover-art svg{width:100%;height:100%}
-.pack:nth-of-type(1) .cover-art,.pack:nth-of-type(2) .cover-art,.pack:nth-of-type(3) .cover-art{background:#eed6b2}
-#trick{margin:0;font-weight:600;color:var(--burg)}
-@media (min-width:700px){.post{padding:14px 20px 16px}.sheet{width:min(100%,390px);justify-self:center}.verdict{min-height:88px}}
-@media (max-height:700px){#play .set{padding:14px 0 26px}#play .chair{display:none}.post{padding:9px 9px 11px;gap:6px}.verdict{min-height:62px}}
-/* sideways: words left, sheet right */
-@media (max-height:480px){.post{grid-template-columns:minmax(0,1fr) minmax(0,240px);column-gap:16px;padding:7px 10px;gap:4px 16px}#play .table{gap:8px;padding:8px}#play .go{min-height:46px}.from #face{width:32px;height:32px}.post > *{grid-column:1}.stamp{right:270px}.sheet{grid-column:2;grid-row:1/span 4}.verdicts{grid-template-columns:1fr 1fr auto;align-items:center}.verdict{min-height:54px}}
+/* Tin hay xạo? One comic panel per rumour: a real place at Yên behind it, and a picture that shows what the claim left out.
+   Panels, bubbles, the slanted answers and the yellow box come from /choi/truyen-tranh/truyen-tranh.css. */
+#start .wall{flex:1;min-height:clamp(190px,34dvh,460px);--nen-at:62% 78%}
+#start .packs{grid-template-columns:repeat(3,minmax(0,1fr))}
+.pack .art svg{width:100%;height:100%}
+#post{flex:1 1 auto;scroll-margin-top:6px}
+#play #skip{position:absolute;z-index:1;right:9px;top:8px;min-height:44px;padding:2px 11px;border-width:2px;font-size:16px}
+#play .tt-caption{max-width:calc(100% - 86px);font-size:15px}
+.punch{margin-bottom:5px;font:800 clamp(19px,5.3vw,28px)/1.25 var(--font)}
+#told .tt-tag{margin-top:8px}
+#play .actions{position:sticky;z-index:2;bottom:10px}
+#play .go{min-height:72px}
+/* the end: the score at the café, then one small panel per rumour */
+#end .wall{min-height:clamp(190px,32dvh,420px);--nen-at:58% 100%}
+.strip{display:flex;gap:5px;margin:0;padding:0;list-style:none}
+.strip li{flex:1;min-width:0;padding:4px 0 7px;border:3px solid var(--ink);background:#fff;text-align:center;font-weight:800;font-size:15px}
+.strip li::before{content:attr(data-mark);display:block;font-size:22px;line-height:1.15}
+.strip .right{background:#7fe0a4}
+.strip .wrong{background:#ffb3bd}
+#trick{margin:0 0 4px;font-weight:700}
+#idea{margin:0}
+@media (max-width:350px){#play #skip{padding:2px 7px;font-size:15px}#play .tt-caption{max-width:calc(100% - 78px);font-size:15px}.strip li{font-size:13px}}
+@media (max-width:899px) and (max-height:700px){.open .tt-bubble{margin-bottom:20px;padding:7px 22px 9px;font-size:17px}.open .tt-view{min-height:176px}#told{padding-top:18px}#play .go{min-height:56px}}
+@media (min-width:900px){
+  #post{display:grid;grid-template:auto 1fr/38% minmax(0,1fr);column-gap:20px;min-height:min(440px,54dvh);padding:20px 0 0 22px}
+  #claim{grid-row:2;align-self:center;margin-bottom:60px}
+  #view{grid-area:1/2/3/3;width:100%;height:100%;margin:0}
+  #place{inset:0}
+  #play #skip{right:18px;top:16px;font-size:18px}
+  #play .tt-caption{justify-self:start;max-width:none;font-size:20px}
+  #end .wall{--nen-at:58% 74%}
+  .strip li{font-size:19px}.strip li::before{font-size:30px}
+}
+@media (orientation:landscape) and (max-height:480px){
+  #post .tt-bubble{margin-bottom:14px}
+  .open .tt-view{min-height:0}
+  #verdicts{height:calc(100dvh - 78px)}
+  .punch{font-size:17px}
+  #play .go{min-height:50px}
+  #play .actions{bottom:6px}
+  .strip li{font-size:13px}.strip li::before{font-size:17px}
+}

@@ -3,11 +3,11 @@
 import { insideAnotherApp } from "/choi/ky-niem.js";
 import { ART } from "../hinh.js";
 
-const WIDTH = 900, HEIGHT = 1200, EDGE = 56, INSIDE = WIDTH - 2 * EDGE;
-const PAPER = "#fbfaf5", BURGUNDY = "#6a2028", BLACK = "#171a1c", SOFT = "#4b4f50", RULE = "#d8ceb4", TINT = "#e9cda6";
-const SERIF = "Fraunces, Georgia, 'Times New Roman', serif", SANS = "'Be Vietnam Pro', system-ui, sans-serif";
+const WIDTH = 900, HEIGHT = 1200, EDGE = 78, INSIDE = WIDTH - 2 * EDGE;
+const INK = "#1a0e2c", YELLOW = "#ffd21a", CAPTION = "#ffec8a", SHOUT = "#d8102b", PLAQUE = "#7a1520", CHILD = "#8fdcff", ADULT = "#ff9440";
+const FONT = "'Shantell Sans', sans-serif", PLACE = "/choi/truyen-tranh/tranh/ngay.webp";
 const FONT_WAIT_MS = 4000; // after that the picture uses the phone's own letters
-const TOP = 292, BOTTOM = HEIGHT - 150; // the four lines stand between these
+const TOP = 424, BOTTOM = HEIGHT - 152; // the four lines stand between these
 
 const loadImage = src => new Promise((resolve, reject) => {
   const image = new Image();
@@ -17,7 +17,7 @@ const loadImage = src => new Promise((resolve, reject) => {
 });
 // Asking with the real text also brings the part of the font that holds the Vietnamese letters.
 const loadFonts = text => Promise.race([
-  Promise.all(["900 104px " + SERIF, "600 44px " + SERIF, "600 28px " + SANS].map(font => document.fonts.load(font, text))).catch(() => {}),
+  Promise.all(["800 104px " + FONT, "800 44px " + FONT, "700 28px " + FONT].map(font => document.fonts.load(font, text))).catch(() => {}),
   new Promise(resolve => setTimeout(resolve, FONT_WAIT_MS))
 ]);
 
@@ -41,7 +41,7 @@ function balance(pen, text, width) {
 }
 // Everything as large as fits: { rows, height } for each of the four lines at this size of letters.
 function measure(pen, deal, size) {
-  pen.font = `600 ${size}px ${SERIF}`;
+  pen.font = `800 ${size}px ${FONT}`;
   const blocks = deal.map(line => {
     const rows = line.text.map(text => balance(pen, text.replaceAll("___", "_____"), INSIDE));
     return { line, rows, height: 40 + rows.flat().length * size * 1.3 + (rows.length - 1) * size * .3 };
@@ -49,51 +49,72 @@ function measure(pen, deal, size) {
   return { blocks, size, height: blocks.reduce((sum, block) => sum + block.height, 0) };
 }
 
-function compose(pen, art, logo, deal) {
-  pen.fillStyle = PAPER;
+// The same picture as on the page: a place at Yên, and the deal as a board on two cords, one from each side.
+function compose(pen, { art, place, logo }, deal) {
+  pen.lineJoin = pen.lineCap = "round";
+  pen.fillStyle = "#fff";
   pen.fillRect(0, 0, WIDTH, HEIGHT);
-  pen.fillStyle = TINT;
-  pen.fillRect(WIDTH - EDGE - 276, 48, 276, 196);
-  pen.drawImage(art, WIDTH - EDGE - 258, 60, 240, 160);
   const write = (text, font, colour, x, y) => { pen.font = font; pen.fillStyle = colour; pen.fillText(text, x, y); };
-  write("Hai bên cùng giữ", `600 28px ${SANS}`, SOFT, EDGE, 100);
-  write("Giữ kèo", `900 104px ${SERIF}`, BURGUNDY, EDGE, 212);
+  const panel = (x, y, width, height, fill, edge = 8) => { pen.fillStyle = fill; pen.fillRect(x, y, width, height); pen.strokeStyle = INK; pen.lineWidth = edge; pen.strokeRect(x + edge / 2, y + edge / 2, width - edge, height - edge); };
 
-  let fitted, size = 50;
-  do fitted = measure(pen, deal, size); while (fitted.height + 3 * 44 > BOTTOM - TOP && (size -= 2) > 26);
-  const gap = Math.min(76, (BOTTOM - TOP - fitted.height) / 3);
+  const high = HEIGHT - 128;
+  panel(18, 18, WIDTH - 36, high, CHILD);
+  if (place) {
+    const scale = Math.max((WIDTH - 52) / place.width, (high - 16) / place.height), width = (WIDTH - 52) / scale, height = (high - 16) / scale;
+    pen.drawImage(place, (place.width - width) / 2, (place.height - height) / 2, width, height, 26, 26, WIDTH - 52, high - 16);
+  }
+  panel(WIDTH - 46 - 332, 46, 332, 220, YELLOW);
+  pen.drawImage(art, WIDTH - 46 - 324, 55, 316, 197.500);
+  // big yellow letters with an ink edge and a red shadow
+  pen.font = `800 104px ${FONT}`;
+  for (const [away, colour] of [[10, SHOUT], [0, INK]]) { pen.strokeStyle = pen.fillStyle = colour; pen.lineWidth = 20; pen.strokeText("Giữ kèo", 50 + away, 168 + away); pen.fillText("Giữ kèo", 50 + away, 168 + away); }
+  write("Giữ kèo", `800 104px ${FONT}`, YELLOW, 50, 168);
+  pen.font = `700 28px ${FONT}`;
+  panel(46, 214, pen.measureText("Hai bên cùng giữ").width + 32, 52, CAPTION, 4);
+  write("Hai bên cùng giữ", `700 28px ${FONT}`, INK, 62, 249);
+
+  panel(46, TOP - 48, WIDTH - 92, BOTTOM - TOP + 80, "#fff");
+  for (const [from, to, colour] of [[26, 92, CHILD], [WIDTH - 26, WIDTH - 92, ADULT]]) {
+    pen.beginPath(); pen.moveTo(from, 300); pen.quadraticCurveTo(to, 306, to, TOP - 26);
+    for (const [width, stroke] of [[24, INK], [13, colour]]) { pen.lineWidth = width; pen.strokeStyle = stroke; pen.stroke(); }
+  }
+
+  let fitted, size = 48;
+  do fitted = measure(pen, deal, size); while (fitted.height + 3 * 40 > BOTTOM - TOP && (size -= 2) > 24);
+  const gap = Math.min(72, (BOTTOM - TOP - fitted.height) / 3);
   let y = TOP;
   fitted.blocks.forEach(({ line, rows, height }, at) => {
-    if (at) { pen.fillStyle = RULE; pen.fillRect(EDGE, y - gap / 2 - 2, INSIDE, 3); }
-    write(line.label, `600 28px ${SANS}`, BURGUNDY, EDGE, y + 26);
+    if (at) { pen.fillStyle = INK; pen.fillRect(EDGE, y - gap / 2 - 2, INSIDE, 4); }
+    write(line.label, `700 28px ${FONT}`, PLAQUE, EDGE + (at ? 0 : 44), y + 26); // the first label stands beside the cord
     let base = y + 40 + size;
     for (const promise of rows) {
-      for (const row of promise) { write(row, `600 ${size}px ${SERIF}`, BLACK, EDGE, base); base += size * 1.3; }
+      for (const row of promise) { write(row, `800 ${size}px ${FONT}`, INK, EDGE, base); base += size * 1.3; }
       base += size * .3;
     }
     y += height + gap;
   });
 
-  write("Góc chơi của Yên", `600 26px ${SANS}`, SOFT, EDGE, HEIGHT - 58);
-  const width = 190, height = Math.round(width * 585 / 1450), mark = document.createElement("canvas");
+  write("Góc chơi của Yên", `700 28px ${FONT}`, INK, 26, HEIGHT - 44);
+  const width = 176, height = Math.round(width * 585 / 1450), mark = document.createElement("canvas");
+  panel(WIDTH - 18 - width - 32, HEIGHT - 100, width + 32, 84, PLAQUE, 6);
   mark.width = width * 2; mark.height = height * 2;
   const ink = mark.getContext("2d");
   ink.drawImage(logo, 0, 0, mark.width, mark.height);
   ink.globalCompositeOperation = "source-in";
-  ink.fillStyle = BURGUNDY;
+  ink.fillStyle = "#fff";
   ink.fillRect(0, 0, mark.width, mark.height);
-  pen.drawImage(mark, WIDTH - EDGE - width, HEIGHT - 44 - height, width, height);
+  pen.drawImage(mark, WIDTH - 18 - width - 16, HEIGHT - 58 - height / 2, width, height);
 }
 
 // Drawn before the tap on purpose: a phone opens the share sheet only right after a touch.
 // Resolves to { file, url }, or to null when it could not be made. The caller frees the url.
 export async function drawDeal(deal, request) {
   try {
-    const drawing = ART[request.id].replace("<svg ", '<svg xmlns="http://www.w3.org/2000/svg" width="480" height="320" ');
-    const [art, logo] = await Promise.all([loadImage("data:image/svg+xml," + encodeURIComponent(drawing)), loadImage("/yen-logo.svg"), loadFonts("Giữ kèo Hai bên cùng giữ Góc chơi của Yên " + deal.flatMap(line => [line.label, ...line.text]).join(" "))]);
+    const drawing = ART[request.id].replace("<svg ", '<svg xmlns="http://www.w3.org/2000/svg" width="640" height="400" ');
+    const [art, logo, place] = await Promise.all([loadImage("data:image/svg+xml," + encodeURIComponent(drawing)), loadImage("/yen-logo.svg"), loadImage(PLACE).catch(() => null), loadFonts("Giữ kèo Hai bên cùng giữ Góc chơi của Yên " + deal.flatMap(line => [line.label, ...line.text]).join(" "))]);
     const canvas = document.createElement("canvas");
     canvas.width = WIDTH; canvas.height = HEIGHT;
-    compose(canvas.getContext("2d"), art, logo, deal);
+    compose(canvas.getContext("2d"), { art, logo, place }, deal);
     const blob = await new Promise(resolve => canvas.toBlob(resolve, "image/jpeg", .92));
     canvas.width = canvas.height = 0; // gives the memory back at once
     return blob && { file: new File([blob], "giu-keo.jpg", { type: "image/jpeg" }), url: URL.createObjectURL(blob) };

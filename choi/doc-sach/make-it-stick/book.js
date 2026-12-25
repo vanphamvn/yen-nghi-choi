@@ -1,7 +1,7 @@
 // Make It Stick: look at six forgotten things, bet on your memory, then answer without looking.
 // Asking again never shows the tables first: recalling is the technique the book recommends.
-import { element, leaves, hold, show, shuffle } from "/choi/doc-sach/sach.js";
-import { THINGS, yard } from "./art.js";
+import { element, hold, show, shuffle } from "/choi/doc-sach/sach.js";
+import { THINGS, hero, lid } from "./art.js";
 
 let tables = []; // tables[at] is the thing on table at + 1
 let order = [];
@@ -23,7 +23,6 @@ function ask() {
   element("thing").textContent = thing.name;
   element("thing-art").innerHTML = thing.art;
   element("count").textContent = `Món ${picks.size + 1}/${order.length}`;
-  element("leaves").innerHTML = leaves(order.length, picks.size);
 }
 
 function recall() {
@@ -49,7 +48,7 @@ function finish() {
 
 element("bets").innerHTML = Array.from({ length: THINGS.length + 1 }, (_, count) => `<button type="button" aria-label="${count} món">${count}</button>`).join("");
 [...element("bets").children].forEach((button, count) => button.addEventListener("click", () => { bet = count; recall(); }));
-element("recall-tables").innerHTML = THINGS.map((_, at) => spot("button", at, "", `type="button" aria-label="Bàn ${at + 1}"`)).join("");
+element("recall-tables").innerHTML = THINGS.map((_, at) => spot("button", at, lid, `type="button" aria-label="Bàn ${at + 1}"`)).join("");
 [...element("recall-tables").children].forEach((button, at) => button.addEventListener("click", () => {
   picks.set(order[picks.size], at);
   if (picks.size === order.length) return finish();
@@ -62,4 +61,5 @@ element("fresh").addEventListener("click", deal);
 element("sure").addEventListener("click", () => show("bet", "bet-title"));
 element("back").addEventListener("click", () => { looks++; show("look", "look-title"); });
 element("again").addEventListener("click", recall);
-element("hero").innerHTML = yard;
+element("hero").innerHTML = hero;
+element("bet-tables").innerHTML = THINGS.map((_, at) => spot("span", at, lid)).join("");

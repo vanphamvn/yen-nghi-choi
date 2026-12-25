@@ -9,6 +9,7 @@ const WIDTH = 900, HEIGHT = 1200, EDGE = 40, INSIDE = WIDTH - 2 * EDGE;
 const PHOTO = "/assets/quan/cong-quan.webp", LOGO = "/yen-logo.svg";
 const PAPER = "#fbfaf5", BURGUNDY = "#6a2028", BLACK = "#171a1c", SOFT = "#4b4f50";
 const SERIF = "Fraunces, Georgia, 'Times New Roman', serif", SANS = "'Be Vietnam Pro', system-ui, sans-serif";
+const COMIC = { gate: "/choi/truyen-tranh/tranh/ngay.webp", signMiddle: 742, ink: "#1a0e2c", yellow: "#ffd21a", caption: "#ffec8a", plaque: "#7a1520", shout: "#d8102b", font: "'Shantell Sans', sans-serif" };
 const SIGN_MIDDLE = 322; // where the sign hangs in the gate photo
 const COLOURS = [["Đỏ", BURGUNDY], ["Cam", "#d98a24"], ["Xanh lá", "#5c7a2c"]];
 const PHOTO_SIDE = 1400; // the longest side of the copy that is kept
@@ -61,9 +62,14 @@ function tinted(image, width, height, colour) {
   return canvas;
 }
 
+// The picture follows its page: a page with /choi/truyen-tranh/truyen-tranh.css gets the comic picture, any other page the paper one.
+const isComic = () => getComputedStyle(document.documentElement).getPropertyValue("--truyen-tranh").trim() === "1";
+
 const loadAssets = async ({ eyebrow, title, line, date }) => {
-  const [gate, logo] = await Promise.all([loadImage(PHOTO), loadImage(LOGO), loadFonts(["600 32px " + SANS, "900 104px " + SERIF, "600 42px " + SERIF, "400 30px " + SANS], [eyebrow, title, line, date].join(" "))]);
-  return { gate, logo };
+  const comic = isComic();
+  const fonts = comic ? ["500 30px ", "700 32px ", "800 104px "].map(font => font + COMIC.font) : ["600 32px " + SANS, "900 104px " + SERIF, "600 42px " + SERIF, "400 30px " + SANS];
+  const [gate, logo] = await Promise.all([loadImage(comic ? COMIC.gate : PHOTO), loadImage(LOGO), loadFonts(fonts, [eyebrow, title, line, date].join(" "))]);
+  return { gate, logo, comic };
 };
 
 // The middle of an image, cut to fill a box.
@@ -114,6 +120,87 @@ function compose(pen, { gate, logo }, { eyebrow, title, line, date }, photo) {
   write(date, "400 30px " + SANS, SOFT, HEIGHT - 58, INSIDE);
   const logoWidth = 210, logoHeight = Math.round(logoWidth * 585 / 1450);
   pen.drawImage(tinted(logo, logoWidth * 2, logoHeight * 2, BURGUNDY), WIDTH - EDGE - logoWidth, HEIGHT - 40 - logoHeight, logoWidth, logoHeight);
+}
+
+// The comic picture: ink panels with a white gap between them, the title in big letters, the words in a bubble, the date in a caption box.
+function composeComic(pen, { gate, logo }, { eyebrow, title, line, date }, photo) {
+  const { ink, font } = COMIC, GAP = 18;
+  pen.lineJoin = "round";
+  const panel = (x, y, width, height, fill) => {
+    if (typeof fill === "string") { pen.fillStyle = fill; pen.fillRect(x, y, width, height); } else fill(x, y, width, height);
+    pen.strokeStyle = ink; pen.lineWidth = 8; pen.strokeRect(x + 4, y + 4, width - 8, height - 8);
+  };
+  const painted = (middleX, middleY, zoom) => (x, y, width, height) => { // a piece of the painted gate around one point
+    const scale = Math.max(width / gate.naturalWidth, height / gate.naturalHeight) * zoom, w = width / scale, h = height / scale;
+    const keep = (middle, size, whole) => Math.min(whole - size, Math.max(0, middle - size / 2));
+    pen.drawImage(gate, keep(middleX, w, gate.naturalWidth), keep(middleY, h, gate.naturalHeight), w, h, x, y, width, height);
+  };
+  const caption = (words, x, y, size, fill) => { // gives back where it ends
+    pen.font = "700 " + size + "px " + font;
+    const width = pen.measureText(words).width + 32, height = size * 1.6;
+    pen.fillStyle = fill; pen.fillRect(x, y, width, height);
+    pen.strokeStyle = ink; pen.lineWidth = 5; pen.strokeRect(x, y, width, height);
+    pen.fillStyle = ink; pen.fillText(words, x + 16, y + size * 1.13);
+    return x + width;
+  };
+  pen.fillStyle = "#fff";
+  pen.fillRect(0, 0, WIDTH, HEIGHT);
+
+  const shape = photo && photo.width / photo.height;
+  let top;
+  if (!photo) {
+    top = EDGE + 560;
+    panel(EDGE, EDGE, INSIDE, 560, painted(560, 470, 1));
+  } else if (shape < .87) {
+    // An upright photo, with the painted gate as a tall panel beside it.
+    const height = 680, width = Math.round(height * Math.min(.76, Math.max(.56, shape))), left = EDGE + width + GAP;
+    panel(EDGE, EDGE, width, height, (x, y, w, h) => cover(pen, photo, x, y, w, h));
+    panel(left, EDGE, WIDTH - EDGE - left, height, painted(COMIC.signMiddle, 450, 1));
+    top = EDGE + height;
+  } else {
+    const height = Math.round(INSIDE / Math.min(1.78, Math.max(1.28, shape)));
+    panel(EDGE, EDGE, INSIDE, height, (x, y, w, h) => cover(pen, photo, x, y, w, h));
+    top = EDGE + height;
+  }
+
+  // the title leans over the lower edge of the picture, so it needs a thick ink edge and a red shadow
+  let size = 112;
+  do pen.font = "800 " + size + "px " + font; while (pen.measureText(title).width > INSIDE - 40 && (size -= 4) > 60);
+  const base = top + size * .42;
+  pen.lineWidth = size * .24;
+  for (const [dx, dy, colour] of [[9, 9, COMIC.shout], [0, 0, ink]]) { pen.strokeStyle = pen.fillStyle = colour; pen.strokeText(title, EDGE + 22 + dx, base + dy); pen.fillText(title, EDGE + 22 + dx, base + dy); }
+  pen.fillStyle = COMIC.yellow;
+  pen.fillText(title, EDGE + 22, base);
+
+  // the bottom row: date, name, the café's sign. A long name takes the whole row, and the date goes above the sign.
+  const logoWidth = 190, logoHeight = Math.round(logoWidth * 585 / 1450), plaqueLeft = WIDTH - EDGE - logoWidth - 44, plaqueTop = HEIGHT - 40 - logoHeight - 28;
+  const boxWidth = (words, size) => { pen.font = "700 " + size + "px " + font; return pen.measureText(words).width + 32; };
+  const bottom = HEIGHT - 94, left = EDGE + 2, space = plaqueLeft - 14 - left, long = boxWidth(date, 32) + 14 + boxWidth(eyebrow, 32) > space;
+
+  // the words: a bubble whose tail points off the page, to whoever played
+  const bubbleTop = top + size * .42 + 46, bubbleBottom = HEIGHT - (long ? 196 : 156), room = bubbleBottom - bubbleTop, middle = WIDTH / 2, half = INSIDE / 2 - 3;
+  const bubble = grow => { pen.beginPath(); pen.ellipse(middle, bubbleTop + room / 2, half + grow, room / 2 + grow, 0, 0, 7); };
+  pen.fillStyle = "#fff"; pen.strokeStyle = ink; pen.lineWidth = 7;
+  pen.beginPath(); pen.moveTo(250, bubbleBottom - 40); pen.lineTo(EDGE + 60, bubbleBottom + 42); pen.lineTo(330, bubbleBottom - 24); pen.fill(); pen.stroke();
+  bubble(0); pen.stroke(); bubble(-3); pen.fill();
+  let letters = 48, lines;
+  do {
+    pen.font = "700 " + letters + "px " + font;
+    lines = balance(pen, line, INSIDE * .76);
+  } while (lines.length * letters * 1.25 > room * .72 && (letters -= 2) > 24);
+  pen.fillStyle = ink; pen.textAlign = "center";
+  lines.forEach((part, at) => pen.fillText(part, middle, bubbleTop + room / 2 + letters * .36 + (at - (lines.length - 1) / 2) * letters * 1.25, INSIDE * .84));
+  pen.textAlign = "start";
+
+  if (!long) caption(eyebrow, caption(date, left, bottom, 32, COMIC.caption) + 14, bottom, 32, "#fff");
+  else {
+    let small = 32;
+    while (boxWidth(eyebrow, small) > space && small > 20) small--;
+    caption(eyebrow, left, bottom, small, "#fff");
+    caption(date, WIDTH - EDGE - 2 - boxWidth(date, 32), plaqueTop - 62, 32, COMIC.caption);
+  }
+  panel(plaqueLeft, plaqueTop, logoWidth + 44, logoHeight + 28, COMIC.plaque);
+  pen.drawImage(tinted(logo, logoWidth * 2, logoHeight * 2, "#fff"), WIDTH - EDGE - logoWidth - 22, HEIGHT - 40 - logoHeight - 14, logoWidth, logoHeight);
 }
 
 // Each stroke has a thin paper edge, so it shows on the photo as well as on the paper.
@@ -219,7 +306,7 @@ export function openSouvenir(host, text) {
     try {
       const loaded = await assets;
       if (closed) return null;
-      compose(base.getContext("2d"), loaded, text, photo);
+      (loaded.comic ? composeComic : compose)(base.getContext("2d"), loaded, text, photo);
       paint();
       const blob = await new Promise(resolve => canvas.toBlob(resolve, "image/jpeg", .92)); // pixels only: no place, time or phone model
       return blob && !closed ? { file: new File([blob], text.name + ".jpg", { type: "image/jpeg" }), url: URL.createObjectURL(blob) } : null;

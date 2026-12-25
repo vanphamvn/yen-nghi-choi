@@ -1,27 +1,28 @@
-/* Solving the Procrastination Puzzle: a bedroom at night, with something under the blanket */
-#start-title{font-size:clamp(30px,8.6vw,54px)}
-.night{padding:8px 8px 14px}
-.night .art{height:auto;background:#39465a;overflow:hidden}
-.night .art svg,.pair svg{display:block;width:100%;height:auto}
-.night .art svg,.hero svg,.pair svg{overflow:visible}
-.hero,.pair span{display:block;overflow:hidden}
-.night .art svg{max-height:44dvh}
-.night #words{margin:0;padding:0 8px;min-height:4.05em;font:600 clamp(18px,4.9vw,22px)/1.35 var(--serif);color:var(--burg)}
+/* Solving the Procrastination Puzzle: every night the thing outgrows its frame a little more. Pull the blanket, and it fits again */
+#start{--chu:clamp(28px,10vw,78px);--chu-ngang:29px}
+.bia,.khung,#end .wall{--nen:url(/choi/truyen-tranh/tranh/ke.webp);--nen-at:70% 60%;--nen-phu:#1c1258c4}
+#room > .tt-caption{font-size:17px}
+.dem{margin:0;font:800 clamp(26px,7.6vw,44px)/1.1 var(--font)}
+#room .options:has(#later[hidden]){grid-template-columns:minmax(0,1fr)}
+/* the picture and its frame are two layers: the frame gets lower while the thing gets higher */
+.phong{position:relative;flex:1 1 auto;min-height:300px;overflow:visible}
+.khung{position:absolute;inset:0;border:4px solid var(--ink);background:linear-gradient(transparent 82%,var(--ink) 82% calc(82% + 4px),#8a5a34 calc(82% + 4px)),linear-gradient(var(--nen-phu),var(--nen-phu)),var(--nen) var(--nen-at)/cover;transition:top .35s ease-out}
+.phong[data-shown="2"] .khung{top:20%}.phong[data-shown="3"] .khung{top:38%}.phong[data-shown="4"] .khung{top:55%}
+#art{position:absolute;inset:0 4px 4px;margin:0;min-height:0}
 .lump{animation:breathe 1.6s ease-in-out infinite alternate;transform-origin:0 0}
 @keyframes breathe{to{transform:scaleY(1.035)}}
-.pair{max-width:460px;display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 0 14px}
-.pair figure{margin:0}.pair figcaption{margin-top:4px;font-size:15px;font-weight:600}
-@media (min-width:700px){.night .art svg{max-height:max(150px,calc(100dvh - 440px))}.night #words{min-height:2.700em}}
-@media (max-height:480px){
-  #start-title{font-size:32px}
-  #start .table{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center}#start .hero{grid-row:1/span 2}#start noscript{grid-column:2}
-  .hero svg{height:130px}
-  .chair{display:none}#room .set{padding:8px 0 16px}
-  #room .table{grid-template-columns:minmax(0,1.250fr) minmax(0,1fr);align-items:center}
-  #room h2{font-size:26px}
-  #room .night{display:contents}
-  .night .art{grid-row:1/span 2;border:6px solid var(--paper)}.night .art svg{max-height:calc(100dvh - 160px)}
-  .night #words{align-self:end;min-height:4.05em;padding:8px 12px;background:var(--paper);font-size:18px}
-  #room .options{grid-template-columns:1fr;gap:8px;align-self:start}#page .choice{min-height:48px}
-  .pair{max-width:360px}
+.ke-chuyen{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:12px;min-height:88px}
+#instead{display:block;width:64px}#instead:empty{width:0;margin-right:-12px}#instead svg{display:block;width:100%}
+#words{margin:0;font-weight:700;font-size:clamp(17px,4.9vw,24px);line-height:1.35}
+#end .wall .pair{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0;min-height:190px}
+#end figure{position:relative;margin:0;border:4px solid var(--ink);background:#2c1f6e;overflow:hidden}
+#end figure > span{position:absolute;inset:34px 4px 0}
+#end figcaption{position:absolute;z-index:1;left:6px;top:6px;padding:1px 8px 3px;border:2px solid var(--ink);background:var(--caption);font-weight:700;font-size:15px}
+@media (prefers-reduced-motion:reduce){.khung{transition:none}}
+@media (max-width:899px) and (max-height:700px){.phong{min-height:190px}.ke-chuyen{min-height:76px;padding-block:6px}#instead{width:48px}#end .wall .pair{min-height:150px}}
+@media (min-width:900px){.phong{min-height:320px}#instead{width:76px}#end .wall{min-height:360px}#end .wall .pair{min-height:300px;margin:-4px 0}#end figcaption{font-size:20px}#end figure > span{inset:44px 4px 0}}
+@media (min-width:900px) and (max-height:800px){.phong{min-height:220px}}
+@media (orientation:landscape) and (max-height:480px){
+  #page #room > .phong{grid-column:1;grid-row:1/span 8;min-height:calc(100dvh - 78px);position:sticky;top:6px;align-self:start}
+  .dem{font-size:24px}.ke-chuyen{min-height:96px;gap:8px}#instead{width:44px}#words{font-size:16px}#end .wall .pair{min-height:130px;align-self:stretch;flex:1 1 auto}
 }

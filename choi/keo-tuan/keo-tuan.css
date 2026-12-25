@@ -1,33 +1,37 @@
-/* Kèo của tuần: one dare on a sheet of paper, and a drink that goes down while the time runs.
-   Wall, courtyard, table and papers come from /choi/hieu-nhau/hieu-nhau.css. */
-.which{justify-self:start;margin:0;padding:1px 12px;background:var(--burg);color:#fbf5e8;font-size:15px;font-weight:600}
-[data-state] .which{margin:4px 0 0 6px}
-#dare{padding:0 6px;font-size:clamp(23px,6.6vw,36px);line-height:1.25}
-#art{height:clamp(140px,27dvh,250px)}
-.picture{position:relative;overflow:hidden}
-#art svg{position:absolute;inset:14px 0 0;display:block;width:100%;height:calc(100% - 14px);overflow:visible}
-#count{font-family:var(--serif);font-variant-numeric:tabular-nums}
-.unit{font-family:var(--sans)}
-[data-look="1"]{--tint:#cfd6ac}
-[data-look="2"]{--tint:#c2d5e3}
-[data-look="3"]{--tint:#eac3b4}
+/* Kèo của tuần: one dare in one panel, and a glass that goes down while the time runs.
+   Panels, bubbles, caption boxes and buttons come from the comic kit, /choi/truyen-tranh/truyen-tranh.css. */
+.wall{--nen-at:50% 62%;min-height:clamp(78px,17dvh,190px)}
+h1{font-size:clamp(34px,11.4vw,84px)}
+#card > .tt-rays{position:absolute;z-index:-1;inset:0;opacity:0;transition:opacity .25s}
+#card[data-state=playing] > .tt-rays{opacity:1}
+#dare{flex:none;margin:9px 0 22px;padding:15px 26px 17px;max-width:min(100%,680px);font-size:clamp(20px,5.7vw,34px)}
+#dare:focus{outline:0}#dare:focus-visible{outline:4px solid var(--shout)}
+.picture{position:relative;overflow:hidden;margin:0 -12px -12px}
+#art{position:relative;height:clamp(150px,calc(62dvh - 238px),330px)}
+#art svg{position:absolute;inset:0;display:block;width:100%;height:100%;overflow:visible}
+#art text{font-family:var(--font)}
+#art .sign{font-weight:800;text-anchor:middle}
+#count{font-variant-numeric:tabular-nums}
 .drink-in{transform:translateY(calc(var(--gone,0)*114px));transition:transform .4s ease-out}
 [data-state=playing] .drink-in{transition:transform 1s linear}
-[data-state=over] .animal{animation:hop .36s ease-out 2}
-[data-state=over] .animal + .animal{animation-delay:.12s}
-@keyframes hop{50%{transform:translateY(-9px)}}
-/* the note lies on the picture, above the glass, so the page never jumps when it appears */
-#words{position:absolute;left:50%;top:7px}
-#words:not(:empty){padding:3px 14px;transform:translateX(-50%) rotate(-1.200deg);animation:none;white-space:nowrap;font-size:clamp(17px,5.2vw,24px);font-weight:600;line-height:1.35;color:var(--burg)}
-.actions{min-height:52px}
-#keep{padding:16px}
+.bang{opacity:0;transform:scale(.3);transform-origin:160px 92px}
+[data-state=over] .bang{opacity:1;transform:none;transition:transform .22s ease-out}
+[data-state=over] .beside{display:none}
+/* the note lies on the picture, above the number, so the page never jumps when it appears */
+#words{position:absolute;left:50%;top:5px}
+#words:not(:empty){padding:1px 12px 3px;transform:translateX(-50%);white-space:nowrap;font-size:clamp(16px,4.8vw,24px);line-height:1.35}
+[data-state=over] #words:not(:empty){padding:0;border:0;background:none;transform:translateX(-50%) rotate(-3deg);color:var(--yellow);font-size:clamp(38px,11vw,60px);line-height:1.1;text-shadow:var(--letter-edge)}
+#page .actions > .go{min-width:124px}
 #next{text-align:center;text-wrap:balance}
-#page .actions > *{min-height:52px;min-width:124px;font-size:18px}
 @media (scripting:none){.card,.actions{display:none}}
-@media (max-height:480px){
-  .chair{display:none}.set{padding:8px 0 14px}
-  .card{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto 1fr;gap:6px 12px}
-  .picture{grid-column:2;grid-row:1/span 2}#art{height:calc(100dvh - 232px);min-height:112px}
-  .which{align-self:start}#dare{font-size:22px}
-  #words:not(:empty){font-size:18px}
+@media (max-width:899px) and (max-height:700px){#dare{margin:6px 0 16px;padding:12px 22px 14px;font-size:19px}}
+@media (min-width:900px){#art{height:clamp(170px,calc(100dvh - 590px),400px)}#dare{padding:24px 44px 27px}}
+@media (orientation:landscape) and (max-height:480px){
+  #page > section:not([hidden]){grid-template-rows:auto auto auto auto 1fr}
+  #page .wall:has(h1):not(:only-child):has(+ .floor .card){grid-column:2;min-height:74px;position:static}
+  h1{font-size:36px}
+  #page section .card{grid-row:1/span 5}
+  #dare{margin:5px 0 16px;padding:8px 24px 10px;font-size:18px}
+  .picture{flex:1;min-height:150px}#art{position:absolute;inset:0;height:auto}
+  #words:not(:empty){font-size:17px}#card[data-state=over] #words{font-size:34px}
 }

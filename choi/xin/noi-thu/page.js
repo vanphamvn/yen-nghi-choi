@@ -1,4 +1,5 @@
 import { $, button, chosen, make, open, picker, say } from "/choi/xin/chung.js";
+import { passing } from "/choi/xin/hinh.js";
 import { DECISIONS, TALKS, TURNS, answer, decide, newTalk, nextWorry, replies, reveal, taps, tonight } from "./rules.js";
 
 // Everything lives here, in memory only.
@@ -28,6 +29,7 @@ function deal() {
 function pass(swap) {
   fill("pass-title", swap ? "Đổi vai. Người vừa xin giờ làm {ai}." : "Đưa máy cho người làm {ai}.");
   fill("pass-note", (swap ? "Vẫn chuyện đó, mà {ai} này lo chuyện khác. " : "Trong máy có một chuyện {ai} đang lo. ") + "Người xin đừng ngó.");
+  $("passing").innerHTML = passing(swap);
   show("pass");
 }
 function secret() {

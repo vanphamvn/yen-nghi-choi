@@ -1,13 +1,14 @@
 import { MINE, THEIRS, NAMES, IDEA, BOOK, AUTHOR } from "./scenes.js";
 import { WIDE, HIGH, FRAME, clamp, inside, found, comments } from "./rules.js";
-import { scene as draw, photo, face } from "./art.js";
-import { element, leaves, hold, show } from "/choi/doc-sach/sach.js";
+import { scene as draw, sketch, photo, kept } from "./art.js";
+import { element, hold, show } from "/choi/doc-sach/sach.js";
 
 // Everything lives here, in memory only. No camera is ever opened: the photos are pieces of drawings.
 let turn = 0;
 let spots = [];
 
 // A square frame that follows a finger, a mouse or the arrow keys; a tap anywhere brings it there.
+// It is a finished panel: it holds its own piece of the scene, in colour.
 function frame(area, box, moved) {
   let spot = [0, 0];
   let grip = null;
@@ -16,6 +17,7 @@ function frame(area, box, moved) {
     spot = clamp(next);
     box.style.left = spot[0] / WIDE * 100 + "%";
     box.style.top = spot[1] / HIGH * 100 + "%";
+    box.firstElementChild?.setAttribute("viewBox", `${spot[0]} ${spot[1]} ${FRAME} ${FRAME}`);
     moved(spot);
   };
   const point = event => {
@@ -42,6 +44,7 @@ function frame(area, box, moved) {
   });
   return {
     place, spot: () => spot,
+    fill: id => { box.innerHTML = photo(id, spot, FRAME); },
     lock: on => { locked = on; if (on) grip = null; }
   };
 }
@@ -56,9 +59,9 @@ const camera = frame(element("scene"), element("frame"), spot => {
 
 function pose() {
   element("count").textContent = `Tấm ${turn + 1}/${MINE.length}`;
-  element("leaves").innerHTML = leaves(MINE.length, turn);
   element("ask").textContent = MINE[turn].ask;
-  element("view").innerHTML = draw(MINE[turn].id);
+  element("view").innerHTML = sketch(MINE[turn].id);
+  camera.fill(MINE[turn].id);
   camera.place(MINE[turn].start);
   show("shoot", "ask");
 }
@@ -68,7 +71,7 @@ function post() {
   const spot = spots[turn] = camera.spot();
   const said = comments(scene, spot);
   element("mine").innerHTML = photo(scene.id, spot, FRAME);
-  element("says").innerHTML = said.map(([who, words]) => `<p><span class="face" aria-hidden="true">${face(who)}</span><span><b>${NAMES[who]}</b>${words}</span></p>`).join("") || `<p>${scene.wall}</p>`;
+  element("says").innerHTML = said.map(([who, words]) => `<p><b>${NAMES[who]}</b><span>${words}</span></p>`).join("") || `<p>${scene.wall}</p>`;
   element("next").textContent = turn + 1 < MINE.length ? "Tấm kế" : "Coi hình hàng xóm";
   show("posted", "posted-title");
 }
@@ -81,10 +84,10 @@ const torch = frame(element("dark"), element("torch"), spot => {
 function visit() {
   const scene = THEIRS[turn];
   element("seen-count").textContent = `Hình hàng xóm ${turn + 1}/${THEIRS.length}`;
-  element("seen-leaves").innerHTML = leaves(THEIRS.length, turn);
-  element("by-face").innerHTML = face(scene.who);
   element("post").textContent = `${scene.name}: “${scene.post}”`;
-  element("dark-view").innerHTML = draw(scene.id);
+  // Nothing of the rest is on the page yet, so nothing gives it away.
+  element("dark-view").innerHTML = "";
+  torch.fill(scene.id);
   element("dark").classList.remove("open");
   element("on").hidden = true;
   element("all").hidden = false;
@@ -96,24 +99,28 @@ function visit() {
 
 function reveal() {
   torch.lock(true);
+  // The whole scene opens from where the frame is; then the frame goes back to mark the piece that was posted.
+  const [x, y] = torch.spot();
+  element("dark-view").style.setProperty("--from", [y / HIGH, 1 - (x + FRAME) / WIDE, 1 - (y + FRAME) / HIGH, x / WIDE].map(part => part * 100 + "%").join(" "));
+  element("dark-view").innerHTML = draw(THEIRS[turn].id);
   element("dark").classList.add("open");
   element("truth").textContent = THEIRS[turn].truth;
-  element("seen-leaves").innerHTML = leaves(THEIRS.length, turn + 1);
   element("on").textContent = turn + 1 < THEIRS.length ? "Nhà kế" : "Còn hình của mình?";
   element("on").hidden = false;
+  torch.place(THEIRS[turn].start);
   element("all").hidden = true;
   hold();
   element("on").focus({ preventScroll: true });
 }
 
-const album = shots => shots.map(([id, spot]) => `<span>${photo(id, spot, FRAME)}</span>`).join("");
+const album = (shots, print) => shots.map(([id, spot]) => `<span>${print(id, spot, FRAME)}</span>`).join("");
 
 function finish() {
   const views = MINE.map((scene, at) => inside(scene, spots[at]));
   const left = MINE.flatMap((scene, at) => scene.mess.filter(thing => !views[at].mess.includes(thing)));
   const neat = views.some(view => view.nice.length && !view.mess.length);
   element("score").textContent = `Bạn để ngoài khung ${left.length} thứ`;
-  element("album").innerHTML = album(MINE.map((scene, at) => [scene.id, spots[at]]));
+  element("album").innerHTML = album(MINE.map((scene, at) => [scene.id, spots[at]]), kept);
   element("line").textContent = neat ? "Giờ Cóc đang coi hình của bạn. Cóc nghĩ: “Sao ai cũng hơn mình?”" : "Cóc coi hình của bạn, cười quá trời. Nhà Cóc cũng y vậy.";
   element("list").replaceChildren(...left.map(thing => Object.assign(document.createElement("li"), { textContent: thing.name[0].toUpperCase() + thing.name.slice(1) })));
   document.querySelector("#end details").open = false;
@@ -126,7 +133,7 @@ function start() {
   pose();
 }
 
-element("cover").innerHTML = album([["meo", [14, 56]], ["tho", [194, 6]], ["coc", [18, 66]]]);
+element("cover").innerHTML = album([["meo", [14, 56]], ["tho", [194, 6]], ["coc", [18, 66]]], photo);
 element("idea").textContent = IDEA;
 element("book").textContent = BOOK;
 element("author").textContent = AUTHOR;

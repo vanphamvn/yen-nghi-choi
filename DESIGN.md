@@ -79,6 +79,14 @@ Keywords: *warm paper, quiet humor, tactile interaction, friendly clarity, playf
 
 Primary Yên Lab journey: **arrive → choose what you need → play one 1–5 minute activity → optionally reflect → leave or visit Yên**. Always permit skipping, stopping and exiting.
 
+## Góc chơi is a comic (owner decision 2026-12-24)
+
+The owner chose a **colour comic** for all games and videos in `/choi/`: panels painted from the café's own photos, thick ink lines, speech bubbles and caption boxes. Build with the kit in `choi/truyen-tranh/`; the guide is `docs/teen-corner/TRUYEN-TRANH.md`. The hub, "Tin hay xạo?" and "Kèo của tuần" use it. The other games keep their paper look until they move.
+
+- In `/choi/` only, the kit replaces the colours, fonts and rounded shapes below: `Shantell Sans`, ink `#1a0e2c`, yellow `#ffd21a`, square panels with an ink edge.
+- **Still applies there:** the voice and Vietnamese copy, no mascot, money never as a banknote, privacy, visible focus, contrast, touch targets of at least 44 px, reduced motion, and checks in real browsers.
+- The homepage, menu, `/nha-co-con/` and every other page keep the system in this file.
+
 ## Colors
 
 The palette above follows the current site's primary colors (`--paper`, `--ink`, `--green`, `--lime`, `--pink`, `--lav`, `--butter`). **Accessibility correction:** the existing site's `--ink-muted: #61746a` contrasts at approximately 4.497:1 on paper, narrowly below 4.5:1. Yên Lab uses the safer `muted: #5f7065` token; update legacy CSS in a dedicated, visually checked UI PR rather than silently changing production now. Prefer paper and ink as the dominant pair, green for primary affordances, and accents only when they clarify state.

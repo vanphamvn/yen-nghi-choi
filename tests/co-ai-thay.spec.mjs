@@ -30,7 +30,8 @@ async function expectFits(page, width, where) {
 }
 const seesAll = async (page, buttons, where) => { for (const button of await page.locator(buttons).all()) await expect(button, where).toBeInViewport({ ratio: .99 }); };
 
-for (const [width, height] of [[320, 640], [360, 800], [390, 844], [768, 1024], [844, 390], [1280, 720], [1440, 900]]) {
+// The last number is how wide the lit room is on that screen. It is part of the balance: a larger room makes everything easier to see.
+for (const [width, height, lit] of [[320, 640, 250], [360, 800, 277], [390, 844, 305], [768, 1024, 586], [844, 390, 321], [1280, 720, 586], [1440, 900, 586]]) {
   test.describe(width + "px", () => {
     const phone = width < 700 || height < 500;
     test.use({ viewport: { width, height }, isMobile: phone, hasTouch: phone });
@@ -62,6 +63,7 @@ for (const [width, height] of [[320, 640], [360, 800], [390, 844], [768, 1024], 
         await tap(page.locator("#light"));
         await expect(page.locator("#room svg")).toBeVisible();
         await expect(page.locator("#room")).toBeInViewport({ ratio: .99 });
+        expect(Math.abs((await page.locator("#room svg").boundingBox()).width - lit)).toBeLessThan(1);
         await expectFits(page, width, "look " + at);
         await wait(4800);
         await expect(page.locator("#look")).toBeVisible();

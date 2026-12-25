@@ -4,6 +4,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync, readdirSync, existsSync } from "node:fs";
 import { THINGS, NONE, FEAR, RESULTS, ENDINGS, IDEA, STUDY, CHEAT } from "../choi/co-ai-thay/words.js";
+import { cafe, spotlight } from "../choi/co-ai-thay/art.js";
 import { CAST, PLACES, PERCHES, room, numbers, result, ending } from "../choi/co-ai-thay/rules.js";
 
 const root = new URL("../", import.meta.url);
@@ -61,6 +62,23 @@ test("results are honest: noticing counts, a wrong thing does not", () => {
   assert.equal(ending(turns([false, null])).kind, "cool");
   assert.equal(ending(turns([true, "dep"])).kind, "same");
   assert.equal(ending(turns([false, "dep"])).kind, "more");
+});
+
+test("the picture shows what the rules say: every cat once, the thing as the only difference, a ring only at the end", () => {
+  for (let turn = 0; turn < 4; turn++) for (const thing of Object.keys(THINGS)) {
+    const made = room(turn, thing), drawn = cafe(made);
+    assert.equal(drawn.split('class="cat"').length - 1, made.cats.length);
+    assert.ok(!drawn.includes('class="ring"') && cafe(made, true).includes('class="ring"'));
+    // without the thing the same room comes back, but for that one guest
+    const plain = cafe({ ...made, guests: made.guests.map(guest => ({ ...guest, thing: null })) });
+    let from = 0, back = 0;
+    while (drawn[from] === plain[from]) from++;
+    while (drawn.at(-1 - back) === plain.at(-1 - back)) back++;
+    const guest = drawn.indexOf(`translate(${PLACES[made.place]} 231)`);
+    const next = made.place < 2 ? drawn.indexOf(`translate(${PLACES[made.place + 1]} 231)`) : drawn.length;
+    assert.ok(from > guest && drawn.length - back <= next, thing);
+    assert.ok(!spotlight(made.star, thing).includes('class="cat"'), "the dark says nothing about cats");
+  }
 });
 
 test("nothing stored, sent or typed, and every local file exists", () => {

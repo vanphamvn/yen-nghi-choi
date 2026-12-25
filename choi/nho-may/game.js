@@ -1,7 +1,6 @@
 import { ITEMS, DAY, NIGHT, NAMES, THANKS, WAYS, IDEA, BOOK, AUTHOR } from "./drinks.js";
 import { drinkOf, wrong, ready, hintFor, verdict } from "./rules.js";
 import { THINGS, glass, water, machine, candle } from "./art.js";
-import { face } from "/choi/tin-hay-xao/art.js";
 import { element, leaves, hold, show, reduced } from "/choi/doc-sach/sach.js";
 
 // Everything lives here, in memory only. The machine is a drawing with written answers: no real AI is asked.
@@ -21,6 +20,7 @@ const upper = words => words[0].toUpperCase() + words.slice(1);
 
 function note(words, who = "") {
   element("note").innerHTML = (who ? `<b>${who}:</b> ` : "") + words;
+  element("note").dataset.from = who === "Máy" ? "machine" : who ? "guest" : ""; // whose bubble it is
 }
 
 function fill(done = "") {
@@ -35,12 +35,12 @@ function order() {
   way = "tu";
   element("count").textContent = `Khách ${turn + 1}/${guests().length}`;
   element("leaves").innerHTML = leaves(guests().length, turn);
-  element("who").innerHTML = face(guest());
   element("order").textContent = `${NAMES[guest()]}: Cho mình ly ${drink().name}.`;
   element("robot").innerHTML = machine(!dark);
   element("helps").hidden = dark;
   element("off").hidden = !dark;
   element("tray").hidden = false;
+  element("stand").classList.remove("served-now");
   element("next").hidden = element("water").hidden = true;
   fill();
   note(dark ? "Mò tay vô khay. Bỏ gì trước?" : "Kéo đồ vô ly, hoặc chạm cũng được.");
@@ -54,7 +54,8 @@ function serve(kind) {
   // The last guest of the day gets no warning: the power cut comes as a surprise.
   element("next").textContent = dark && turn + 1 === guests().length ? "Hết khách rồi" : "Khách kế";
   element("next").hidden = false;
-  if (kind === "nuoc") { element("glass").innerHTML = water; element("inside").textContent = "Ly nước lọc."; }
+  element("stand").classList.add("served-now");
+  if (kind === "nuoc") { element("glass").innerHTML = water(); element("inside").textContent = "Ly nước lọc."; }
   else fill(drink().id);
   note(THANKS[kind][guest()], NAMES[guest()]);
   hold();
@@ -108,7 +109,7 @@ function finish() {
   element("score").textContent = `Trong tối, bạn pha trúng ngay ${right} trên ${NIGHT.length} ly`;
   element("list").innerHTML = DAY.map(([, id]) => {
     const how = night[id] === null ? "mời nước lọc" : night[id] ? `lộn ${night[id]} lần` : "trúng ngay";
-    return `<li><span aria-hidden="true">${night[id] === null ? water : glass(drinkOf(id).steps, id)}</span><div><b>${upper(drinkOf(id).name)}</b><p>Có điện: ${WAYS[day[id]]}</p><p>Cúp điện: ${how}</p></div></li>`;
+    return `<li><span class="cup" aria-hidden="true">${night[id] === null ? water() : glass(drinkOf(id).steps, id)}</span><div><b>${upper(drinkOf(id).name)}</b><p class="lit">Có điện: ${WAYS[day[id]]}</p><p class="unlit">Cúp điện: ${how}</p></div></li>`;
   }).join("");
   element("line").textContent = words;
   document.querySelector("#end details").open = false;
@@ -163,7 +164,7 @@ function draggable(button) {
 element("tray").innerHTML = Object.entries(ITEMS).map(([item, name]) => `<button type="button" data-item="${item}">${THINGS[item]}<span>${name}</span></button>`).join("");
 [...element("tray").children].forEach(draggable);
 element("cover").innerHTML = machine(true) + glass(["sua", "phin", "nuoc", "da"], "suada");
-element("candle").innerHTML = candle;
+element("candle").innerHTML = element("flame").innerHTML = candle;
 element("washer").innerHTML = machine(true);
 element("idea").textContent = IDEA;
 element("book").textContent = BOOK;

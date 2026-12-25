@@ -1,7 +1,7 @@
 // What the four "Xin sao cho được?" tools share: the six requests, who is asked, and carrying both from tool to tool.
 // The choice lives only in the address (?xin=sinh-nhat&ai=me). Nothing is stored or sent. Rules and tests may import this file:
 // nothing here touches the page by itself.
-import { ART } from "./hinh.js";
+import { ART, MOMENTS } from "./hinh.js";
 
 // ask: goes after "con xin". The names are what the cards say.
 export const REQUESTS = [
@@ -68,11 +68,14 @@ export function picker(host, now, changed = () => {}, { only, requests = true, w
   if (!list.includes(now.request)) now.request = list[0];
   const update = () => { history.replaceState(null, "", address(location.pathname.split("/")[3], now)); links(now); changed(now); };
   const parts = [choice("ai", who, "people", PEOPLE, now.person, item => make("span", { textContent: big(item.word) }), item => { now.person = item; update(); })];
-  if (requests) parts.push(choice("xin", "Xin gì?", "requests", list, now.request, item => make("span", { className: "paper" }, make("span", { className: "art", innerHTML: ART[item.id] }), make("span", { className: "name", textContent: item.name })), item => { now.request = item; update(); }));
+  if (requests) parts.push(choice("xin", "Xin gì?", "requests", list, now.request, item => make("span", { className: "paper" }, make("span", { className: "art " + item.id, innerHTML: ART[item.id] }), make("span", { className: "name", textContent: item.name })), item => { now.request = item; update(); }));
   host.replaceChildren(...parts);
   links(now);
 }
 // Every <a data-tool="soan-cau"> takes the same request and person along.
 export function links(now) {
   for (const link of document.querySelectorAll("a[data-tool]")) link.href = address(link.dataset.tool, now);
+  // the painted place and the pictures follow the request: data-ve="xin" is the request itself, any other name is one of the four moments
+  $("page").dataset.xin = now.request.id;
+  for (const place of document.querySelectorAll("[data-ve]")) place.innerHTML = MOMENTS[place.dataset.ve] || ART[now.request.id];
 }

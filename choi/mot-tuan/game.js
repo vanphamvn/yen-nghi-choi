@@ -1,20 +1,21 @@
 import { DAYS, START, IDEA, BOOK, AUTHOR } from "./week.js";
 import { plan, left, verdict, leak, pieces, money } from "./rules.js";
-import { PICTURES, wallet } from "./art.js";
-import { element, leaves, hold, show, shuffle } from "/choi/doc-sach/sach.js";
+import { PICTURES, PLACES, wallet, cover, front, token } from "./art.js";
+import { element, hold, show, shuffle } from "/choi/doc-sach/sach.js";
+import { setScene, preload } from "/choi/truyen-tranh/truyen-tranh.js";
 
 // Everything lives here, in memory only.
 let week = [];
 let turn = 0;
 let spent = []; // [name, cost, day]
 
-const notes = values => values.map((value, at) => `<i class="n${value}" style="--i:${at}">${value}</i>`).join("");
-
 function pose() {
   const scene = week[turn];
+  const [place, at, tint] = PLACES[scene.id];
+  setScene(element("scene"), place, { at, tint });
+  if (week[turn + 1]) preload(PLACES[week[turn + 1].id][0]);
   element("day").textContent = DAYS[scene.day];
   element("count").textContent = `Chuyện ${turn + 1}/${week.length}`;
-  element("leaves").innerHTML = leaves(week.length, turn);
   element("art").innerHTML = PICTURES[scene.id];
   element("ask").textContent = scene.ask;
   element("options").replaceChildren(...shuffle(scene.options).map(([name, cost, after]) => {
@@ -46,7 +47,6 @@ function choose(name, cost, after) {
   element("paid").append(price, words);
   element("options").hidden = true;
   element("after").hidden = false;
-  element("leaves").innerHTML = leaves(week.length, turn + 1);
   const next = week[turn + 1];
   element("next").textContent = !next ? "Hết tuần" : next.day === week[turn].day ? "Còn nữa" : "Qua " + DAYS[next.day].replace(/^T/, "t");
   hold();
@@ -66,7 +66,7 @@ function finish(guess, stuck = "") {
   element("line").textContent = stuck || verdict(guess, real);
   element("leak").textContent = small;
   element("leak").hidden = !small;
-  element("notes").innerHTML = `<span class="wallet">${wallet}</span>` + (real ? notes(pieces(real)) : "<b>trống trơn</b>");
+  element("notes").innerHTML = real ? pieces(real).map(token).join("") : "<b>trống trơn</b>";
   element("list").replaceChildren(...spent.map(([name, cost, day]) => {
     const item = document.createElement("li");
     const words = document.createElement("span");
@@ -88,7 +88,8 @@ function start() {
 }
 
 document.querySelectorAll(".wallet").forEach(node => { node.innerHTML = wallet; });
-element("purse").innerHTML = notes([100, 50, 20, 20, 10]);
+document.querySelectorAll(".zip").forEach(node => { node.innerHTML = front; });
+element("purse").innerHTML = cover;
 element("idea").textContent = IDEA;
 element("book").textContent = BOOK;
 element("author").textContent = AUTHOR;

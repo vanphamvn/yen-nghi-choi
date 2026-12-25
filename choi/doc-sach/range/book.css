@@ -1,30 +1,50 @@
-/* Range: one hammock, then three things that are stuck */
-#page .stuck .art{display:block;height:auto;overflow:hidden;background:var(--paper);touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
-#page .stuck .art.still{cursor:default;touch-action:auto}
-.stuck .art svg{display:block;width:100%;height:auto;max-height:34dvh}
-#words{font-size:clamp(20px,5.6vw,28px)}
-#tip{margin:4px 0 0;padding:0 6px;min-height:1.55em}
-#place .wall{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:2px 16px;padding-bottom:12px}
-#place .steps{margin:0}
-#page .moves{flex-wrap:nowrap;gap:8px}
-#page .moves .back{flex:1 1 0;min-height:56px;padding:0 6px;white-space:nowrap}
-@media (hover:none){#page .moves .back:hover{background:var(--paper);color:inherit}} /* a tapped button must not stay black */
+/* Range: the whole panel hangs on two ropes. What you learn at the hammock, rocking it, works on every panel after it. */
+#start{--chu:clamp(72px,23.5vw,170px);--chu-ngang:72px;--nen:url(/choi/truyen-tranh/tranh/vuon.webp);--nen-at:22% 60%}
+#place{overflow:hidden;margin:0 -10px;padding:0 10px}
+.swing{--side:0;--moves:0;--turn:calc(var(--side)*(.6deg + var(--moves)*.1deg));flex:1 1 auto;display:flex;position:relative;margin-top:26px;min-height:300px;transform:rotate(var(--turn));transform-origin:50% -60px;transition:transform .28s ease-in-out}
+.swing::before,.swing::after{content:"";position:absolute;bottom:calc(100% - 4px);left:12%;width:9px;height:90px;border:3px solid var(--ink);background:repeating-linear-gradient(35deg,#fff3d0 0 6px,#d9a35a 6px 9px)}
+.swing::after{left:auto;right:12%}
+.swing .tt-panel{flex:1 1 auto}
+#words{z-index:2;pointer-events:none}
+.stuck .tranh{min-height:170px;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+.still .tranh{cursor:default;touch-action:auto}
+.swing.still{--turn:0deg}
+#tip{margin:0;font-weight:700;font-size:18px;min-height:1.6em}
+#tip:empty{display:none}
+#page .moves{flex-wrap:nowrap;gap:var(--gap)}
+#page .moves .back:nth-child(n){flex:1 1 0;min-height:64px;padding:0 4px;border-width:4px;font-size:clamp(17px,5vw,28px);font-weight:800;white-space:nowrap}
+#left{background:var(--sky)!important}#right{background:#ffc2de!important}
+@media (hover:hover){#page .moves .back:hover:nth-child(n){background:var(--yellow)!important}}
 #next{scroll-margin:14px}
 #place .actions:not(:has(> :not([hidden]))){display:none}
+/* the thing itself moves more than its frame, and more with every turn */
 .move{transform-box:view-box;transition:transform .28s ease-in-out}
-.hammock .move{transform-origin:160px 0;transform:rotate(calc(var(--side,0)*(5deg + var(--moves,0)*1.5deg)))}
-.radish .move{transform-origin:178px 170px;transform:translateY(calc(var(--moves,0)*-4px)) rotate(calc(var(--side,0)*(4deg + var(--moves,0)*2deg)))}
-.cart .move{transform-origin:164px 150px;transform:translate(calc(var(--side,0)*(5px + var(--moves,0)*3px)),calc(var(--moves,0)*-2px)) rotate(calc(var(--side,0)*-3deg))}
-.drawer .move{transform-origin:206px 79px;transform:translateY(calc(var(--moves,0)*3px)) rotate(calc(var(--side,0)*4deg))}
-.crack{opacity:calc(var(--moves,0)*.2)}
+.hammock .move{transform-origin:160px 0;transform:rotate(calc(var(--side)*(5deg + var(--moves)*1.5deg)))}
+.radish .move{transform-origin:178px 190px;transform:translateY(calc(var(--moves)*-6px)) rotate(calc(var(--side)*(4deg + var(--moves)*2deg)))}
+.cart .move{transform-origin:164px 160px;transform:translate(calc(var(--side)*(5px + var(--moves)*3px)),calc(var(--moves)*-3px)) rotate(calc(var(--side)*-3deg))}
+.drawer .move{transform-origin:176px 116px;transform:translateY(calc(var(--moves)*3px)) rotate(calc(var(--side)*4deg))}
+.crack{opacity:calc(var(--moves)*.2)}
 .still .move{transform:none;transition:none}
-.strain svg{animation:strain .3s ease-in-out}
-@keyframes strain{30%{transform:translateY(-6px) scaleY(1.03)}60%{transform:translateX(3px)}80%{transform:translateX(-3px)}}
-@media (max-height:480px){
-  .set{padding:8px 0 16px}
-  #place .chair{display:none}
-  #place .table{grid-template-columns:300px minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;gap:6px 12px}
-  #place .stuck{grid-area:1/1/3/3;grid-template-columns:276px minmax(0,1fr);align-items:start;min-height:176px;animation:none;transform:none}
-  #place .actions{grid-area:2/2;margin:0 10px 8px 0}
-  #words{font-size:20px}
+.strain .tranh svg{animation:strain .3s ease-in-out}
+@keyframes strain{30%{transform:translateY(-8px) scaleY(1.04)}60%{transform:translateX(4px)}80%{transform:translateX(-4px)}}
+/* the end: four pictures on the wall, all a little askew */
+#end .wall{--nen:url(/choi/truyen-tranh/tranh/sach.webp);--nen-at:0% 0%}
+.frames{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;align-self:stretch;margin-top:auto;padding:0 2px 6px}
+.frames span{position:relative;height:clamp(80px,13dvh,170px);border:4px solid var(--ink);overflow:hidden;background:linear-gradient(var(--nen-phu),var(--nen-phu)),#fff var(--nen) var(--nen-at)/cover;transform:rotate(-3deg)}
+.frames span:nth-child(even){transform:rotate(3deg)}
+.frames svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+@media (prefers-reduced-motion:reduce){.swing,.move{transition:none}.strain .tranh svg{animation:none}}
+@media (max-width:899px) and (max-height:700px){.swing{margin-top:18px;min-height:250px}.stuck .tranh{min-height:130px}#page .moves .back:nth-child(n){min-height:56px;padding:0;font-size:16px;letter-spacing:-.02em}#tip{font-size:16px}}
+@media (min-width:900px){.swing{--turn:calc(var(--side)*(1.1deg + var(--moves)*.18deg))}.stuck{min-height:min(420px,50dvh)}#tip{font-size:22px;padding:8px 16px 10px}.stuck .tranh{min-height:220px}#words{margin-bottom:12px}}
+@media (orientation:landscape) and (max-height:480px){
+  #page #place:not([hidden]){grid-template-rows:auto 1fr;min-height:calc(100dvh - 70px)}
+  #page #place .swing{grid-column:1;grid-row:1/span 2;margin-top:14px;min-height:0}
+  #page #place .tt-panel{min-height:0;align-self:stretch;position:relative;top:0}
+  #page #place #tip{grid-area:1/2;margin-top:14px;font-size:16px}
+  #page #place .actions{grid-area:2/2;align-self:end;margin:0}
+  #page .moves{flex-direction:column;flex-wrap:nowrap;align-items:stretch}
+  #page .moves .back:nth-child(n){flex:0 0 auto;min-height:52px;font-size:20px}
+  .stuck .tranh{min-height:120px}
+  #words{font-size:18px;padding:7px 20px 9px;margin-bottom:0}
+  .frames span{height:84px}
 }

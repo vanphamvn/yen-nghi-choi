@@ -4,6 +4,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync, readdirSync, existsSync } from "node:fs";
 import { SCENES, DAYS, START, IDEA, BOOK, AUTHOR } from "../choi/mot-tuan/week.js";
+import { PICTURES, PLACES, wallet, cover, front, token } from "../choi/mot-tuan/art.js";
 import { plan, left, verdict, leak, pieces, money, SHOWN } from "../choi/mot-tuan/rules.js";
 
 const root = new URL("../", import.meta.url);
@@ -61,6 +62,32 @@ test("nothing is stored, sent or typed, and every local file exists", () => {
   assert.ok(existsSync(new URL(dir + "vi.svg", root)));
   const art = read(dir + "art.js");
   for (const scene of SCENES) assert.match(art, new RegExp(`^  ${scene.id}: picture`, "m"));
+});
+
+test("money is a round token with the amount, never a slip of paper, also in the picture of the card", () => {
+  for (const value of [100, 50, 20, 10, 5]) {
+    assert.match(token(value, 0), /<circle/);
+    assert.doesNotMatch(token(value, 0), /<rect/);
+    assert.equal(token(value, 0).replace(/<[^>]+>/g, ""), String(value)); // the page test adds these up
+  }
+  for (const [, inner] of read(dir + "vi.svg").matchAll(/<g transform="[^"]*">((?:(?!<\/g>).)*)<text[^>]*>\d+<\/text>/g)) assert.doesNotMatch(inner, /<rect/);
+  assert.deepEqual([...cover.matchAll(/<text[^>]*>(\d+)</g)].reduce((sum, [, value]) => sum + Number(value), 0), START);
+});
+
+test("the shut wallet is one fixed drawing, so it cannot show what is left", () => {
+  assert.equal(typeof wallet, "string");
+  assert.equal(typeof front, "string");
+  assert.doesNotMatch(wallet + front, /<text/);
+  const page = read(dir + "index.html"), play = page.slice(page.indexOf('<section id="play"'), page.indexOf('<section id="end"'));
+  assert.doesNotMatch(play, /id="notes"/);
+});
+
+test("every scene has a drawing at a painted place that exists", () => {
+  for (const { id } of SCENES) {
+    assert.match(PICTURES[id], /^<svg viewBox="0 0 320 200"/);
+    assert.doesNotMatch(PICTURES[id], /NaN|undefined/);
+    assert.ok(existsSync(new URL(`choi/truyen-tranh/tranh/${PLACES[id][0]}.webp`, root)), id);
+  }
 });
 
 test("the end screen opens the shelf page of the book it names", () => {
