@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#f2f1ea">
+<meta name="theme-color" content="#4b6883">
 <meta name="description" content="Bữa sau ghé Yên, để con gọi nước. Ở nhà chơi thử trước: con làm khách, ba mẹ bán.">
 <meta name="referrer" content="no-referrer">
 <meta property="og:type" content="website">
@@ -16,14 +16,13 @@
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Chú cún đứng sau quầy nước, bên cạnh là dòng chữ Để con gọi nước.">
+<meta property="og:image:alt" content="Một ly nước cam trên bàn tròn ngoài sân, nhìn từ trên xuống, bên cạnh là dòng chữ Để con gọi nước.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,900;1,9..144,400&display=swap">
-<link rel="stylesheet" href="/choi/choi.css">
-<link rel="stylesheet" href="/nha-co-con/chung.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bevan&family=Podkova:wght@500;700;800&display=swap">
+<link rel="stylesheet" href="/nha-co-con/ban/ban.css">
 <link rel="stylesheet" href="/goi-nuoc/goi-nuoc.css">
 <title>Để con gọi nước | Yên Coffee &amp; Tea</title>
 <link rel="canonical" href="https://yencafeday.com/goi-nuoc/">
@@ -41,16 +40,18 @@
   <section class="play" id="play" aria-label="Chơi thử ở nhà" hidden>
     <fieldset class="steps">
       <legend>Ở nhà chơi thử trước. Con làm khách, ba mẹ bán.</legend>
-      <label><input type="radio" name="step" value="chi" checked><span><b>1</b>Chỉ món</span></label>
-      <label><input type="radio" name="step" value="cau"><span><b>2</b>Nói một câu</span></label>
-      <label><input type="radio" name="step" value="ban"><span><b>3</b>Gọi cả bàn</span></label>
-      <label><input type="radio" name="step" value="tien"><span><b>4</b>Trả tiền</span></label>
-      <label><input type="radio" name="step" value="anh"><span><b>5</b>Tiếng Anh</span></label>
+      <label><input type="radio" name="step" value="chi" checked><span><b>2 <i>tuổi</i></b>Chỉ món</span></label>
+      <label><input type="radio" name="step" value="cau"><span><b>3, 4 <i>tuổi</i></b>Nói một câu</span></label>
+      <label><input type="radio" name="step" value="ban"><span><b>5, 6 <i>tuổi</i></b>Gọi cả bàn</span></label>
+      <label><input type="radio" name="step" value="tien"><span><b>7, 8 <i>tuổi</i></b>Trả tiền</span></label>
+      <label><input type="radio" name="step" value="anh"><span><b>mọi <i>tuổi</i></b>Tiếng Anh</span></label>
     </fieldset>
 
-    <div class="counter">
-      <div class="behind"><div class="seller" id="seller" aria-hidden="true"></div><p class="bubble" id="bubble" role="status"></p></div>
-      <div class="top-of-counter"><div class="drinks" id="drinks" role="group" aria-label="Chọn món"></div><div class="served" id="served" aria-hidden="true"></div></div>
+    <div class="stage" id="stage">
+      <div class="scene" id="scene" aria-hidden="true"></div>
+      <p class="bubble" id="bubble" role="status"></p>
+      <div class="drinks" id="drinks" role="group" aria-label="Chọn món"></div>
+      <div class="served" id="served" aria-hidden="true"></div>
     </div>
 
     <div class="paper">

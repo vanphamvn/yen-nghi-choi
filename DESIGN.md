@@ -85,7 +85,16 @@ The owner chose a **colour comic** for all games and videos in `/choi/`: panels 
 
 - In `/choi/` only, the kit replaces the colours, fonts and rounded shapes below: `Shantell Sans`, ink `#1a0e2c`, yellow `#ffd21a`, square panels with an ink edge.
 - **Still applies there:** the voice and Vietnamese copy, no mascot, money never as a banknote, privacy, visible focus, contrast, touch targets of at least 44 px, reduced motion, and checks in real browsers.
-- The homepage, menu, `/nha-co-con/` and every other page keep the system in this file.
+- The homepage, menu and every other page keep the system in this file, except `/nha-co-con/` (next section).
+
+## Nhà có con is Yên's yard from above (owner decision 2026-12-25)
+
+The owner chose **"Bàn ngoài sân"** for `/nha-co-con/` and all its tools: the café's yard at noon, seen from straight above. Build with the kit in `nha-co-con/ban/`; the guide is `docs/nha-co-con/BUILD-GUIDE.md`. The landing page and "Để con gọi nước" use it. The other seven tools keep their paper look until they move, one at a time.
+
+- **The rule:** every tool is a round table. The big chair is the parent, the small chair is the child, the number on the table is the child's age. Draw things on the table, never people, animals or a seller.
+- In these pages only, the kit replaces the colours, fonts and shapes below: `Bevan` for titles and numbers, `Podkova` for text, slate `#4b6883`, green `#174637`, navy `#1c3a5e`, red `#8c1f2c`, square signs with hard noon shadows.
+- **Made-up prices are never in Yên's yard.** That step lies on a checked oilcloth at home (`data-at="home"`).
+- **Still applies there:** the voice and Vietnamese copy, no mascot, money never as a banknote, privacy, visible focus, contrast, touch targets of at least 44 px, reduced motion, and checks in real browsers.
 
 ## Colors
 

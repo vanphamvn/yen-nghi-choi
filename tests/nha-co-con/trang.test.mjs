@@ -10,7 +10,7 @@ const links = part => [...part.matchAll(/class="card" href="\/([^"]+)"/g)].map(m
 test("every card opens a page that exists and has its picture", () => {
   assert.ok(links(html).length >= 4);
   for (const path of links(html)) assert.ok(existsSync(at(path + "index.html")), path);
-  for (const [, path] of html.matchAll(/--img:url\(\/([^)]+)\)/g)) assert.ok(existsSync(at(path)), path);
+  for (const [, path] of html.matchAll(/<img src="\/([^"]+)"/g)) assert.ok(existsSync(at(path)), path);
 });
 
 // Owner, 24/12/2026: a separate landing page, reached by its own link.
@@ -25,6 +25,10 @@ test("a shared link shows its own title and picture", () => {
 test("no stopped pages, no mascot, nothing stored, and the season is on", () => {
   assert.ok(!/\/lab\/|\/tinh-huong\/|cục yên|localStorage|fetch\(/i.test(html));
   assert.ok(html.includes("/season/season.js") && html.includes("/season/season.css"));
+});
+
+test("the page has its own look: the yard, and nothing from Góc chơi", () => {
+  assert.ok(html.includes("/nha-co-con/ban/ban.css") && !html.includes("/choi/choi.css"));
 });
 
 test("the cards do not move on hover: they would slip away from a pointer on their bottom edge and flicker", () => {

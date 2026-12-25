@@ -5,6 +5,7 @@ import assert from "node:assert/strict";
 import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
 import { tools, landing, sitemap } from "../../tools/nha-co-con.mjs";
 import { TET } from "../../nha-co-con/chung.js";
+import { TABLES, picture } from "../../nha-co-con/ban/bia.js";
 
 const at = p => new URL("../../" + p, import.meta.url), read = p => readFileSync(at(p), "utf8");
 const all = tools(), hub = read("nha-co-con/index.html"), map = read("sitemap.xml");
@@ -17,9 +18,21 @@ test("the cards and the sitemap are what the script writes", () => {
 test("many tools are put in groups by age, a few stay in one list, drafts stay out", () => {
   const some = (n, group, draft = false) => Array.from({ length: n }, (_, i) => ({ folder: `nha-co-con/${group}-${i}/`, group, draft, title: group + i, words: "", age: "", order: i }));
   const many = landing(hub, [...some(2, "nho"), ...some(2, "hoc"), ...some(1, "lon"), ...some(1, "nho", true).map(it => ({ ...it, folder: "nha-co-con/an/" }))]);
-  assert.ok(many.indexOf("Con nhỏ</h2>") < many.indexOf("/nho-1/") && many.indexOf("/nho-1/") < many.indexOf("Con đi học</h2>") && many.indexOf("/hoc-1/") < many.indexOf('id="older"') && many.indexOf('id="older"') < many.indexOf("/lon-0/"));
+  assert.ok(many.indexOf("Con nhỏ</h2>") < many.indexOf("/nho-1/") && many.indexOf("/nho-1/") < many.indexOf("Con đi học</h2>") && many.indexOf("/hoc-1/") < many.indexOf("Con lớn rồi?</h2>") && many.indexOf("Con lớn rồi?</h2>") < many.indexOf("/lon-0/"));
   assert.ok(!many.includes("/an/"));
   assert.ok(!landing(hub, some(3, "nho")).includes("Con nhỏ</h2>"));
+});
+
+test("every tool has its table in the yard, drawn by the script, and its age is one number", () => {
+  assert.deepEqual(Object.keys(TABLES).sort(), all.map(it => it.folder.split("/").at(-2)).sort());
+  for (const it of all) {
+    assert.equal(read(it.folder + "bia.svg"), picture(it.folder.split("/").at(-2)), "run: node tools/nha-co-con.mjs bia");
+    assert.match(it.age, /^\D*\d+ tuổi\D*$/, it.title);
+  }
+});
+
+test("on the page the tables of a group stand by age, youngest first", () => {
+  for (const group of ["nho", "hoc", "lon"]) { const ages = all.filter(it => it.group === group).map(it => parseInt(it.age.match(/\d+/)[0])); assert.deepEqual(ages, [...ages].sort((a, b) => a - b), group); }
 });
 
 for (const it of all) {
@@ -52,7 +65,10 @@ for (const it of all) {
   });
 
   test(`${it.title}: uses the kit, the season and the way back`, () => {
-    for (const part of ["/season/season.css", "/season/season.js", "/nha-co-con/chung.css", 'href="/nha-co-con/"', "<noscript>", 'id="share"', 'id="sent"']) assert.ok(it.html.includes(part), part);
+    // the yard is the whole look, or, until a tool has moved, the older paper look; never a mix of both
+    const yard = it.html.includes("/nha-co-con/ban/ban.css"), old = ["/choi/choi.css", "/nha-co-con/chung.css"].map(sheet => it.html.includes(sheet));
+    assert.deepEqual(old, yard ? [false, false] : [true, true]);
+    for (const part of ["/season/season.css", "/season/season.js", 'href="/nha-co-con/"', "<noscript>", 'id="share"', 'id="sent"']) assert.ok(it.html.includes(part), part);
     assert.ok(words.includes("/nha-co-con/chung.js"));
   });
 

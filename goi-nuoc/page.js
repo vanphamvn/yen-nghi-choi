@@ -1,7 +1,8 @@
 // Để con gọi nước: practise ordering at home, the child is the guest and a parent the seller.
 // Everything is in memory only. The one download after a tap is the short English voice.
 import { DRINKS, TABLES, SUMS, money, big, orderOne, orderEnglish, orderAll } from "./rules.js";
-import { SELLER, glass, note } from "./art.js";
+import { YARD } from "/nha-co-con/ban/ve.js";
+import { glass, note } from "./art.js";
 import { $, make, line, button, stage, voice, shareButton } from "/nha-co-con/chung.js";
 
 const HINTS = {
@@ -35,7 +36,7 @@ const DRAW = {
     const table = TABLES[tableAt], next = button("Bàn khác", then(() => { tableAt = (tableAt + 1) % TABLES.length; now.said = false; }), true);
     if (now.said === "all") {
       speak("Dạ, có liền!");
-      serve(table.map(([, at]) => glass(DRINKS[at].color)));
+      serve(table.map(([, at]) => glass(DRINKS[at].id)));
       return show("Con nói", [line(orderAll(table))], next);
     }
     speak("Cả nhà uống gì?");
@@ -45,7 +46,7 @@ const DRAW = {
   },
   tien() {
     const [price, paid] = SUMS[sumAt], change = money(paid - price);
-    serve([glass(DRINKS[0].color), note(money(paid))]);
+    serve([glass(DRINKS[0].id), note(money(paid))]);
     speak(now.said ? `Dạ, thối con ${change}đ.` : `Dạ, hết ${money(price)}đ.`);
     if (!now.said) return show("Con tính", [make("p", { className: "line" }, `Con đưa ${money(paid)}đ. Thối lại nhiêu?`)], button("Coi tiền thối", then(() => { now.said = true; })));
     const sum = make("div", { className: "sum" }, make("span", { textContent: money(paid) }), make("span", { textContent: "− " + money(price) }), make("b", { textContent: change }));
@@ -64,15 +65,17 @@ function paint(step) {
   const choose = ["chi", "cau", "anh"].includes(step);
   $("drinks").hidden = !choose;
   $("served").hidden = choose;
+  // the prices are made up, so that step lies on a table at home and never in Yên's yard
+  $("stage").dataset.at = step === "tien" ? "home" : "yard";
   serve([]);
   for (const [at, node] of [...$("drinks").children].entries()) node.setAttribute("aria-pressed", at === drink && (step !== "chi" || picked));
   DRAW[step]();
 }
 
-$("seller").innerHTML = SELLER;
+$("scene").innerHTML = YARD;
 $("drinks").append(...DRINKS.map((it, at) => {
   const node = make("button", { type: "button", className: "drink" });
-  node.innerHTML = glass(it.color) + `<span>${big(it.vi)}</span>`;
+  node.innerHTML = glass(it.id) + `<span>${big(it.vi)}</span>`;
   node.addEventListener("click", () => { drink = at; picked = true; now.said = false; draw(); });
   return node;
 }));
