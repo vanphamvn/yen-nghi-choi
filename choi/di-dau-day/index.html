@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<meta name="description" content="Đi đâu đây? Ba tới năm người, một điện thoại, vẽ chung một đường. Miệng nói đâu cũng được, bụng muốn đi chỗ khác.">
+<meta name="referrer" content="no-referrer">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Đi đâu đây?">
+<meta property="og:description" content="Ba tới năm người, một điện thoại, vẽ chung một đường. Miệng nói đâu cũng được, bụng muốn đi chỗ khác.">
+<meta property="og:url" content="https://yencafeday.com/choi/di-dau-day/">
+<meta property="og:site_name" content="Yên Coffee &amp; Tea">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:image" content="https://yencafeday.netlify.app/choi/di-dau-day/chia-se.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Trước quán Yên, chữ lớn Đi đâu đây? và ba bong bóng thoại: Đâu cũng được. Sao cũng được. Tùy.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shantell+Sans:wght@500;700;800&display=swap" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="/choi/choi.css">
+<link rel="stylesheet" href="/choi/truyen-tranh/truyen-tranh.css">
+<link rel="stylesheet" href="/choi/di-dau-day/di-dau-day.css">
+<link rel="stylesheet" href="/season/season.css">
+<title>Đi đâu đây? | Góc chơi</title>
+<link rel="canonical" href="https://yencafeday.com/choi/di-dau-day/">
+<script src="/season/season.js"></script>
+</head>
+<body>
+<main class="page" id="page" data-luc="dau">
+  <header class="top">
+    <a class="home" href="/" aria-label="Yên Coffee &amp; Tea, về trang chủ"><span class="logo"></span></a>
+    <button class="back" id="luat" type="button">Luật</button>
+    <a class="back" id="ra" href="/choi/">Góc chơi</a>
+  </header>
+  <p id="bao" class="an" role="status"></p>
+
+  <section id="dau">
+    <div class="tt-panel" id="bia">
+      <h1>Đi đâu <span>đây?</span></h1>
+      <p class="noi n1">Đâu cũng được.</p><p class="noi n2">Sao cũng được.</p><p class="noi n3">Tùy.</p>
+      <p class="tt-caption">Miệng nói vậy thôi. Trong bụng ai cũng có một chỗ.</p>
+    </div>
+    <div id="may">
+      <h2 id="mh">Mấy người đi?</h2>
+      <div id="so" role="group" aria-labelledby="mh"></div>
+      <p class="fine">Một điện thoại, chừng 2 phút. Trang này không lưu gì hết.</p>
+    </div>
+  </section>
+
+  <section id="nhin" hidden></section>
+  <section id="ve" hidden>
+    <div id="loi"></div>
+    <div id="map" role="group"><div id="dat"></div><svg id="duong" aria-hidden="true"></svg><div id="cham"></div><div id="cho" aria-hidden="true"></div></div>
+  </section>
+  <section id="ket" hidden></section>
+</main>
+
+<dialog id="hop" aria-labelledby="hl">
+  <h2 id="hl" tabindex="-1" autofocus>Chơi sao?</h2>
+  <ol>
+    <li>Chuyền máy. Mỗi người coi lén chỗ mình muốn đi. Không ai trùng ai.</li>
+    <li>Để máy giữa bàn. Mỗi người vẽ tiếp một chấm, chung một đường, bắt đầu từ Yên.</li>
+    <li>Đường không quay lại, không cắt ngang chính nó. Hai vòng đầu, chỗ nào cụt sớm thì có rào.</li>
+    <li>Hết đường là hết ván. Cả đám tới chỗ ghé sau cùng.</li>
+    <li>Đoán coi ai muốn đi đâu, rồi coi thiệt.</li>
+  </ol>
+  <p class="tt-caption">Ai hỏi muốn đi đâu thì chỉ được nói: “Đâu cũng được.”</p>
+  <button class="go" id="dong" type="button">Hiểu rồi</button>
+</dialog>
+<dialog id="bo" aria-labelledby="bl">
+  <h2 id="bl">Bỏ chuyến này hả?</h2>
+  <p>Đường đang vẽ dở.</p>
+  <div class="hai"><button class="go" id="ditiep" type="button" autofocus>Đi tiếp</button><button class="trang" id="bochuyen" type="button">Bỏ</button></div>
+</dialog>
+<noscript><p>Trò này cần bật JavaScript.</p></noscript>
+<script type="module" src="/choi/di-dau-day/game.js"></script>
+</body>
+</html>
