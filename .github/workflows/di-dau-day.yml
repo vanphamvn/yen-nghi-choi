@@ -1,0 +1,39 @@
+name: Đi đâu đây?
+# The shared line game in Góc chơi: the rules, then whole games in a real browser.
+on:
+  pull_request:
+    paths: &paths
+      - choi/di-dau-day/**
+      - choi/truyen-tranh/**
+      - season/**
+      - tests/di-dau-day.*
+      - docs/teen-corner/di-dau-day.md
+      - tools/di-dau-day*.mjs
+      - playwright.di-dau-day.config.mjs
+      - .github/workflows/di-dau-day.yml
+  push:
+    branches: [main]
+    paths: *paths
+permissions:
+  contents: read
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test tests/di-dau-day.test.mjs
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-audit --no-fund
+      - run: npx playwright install --with-deps chromium
+      - run: npx playwright test -c playwright.di-dau-day.config.mjs --project=chromium
