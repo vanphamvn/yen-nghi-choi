@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#f2f1ea">
+<meta name="theme-color" content="#4b6883">
 <meta name="description" content="Mai đi học, để con tự soạn cặp. Con bỏ đồ vô, ba mẹ hỏi đúng một câu.">
 <meta name="referrer" content="no-referrer">
 <meta property="og:type" content="website">
@@ -16,14 +16,13 @@
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Ba ngồi cầm ly trà, kế bên là cặp của con với đôi giày, hộp màu, cây sáo, và dòng chữ Để con soạn cặp.">
+<meta property="og:image:alt" content="Cái cặp xanh với cây viết chì trên bàn tròn ngoài sân, nhìn từ trên xuống, bên cạnh là dòng chữ Để con soạn cặp.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,900;1,9..144,400&display=swap">
-<link rel="stylesheet" href="/choi/choi.css">
-<link rel="stylesheet" href="/nha-co-con/chung.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bevan&family=Podkova:wght@500;700;800&display=swap">
+<link rel="stylesheet" href="/nha-co-con/ban/ban.css">
 <link rel="stylesheet" href="/nha-co-con/soan-cap/soan-cap.css">
 <title>Để con soạn cặp | Yên Coffee &amp; Tea</title>
 <link rel="canonical" href="https://yencafeday.com/nha-co-con/soan-cap/">
@@ -36,23 +35,24 @@
   <div class="intro">
     <h1>Để con soạn cặp</h1>
     <p class="lede">Mai đi học, ba mẹ khoan bỏ vô giùm. Để con.</p>
-    <p class="jump" id="jump" hidden><button class="back" id="to-list" type="button">Soạn cho ngày mai luôn</button></p>
   </div>
+  <p id="jump" hidden><button class="back" id="to-list" type="button">Soạn cho ngày mai luôn</button></p>
 
   <section class="play" id="play" aria-label="Chơi thử" hidden>
-    <fieldset class="steps">
+    <fieldset class="steps six">
       <legend>Chơi thử trước. Con soạn, ba mẹ coi.</legend>
-      <label><input type="radio" name="step" value="tim" checked><span><b>1</b>Tìm món</span></label>
-      <label><input type="radio" name="step" value="soan"><span><b>2</b>Soạn cặp</span></label>
-      <label><input type="radio" name="step" value="thieu"><span><b>3</b>Thiếu gì</span></label>
-      <label><input type="radio" name="step" value="hoi"><span><b>4</b>Hỏi một câu</span></label>
-      <label><input type="radio" name="step" value="giay"><span><b>5</b>Viết ra giấy</span></label>
-      <label><input type="radio" name="step" value="anh"><span><b>6</b>Tiếng Anh</span></label>
+      <label><input type="radio" name="step" value="tim" checked><span><b>5 <i>tuổi</i></b>Tìm món</span></label>
+      <label><input type="radio" name="step" value="soan"><span><b>6 <i>tuổi</i></b>Soạn cặp</span></label>
+      <label><input type="radio" name="step" value="thieu"><span><b>6, 7 <i>tuổi</i></b>Thiếu gì</span></label>
+      <label><input type="radio" name="step" value="hoi"><span><b>7, 8 <i>tuổi</i></b>Hỏi một câu</span></label>
+      <label><input type="radio" name="step" value="giay"><span><b>7, 8 <i>tuổi</i></b>Viết ra giấy</span></label>
+      <label><input type="radio" name="step" value="anh"><span><b>mọi <i>tuổi</i></b>Tiếng Anh</span></label>
     </fieldset>
 
-    <div class="counter home-table">
-      <div class="behind"><div class="seller" id="seller" aria-hidden="true"></div><p class="bubble" id="bubble" role="status"></p></div>
-      <div class="top-of-counter"><div class="things" id="table" role="group" aria-label="Đồ trên bàn, bấm để bỏ vô cặp"></div></div>
+    <div class="stage wide" id="stage">
+      <div class="scene" id="scene" aria-hidden="true"></div>
+      <p class="bubble" id="bubble" role="status"></p>
+      <div class="picks round" id="table" role="group" aria-label="Đồ trên bàn, bấm để bỏ vô cặp"></div>
     </div>
 
     <div class="paper">
@@ -66,7 +66,7 @@
   <noscript>
     <div class="paper">
       <p class="who">Chép ra giấy, dán chỗ để cặp</p>
-      <ul>
+      <ul class="dots">
         <li>Môn nào cũng cần: sách với tập, hộp viết</li>
         <li>Toán: cây thước</li>
         <li>Thể dục: đôi giày</li>
@@ -86,7 +86,7 @@
     <div><h3 id="which-day">Soạn cho ngày nào?</h3><div class="days" id="days" role="group" aria-labelledby="which-day"></div></div>
     <div><h3 id="which-subjects"></h3><div class="subjects" id="subjects" role="group" aria-labelledby="which-subjects"></div>
       <h3 class="older" id="older-title">Cấp hai có thêm</h3><div class="subjects" id="older" role="group" aria-labelledby="older-title"></div></div>
-    <div><h3 id="which-things">Mang gì? Lớp con khác thì bấm thêm, bấm bỏ.</h3><div class="things" id="things" role="group" aria-labelledby="which-things"></div></div>
+    <div><h3 id="which-things">Mang gì? Lớp con khác thì bấm thêm, bấm bỏ.</h3><div class="picks many" id="things" role="group" aria-labelledby="which-things"></div></div>
     <p class="fine">Môn nào cần gì là Yên đoán, không phải danh sách của trường. Thầy cô dặn khác thì theo thầy cô. Thời khóa biểu ghi “Giáo dục thể chất” là thể dục đó.</p>
     <div class="row"><button class="go" id="open" type="button" disabled>Mở danh sách</button></div>
     <div class="keep" id="keep" hidden>

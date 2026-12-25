@@ -97,12 +97,12 @@ for (const [width, height] of [[320, 640], [360, 740], [768, 1024], [1440, 900]]
     await page.goto(PAGE);
     await page.evaluate(() => document.fonts.ready);
     const check = async where => expect(await page.evaluate(() => {
-      const box = node => node.getBoundingClientRect(), table = box(document.querySelector(".mat")), bubble = box(document.querySelector("#bubble")), wall = box(document.querySelector(".behind"));
-      const shown = [...document.querySelectorAll(".mat button,.mat .token,.mat b,.mat small,.mat span,#line *,#actions button")].filter(node => node.getClientRects().length);
+      const box = node => node.getBoundingClientRect(), table = box(document.querySelector("#stage")), bubble = box(document.querySelector("#bubble")), wall = box(document.querySelector("#stage"));
+      const shown = [...document.querySelectorAll("#stage button,#stage .token,#stage b,#stage small,#stage span,#line *,#actions button")].filter(node => node.getClientRects().length);
       return {
         wide: document.documentElement.scrollWidth - innerWidth,
         cut: shown.filter(node => !node.closest("svg") && node.scrollWidth > node.clientWidth + 1 && getComputedStyle(node).display !== "inline").map(node => node.textContent),
-        offTable: shown.filter(node => node.closest(".mat") && (box(node).left < table.left || box(node).right > table.right)).map(node => node.textContent),
+        offTable: shown.filter(node => node.closest("#stage") && (box(node).left < table.left || box(node).right > table.right)).map(node => node.textContent),
         bubble: bubble.top >= wall.top && bubble.bottom <= wall.bottom && bubble.right <= wall.right
       };
     }), where).toEqual({ wide: 0, cut: [], offTable: [], bubble: true });

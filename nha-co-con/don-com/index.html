@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#f2f1ea">
+<meta name="theme-color" content="#4b6883">
 <meta name="description" content="Tối nay để con dọn cơm, ba mẹ khoan làm cho lẹ. Chơi thử trước: lau bàn, phát muỗng, đếm chén.">
 <meta name="referrer" content="no-referrer">
 <meta property="og:type" content="website">
@@ -16,14 +16,13 @@
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Một đứa nhỏ ôm chồng chén đứng bên bàn ăn, bên cạnh là dòng chữ Để con dọn cơm.">
+<meta property="og:image:alt" content="Hai cái chén, đôi đũa với cái muỗng trên bàn tròn ngoài sân, nhìn từ trên xuống, bên cạnh là dòng chữ Để con dọn cơm.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,900;1,9..144,400&display=swap">
-<link rel="stylesheet" href="/choi/choi.css">
-<link rel="stylesheet" href="/nha-co-con/chung.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bevan&family=Podkova:wght@500;700;800&display=swap">
+<link rel="stylesheet" href="/nha-co-con/ban/ban.css">
 <link rel="stylesheet" href="/nha-co-con/don-com/don-com.css">
 <title>Để con dọn cơm | Yên Coffee &amp; Tea</title>
 <link rel="canonical" href="https://yencafeday.com/nha-co-con/don-com/">
@@ -39,30 +38,30 @@
   </div>
 
   <section class="play" id="play" aria-label="Chơi thử ở nhà" hidden>
-    <fieldset class="steps">
+    <fieldset class="steps six">
       <legend>Ở nhà chơi thử trước. Người lớn đọc, con bấm.</legend>
-      <label><input type="radio" name="step" value="lau" checked><span><b>1</b>Lau bàn</span></label>
-      <label><input type="radio" name="step" value="muong"><span><b>2</b>Phát muỗng</span></label>
-      <label><input type="radio" name="step" value="chen"><span><b>3</b>Đếm chén</span></label>
-      <label><input type="radio" name="step" value="ban"><span><b>4</b>Dọn cả bàn</span></label>
-      <label><input type="radio" name="step" value="giay"><span><b>5</b>Viết ra giấy</span></label>
-      <label><input type="radio" name="step" value="anh"><span><b>6</b>Tiếng Anh</span></label>
+      <label><input type="radio" name="step" value="lau" checked><span><b>2 <i>tuổi</i></b>Lau bàn</span></label>
+      <label><input type="radio" name="step" value="muong"><span><b>3 <i>tuổi</i></b>Phát muỗng</span></label>
+      <label><input type="radio" name="step" value="chen"><span><b>4 <i>tuổi</i></b>Đếm chén</span></label>
+      <label><input type="radio" name="step" value="ban"><span><b>5, 6 <i>tuổi</i></b>Dọn cả bàn</span></label>
+      <label><input type="radio" name="step" value="giay"><span><b>5, 6 <i>tuổi</i></b>Viết ra giấy</span></label>
+      <label><input type="radio" name="step" value="anh"><span><b>mọi <i>tuổi</i></b>Tiếng Anh</span></label>
     </fieldset>
 
-    <div class="counter room">
-      <div class="reads"><p class="bubble" id="bubble" role="status"></p></div>
-      <div class="scene-top" id="scene">
-        <svg id="table" viewBox="0 0 360 320" aria-hidden="true"></svg>
+    <div class="stage wide" id="stage">
+      <p class="bubble" id="bubble" role="status"></p>
+      <div class="round-table" id="scene">
+        <svg id="table" viewBox="0 0 360 348" aria-hidden="true"></svg>
         <button class="wipe" id="wipe" type="button" aria-label="Lau bàn"></button>
         <span class="cloth" id="cloth" aria-hidden="true"></span>
         <div id="places" role="group" aria-label="Mấy cái ghế quanh bàn"></div>
       </div>
       <div class="shelf" id="take" role="group" aria-label="Lấy chén">
-        <button class="thing" id="stack" type="button"><span class="pic"></span><span>Lấy một cái</span></button>
+        <button class="pick thing" id="stack" type="button"><span class="pic"></span><span class="name">Lấy một cái</span></button>
         <div class="hand" id="hand" aria-hidden="true"></div>
         <button class="back" id="back" type="button">Trả lại</button>
       </div>
-      <div class="shelf four" id="things" role="group" aria-label="Đồ dọn cơm"></div>
+      <div class="shelf picks" id="things" role="group" aria-label="Đồ dọn cơm"></div>
     </div>
 
     <div class="paper">

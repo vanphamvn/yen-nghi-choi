@@ -25,6 +25,11 @@ export function table(x, y, r) {
 // The place where a tool is played: the parent's chair above, the child's below.
 export const YARD = `<svg viewBox="0 -34 400 448">${chair(200, 40, 0, 1.45)}${chair(200, 362, 180, .9)}${table(200, 200, 166)}</svg>`;
 
+// The same yard, but close by: the table runs out of the picture. For things that need more room than a round table has.
+export const NEAR = `<svg viewBox="0 0 400 440" preserveAspectRatio="xMidYMid slice">${chair(200, -14, 0, 1.45)}${chair(200, 452, 180, .9)}${table(200, 220, 236)}</svg>`;
+// one thing with its shadow, as a small picture of its own; the thing is about 100 wide around 0 0
+export const thing = (drawing, x, y) => `<svg viewBox="-54 -54 118 118" aria-hidden="true">${lift(drawing, x, y)}</svg>`;
+
 export const plate = (r, fill = "#f4f6f5", edge = "#2f5f96") => circle(0, 0, r, fill) + ring(r - 1.5, edge, 3) + ring(r * .68, "#cdd6da", 2.5);
 // Money is a round token with the amount, never a banknote: the rules on images of Vietnamese money also cover its layout (DESIGN.md).
 export const coin = (words, r = 34) => `${circle(0, 0, r, "#e2b33f")}${ring(r * .84, "#8a6212", 2)}<text y="${r * .17}" font-size="${r * .46}" font-weight="700" text-anchor="middle" fill="#3a2806">${words}</text>`;

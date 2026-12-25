@@ -7,7 +7,7 @@ For every session that builds a tool. What each tool is: [TOOLSET.md](TOOLSET.md
 
 | Yours | Only the coordinator |
 |---|---|
-| `nha-co-con/<name>/` | `nha-co-con/chung.js`, `nha-co-con/ban/`, `nha-co-con/chung.css`, `choi/choi.css` |
+| `nha-co-con/<name>/` | `nha-co-con/chung.js`, `nha-co-con/ban/`, `choi/` |
 | `tests/nha-co-con/<name>.test.mjs` and `<name>.spec.mjs` | `tests/nha-co-con/chung.*`, `trang.*`, `playwright.nha-co-con.config.mjs` |
 | `docs/nha-co-con/duyet/<name>.md` | `nha-co-con/index.html`, `sitemap.xml`, `goi-nuoc/`, `tools/`, `.github/`, the plans |
 
@@ -26,20 +26,22 @@ Need something in the kit? Write it in your own folder first and tell the coordi
 ## The look: Bàn ngoài sân
 The owner chose it on 25/12/2026: Yên's yard at noon, seen from straight above. Every tool is a round table; big chair = parent, small chair = child, the number on the table = the age. The rules are in `DESIGN.md`.
 
-- `nha-co-con/ban/ban.css` is the whole look. A page that uses it loads neither `choi/choi.css` nor `chung.css`.
+- `nha-co-con/ban/ban.css` is the whole look. It also has `.picks` (a grid of things; `--across` for the columns, `round` for up to eight on a round table), `.sheet` (a list that opens over the page) and `.paper`.
 - `nha-co-con/ban/ve.js` has the drawings: `chair`, `table`, `plate`, `coin`, the drinks, `YARD` (the table a tool is played on) and `lift`, which gives a thing its shadow.
+- `nha-co-con/ban/do.js` has the things more than one tool uses: bowl, spoon, rice, egg, slate, pencil, envelope, ball and more. Look here before drawing one.
 - `nha-co-con/ban/bia.js` has the table of each tool for the landing page. `node tools/nha-co-con.mjs bia` writes them to each `bia.svg`; do not edit those by hand. The page puts the age on top, as real text, from `the.json`.
 - A drawing can be replaced by a photo taken from straight above: same size, same shadow side (down, right).
 
-**Moved:** the landing page, gọi nước. **Still in the paper look** (`choi.css` + `chung.css`): the other seven. When the last one has moved, delete `chung.css`.
+**All nine pages use it** since 25/12/2026. The paper look (`chung.css`) is deleted; a test stops it from coming back.
 
-### Move a tool
-1. In `index.html`: the two fonts and `ban.css` as in `goi-nuoc/index.html`, `theme-color` `#4b6883`, and `.counter` becomes `.stage` with `#scene`, `#bubble` and the tool's own things.
-2. The steps carry the age, not a number: `<b>3, 4 <i>tuổi</i></b>`. No `<span>` inside. Not five steps? `style="--steps:6"`.
-3. `$("scene").innerHTML = YARD`. The seller or parent picture goes away; the bubble stays.
+### Rules for a tool
+1. Load the two fonts and `ban.css` as in `goi-nuoc/index.html`, never `choi/choi.css`. `theme-color` is `#4b6883`.
+2. The steps carry the age, not a number: `<b>3, 4 <i>tuổi</i></b>`, no `<span>` inside. Not five steps? `style="--steps:4"`, or class `steps six`. Only "Để con lo bữa cơm" keeps 1 to 6: its steps are one dinner in order, not one step for each age.
+3. `$("scene").innerHTML = YARD` puts the table under the things. Many things? Class `stage wide` makes the table larger. "Để con dọn cơm" draws its own table, because there the table is the toy.
 4. A step with made-up prices: `$("stage").dataset.at = "home"`. It then lies on the family's own oilcloth, not in Yên's yard.
-5. Draw the tool's things from above in its `art.js`. Do not change wording, rules, links or sounds.
-6. `node tools/nha-co-con.mjs hinh <name>` for the link picture, and rewrite its `og:image:alt`.
+5. Things are drawn from above in `art.js` with `thing()`. No seller, parent or pupil on the table; only the speech sign (`#bubble`) speaks. "Để con đọc cho nghe" is the exception: its picture books keep their people and animals.
+6. A list with dots in a white paper has class `dots`.
+7. After a change of the look: `node tools/nha-co-con.mjs hinh <name>` for the link picture, and check its `og:image:alt`.
 
 ## Start
 ```bash
@@ -52,7 +54,7 @@ This makes a **draft**: it has `noindex`, no card and no sitemap line. Replace e
 - `bia.svg`: the table on the landing page: add it to `TABLES` in `nha-co-con/ban/bia.js`, then run `node tools/nha-co-con.mjs bia`. `the.json`: group (`nho` 2–5, `hoc` 6–10, `lon` 11–18), words, age, and `order` (youngest first inside a group).
 - `tieng/*.m4a`: English, made with `tools/nha-co-con-tieng.py`. `chia-se.jpg`: made with `node tools/nha-co-con.mjs hinh <name>`.
 
-`stage()` in `chung.js` runs the numbered steps, the focus, the hints and the voice. `pick()` makes the picture cards on the counter (put them in a `.picks` grid), `TET` holds the first day of Tết for words that belong to a season, `money()` and `big()` write amounts and capitals. Read `goi-nuoc/page.js` for a small example and `nha-co-con/di-cho/page.js` for a larger one. A tool that is not a practice stage may leave `stage()` and `#play` out.
+`stage()` in `chung.js` runs the numbered steps, the focus, the hints and the voice. `pick()` makes the things to tap on the table (put them in a `.picks` grid), `TET` holds the first day of Tết for words that belong to a season, `money()` and `big()` write amounts and capitals. Read `goi-nuoc/page.js` for a small example and `nha-co-con/di-cho/page.js` for a larger one. A tool that is not a practice stage may leave `stage()` and `#play` out.
 
 ## What every tool is
 - **One job handed to the child, one thing the parent holds back**, then "làm thiệt": how to do it in real life, including what to do when it goes wrong.

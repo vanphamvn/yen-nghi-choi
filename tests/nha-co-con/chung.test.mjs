@@ -65,9 +65,11 @@ for (const it of all) {
   });
 
   test(`${it.title}: uses the kit, the season and the way back`, () => {
-    // the yard is the whole look, or, until a tool has moved, the older paper look; never a mix of both
-    const yard = it.html.includes("/nha-co-con/ban/ban.css"), old = ["/choi/choi.css", "/nha-co-con/chung.css"].map(sheet => it.html.includes(sheet));
-    assert.deepEqual(old, yard ? [false, false] : [true, true]);
+    // the yard is the whole look: nothing of the older paper look comes back, neither its sheet nor its colour names
+    assert.ok(it.html.includes("/nha-co-con/ban/ban.css"));
+    assert.doesNotMatch(it.html, /choi\.css|chung\.css|Fraunces|Be\+Vietnam/);
+    const known = new Set([...(read("nha-co-con/ban/ban.css") + words).matchAll(/(--[a-z][\w-]*)["']?\s*:/g)].map(([, name]) => name));
+    for (const [, name] of words.matchAll(/var\((--[\w-]+)/g)) assert.ok(known.has(name), name + " is not a colour or size of this look");
     for (const part of ["/season/season.css", "/season/season.js", 'href="/nha-co-con/"', "<noscript>", 'id="share"', 'id="sent"']) assert.ok(it.html.includes(part), part);
     assert.ok(words.includes("/nha-co-con/chung.js"));
   });

@@ -1,62 +1,59 @@
-/* Để con dạy lại: a lesson at home, then a blackboard that fills the screen. The steps, the paper and the words come from /nha-co-con/chung.css. */
-.steps{grid-template-columns:repeat(4,minmax(0,1fr))}
-.steps span{min-height:64px}
-.lede{text-wrap:balance}
-.hint,.who{text-wrap:pretty}
-.intro .back{margin-top:14px;background:var(--paper)}
-.names{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin:0}
-.names span{font-weight:600}
-
-.class{background:linear-gradient(#d3e0d6,#e3e8d8)}
-.class .bubble{max-width:min(52%,300px)}
-.class .top-of-counter{align-items:center;padding-block:14px;background:repeating-linear-gradient(0deg,#a8703f 0 22px,#7b4c26 22px 25px)}
-#lessons{grid-template-columns:repeat(3,minmax(0,1fr))}
-#lessons .pick,#words .pick{min-height:96px}
-#lessons .pic,#words .pic{height:52px}
+/* Để con dạy lại: the lined paper on the table, the lesson, and a blackboard that fills the screen. Everything else: /nha-co-con/ban/ban.css. */
+.names{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px}
+.names span{font-weight:700}
+.names .back{min-width:64px;min-height:46px}
+.names .back[aria-pressed=true]{border-color:var(--green);background:var(--green);color:var(--white)}
+.stage{gap:10px}
+.stage .bubble{max-width:min(100%,330px)}
+#lessons{max-width:310px}
+#words{--across:2;max-width:230px}
 
 /* lined school paper on the table */
-.sheet{display:grid;align-content:start;min-height:132px;width:min(100%,440px);margin:0 auto;padding:6px 14px 6px 46px;transform:rotate(-.8deg);background:linear-gradient(90deg,transparent 33px,#d9857c 33px 35px,transparent 35px),repeating-linear-gradient(#fffdf6 0 38px,#a9c4d6 38px 40px);background-position:0 0,0 6px;background-color:#fffdf6;box-shadow:-2px 5px 0 rgba(50,22,8,.28)}
-.sheet p{margin:0;font:italic 400 clamp(18px,5.4vw,25px)/40px var(--serif);font-variation-settings:'opsz' 14;color:#1f3d63}
-.sheet .pupil{color:#7a3310}
+.lined{display:grid;align-content:start;width:min(100%,330px);min-height:132px;padding:6px 14px 6px 46px;transform:rotate(-.8deg);background:linear-gradient(90deg,transparent 33px,#d9857c 33px 35px,transparent 35px),repeating-linear-gradient(#fffef9 0 38px,#a9c4d6 38px 40px);background-position:0 0,0 6px;background-color:#fffef9;color:var(--navy);box-shadow:5px 7px 0 var(--shade)}
+.lined p{font-weight:700;font-size:clamp(18px,5.3vw,23px);line-height:40px}
+.lined .pupil{color:#7a3310}
 
-.lesson{display:grid;justify-items:start;gap:2px;font:600 clamp(22px,6.2vw,30px)/1.4 var(--serif);font-variant-numeric:lining-nums;color:var(--burg)}
-.lesson mark{background:#f4d98a;box-shadow:0 0 0 .14em #f4d98a;color:inherit;-webkit-box-decoration-break:clone;box-decoration-break:clone}
-.line{font-variant-numeric:lining-nums}
+.lesson{display:grid;justify-items:start;gap:2px;font-weight:800;font-size:clamp(23px,6.4vw,31px);line-height:1.38;color:var(--red)}
+.lesson mark{background:var(--sun);box-shadow:0 0 0 .12em var(--sun);color:inherit;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 
 /* the real lesson */
-.real{display:grid;gap:18px;margin-top:6px}
-.real h2,.real .advice{margin:0}
-.real .advice > p{margin:0 0 12px;font-weight:600}
-.real .row{margin-top:20px}
-.slips{display:grid;gap:10px;margin:0;padding:0;list-style:none;counter-reset:slip}
-.slips li{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:baseline;gap:12px;padding:12px 16px;background:var(--paper);font:600 clamp(21px,6vw,27px)/1.25 var(--serif);color:var(--burg);box-shadow:0 2px 0 #e4dfd0,0 8px 16px rgba(30,22,16,.16);counter-increment:slip}
-.slips li::before{content:counter(slip);font-weight:900}
-.slips small{display:block;margin-top:4px;font:400 15px/1.45 var(--sans);color:var(--soft)}
+.real{display:grid;gap:14px;margin-top:26px}
+.real .advice{margin:0;align-content:start}
+.real .advice > p{font-weight:700}
+.real ul{margin:0}
+.slips{display:grid;gap:10px;counter-reset:slip}
+.slips li{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:baseline;gap:14px;padding:10px 16px 13px;background:var(--white);font-weight:800;font-size:clamp(22px,6.2vw,28px);line-height:1.2;color:var(--red);box-shadow:5px 7px 0 var(--shade);counter-increment:slip}
+.slips li::before{content:counter(slip);font:400 1.1em/1 var(--big);color:var(--navy)}
+.slips small{display:block;margin-top:4px;font-weight:500;font-size:16px;line-height:1.4;color:var(--navy)}
 
-/* the blackboard: read from across the table, so the question gets all the room there is */
-.board{width:100%;height:100%;max-width:none;max-height:none;padding:max(14px,env(safe-area-inset-top)) max(18px,env(safe-area-inset-right)) max(18px,env(safe-area-inset-bottom)) max(18px,env(safe-area-inset-left));border:0;background:#234236;color:#fffdf6;overflow:auto}
+/* the blackboard in its wooden frame: read from across the table, so the question gets all the room there is */
+.board{width:100%;height:100%;max-width:none;max-height:none;padding:max(12px,env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) max(14px,env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left));border:8px solid #8a5837;background:#26443c;color:var(--white);overflow:auto}
 .board[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:14px}
 .board .bar{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .board .bar div{display:flex;gap:8px}
-.board .back{border-color:#c9d6c6}
+.board .bar .back{min-height:46px;padding:2px 14px}
 /* a tapped button keeps :hover on a phone, so hovering must not look like being chosen */
-.board .back:hover{background:rgba(255,253,246,.14);color:inherit}
-.board .back[aria-pressed=true],.board [aria-current]{border-color:#f4d98a;background:#f4d98a;color:var(--black)}
-#numbers .back{width:44px;padding:0}
-.board .go{background:#fffdf6;color:var(--burg)}
-.board :focus-visible{outline-color:#f4d98a}
+.board .back:hover{background:rgba(255,255,255,.14);color:inherit}
+.board .back[aria-pressed=true],.board [aria-current]{border-color:var(--sun)!important;background:var(--sun)!important;color:var(--navy)!important}
+#numbers .back{width:46px;padding:0}
+.board .go{border-color:var(--white);background:var(--white);color:var(--navy)}
 .board > *{width:100%;max-width:1100px;margin:0 auto}
 .board .middle{display:grid;align-content:center;gap:clamp(12px,2.4dvh,26px)}
-#asked{margin:0;font:600 clamp(50px,min(18vw,19dvh),150px)/1.08 var(--serif);font-variation-settings:'opsz' 30;text-wrap:balance;white-space:pre-line}
+#asked{font-weight:800;font-size:clamp(50px,min(18vw,19dvh),150px);line-height:1.05;text-wrap:balance;white-space:pre-line}
 #asked:focus-visible,#asked:focus{outline:none}
 .board:not([data-at=hoi]) #asked{font-size:clamp(38px,min(11.500vw,13dvh),96px)}
-#small{margin:0;text-wrap:balance;font-size:clamp(17px,4.8vw,22px)}
+#small{text-wrap:balance;font-size:clamp(18px,4.8vw,23px)}
 #extra{display:flex;flex-wrap:wrap;gap:8px}
 #extra:empty{display:none}
-.note{margin:0;padding:12px 16px;background:#fffdf6;color:#1f3d63;font:italic 400 clamp(22px,6.4vw,32px)/1.4 var(--serif);font-variation-settings:'opsz' 14;text-wrap:balance}
+#extra .back{min-height:48px;padding:4px 12px}
+.note{padding:12px 16px;background:#fffef9;color:var(--navy);font-weight:700;font-size:clamp(22px,6.4vw,32px);line-height:1.35;text-wrap:balance}
 
 @media (min-width:900px){
-  .real{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:20px 44px;align-items:start}
+  .real{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:20px 44px;align-items:start;margin-top:40px}
   .real h2{grid-column:1/-1}
-  .class .behind{min-height:240px}
+  .stage .bubble{max-width:430px}
+  #lessons{max-width:420px}
+  #words{max-width:320px}
+  .lined{width:min(100%,410px)}
 }
+@media (min-width:640px) and (max-height:480px){.stage{gap:4px}.lined{min-height:86px;width:280px}.lined p{font-size:17px}#lessons{max-width:270px}}

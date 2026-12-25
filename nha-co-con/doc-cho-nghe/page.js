@@ -1,6 +1,7 @@
 // Để con đọc cho nghe: a shelf, and a book that fills the screen. The child reads and turns the pages, the parent listens.
 // No stage() here: a book has pages, not steps. Everything is in memory only.
 import { STORIES, turn, credits } from "./rules.js";
+import { YARD, NEAR } from "/nha-co-con/ban/ve.js";
 import { $, make, voice, shareButton } from "/nha-co-con/chung.js";
 
 const HINTS = {
@@ -76,6 +77,7 @@ $("stories").append(...STORIES.map(it => {
 }));
 const link = ([words, href]) => make("a", { href, textContent: words, rel: "noopener" });
 $("credits").append(...credits(STORIES).map(({ words, from }) => make("li", {}, words, ...from.flatMap(one => [" ", link(one)]))));
+$("scene").innerHTML = NEAR + YARD; // close by on a phone, the whole table on a computer
 $("shelf").hidden = false;
 
 $("prev").addEventListener("click", () => go(-1));

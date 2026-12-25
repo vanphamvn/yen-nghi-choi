@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#f2f1ea">
+<meta name="theme-color" content="#4b6883">
 <meta name="description" content="Một bữa cơm ba món: tự chọn, tính tiền, đi mua, đứng bếp. Ba mẹ khoan chê.">
 <meta name="referrer" content="no-referrer">
 <meta property="og:type" content="website">
@@ -16,14 +16,13 @@
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Một bạn đứng bếp cầm chảo trứng chiên, bên cạnh là dòng chữ Để con lo bữa cơm.">
+<meta property="og:image:alt" content="Chảo trứng chiên với chén cơm trên bàn tròn ngoài sân, nhìn từ trên xuống, bên cạnh là dòng chữ Để con lo bữa cơm.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,900;1,9..144,400&display=swap">
-<link rel="stylesheet" href="/choi/choi.css">
-<link rel="stylesheet" href="/nha-co-con/chung.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bevan&family=Podkova:wght@500;700;800&display=swap">
+<link rel="stylesheet" href="/nha-co-con/ban/ban.css">
 <link rel="stylesheet" href="/nha-co-con/lo-bua-com/lo-bua-com.css">
 <title>Để con lo bữa cơm | Yên Coffee &amp; Tea</title>
 <link rel="canonical" href="https://yencafeday.com/nha-co-con/lo-bua-com/">
@@ -39,7 +38,7 @@
   </div>
 
   <section class="play" id="play" aria-label="Tính trước bữa cơm" hidden>
-    <fieldset class="steps">
+    <fieldset class="steps six">
       <legend>Tính trước ở đây, rồi nấu thiệt.</legend>
       <label><input type="radio" name="step" value="mon" checked><span><b>1</b>Chọn món</span></label>
       <label><input type="radio" name="step" value="tien"><span><b>2</b>Đủ tiền không</span></label>
@@ -49,18 +48,17 @@
       <label><input type="radio" name="step" value="anh"><span><b>6</b>Tiếng Anh</span></label>
     </fieldset>
 
-    <div class="counter kitchen">
-      <div class="behind"><div class="seller" id="seller" aria-hidden="true"></div><p class="bubble" id="bubble" role="status"></p></div>
-      <div class="top-of-counter table">
-        <div id="menu">
-          <h3 id="t-main">Món mặn</h3>
-          <div class="picks" id="mains" role="group" aria-labelledby="t-main"></div>
-          <h3 id="t-green">Món rau</h3>
-          <div class="picks" id="greens" role="group" aria-labelledby="t-green"></div>
-        </div>
-        <div class="picks" id="order" role="group" aria-label="Cái nào bắc trước" hidden></div>
-        <ul class="tray" id="tray" aria-label="Bữa cơm này" hidden></ul>
+    <div class="stage wide" id="stage">
+      <div class="scene" id="scene" aria-hidden="true"></div>
+      <p class="bubble" id="bubble" role="status"></p>
+      <div id="menu">
+        <h3 id="t-main">Món mặn</h3>
+        <div class="picks" id="mains" role="group" aria-labelledby="t-main"></div>
+        <h3 id="t-green">Món rau</h3>
+        <div class="picks" id="greens" role="group" aria-labelledby="t-green"></div>
       </div>
+      <div class="picks" id="order" role="group" aria-label="Cái nào bắc trước" hidden></div>
+      <ul class="picks" id="tray" aria-label="Bữa cơm này" hidden></ul>
     </div>
 
     <div class="paper">
@@ -74,7 +72,7 @@
   <noscript>
     <div class="paper">
       <h2>Một bữa để bắt đầu</h2>
-      <ul>
+      <ul class="dots">
         <li>Cơm, trứng chiên hành, rau muống luộc.</li>
         <li>Một tiếng trước giờ ăn: vo gạo, bấm nồi cơm.</li>
         <li>Rau: nước sôi bùng mới thả vô, từ 2 tới 5 phút.</li>
@@ -87,7 +85,7 @@
 
   <section class="paper safe" aria-labelledby="safe">
     <h2 id="safe">Trước khi bật bếp</h2>
-    <ul>
+    <ul class="dots">
       <li>Trong nhà phải có người lớn. Lần đầu, nhờ chỉ cách bật bếp, tắt bếp, khóa van gas.</li>
       <li>Bếp đang cháy thì đứng đó. Cần đi đâu, tắt đã. Cán chảo quay vô trong.</li>
       <li>Nồi nước sôi, chảo dầu nóng: cần bưng đi thì kêu người lớn.</li>
@@ -111,7 +109,7 @@
 
   <section class="paper parents" aria-labelledby="parents">
     <h2 id="parents">Phần của ba mẹ</h2>
-    <ul>
+    <ul class="dots">
       <li>Bữa trước, chỉ tận tay: bật bếp, tắt bếp, khóa van gas, cầm dao. Rồi coi con làm lại một lần.</li>
       <li>Lúc con nấu, ba mẹ ở trong nhà, kêu là nghe. Khỏi đứng sau lưng.</li>
       <li>Thấy nguy hiểm thì vô liền. Cắt xấu, làm chậm, bếp dơ thì thôi, để con.</li>

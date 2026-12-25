@@ -1,7 +1,8 @@
 // Để con dạy lại: the child teaches a tiny lesson, the page plays the slow pupil. Then the three questions, full screen, for the lesson of today.
 // Everything is in memory only; which questions to open is in the address of the page.
 import { NAMES, KINDS, LESSONS, RIDDLES, NOTES, WORDS, big, fill, ask, kind, toSchool, repeat, toHash, fromHash } from "./rules.js";
-import { PUPIL, PICTURES } from "./art.js";
+import { PICTURES } from "./art.js";
+import { YARD } from "/nha-co-con/ban/ve.js";
 import { $, line, make, button, stage, pick, voice, shareButton } from "/nha-co-con/chung.js";
 
 const HINTS = {
@@ -72,7 +73,7 @@ function paint(step) {
   DRAW[step]();
 }
 
-$("seller").innerHTML = PUPIL;
+$("scene").innerHTML = YARD;
 $("lessons").append(...LESSONS.map(it => pick(PICTURES[it.id], it.vi, () => { lesson = it; now.said = way = false; draw(); })));
 $("words").append(...WORDS.map(it => pick(PICTURES[it.id], big(it.vi), () => { word = it; now.said = false; draw(); })));
 

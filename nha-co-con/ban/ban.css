@@ -1,6 +1,6 @@
 /* Nhà có con is Yên's yard from straight above (owner decision 2026-12-25): slate, round tables, green chairs, noon shadows.
    A big chair is the parent, a small chair the child, the number on the table is the age. Nobody is drawn.
-   This file is the whole look: a page that uses it loads neither /choi/choi.css nor /nha-co-con/chung.css. Drawings: ve.js. */
+   This file is the whole look: every page of Nhà có con loads it, and none loads /choi/choi.css. Drawings: ve.js and do.js. */
 :root{--slate:#4b6883;--joint:#3c566f;--green:#174637;--white:#fff;--navy:#1c3a5e;--red:#8c1f2c;--sun:#ffd76a;--shade:rgba(12,22,34,.34);
   --sans:Podkova,Rockwell,'Roboto Slab',Georgia,serif;--big:Bevan,Rockwell,Georgia,serif;--side:16px;--wide:1096px}
 *{box-sizing:border-box}
@@ -8,8 +8,8 @@
 html{background:var(--slate);-webkit-text-size-adjust:100%}
 body{margin:0;min-height:100dvh;overflow-x:hidden;color:var(--white);font:500 18px/1.42 var(--sans);-webkit-tap-highlight-color:transparent;
   background:linear-gradient(var(--joint) 2px,transparent 2px) 0 0/98px 98px,linear-gradient(90deg,var(--joint) 2px,transparent 2px) 0 0/98px 98px,var(--slate)}
-h1,h2,p,ul,fieldset,legend{margin:0;padding:0;border:0;min-width:0}
-ul{list-style:none}
+h1,h2,h3,p,ul,ol,dl,dd,fieldset,legend{margin:0;padding:0;border:0;min-width:0}
+ul,ol{list-style:none}
 a,button,input{font:inherit;color:inherit}
 svg,img{display:block}
 :focus-visible{outline:4px solid var(--sun);outline-offset:3px}
@@ -20,6 +20,7 @@ svg,img{display:block}
 .logo{display:block;width:96px;aspect-ratio:1450/585;background:currentColor;-webkit-mask:url(/yen-logo.svg) center/contain no-repeat;mask:url(/yen-logo.svg) center/contain no-repeat}
 h1,h2{font:400 30px/1.14 var(--big);text-wrap:balance}
 h1{font-size:clamp(31px,9vw,58px)}
+h3{font:800 20px/1.2 var(--sans)}
 
 /* buttons: .go is the one next step, .back is anything quieter. Square, like the signs in the yard */
 .go,.back{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:6px 18px;border:3px solid currentColor;border-radius:0;background:transparent;font-weight:700;text-align:center;text-decoration:none;cursor:pointer}
@@ -33,7 +34,7 @@ h1{font-size:clamp(31px,9vw,58px)}
 .fine a,.note a{display:inline-block;padding:11px 0;margin:-11px 0;white-space:nowrap;text-underline-offset:3px}
 
 /* ---- a tool: the steps, the table in the yard, the white sheet with the words. Classes and ids as in chung.js ---- */
-.intro .lede{margin-top:2px}
+.intro .lede{margin-top:2px;text-wrap:balance}
 .play{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
 .steps{display:grid;grid-template-columns:repeat(var(--steps,5),minmax(0,1fr));gap:6px}
 .steps legend{margin-bottom:8px;font-weight:700;text-wrap:balance}
@@ -45,15 +46,48 @@ h1{font-size:clamp(31px,9vw,58px)}
 .steps i{font:700 14px/1.1 var(--sans)}
 .steps input:checked + span{background:var(--green);color:var(--white);box-shadow:inset 0 0 0 3px var(--white)}
 .steps input:focus-visible + span{outline:4px solid var(--sun);outline-offset:2px}
+/* six steps: two rows on a phone, the age and the word on one line each */
+.steps.six{grid-template-columns:repeat(3,minmax(0,1fr))}
+.steps.six span{align-content:center;gap:1px;min-height:54px;font-size:15px}
+.steps.six b{display:block;font-size:19px}
+@media (min-width:700px){.steps.six{grid-template-columns:repeat(6,minmax(0,1fr))}}
 
 .stage{position:relative;isolation:isolate;display:grid;grid-template-columns:minmax(0,1fr);align-content:center;justify-items:center;gap:4px;min-height:min(86vw,480px);margin:0 calc(0px - var(--side));padding:12px 40px;overflow:hidden}
+.stage.wide{padding-inline:8px}
+/* a larger table for many things: the chairs only look in from the edge */
+.stage.wide .scene{inset:-26px 0}
 .scene{position:absolute;inset:0;z-index:-1}
 .scene svg{width:100%;height:100%;overflow:visible}
 .stage text{font-family:var(--sans)}
 /* data-at="home": the family's own table at home, a checked oilcloth. For anything with invented prices: that is never Yên's yard. */
 .stage[data-at=home]{margin-bottom:-8px;background:repeating-linear-gradient(rgba(190,58,44,.42) 0 28px,transparent 28px 56px),repeating-linear-gradient(90deg,rgba(190,58,44,.42) 0 28px,transparent 28px 56px),#fdf8ee}
 .stage[data-at=home] .scene{display:none}
+.stage[data-at=home] :focus-visible{outline-color:var(--navy)}
 .bubble{max-width:100%;padding:7px 18px 9px;background:var(--white);color:var(--navy);box-shadow:5px 7px 0 var(--shade);text-align:center;font-weight:800;font-size:clamp(21px,5.8vw,28px);line-height:1.2;text-wrap:balance}
+
+/* things to tap, made by pick() in chung.js: the picture, below it the name on a small sign, and a price if there is one */
+.picks{display:grid;grid-template-columns:repeat(var(--across,3),minmax(0,1fr));gap:4px 6px;width:100%}
+.pick{display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;align-content:start;min-width:0;min-height:84px;padding:0;border:0;border-radius:0;background:none;font-weight:700;font-size:15px;line-height:1.15;text-align:center;cursor:pointer}
+.pick[disabled]{cursor:default}
+.pic{display:block}
+.pic svg{width:100%;height:100%}
+/* square by its own size: Safari gives a picture without a width 300 px */
+.pick .pic{aspect-ratio:1;max-width:100%;height:var(--pic,clamp(58px,17.5vw,72px));transition:transform .2s}
+.name{max-width:100%;padding:1px 5px 3px;background:#4a2c18;color:var(--white);text-wrap:balance}
+.price{padding:0 6px 1px;background:var(--white);color:var(--red);font-weight:800;font-variant-numeric:tabular-nums}
+.pick[aria-pressed=true] .pic{transform:scale(1.14)}
+.pick[aria-pressed=true] .name{background:var(--white);color:var(--navy);box-shadow:0 0 0 2px var(--navy)}
+/* eight things on a round table: two, four, two */
+.picks.round{grid-template-columns:repeat(8,minmax(0,1fr));gap:2px 0;max-width:348px}
+.round .pick{grid-column:span 2}
+.round .pick:is(:nth-child(1),:nth-child(7)){grid-column:3/span 2}
+.round .pick:nth-child(3){grid-column:1/span 2}
+/* the same things on white paper */
+.paper .pick{padding:6px 3px;box-shadow:inset 0 0 0 2px #b9c6d3}
+.paper .pick .name{background:none;color:inherit;box-shadow:none}
+.paper .pick[aria-pressed=true]{background:#e2eee8;box-shadow:inset 0 0 0 4px var(--green)}
+.paper .pick[aria-pressed=true] .pic{transform:none}
+.paper .pick[aria-pressed=true] .name{background:var(--green);color:var(--white)}
 
 .paper{display:grid;gap:10px;align-content:start;min-width:0;margin:0 calc(0px - var(--side));padding:14px var(--side) 16px;background:var(--white);color:var(--navy)}
 .paper :focus-visible{outline-color:#b3560a}
@@ -66,11 +100,25 @@ h1{font-size:clamp(31px,9vw,58px)}
 .sum{justify-self:start;display:grid;justify-items:end;font-size:30px;font-weight:700;line-height:1.3;font-variant-numeric:tabular-nums}
 .sum b{width:100%;border-top:3px solid;text-align:right;color:var(--red)}
 
+.page > .paper{margin-top:26px}
 .visit,.advice{display:grid;gap:16px;margin-top:26px}
 .visit img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
-.visit ul,.advice ul{display:grid;gap:10px;margin-top:12px}
-.visit li,.advice li{position:relative;padding-left:24px}
-.visit li::before,.advice li::before{content:"";position:absolute;left:0;top:.42em;width:12px;height:12px;border-radius:50%;background:currentColor}
+.visit ul,.advice ul,.dots{display:grid;gap:10px;margin-top:12px}
+:is(.visit,.advice) ul > li,.dots > li{position:relative;padding-left:24px}
+:is(.visit,.advice) ul > li::before,.dots > li::before{content:"";position:absolute;left:0;top:.42em;width:12px;height:12px;border-radius:50%;background:currentColor}
+.advice a{font-weight:700;text-underline-offset:3px}
+/* a list the child carries: a white sheet over the page, big enough to read at arm's length */
+dialog.sheet{width:min(100% - 20px,520px);max-width:none;max-height:calc(100dvh - 20px);padding:18px;border:0;background:var(--white);color:var(--navy);box-shadow:8px 11px 0 var(--shade)}
+.sheet::backdrop{background:rgba(12,22,34,.74)}
+.sheet :focus-visible{outline-color:#b3560a}
+.sheet p{margin:10px 0}
+.sheet ul{display:grid;gap:10px;margin-top:10px}
+.sheet li button{display:grid;grid-template-columns:var(--thing,96px) minmax(0,1fr);align-items:center;gap:0 14px;width:100%;min-height:var(--thing,96px);padding:6px 12px 6px 6px;border:2px solid #b9c6d3;background:none;text-align:left;cursor:pointer}
+.sheet .pic{grid-row:1/span 2;height:calc(var(--thing,96px) - 14px)}
+.sheet b{align-self:end;font-weight:800;font-size:clamp(23px,7vw,32px);line-height:1.1}
+.sheet .done{align-self:start;min-height:1.45em;font-weight:700;color:var(--green)}
+.sheet [aria-pressed=true]{border:4px solid var(--green);padding:4px 10px 4px 4px;background:#e2eee8}
+.sheet .back:hover{background:#e3eaf0}
 .send{display:grid;gap:12px;margin-top:24px}
 .send .go{min-height:56px;border-color:var(--white);background:var(--white);color:var(--navy);font-size:20px}
 .send .go:hover{background:#e3eaf0}
@@ -86,6 +134,10 @@ h1{font-size:clamp(31px,9vw,58px)}
   .steps i{font-size:16px}
   .stage,.stage[data-at=home]{min-height:600px;margin:0;overflow:visible}
   .bubble{font-size:30px}
+  .pick{--pic:100px;font-size:18px}
+  .picks.round{max-width:480px}
+  .stage.wide .scene{inset:0}
+  .paper .pick{--pic:78px;font-size:16px}
   .paper{margin:0;padding:26px}
   .visit{grid-template-columns:1fr 1.1fr;gap:36px;align-items:center;margin-top:40px}
 }
@@ -100,8 +152,13 @@ h1{font-size:clamp(31px,9vw,58px)}
   .steps legend{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
   .steps span{min-height:56px;padding:4px 2px;align-content:center;font-size:14px}
   .steps b{display:block;font-size:18px}
+  .steps.six{grid-template-columns:1fr}
+  .steps.six span{min-height:46px;padding:2px;font-size:14px}
+  .steps.six b{font-size:16px}
   .stage,.stage[data-at=home]{min-height:0;margin:0;padding:0 6px;overflow:visible}
   .bubble{padding:3px 14px 5px;font-size:19px}
+  .stage.wide .scene{inset:0}
+  .stage .pick{--pic:50px;min-height:64px;font-size:14px}
   .paper{margin:0;padding:10px 14px;align-content:center}
   .line{font-size:26px}
   .hint{font-size:15px;line-height:1.25}
