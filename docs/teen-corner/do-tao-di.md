@@ -40,5 +40,5 @@ node_modules/.bin/playwright test -c playwright.do-tao-di.config.mjs
 
 1. Take `<meta name="robots" content="noindex">` out of `choi/do-tao-di/index.html`.
 2. Add `<url><loc>https://yencafeday.com/choi/do-tao-di/</loc></url>` to `sitemap.xml`.
-3. Add the card to the group "Hai đứa" in `choi/index.html`.
+3. Add the card to the group "Hai đứa" in `choi/index.html`, and its line to `GROUPS` in `tests/goc-choi.test.mjs` (see `TRUYEN-TRANH.md`).
 4. Take the last test out of `tests/do-tao-di.test.mjs`: it guards the closed state.
