@@ -1,6 +1,6 @@
 # "Nhiệm vụ mật": a good deed nobody may notice
 
-Status: built 26/12/2026 at `/choi/nhiem-vu-mat/`. A draft: **the owner has not approved the wording line by line**, no real teenager has tried it, and no page links to it. It has a `noindex` tag and is not in `sitemap.xml`.
+Status: built 26/12/2026 at `/choi/nhiem-vu-mat/`. The owner approved the missions, jokes and page text on 26/12/2026. **Not released yet**: no page links to it, and no real teenager has tried it. It has a `noindex` tag and is not in `sitemap.xml`.
 
 For one teenager at home. Draw one mission, do it without the family noticing. Getting caught means losing.
 
@@ -29,13 +29,13 @@ Change the words in `choi/nhiem-vu-mat/viec.js` and here. A test compares the tw
 
 ## Words
 
-Seen by the owner in chat, not approved line by line:
+All missions, jokes and page text below: approved by the owner, 26/12/2026. A new or changed line needs a new approval.
+
+Missions:
 1. Rửa chén trước khi có ai kêu. (button: Coi cách rửa)
 2. Cắm sạc giùm điện thoại của má.
 3. Châm đầy bình nước, không ai hay.
 4. Xếp dép trước cửa cho ngay. Coi ai để ý đầu tiên.
-
-New, not seen by the owner yet:
 
 5. Lau chỗ ngồi ăn trước khi dọn cơm.
 6. Bịch rác gần đầy? Cột lại, thay bịch mới.
@@ -73,10 +73,10 @@ Other words on the page:
 - Without JavaScript: Trò này cần JavaScript để chạy.
 - For search and shared links: Nhiệm vụ mật: rút một việc nhỏ trong nhà, làm xong mà không ai hay. Bị bắt gặp là thua.
 
-Suggested card in Góc chơi, group "Đi một mình": **Nhiệm vụ mật** · Một việc nhỏ trong nhà. Làm sao đừng ai hay.
+Suggested card in Góc chơi (confirm with the owner when it is added), group "Đi một mình": **Nhiệm vụ mật** · Một việc nhỏ trong nhà. Làm sao đừng ai hay.
 
 ## To release it
-1. The owner approves the words.
+1. The owner says yes to publishing.
 2. Take the `noindex` line out of `index.html` and add `/choi/nhiem-vu-mat/` to `sitemap.xml`. A test asks for both together.
 3. Add the card to `choi/index.html` and to `GROUPS` in `tests/goc-choi.test.mjs`.
 
