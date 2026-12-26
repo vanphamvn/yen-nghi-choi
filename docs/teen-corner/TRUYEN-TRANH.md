@@ -197,7 +197,7 @@ Do not name a file or folder `anh`: a test of "Tin hay xạo?" looks for that wo
 
 ## The four groups on the Góc chơi page
 
-Since 26/12/2026 the cards stand in four groups: **Cả đám**, **Hai đứa**, **Lười, coi thôi**, **Đi một mình**. The owner has not approved these names yet, and no teenager has tested them.
+Since 26/12/2026 the cards stand in four groups: **Cả đám**, **Hai đứa**, **Lười, coi thôi**, **Đi một mình**. The owner approved the four names on 26/12/2026. No teenager has tested them yet.
 
 - A card stands in one group only: how the game is really played, not what it is about. If two fit, take the one its own first button or caption names.
 - The short groups come first, so nobody has to pass eleven cards to see them. "Kèo của tuần" stays the very first card; its tests ask for that.
