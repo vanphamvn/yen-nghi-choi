@@ -1,4 +1,4 @@
-// Questions seen and build asked for by the owner on 26.12.2026; endings, idea and drawings not checked by the owner yet. Source of truth: docs/teen-corner/hieu-nhau-packs.md
+// Released by the owner on 26.12.2026, before any test with customers; the wording was not checked line by line. Source of truth: docs/teen-corner/hieu-nhau-packs.md
 export default {
   id: "nam-cuoi",
   title: "Năm cuối",

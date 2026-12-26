@@ -14,7 +14,8 @@ Pack 13 (Giận nhau rồi): release decided by the owner, 24/12/2026, before an
 Pack 14 (Mê dữ lắm): release decided by the owner, 24/12/2026, before any test with customers. The owner has not checked this wording line by line.
 Pack 15 (Ai nói vậy?): release decided by the owner, 24/12/2026, before any test with customers. The owner has not checked this wording line by line.
 Pack 16 (Sắp đi xa): release decided by the owner, 24/12/2026, before any test with customers. The owner has not checked this wording line by line.
-Packs 17 (Cuối lớp 9) and 18 (Năm cuối): questions seen in chat and the build asked for by the owner, 26/12/2026. **Not released.** The owner has not checked the endings, ideas, spares or drawings.
+Pack 17 (Cuối lớp 9): release decided by the owner, 26/12/2026, before any test with customers. The owner has not checked this wording line by line.
+Pack 18 (Năm cuối): release decided by the owner, 26/12/2026, before any test with customers. The owner has not checked this wording line by line.
 Still open: check the *Make It Stick* and *Irresistible* ideas in the books themselves.
 **No real teenager has checked this wording yet.**
 
