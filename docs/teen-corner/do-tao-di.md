@@ -1,6 +1,6 @@
 # Đố tao đi (`/choi/do-tao-di/`)
 
-Two friends, one phone, up to five questions from their own notes. Built 26 December 2026. The owner approved the wording on 26 December 2026. No teenager has tried it, and the page is not open yet.
+Two friends, one phone, up to five questions from their own notes. Built 26 December 2026. The owner approved the wording on 26 December 2026. The owner said to open it the same day, with its card in "Hai đứa". No teenager has tried it.
 
 ## How it works
 
@@ -35,10 +35,3 @@ Alone it is the same without handing over.
 node --test tests/do-tao-di.test.mjs
 node_modules/.bin/playwright test -c playwright.do-tao-di.config.mjs
 ```
-
-## To open the page, once the owner says so
-
-1. Take `<meta name="robots" content="noindex">` out of `choi/do-tao-di/index.html`.
-2. Add `<url><loc>https://yencafeday.com/choi/do-tao-di/</loc></url>` to `sitemap.xml`.
-3. Add the card to the group "Hai đứa" in `choi/index.html`, and its line to `GROUPS` in `tests/goc-choi.test.mjs` (see `TRUYEN-TRANH.md`).
-4. Take the last test out of `tests/do-tao-di.test.mjs`: it guards the closed state.

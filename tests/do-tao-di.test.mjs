@@ -79,8 +79,3 @@ test("no marks, no praise or scolding, no subject question of our own, no mascot
   assert.doesNotMatch(all, /điểm|xếp hạng|kỷ lục|giỏi|xuất sắc|hay quá|(?<!\p{L})(?:dở|tệ|sai)(?!\p{L})|trật|ví dụ|placeholder|Cục Yên/iu);
   assert.match(read("index.html"), /Đóng trang là mất câu hỏi/);
 });
-
-test("the page is not open yet: hidden from Google and not in the list of games", () => {
-  assert.match(read("index.html"), /<meta name="robots" content="noindex">/);
-  for (const page of ["../index.html", "../../sitemap.xml"]) assert.doesNotMatch(read(page), /do-tao-di/, page);
-});
