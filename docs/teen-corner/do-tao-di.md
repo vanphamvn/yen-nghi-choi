@@ -27,6 +27,8 @@ Alone it is the same without handing over.
 
 ## Files and tests
 
+![Every screen at 375 px](do-tao-di-man-hinh.jpg)
+
 `rules.js` (the row, cleaning text), `art.js` (cups), `game.js` (screens), `do-tao-di.css`.
 
 ```

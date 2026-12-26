@@ -70,6 +70,7 @@ dialog .go{background:var(--ink);color:var(--yellow)}
 dialog .back{background:#fff;font-size:18px}
 dialog .back:hover{background:var(--yellow);color:var(--ink)}
 
+@media (max-width:899px){.sheet textarea{max-height:min(32dvh,104px)}} /* two long texts and the button still fit above a keyboard */
 @media (max-width:899px) and (max-height:700px){.table-top{min-height:130px}.words{padding:8px 12px 10px}#card{gap:7px}.cups{margin-top:8px}.cups svg{width:34px;height:30px}}
 @media (min-width:900px){
   .page > section{max-width:900px;justify-self:center}

@@ -118,6 +118,17 @@ for (const [width, height] of [[320, 290], [375, 330], [812, 200]]) test.describ
   });
 });
 
+test.describe("a keyboard that lies over the page", () => { // as on an iPhone: the page itself keeps its height
+  test.use({ viewport: { width: 375, height: 667 }, isMobile: true, hasTouch: true });
+  test("two long texts still leave the button above it", async ({ page }) => {
+    await start(page);
+    await page.locator("#question").fill(LONG);
+    await page.locator("#answer").fill(LONG);
+    const [top, bottom] = await page.evaluate(() => [document.querySelector("#sheet").getBoundingClientRect().top, document.querySelector("#add").getBoundingClientRect().bottom]);
+    expect(bottom - top).toBeLessThan(667 - 290);
+  });
+});
+
 test("missed questions come back at the end until each was got once, and nobody is told how often", async ({ page }) => {
   await begin(page, [["A?", "a"], ["B?", "b"], ["C?", "c"]]);
   const seen = [];
