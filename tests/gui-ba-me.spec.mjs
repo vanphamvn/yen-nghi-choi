@@ -101,6 +101,14 @@ test("no time is chosen for you, past times are gone, and nothing is sent withou
   await choose(page);
   await expect(page.locator("#told")).toBeEmpty();
 });
+test("in the morning, an evening time says so", async ({ page }) => {
+  await phone(page, { share: "ok" });
+  await page.clock.setFixedTime(new Date(2026, 11, 26, 7, 0));
+  await page.reload();
+  await page.locator("#time").selectOption("9 giờ rưỡi tối");
+  await button(page, "Gửi tin này").click();
+  expect((await did(page)).shared).toEqual([{ text: "Con đang ở Yên, Láng Dài, với bạn. Khoảng 9 giờ rưỡi tối con về." }]);
+});
 test("asks no other site for anything but the fonts, and stores nothing", async ({ page, baseURL }) => {
   const asked = [];
   page.on("request", request => asked.push(request.url()));

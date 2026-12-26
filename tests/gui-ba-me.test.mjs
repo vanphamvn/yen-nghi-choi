@@ -11,7 +11,7 @@ test("every time makes a whole sentence, inside opening hours", () => {
   const day = times(0);
   assert.equal(day[0].minutes, 6 * 60 + 30);
   assert.equal(day.at(-1).minutes, 22 * 60);
-  for (const { words } of day) assert.match(message(words), /^Con đang ở Yên, Láng Dài, với bạn\. Khoảng ([1-9]|1[0-2]) giờ( rưỡi)? con về\.$/);
+  for (const { said } of day) assert.match(message(said), /^Con đang ở Yên, Láng Dài, với bạn\. Khoảng ([1-9]|1[0-2]) giờ( rưỡi)?( sáng| tối)? con về\.$/);
   assert.deepEqual([clock(630), clock(660), clock(1050), clock(1080), clock(1320)].map(time => time.words + " " + time.part), ["10 giờ rưỡi Sáng", "11 giờ Trưa", "5 giờ rưỡi Chiều", "6 giờ Tối", "10 giờ Tối"]);
 });
 test("only times still to come are offered, and never an empty list", () => {
@@ -19,8 +19,10 @@ test("only times still to come are offered, and never an empty list", () => {
   assert.equal(times(15 * 60 + 30)[0].words, "4 giờ");
   assert.equal(times(21 * 60 + 45).length, 1);
   assert.equal(times(22 * 60).length, times(0).length);
-  // the same words never stand twice under one heading
-  for (const now of [0, 700, 1000]) assert.equal(new Set(times(now).map(time => time.part + time.words)).size, times(now).length);
+  // a parent can never take the evening for the morning, and the part of the day is said only when it is needed
+  for (let now = 0; now < 1440; now += 15) assert.equal(new Set(times(now).map(time => time.said)).size, times(now).length);
+  assert.equal(times(7 * 60).find(time => time.minutes === 1290).said, "9 giờ rưỡi tối");
+  for (const { words, said } of times(12 * 60)) assert.equal(said, words);
 });
 test("the sentence on the page is the one that is sent, with and without JavaScript", () => {
   const plain = html.replace(/<select.*?<\/select>/s, "__ giờ");

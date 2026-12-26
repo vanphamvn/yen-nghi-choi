@@ -15,9 +15,9 @@ Written 26/12/2026. **Not approved yet.** Page: `/choi/gui-ba-me/`. The words ar
 - Button: Gửi trang này
 
 ## 2. The message
-- **Tới Yên rồi thì nhắn**
+- **Muốn nhắn thì nhắn vầy**
 - **Con đang ở Yên, Láng Dài, với bạn. Khoảng \_\_ giờ con về.**
-- The time is chosen from a list, every half hour from now until 22:00, under Sáng, Trưa, Chiều, Tối. Example: “Khoảng 5 giờ rưỡi con về.”
+- The time is chosen from a list, every half hour from now until 22:00, under Sáng, Trưa, Chiều, Tối. Example: “Khoảng 5 giờ rưỡi con về.” In the morning, when 9 giờ is on the list twice, it says “9 giờ sáng” or “9 giờ tối”.
 - Buttons: Gửi tin này · Chép tin này
 - Tin đi từ máy của bạn. Yên không nhận, không lưu gì hết.
 
@@ -32,7 +32,7 @@ Written 26/12/2026. **Not approved yet.** Page: `/choi/gui-ba-me/`. The words ar
 | Link copied | Chép link rồi. Dán vô chỗ hay nhắn với ba mẹ là gửi được. |
 | Link cannot be copied | Máy này chưa gửi được. Chép giùm: yencafeday.com/choi/gui-ba-me |
 
-Link preview: **Yên Coffee & Tea, Láng Dài** · Hình quán, giờ mở cửa, đường đi và số điện thoại.
+Link preview, only in apps that may read the page (see Open): **Yên Coffee & Tea, Láng Dài** · Hình quán, giờ mở cửa, đường đi và số điện thoại.
 For screen readers: the list of times is called “Mấy giờ con về”; the photos use the descriptions of the homepage.
 
 ## 4. The link in “Xin sao cho được?”
@@ -51,5 +51,8 @@ Under the four tools: Ra Yên chơi? Gửi ba mẹ coi
 ## 6. Open
 - What staff say when a parent calls. Nothing about it is on the page.
 - The two pictures of the front (`truoc-quan-ngay`, `truoc-quan-dem`) look edited or rendered, and the invitation calls the evening one “hình ảnh minh họa”. They are not used here.
+- Where the link stands. It is at the foot of the first page of “Xin sao cho được?”, not on the last screen of each tool. Somebody who finishes a tool does not pass it. There it also stands right above “Không lưu, không gửi gì hết.”
+- `robots.txt` keeps Facebook and most other crawlers out of `/choi/`, so a sent link will probably show no picture or title in chat apps.
+- No GitHub workflow runs the new tests.
 - The page has `noindex`, so search engines do not list it.
 - No teenager or parent has tried it, and no real phone or chat app.

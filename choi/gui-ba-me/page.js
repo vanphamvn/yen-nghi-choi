@@ -4,9 +4,9 @@ const $ = id => document.getElementById(id);
 const PAGE = { title: "Yên Coffee & Tea, Láng Dài", url: "https://yencafeday.com/choi/gui-ba-me/" };
 const now = new Date();
 const groups = new Map();
-for (const { words, part } of times(now.getHours() * 60 + now.getMinutes())) {
+for (const { said, part } of times(now.getHours() * 60 + now.getMinutes())) {
   if (!groups.has(part)) groups.set(part, Object.assign(document.createElement("optgroup"), { label: part }));
-  groups.get(part).append(new Option(words, words));
+  groups.get(part).append(new Option(said, said));
 }
 $("time").append(...groups.values());
 
