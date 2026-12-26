@@ -1,6 +1,6 @@
 # Đố tao đi (`/choi/do-tao-di/`)
 
-Two friends, one phone, up to five questions from their own notes. Built 26 December 2026. **The owner has not approved the wording yet**, and no teenager has tried it.
+Two friends, one phone, up to five questions from their own notes. Built 26 December 2026. The owner approved the wording on 26 December 2026. No teenager has tried it, and the page is not open yet.
 
 ## How it works
 
@@ -36,7 +36,7 @@ node --test tests/do-tao-di.test.mjs
 node_modules/.bin/playwright test -c playwright.do-tao-di.config.mjs
 ```
 
-## To open the page after approval
+## To open the page, once the owner says so
 
 1. Take `<meta name="robots" content="noindex">` out of `choi/do-tao-di/index.html`.
 2. Add `<url><loc>https://yencafeday.com/choi/do-tao-di/</loc></url>` to `sitemap.xml`.
