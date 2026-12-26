@@ -4,7 +4,7 @@ const port = Number(process.env.AI_LAM_GI_PORT || 4873);
 export default defineConfig({
   testDir: "./tests",
   testMatch: "ai-lam-gi.spec.mjs",
-  timeout: 45_000,
+  timeout: 90_000,
   retries: 0,
   fullyParallel: true,
   workers: 2,

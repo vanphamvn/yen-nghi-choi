@@ -44,3 +44,34 @@ node_modules/.bin/playwright test -c playwright.ai-lam-gi.config.mjs
 ```
 
 The browser tests use port 4873 (`AI_LAM_GI_PORT`). `SHOTS=<folder>` saves a picture of every screen.
+
+## All words on the page (waiting for the owner)
+
+`{…}` is filled in by the page.
+
+| Screen | Words |
+|---|---|
+| For search and link previews | Ai làm gì? \| Góc chơi / Ai làm gì? Ba tới sáu người chung một điện thoại, bốc thăm chia việc bài nhóm. |
+| 1. How many | **Ai làm gì?** / Bài nhóm, bốc thăm cho lẹ. / Nhóm mấy người? / 3, 4, 5, 6 / Không lưu, không gửi gì hết. |
+| 2. Jobs | **Có việc gì?** / Bấm vô việc nhóm mình có. Việc nặng thì tách ra làm hai. |
+| The jobs on offer | Ticked: Tìm bài, Viết bài, Làm slide, Đứng nói, Nộp bài. Not ticked: Bấm slide, Dò lỗi, Vẽ, trang trí, Quay clip, In bài |
+| Type a job | Việc khác / Thêm / Có thêm: {việc}. |
+| Too few, too many | Chọn ít nhất hai việc đã. / 12 việc là nhiều lắm rồi. Gộp bớt lại nha. |
+| Buttons | Tiếp / Đổi số người |
+| 3. Cups | **Mỗi người nhận một ly** / Nhớ ly của mình nha. / Ly đỏ, Ly vàng, Ly xanh dương, Ly hồng, Ly xanh lá, Ly tím |
+| The rule, one of three | 5 việc, 4 người: 1 người bốc 2 lá, còn lại 1 lá. / 6 việc, 3 người: mỗi người bốc 2 lá. / 5 việc, 6 người: mỗi người bốc 1 lá. Có việc hai người trở lên làm chung. |
+| Buttons | Bốc thăm / Sửa việc |
+| 4. The draw | **Ly đỏ bốc đi!** / Máy chọn Ly đỏ bốc trước. Thăm đã xáo sẵn. / Ly đỏ: Đứng nói. / Mở hết luôn |
+| All open | **Hết thăm rồi!** / Không ưng thì lát đổi với nhau. / Coi ai làm gì |
+| For screen readers | Lá thăm 1, chưa mở |
+| 5. Who does what | **Chia xong rồi!** / Ngán việc nào thì bấm vô việc đó: đổi, hoặc rủ người làm chung. / Chốt |
+| Next to a shared job | (chung với Ly vàng) / (cả nhóm) |
+| After a change | Đổi xong. / Có người làm chung rồi. / Cả nhóm cùng làm. / Hoàn lại / Trở lại như trước. |
+| 6. A job, pressed | **{việc}** / Ly đỏ đang giữ. / Rủ làm chung / Cả nhóm, mỗi người một khúc / Đổi lấy việc khác / {việc} của Ly vàng / Thôi, để vậy |
+| 7. Agree | **Chịu không?** / Ly đỏ nhận: {việc}. / Ly vàng nhận: {việc}. / Ly vàng làm chung: {việc}. / Cả nhóm cùng làm: {việc}. Mỗi người một khúc. |
+| Buttons | Ai chịu thì tự bấm ly của mình. / Chịu thì tự bấm ly của mình. / Ly đỏ chịu / Ly đỏ chịu rồi / Thôi, để như cũ |
+| 8. The list | **Gửi vô nhóm đi!** / Dán vô nhóm chat rồi điền tên vô chỗ ___. / Gửi / Chép / Đổi tiếp / Chia lại từ đầu |
+| What is copied | Ai làm gì? / Ly đỏ (___): Tìm bài, Nộp bài / Ly vàng (___): Đứng nói (chung với Ly hồng) |
+| After copying | Chép rồi. Dán vô nhóm chat đi. / Máy này không cho chép tự động. Danh sách đã được chọn sẵn, nhấn giữ rồi bấm Sao chép. |
+| At the foot | Trang này không lưu danh sách. Đóng trang là mất. |
+| Without JavaScript | Trang này cần JavaScript để chạy. Không có thì xé giấy bốc thăm, cũng vui. |
