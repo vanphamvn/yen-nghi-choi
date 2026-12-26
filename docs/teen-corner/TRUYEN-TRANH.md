@@ -195,6 +195,15 @@ Do not name a file or folder `anh`: a test of "Tin hay xạo?" looks for that wo
 - `node --test tests/truyen-tranh.test.mjs`, the game's own node test, and its Playwright config with `--workers=2` and a free port in its `…_PORT` variable.
 - A test on behaviour, wording, privacy or accessibility stays as it is. Only a test on the old look may change.
 
+## The four groups on the Góc chơi page
+
+Since 26/12/2026 the cards stand in four groups: **Cả đám**, **Hai đứa**, **Lười, coi thôi**, **Đi một mình**. The owner has not approved these names yet, and no teenager has tested them.
+
+- A card stands in one group only: how the game is really played, not what it is about. If two fit, take the one its own first button or caption names.
+- The short groups come first, so nobody has to pass eleven cards to see them. "Kèo của tuần" stays the very first card; its tests ask for that.
+- New card: add its `<li>` to a group in `choi/index.html` and to `GROUPS` in `tests/goc-choi.test.mjs`. On a phone, `L` and `R` make a pair and no class is a wide panel. On a desktop, `a`, `b`, `c` are the left, middle and right panel; the `--wide` numbers of one row add up to 100%.
+- Check with `node --test tests/goc-choi.test.mjs` and `npx playwright test -c playwright.goc-choi.config.mjs` (port in `GOC_CHOI_PORT`).
+
 ## The videos of "Chưa ai chỉ hả?"
 
 The owner approved all 18 videos in the comic look on 24/12/2026, including the big cartoon eyes in "Vô quán một mình" (they show the fear of being stared at). What holds for the next videos:
