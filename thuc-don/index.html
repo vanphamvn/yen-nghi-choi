@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f2f1ea">
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Thực đơn và giá nước ở Yên Coffee &amp; Tea, Láng Dài, Đất Đỏ. Mở cửa 6:00 – 22:00 mỗi ngày.">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,900;1,9..144,400&display=swap">
+<link rel="stylesheet" href="/thuc-don/thuc-don.css">
+<title>Thực đơn | Yên Coffee &amp; Tea</title>
+<link rel="canonical" href="https://yencafeday.com/thuc-don/">
+<link rel="stylesheet" href="/season/season.css">
+<script src="/season/season.js"></script>
+<!-- If the list cannot be loaded (bad connection, a typing mistake in drinks.js), say so instead of leaving a gap. -->
+<script>addEventListener('error', (e) => { const t = e.target; if (t !== window && t.id !== 'menu-code') return; const show = () => { if (document.querySelector('#sheet').hidden) document.querySelector('#empty').hidden = false; }; if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', show); else show(); }, true);</script>
+</head>
+<body>
+<main class="page">
+  <header class="top">
+    <a class="home" href="/" aria-label="Yên Coffee &amp; Tea, về trang chủ"><span class="logo"></span></a>
+    <a class="back" href="/choi/">Góc chơi</a>
+  </header>
+  <div>
+    <h1>Thực đơn</h1>
+    <p class="when">Láng Dài, Đất Đỏ<br><b>6:00 – 22:00 mỗi ngày</b></p>
+  </div>
+  <nav class="jump" id="jump" aria-label="Trong trang này" hidden></nav>
+  <div class="sheet" id="sheet" hidden></div>
+  <div class="empty" id="empty" hidden><p>Quán đang ghi lại thực đơn. Muốn biết hôm nay có món gì, bạn gọi quán nha.</p></div>
+  <noscript><div class="empty"><p>Thực đơn cần JavaScript để hiện ra. Muốn biết hôm nay có món gì, bạn gọi quán nha.</p></div></noscript>
+  <p class="fine" id="caffeine" hidden>Món không ghi “Không caffeine” thì bạn hỏi quán trước khi gọi nha.</p>
+  <section class="asks" id="asks" aria-labelledby="hoi-nho" hidden><h2 id="hoi-nho">Hỏi nhỏ</h2></section>
+  <div class="visit">
+    <a class="go" href="https://maps.app.goo.gl/ikdsGnpXakZt47of8" target="_blank" rel="noopener noreferrer">Chỉ đường tới quán</a>
+    <a class="call" href="tel:+84775722586" aria-label="Gọi quán: 0775 722 586">0775 722 586</a>
+  </div>
+</main>
+<script type="module" id="menu-code" src="/thuc-don/menu.js"></script>
+</body>
+</html>
