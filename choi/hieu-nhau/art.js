@@ -41,6 +41,9 @@ const ground = (fill = "#7d7a9c") => shape("M-6 176H326V206H-6Z", fill);
 const bike = (x, y, fill) => put(x, y, [-46, 46].map(at => `<circle cx="${at}" cy="0" r="31" fill="#fff" fill-opacity=".55" stroke="${INK}" stroke-width="8"/>` + spot(at, 0, 5)).join("") + cord("M-46 0L-22 -46H26L46 0M-22 -46L2 0H-46M2 0L26 -46L20 -64H36", fill, 5) + box(-38, -60, 30, 9, INK, 4));
 const cakeTop = (x, y, w, fill) => shape(`M${x} ${y}H${x + w}V${y + 22}q${-w / 8} 18 ${-w / 4} 0t${-w / 4} 0t${-w / 4} 0t${-w / 4} 0Z`, fill);
 
+const school = (x, y, wall, roof) => put(x, y, stroke("M0 -112V-164", 6) + shape("M2 -164H42L30 -150L42 -136H2Z", SHOUT) + box(-62, -78, 124, 78, wall) + shape("M-74 -74L0 -118L74 -74Z", roof) + box(-15, -42, 30, 42, WOOD) + box(-50, -58, 24, 24, WHITE) + box(26, -58, 24, 24, WHITE));
+const melon = (x, y, fill) => put(x, y, shape("M-27 -22H27Q24 12 0 12T-27 -22Z", fill) + stroke("M-20 -2Q-12 9 0 9T20 -2", 5, CHAIR));
+
 export const PICTURES = {
   "ban-be": [
     picture(oval(160, 116, 132, 66, WHITE), oval(160, 112, 92, 42, CREAM), put(160, 106, box(-34, -18, 68, 36, ORANGE, 14) + stroke("M-16 -12L-10 12M2 -14L8 12M20 -12L24 10", 4), 1, -8), sticks(-14, 18, 116, 88), cord("M334 24L200 92M334 46L204 104", SHOUT, 5)),
@@ -121,6 +124,22 @@ export const PICTURES = {
     picture(cord("M212 172L290 58", INK, 9) + stroke("M279 74L290 58", 9, WHITE), shape("M62 98H190L178 190H74Z", INK) + box(68, 112, 116, 22, SHOUT) + oval(126, 98, 100, 18, "#40355a") + oval(126, 95, 62, 9, INK), star(126, 46, 28) + star(74, 60, 14, WHITE) + star(178, 56, 16, PINK), star(292, 36, 20)),
     picture(shape("M118 104L92 194L126 176L148 196L160 120ZM202 104L228 194L194 176L172 196L160 120Z", SHOUT), dot(160, 80, 70, YELLOW) + `<circle cx="160" cy="80" r="54" fill="none" stroke="${INK}" stroke-width="4"/>` + star(160, 80, 38, WHITE), stroke("M70 40l-26 -16M62 84H32M250 40l26 -16M258 84h30M76 132l-24 14M244 132l24 14", 8, SHOUT)),
     picture(put(108, 100, box(-66, -82, 132, 164, SKY, 6) + box(-66, -82, 20, 164, "#1f7fd0", 4) + star(12, -16, 40) + lines(-22, 48, [68, 46], 16), 1, -7), put(236, 110, box(-56, -70, 112, 140, WHITE, 6) + box(-56, -70, 18, 140, PLAQUE, 4) + stroke("M-20 -30q12 -20 22 0t22 -4M-18 6q30 -18 52 4M-14 34l40 -8", 6), 1, 8))
+  ],
+  "cuoi-lop-9": [
+    picture(say(8, 10, 226, 82, YELLOW, sign("Trường nào?", 113, 53, 36)), sticks(312, 58, 246, 118), bowl(236, 128, 66, SKY, shape("M174 128Q184 84 236 86T298 128Z", WHITE)), oval(78, 170, 62, 17, WHITE) + shape("M40 164Q58 132 96 140Q124 146 116 166Q80 180 40 164Z", ORANGE)),
+    picture(ground("#a9e07a"), school(72, 178, SKY, SHOUT), school(248, 178, CREAM, CHAIR), dashed("M100 188Q160 150 220 188", 6, "4 13", SHOUT)),
+    picture(clock(84, 92, 74, 9, 30), box(148, 122, 166, 44, SKY, 8) + box(156, 98, 62, 34, WHITE, 14) + shape("M206 116H306Q316 116 316 128V166H206Z", RED) + cord("M158 168V190M304 168V190", BROWN, 8), mobile(238, 34, 42, 70, YELLOW, "", 14)),
+    picture(ground(), box(26, 154, 118, 24, RED, 4) + box(36, 130, 104, 24, SKY, 4) + box(24, 106, 112, 24, GREEN, 4) + stroke("M44 166h70M54 142h56M42 118h64", 4), glass(204, 52, 60, 178, "#ffcf8f", ORANGE), glass(274, 52, 60, 178, "#ff9345", "#ffc08a")),
+    picture(put(110, 108, box(-88, -52, 176, 112, NIGHT, 14) + box(-34, -76, 68, 26, GREY, 6) + dot(0, 6, 45, GREY) + dot(0, 6, 31, SKY) + spot(-10, -4, 8, WHITE) + box(-76, -40, 26, 16, YELLOW, 3) + spot(66, -32, 7, SHOUT)), burst(254, 60, 46, YELLOW, 11), put(256, 152, box(-44, -36, 88, 76, WHITE, 3) + box(-35, -28, 70, 48, SKY) + stroke("M-28 12h56M-20 2v10M0 2v10M20 2v10", 5, CHAIR), 1, 9)),
+    picture(box(-6, 176, 332, 30, WOOD), box(26, 14, 112, 164, CHAIR, 3) + box(44, 34, 76, 48, CAPTION, 4) + sign("10", 82, 70, 38) + dot(120, 108, 8, YELLOW), chair(206, 180, 1.1), chair(276, 180, 1.1, ORANGE), sign("?", 208, 62, 54, SHOUT))
+  ],
+  "nam-cuoi": [
+    picture(shape("M20 74Q88 44 158 76Q228 44 300 74V180Q228 152 158 182Q88 152 20 180Z", WHITE) + stroke("M158 76V182", 5) + stroke("M40 96Q90 78 138 96M40 118Q90 100 138 118M40 140Q90 122 138 140", 5) + stroke("M180 96Q228 78 280 96M180 118Q228 100 280 118", 5, GREY), shape("M52 34H78V104L65 92L52 104Z", SHOUT), say(150, 4, 160, 62, YELLOW, sign("Tới đâu?", 80, 42, 32))),
+    picture([[160, 172, 128], [160, 128, 104], [160, 84, 80]].map(([x, y, w]) => oval(x, y + 8, w, 20, WHITE)).join(""), [[82, 162], [130, 170], [186, 170], [236, 162]].map(([x, y], at) => melon(x, y, at % 2 ? RED : ORANGE)).join(""), [[104, 118], [160, 124], [216, 118]].map(([x, y], at) => melon(x, y, at % 2 ? YELLOW : RED)).join(""), [[132, 74], [188, 74]].map(([x, y]) => melon(x, y, ORANGE)).join("")),
+    picture(box(-6, 176, 332, 30, WOOD), box(92, 6, 136, 172, CHAIR, 3) + box(108, 22, 104, 58, "#2f8a60", 2) + box(108, 126, 104, 42, "#2f8a60", 2) + dot(212, 106, 9, YELLOW), stroke("M126 50L160 22L194 50", 4) + box(106, 50, 108, 52, CAPTION, 5) + sign("Suỵt!", 160, 88, 38, SHOUT), sandal(40, 144, SKY, .95, -8) + sandal(70, 146, SKY, .95, 6), sandal(256, 146, PINK, .95, -6) + sandal(286, 144, PINK, .95, 8)),
+    picture(shape("M104 20L134 10Q160 32 186 10L216 20L282 66L250 108L224 90V194H96V90L70 108L38 66Z", WHITE) + stroke("M134 10L148 44L160 28L172 44L186 10M160 44V190", 4), stroke("M112 92q10 -18 16 0t16 -4M176 84l28 -8M178 96q12 10 26 -2M110 134q8 -12 18 0q8 10 18 -4M178 140q14 -20 26 0M112 170l12 -14l8 14l12 -12", 5, "#2f5fd0") + star(190, 168, 13, PINK), pencil(284, 148, 32, "#2f5fd0")),
+    picture(shape("M0 0H176L144 200H0Z", NIGHT) + shape("M176 0H320V200H144Z", CAPTION), moon(44, 42, 20), box(-10, 134, 136, 40, SKY, 10) + box(6, 102, 74, 42, WHITE, 18), stroke("M94 92h20l-20 20h20M116 58h14l-14 14h14", 5, YELLOW), put(236, 148, bike(0, 0, SHOUT)), dot(286, 40, 20, YELLOW)),
+    picture(box(-6, 178, 332, 28, "#a9e07a"), cord("M42 98L28 188M178 98L192 188", BROWN, 9), box(14, 74, 192, 28, WOOD, 4) + stroke("M34 88h22M74 88h50", 4, BROWN) + star(158, 88, 9), put(250, 128, cord("M-36 36L-50 60M36 36L50 60", BROWN, 8) + shape("M-46 -36Q-58 0 -46 36Q0 58 46 36Q58 0 46 -36Z", SHOUT) + oval(0, -36, 46, 15, CREAM)), burst(248, 38, 38, YELLOW, 11) + sign("Tùng!", 248, 47, 25))
   ],
   "di-hoc": [
     picture(box(18, 8, 284, 146, WOOD, 6) + box(32, 22, 256, 118, CHAIR, 2), sign("?", 96, 122, 110, CAPTION), lines(156, 54, [100, 78, 100], 28, "#ffffffaa", 6), box(80, 156, 46, 12, WHITE, 3) + box(136, 156, 22, 12, YELLOW, 3), pencil(244, 176, -78, SHOUT)),

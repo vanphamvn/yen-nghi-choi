@@ -35,9 +35,9 @@ async function check(page, width, name) {
 
 // The menu: its groups, and the packs in each. Tết is on show at the date above.
 const MENU = [
-  ["Với bạn", ["Bạn bè", "Than thở", "Giận nhau rồi", "Đừng kể ai nha", "Lâu quá không gặp"]],
-  ["Ở nhà", ["Ba mẹ", "Tết", "Anh chị em", "Lớn rồi nha", "Con nhà người ta"]],
-  ["Chuyện mình", ["Đi học", "Điện thoại", "Mê dữ lắm", "Tài lẻ", "Ai nói vậy?", "Sắp đi xa"]]
+  ["Với bạn", ["Bạn bè", "Than thở", "Giận nhau rồi", "Đừng kể ai nha", "Lâu quá không gặp", "Cuối lớp 9"]],
+  ["Ở nhà", ["Ba mẹ", "Tết", "Anh chị em", "Lớn rồi nha", "Con nhà người ta", "Sắp đi xa"]],
+  ["Chuyện mình", ["Đi học", "Năm cuối", "Điện thoại", "Mê dữ lắm", "Tài lẻ", "Ai nói vậy?"]]
 ];
 async function pick(page, name) {
   await page.locator(".group", { hasText: MENU.find(([, packs]) => packs.includes(name))[0] }).click();

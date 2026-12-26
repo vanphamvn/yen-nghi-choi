@@ -14,6 +14,7 @@ Pack 13 (Giận nhau rồi): release decided by the owner, 24/12/2026, before an
 Pack 14 (Mê dữ lắm): release decided by the owner, 24/12/2026, before any test with customers. The owner has not checked this wording line by line.
 Pack 15 (Ai nói vậy?): release decided by the owner, 24/12/2026, before any test with customers. The owner has not checked this wording line by line.
 Pack 16 (Sắp đi xa): release decided by the owner, 24/12/2026, before any test with customers. The owner has not checked this wording line by line.
+Packs 17 (Cuối lớp 9) and 18 (Năm cuối): questions seen in chat and the build asked for by the owner, 26/12/2026. **Not released.** The owner has not checked the endings, ideas, spares or drawings.
 Still open: check the *Make It Stick* and *Irresistible* ideas in the books themselves.
 **No real teenager has checked this wording yet.**
 
@@ -609,15 +610,89 @@ The usual lines stay, because two friends play.
 Left out on purpose: universities and exams, marks, which school is better, rent, debt, family money, and being lonely as a threat.
 Nobody has to explain why they stay: "Mình ở lại, ai cũng hỏi sao không đi" was written and dropped, because it can hurt.
 
+## Pack 17: Cuối lớp 9
+
+The last year of lower secondary school. After it, close friends may go to different schools, or one of them may stop studying.
+So the pack is about friends going separate ways, not about the exam.
+
+| No. | Question | Option 1 | Option 2 |
+|---|---|---|---|
+| CL1 | Bà con hỏi: "Tính thi trường nào?" | Nói tên trường | "Dạ, để con ăn xong." |
+| CL2 | Hai đứa thân, hai trường khác nhau. | Hẹn mỗi tuần gặp | Khi nào nhớ thì gặp |
+| CL3 | Đi học thêm về, còn đúng 30 phút. | Nằm dài | Nhắn tụi bạn |
+| CL4 | Đứa bạn nói: "Tao không học tiếp đâu." | "Rồi mày tính làm gì?" | "Đi uống nước đã." |
+| CL5 | Ngày cuối, cả lớp chụp hình. | Đứng giữa | Đứng bìa, làm mặt xấu |
+| CL6 | Lên lớp 10, không quen ai. | Bắt chuyện trước | Chờ đứa nào bắt chuyện |
+| CL7 (spare) | Vô chỗ mới, chưa quen ai. | Ngồi đại một bàn | Đứng ngó một vòng đã |
+| CL8 (spare) | Nhóm chat lớp cũ im re cả tháng. | Gửi hình cũ của cả lớp | Chờ coi ai lên tiếng |
+
+**Endings**
+
+| Matches | Line |
+|---|---|
+| 0–1 | Trật gần hết. Vậy còn phải gặp nhau dài dài. |
+| 2–3 | Trúng vài câu. Mấy câu kia để hè hỏi tiếp. |
+| 4–5 | Trúng gần hết. Học chung mấy năm có khác. |
+| 6 | Trúng hết. Khác trường chứ đâu có lạc nhau. |
+
+**Idea**
+
+> Càng thân, càng dễ tưởng đứa kia tự hiểu. Muốn gặp tiếp thì nói ra, rồi hẹn luôn một ngày.
+>
+> Muốn đọc thêm: *You're Not Listening*, Kate Murphy
+
+The usual lines stay, because two friends play.
+
+Left out on purpose: marks, school names, ranking, failing the exam, which road is better, and parents' disappointment.
+CL4 is about a friend who stops studying: both answers are friendly, and nobody is asked why. Do not add an answer that argues with the friend.
+CL6 assumes the player goes on to grade 10. CL7 is the safe swap, because it also fits work or a trade school.
+
+## Pack 18: Năm cuối
+
+Grade 12. The exam year seen from its small scenes: the fruit, the quiet house, the signed shirt. "Sắp đi xa" is about what comes after.
+
+| No. | Question | Option 1 | Option 2 |
+|---|---|---|---|
+| NC1 | Đứa bạn hỏi: "Ôn tới đâu rồi?" | Nói thiệt | Hỏi ngược lại |
+| NC2 | Má bưng trái cây vô lần thứ ba. | Ăn hết, học sau | Mời má ăn chung |
+| NC3 | Cả nhà đi nhẹ nói khẽ cho mình học. | Học cho đáng | "Nói chuyện lại đi!" |
+| NC4 | Áo trắng cuối năm, ai ký đầu tiên? | Đứa ngồi kế | Đứa hay cãi nhất |
+| NC5 | Thi xong, làm gì trước? | Ngủ tới trưa | Đi đâu đó liền |
+| NC6 | Được giữ một thứ trong lớp. | Cái bàn của mình | Tiếng trống ra chơi |
+| NC7 (spare) | Đồng hồ reo 5 giờ sáng để ôn bài. | Dậy thiệt | Tắt, ngủ thêm năm phút |
+| NC8 (spare) | Cho mượn tập, trả lại dính sữa. | Đòi một ly sữa | Kệ, giữ làm kỷ niệm |
+
+**Endings**
+
+| Matches | Line |
+|---|---|
+| 0–1 | Trật gần hết. May là mấy câu này không ra thi. |
+| 2–3 | Trúng vài câu. Còn lại để ra chơi hỏi tiếp. |
+| 4–5 | Trúng gần hết. Trong lớp toàn ngó nhau hả? |
+| 6 | Trúng hết. Khỏi ký áo cũng nhớ nhau rồi. |
+
+**Idea**
+
+> Chơi chung lâu, chắc nhóm mình có mấy thói quen không giống ai. Ngồi kể lại thử, coi được mấy cái.
+>
+> Muốn đọc thêm: *The Ritual Effect*, Michael Norton
+
+The usual lines stay, because two friends play.
+
+Left out on purpose: marks, universities, passing or failing, how many hours to study, comparing with others, and any advice on stress or sleep.
+NC2 needs a mother at home. NC7 or NC8 is the safe swap.
+
 ## The menu
 
-Sixteen packs do not fit on one phone screen with the start buttons, so they lie in three groups, like the tabs of a paper folder. The order and the groups are in `choi/hieu-nhau/packs/all.js`.
+Eighteen packs do not fit on one phone screen with the start buttons, so they lie in three groups, like the tabs of a paper folder. The order and the groups are in `choi/hieu-nhau/packs/all.js`.
 
 | Group | Packs |
 |---|---|
-| Với bạn | Bạn bè, Than thở, Giận nhau rồi, Đừng kể ai nha, Lâu quá không gặp |
-| Ở nhà | Ba mẹ, Tết (until 20/02/2027), Anh chị em, Lớn rồi nha, Con nhà người ta |
-| Chuyện mình | Đi học, Điện thoại, Mê dữ lắm, Tài lẻ, Ai nói vậy?, Sắp đi xa |
+| Với bạn | Bạn bè, Than thở, Giận nhau rồi, Đừng kể ai nha, Lâu quá không gặp, Cuối lớp 9 |
+| Ở nhà | Ba mẹ, Tết (until 20/02/2027), Anh chị em, Lớn rồi nha, Con nhà người ta, Sắp đi xa |
+| Chuyện mình | Đi học, Năm cuối, Điện thoại, Mê dữ lắm, Tài lẻ, Ai nói vậy? |
+
+"Sắp đi xa" moved from "Chuyện mình" to "Ở nhà" on 26/12/2026, to keep six to a group: it is mostly about home. **Every group is now full**; a nineteenth pack needs a new menu.
 
 "Bốc đại" draws any other pack, for two people who cannot choose. The group names and "Bốc đại" were written with the menu on 24/12/2026; the owner has not checked them separately.
 
@@ -735,6 +810,8 @@ souvenir.close(); // on replay: empties the element, and drops the photo and the
 | *Foolproof* (2023) | **Not the book.** A [review by Tim Harford](https://timharford.com/2023/03/foolproof-by-sander-van-der-linden/) says the book covers this effect. The study was read in two reports, not in the paper: [Vanderbilt University news](https://news.vanderbilt.edu/2020/10/06/study-shows-that-repeated-statements-are-more-often-judged-to-be-true-regardless-of-a-persons-age-or-prior-knowledge/) and part of the researchers' own [article for children](https://kids.frontiersin.org/articles/10.3389/frym.2021.582203). | 24 five-year-olds, 24 ten-year-olds and 32 adults judged repeated statements true more often, right or wrong. |
 | *Range* (2019), "Sắp đi xa" | **An interview with the author**, not the book: [Knowledge at Wharton](https://knowledge.wharton.upenn.edu/article/generalists-vs-specialists/), read on 23/12/2026. | We learn about our own interests and strengths by trying things, so a period of trying different things is useful. |
 
+- "Cuối lớp 9" uses the same study as *You're Not Listening* above, with nothing new read for it. The step from couples to friends who change schools, and "hẹn luôn một ngày", are ours.
+- "Năm cuối" uses the same interview as *The Ritual Effect*: look at what you already do. The step from families to a group of friends in grade 12 is ours, so the line says "chắc".
 - The "Con nhà người ta" study asked 510 high-school pupils and 510 parents in Hà Nội, online, with a convenience sample. So the line says
   only what they answered, not what all families are like, and nobody under high-school age was asked. The book does not cover this study; putting the two together is ours.
 - *The Wisest One in the Room*: the sample says nothing about parents and children, or about being big or small. Applying it to "lớn rồi"
@@ -778,7 +855,10 @@ souvenir.close(); // on replay: empties the element, and drops the photo and the
 17. **AC1** ("lựa", "bự"): southern speech. Check that "một đứa lựa" is understood as picking a piece.
 18. **AV1** (khóc): the likeliest to be turned on someone, if a player really did cry at a film lately. AV7 is the safe swap.
 19. **AV5** (nhà chòi): a boy may be teased for playing with a small child. Some people may say "đồ hàng" instead. AV7 is the safe swap.
-20. **AV2** ("sút sên"): southern for a bicycle chain that has come off. Check that pupils say it.
+20. **CL4** (không học tiếp): can sting if a friend really has just stopped. "Bỏ qua" helps; CL8 is the safe swap.
+21. **CL1**: close to SX2, "Bà con hỏi: Mai mốt tính làm gì?". Someone who plays both packs meets nearly the same joke twice.
+22. **NC4** (ký áo): check that pupils here still sign shirts in the last year.
+23. **AV2** ("sút sên"): southern for a bicycle chain that has come off. Check that pupils say it.
 
 From the plan's four samples: "tao ổn" and "quên rủ" stayed with small changes, "mai kiểm tra" now has a time, and
 "5% pin" lost "nhắn cho ai đó" because it was vague.
