@@ -32,7 +32,7 @@ async function start(page, people, count) {
 async function toDraw(page) { await page.click("#to-cups"); await settle(page); await page.click("#to-draw"); await settle(page); }
 async function toPlan(page) { await toDraw(page); await page.getByRole("button", { name: "Mở hết luôn" }).click(); await settle(page); await page.getByRole("button", { name: "Coi ai làm gì" }).click(); await settle(page); }
 
-const CASES = [[320, 568, 3, 2], [320, 640, 6, 12], [320, 640, 5, 4], [375, 667, 4, 5], [375, 812, 6, 5], [375, 667, 3, 7], [390, 844, 5, 8], [768, 1024, 6, 10], [844, 390, 6, 12], [844, 390, 3, 5], [1440, 900, 4, 5], [1440, 900, 6, 12]];
+const CASES = [[320, 568, 3, 2], [320, 640, 6, 2], [1440, 900, 4, 3], [320, 640, 6, 12], [320, 640, 5, 4], [375, 667, 4, 5], [375, 812, 6, 5], [375, 667, 3, 7], [390, 844, 5, 8], [768, 1024, 6, 10], [844, 390, 6, 12], [844, 390, 3, 5], [1440, 900, 4, 5], [1440, 900, 6, 12]];
 for (const [width, height, people, count] of CASES) {
   test(`${people} people, ${count} jobs, from start to list on ${width}×${height}`, async ({ browser, baseURL, browserName }) => {
     const context = await browser.newContext({ baseURL, viewport: { width, height }, hasTouch: true }); if (!process.env.FONTS) await noFonts(context);
