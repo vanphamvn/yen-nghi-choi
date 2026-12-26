@@ -26,9 +26,10 @@ test("videos stay light enough for a phone, and start before they are fully load
   }
 });
 
-// The owner asked to put all of these online on 25/12/2026, and to keep the five thank-you videos ("cam-on") offline.
-test("the 21 videos the owner released, and no thank-you video", () => {
-  assert.deepEqual([...ids].sort(), ["ai-ngoi-day", "cai-ghe", "cho-cai-cong", "chup-gium", "coi-guong", "con-gi-day", "day-hay-keo", "di-dau-day", "dung-quay-lai", "goi-nuoc", "hoc-nhom", "ma-hoi", "mat-cai-gi", "may-con-gau", "mua-roi", "nang-dep", "ne-nang", "pin-4", "sang-chieu", "toi-som", "xao"]);
+// The owner asked to put these online on 25/12/2026, and to keep the five thank-you videos ("cam-on") offline.
+// "Đi đâu đây?" was taken down on 26/12/2026, because its game is offline too.
+test("the 20 videos the owner released, and no thank-you video", () => {
+  assert.deepEqual([...ids].sort(), ["ai-ngoi-day", "cai-ghe", "cho-cai-cong", "chup-gium", "coi-guong", "con-gi-day", "day-hay-keo", "dung-quay-lai", "goi-nuoc", "hoc-nhom", "ma-hoi", "mat-cai-gi", "may-con-gau", "mua-roi", "nang-dep", "ne-nang", "pin-4", "sang-chieu", "toi-som", "xao"]);
   assert.doesNotMatch(html, /cam-on|tri ân/i);
 });
 

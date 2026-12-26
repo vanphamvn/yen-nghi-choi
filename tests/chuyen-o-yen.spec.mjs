@@ -97,8 +97,8 @@ test("another video opened right after going back stays open", async ({ page }) 
 });
 
 test("a link to one video opens it, waits for a tap, and closes to the list", async ({ page }) => {
-  await page.goto(PAGE + "#di-dau-day");
-  await expect(page.locator("#ten")).toHaveText("Đi đâu đây?");
+  await page.goto(PAGE + "#xao");
+  await expect(page.locator("#ten")).toHaveText("Xạo!");
   expect(await time(page)).toBe(0);
   await page.locator("#close").click();
   await expect(page.locator("#player")).toBeHidden();
@@ -140,7 +140,7 @@ test("the music of the page before stops too, when this page lies in its frame",
 test("without scripts a card is a plain link to its video", async ({ browser, baseURL }) => {
   const context = await browser.newContext({ baseURL, javaScriptEnabled: false }), page = await context.newPage();
   await page.goto(PAGE);
-  await expect(page.locator("[data-video]")).toHaveCount(21);
+  await expect(page.locator("[data-video]")).toHaveCount(20);
   expect((await context.request.get(await card(page, "may-con-gau").getAttribute("href"))).headers()["content-type"]).toBe("video/mp4");
   await context.close();
 });
