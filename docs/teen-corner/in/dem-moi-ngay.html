@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<title>Yên: đếm mỗi ngày trong bốn tuần</title>
+<link rel="stylesheet" href="chung.css">
+<style>
+@page { size: A4 portrait; margin: 0; }
+body { width: 210mm; height: 297mm; padding: 10mm; overflow: hidden; }
+.cach { margin: 3mm 0 2.5mm; }
+.cach li { margin-left: 5mm; }
+col.tuan { width: 19mm; } col.thu { width: 23mm; }
+td, tbody th { height: 6.85mm; padding: 0 2mm; vertical-align: middle; line-height: 1.1; }
+tbody th { font-weight: 400; }
+tbody th.tuan { font-weight: 700; vertical-align: top; padding-top: 1.5mm; }
+tr.cong > * { font-weight: 700; border-top-width: .5mm; border-bottom-width: .8mm; background: #eef3c8; }
+</style>
+</head>
+<body>
+<header class="dau">
+  <img src="../../../yen-logo.svg" alt="Yên">
+  <div><h1>Đếm mỗi ngày, bốn tuần</h1><p>Bắt đầu từ thứ Hai, ngày ........ / ........ / ............</p></div>
+</header>
+<ul class="cach">
+  <li>Một nhóm là từ hai bạn đi chung. Đếm nhóm, không đếm từng bạn.</li>
+  <li>Một nhóm vừa quen mặt vừa có chơi thì tính vào cả ba cột.</li>
+  <li>Không có nhóm nào thì ghi số 0. Hôm nào quên đếm thì gạch ngang, đừng đoán.</li>
+  <li>Chỉ ghi số. Không ghi tên ai.</li>
+</ul>
+<table>
+  <colgroup><col class="tuan"><col class="thu"><col><col><col></colgroup>
+  <thead><tr><th>Tuần</th><th>Ngày</th><th>Nhóm tuổi teen<br><span class="nho">Tất cả nhóm trong ngày</span></th><th>Nhóm quen mặt<br><span class="nho">Từng thấy ở quán rồi</span></th><th>Nhóm có chơi<br><span class="nho">Kèo hay game của quán</span></th></tr></thead>
+  <tbody></tbody>
+</table>
+<script>
+const b = document.querySelector('tbody');
+const thu = ['Thứ Hai', 'Thứ Ba', 'Thứ Tư', 'Thứ Năm', 'Thứ Sáu', 'Thứ Bảy', 'Chủ Nhật', 'Cộng'];
+for (let t = 1; t <= 4; t++) thu.forEach((n, i) => {
+  b.insertAdjacentHTML('beforeend', `<tr class="${i === 7 ? 'cong' : ''}">${i ? '' : `<th class="tuan" rowspan="8">Tuần ${t}</th>`}<th>${n}</th><td></td><td></td><td></td></tr>`);
+});
+</script>
+</body>
+</html>
