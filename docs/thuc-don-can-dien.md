@@ -1,63 +1,104 @@
-# Thực đơn: danh sách cần chủ quán điền
+# Thực đơn: quán điền giùm
 
-**Đây là bản nháp.** Tên món và nhóm chép từ danh mục SOP nội bộ, chưa ai xác nhận. Quán sửa, xóa hay thêm món thoải mái.
-Trang `/thuc-don/` đang ẩn và chưa có món nào.
+Trang `/thuc-don/` đang đóng. Đủ ba phần dưới đây thì mới mở được.
+Có hình bảng giá đang dùng thì gửi hình và ghi "đúng giá hôm nay" là xong phần 1.
 
-## Cách điền
+Repo này ai cũng xem được: đừng ghi công thức, giá vốn hay mật khẩu wifi vào đây.
 
-- **Giá:** giá bán tại quán, ví dụ 25.000. Nóng và đá khác giá thì tách thành hai dòng. Để trống thì món không hiện.
-- **Còn bán:** có / không. Để trống thì món không hiện.
-- **Caffeine:** có / không. Chỉ ghi "không" khi quán biết chắc. Để trống thì trang không ghi gì.
-- **Hình:** có / không. Chỉ dùng hình quán tự chụp. Không có hình cũng được.
-- **Mô tả:** không bắt buộc. Một câu ngắn về vị hoặc nguyên liệu chính. Không ghi chuyện dị ứng hay sức khỏe.
+## 1. Món và giá
 
-Repo này ai cũng xem được: đừng ghi công thức, định lượng hay giá vốn vào đây.
+**Tên món dưới đây chỉ là bản nháp**, chép từ danh mục SOP nội bộ, chưa ai xác nhận. Sửa, xóa hay thêm món thoải mái.
+Ghi giá bán tại quán, ví dụ 25.000. Món không bán nữa thì ghi "nghỉ". Nóng và đá khác giá thì ghi hai giá.
 
-## Danh sách
+```text
+CÀ PHÊ
+- Cà phê nóng/đá: ____
+- Cà phê sữa nóng/đá: ____
+- Bạc xỉu truyền thống: ____
+- Bạc xỉu cốt dừa: ____
+- Cà phê dừa: ____
+- Cà phê muối: ____
 
-| Món (nháp) | Nhóm (nháp) | Giá | Còn bán | Caffeine | Hình | Mô tả |
-|---|---|---|---|---|---|---|
-| Cà phê nóng/đá | Cà phê |  |  |  |  |  |
-| Cà phê sữa nóng/đá | Cà phê |  |  |  |  |  |
-| Bạc xỉu truyền thống | Cà phê |  |  |  |  |  |
-| Bạc xỉu cốt dừa | Cà phê |  |  |  |  |  |
-| Cà phê dừa | Cà phê |  |  |  |  |  |
-| Cà phê muối | Cà phê |  |  |  |  |  |
-| Cold brew chanh vàng | Cold brew |  |  |  |  |  |
-| Cold brew cam vàng | Cold brew |  |  |  |  |  |
-| Trà đông đào | Trà lạnh |  |  |  |  |  |
-| Đào cam sả mộng trà | Trà lạnh |  |  |  |  |  |
-| Trà quả mọng chanh vàng | Trà lạnh |  |  |  |  |  |
-| Trà đào hồng Đài | Trà lạnh |  |  |  |  |  |
-| Trà quả mọng mãng cầu | Trà lạnh |  |  |  |  |  |
-| Trà xoài chanh dây muối ớt | Trà lạnh |  |  |  |  |  |
-| Trà Yên nhiệt đới | Trà lạnh |  |  |  |  |  |
-| Trà thạch đào macchiato | Trà lạnh |  |  |  |  |  |
-| Trà ổi hồng ban mai | Trà lạnh |  |  |  |  |  |
-| Trà ô long sen vàng | Trà lạnh |  |  |  |  |  |
-| Ca cao nóng | Ca cao |  |  |  |  |  |
-| Ca cao muối nóng | Ca cao |  |  |  |  |  |
-| Matcha Latte | Matcha |  |  |  |  |  |
-| Matcha Oreo | Matcha |  |  |  |  |  |
-| Trà gừng cam quế | Trà nóng |  |  |  |  |  |
-| Trà gừng nóng | Trà nóng |  |  |  |  |  |
-| Trà hoa cúc đường phèn mật ong | Trà nóng |  |  |  |  |  |
-| Sinh tố dừa | Sinh tố |  |  |  |  |  |
-| Sinh tố nhãn dừa | Sinh tố |  |  |  |  |  |
-| Yogurt việt quất | Yogurt |  |  |  |  |  |
-| Yogurt xoài | Yogurt |  |  |  |  |  |
-| Yogurt dâu | Yogurt |  |  |  |  |  |
-| Yogurt kem muối | Yogurt |  |  |  |  |  |
-| Nước ép cam | Nước ép |  |  |  |  |  |
-| Cookie đá xay | Đá xay |  |  |  |  |  |
-| Matcha freeze | Đá xay |  |  |  |  |  |
-| Thạch quả mọng | Topping |  |  |  |  |  |
-| Thạch đào | Topping |  |  |  |  |  |
-| Hạt nổ củ năng | Topping |  |  |  |  |  |
-| Đào miếng | Topping |  |  |  |  |  |
+COLD BREW
+- Cold brew chanh vàng: ____
+- Cold brew cam vàng: ____
 
-## Cần quán trả lời thêm
+TRÀ LẠNH
+- Trà đông đào: ____
+- Đào cam sả mộng trà: ____
+- Trà quả mọng chanh vàng: ____
+- Trà đào hồng Đài: ____
+- Trà quả mọng mãng cầu: ____
+- Trà xoài chanh dây muối ớt: ____
+- Trà Yên nhiệt đới: ____
+- Trà thạch đào macchiato: ____
+- Trà ổi hồng ban mai: ____
+- Trà ô long sen vàng: ____
 
-1. Những món ghi "nóng/đá": tách thành hai dòng hay để chung một giá?
-2. Topping có bán thêm riêng không? Nếu có thì ghi giá, nếu không thì xóa bốn dòng cuối.
-3. Có món nào đang bán mà chưa có trong danh sách không?
+CA CAO
+- Ca cao nóng: ____
+- Ca cao muối nóng: ____
+
+MATCHA
+- Matcha Latte: ____
+- Matcha Oreo: ____
+
+TRÀ NÓNG
+- Trà gừng cam quế: ____
+- Trà gừng nóng: ____
+- Trà hoa cúc đường phèn mật ong: ____
+
+SINH TỐ
+- Sinh tố dừa: ____
+- Sinh tố nhãn dừa: ____
+
+YOGURT
+- Yogurt việt quất: ____
+- Yogurt xoài: ____
+- Yogurt dâu: ____
+- Yogurt kem muối: ____
+
+NƯỚC ÉP
+- Nước ép cam: ____
+
+ĐÁ XAY
+- Cookie đá xay: ____
+- Matcha freeze: ____
+
+TOPPING
+- Thạch quả mọng: ____
+- Thạch đào: ____
+- Hạt nổ củ năng: ____
+- Đào miếng: ____
+
+MÓN CHƯA CÓ TRONG DANH SÁCH
+- ____: ____
+```
+
+Món nào quán biết chắc là **không có caffeine**? ____ (không chắc thì bỏ trống, trang sẽ không ghi gì)
+
+Topping có bán thêm riêng không? ____ (không thì bỏ cả nhóm)
+
+## 2. Sáu câu khách ngại hỏi
+
+Trả lời ngắn, sao cũng được. Câu chữ cuối cùng sẽ đưa quán coi trước khi mở trang.
+
+```text
+1. Một ly ngồi tới chừng nào? Lúc đông thì sao? ____
+2. Đi một mình được không? ____
+3. Học nhóm được không? Tối đa mấy người? ____
+4. Có wifi cho khách không? ____
+5. Có ổ cắm cho khách không? Ở chỗ nào? ____
+6. Giờ nào thường vắng? ____
+```
+
+## 3. Mấy câu trên trang cần quán duyệt
+
+- Tên phần trả lời: "Hỏi nhỏ"
+- "Một ly ngồi tới chừng nào?"
+- "Đi một mình được không? Học nhóm được không?"
+- "Có wifi, ổ cắm không? Giờ nào vắng?"
+- "Món không ghi “Không caffeine” thì bạn hỏi quán trước khi gọi nha."
+- Khi trang còn đóng: "Quán đang ghi lại thực đơn. Muốn biết hôm nay có món gì, bạn gọi quán nha."
+
+Duyệt hết / sửa câu nào: ____
