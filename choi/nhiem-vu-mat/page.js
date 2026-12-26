@@ -18,9 +18,8 @@ const press = (id, action) => $(id).addEventListener("click", event => {
 function draw() {
   const { words, video, how } = next.mission();
   $("panel").dataset.state = "mission";
-  $("say").textContent = SAY.rule;
+  if ($("say").textContent !== SAY.rule) $("say").textContent = SAY.rule; // a swap must not read the rule out again
   $("mission").textContent = words;
-  $("note").hidden = false;
   $("draw").textContent = DRAW.swap;
   $("how").hidden = !video;
   if (video) { $("how").href = "/choi/chua-ai-chi/#" + video; $("how").textContent = how; }

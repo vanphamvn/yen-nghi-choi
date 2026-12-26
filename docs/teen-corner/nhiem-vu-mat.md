@@ -39,10 +39,10 @@ New, not seen by the owner yet:
 
 5. Lau chỗ ngồi ăn trước khi dọn cơm.
 6. Bịch rác gần đầy? Cột lại, thay bịch mới.
-7. Để ly nước kế bên người đang bận. Rồi biến.
+7. Có ai sắp về tới? Để sẵn ly nước chỗ người đó hay ngồi.
 8. Cất chén khô về chỗ cũ. Không được kêu leng keng.
 9. Quét một góc nhà. Đúng một góc thôi, rồi rút.
-10. Mớ đồ khô còn nằm đó? Xếp vài cái rồi rút êm.
+10. Đồ phơi khô rồi? Xếp vài cái rồi rút êm.
 11. Cái remote, cây bút, cục gôm: món nào đi lạc thì đem về chỗ cũ.
 12. Cơm ngon? Ghi ra giấy, để chỗ người nấu thấy. Khỏi ký tên.
 
@@ -70,7 +70,6 @@ Other words on the page:
 - Làm xong rồi hả? · Trót lọt · Bị lộ rồi
 - In the drawing: MẬT · LỌT · LỘ
 - Nhớ nhiệm vụ trong đầu nha, trang này không lưu gì hết. Đóng trang cũng được, làm xong quay lại bấm.
-- For screen readers, before the mission: Nhiệm vụ:
 - Without JavaScript: Trò này cần JavaScript để chạy.
 - For search and shared links: Nhiệm vụ mật: rút một việc nhỏ trong nhà, làm xong mà không ai hay. Bị bắt gặp là thua.
 

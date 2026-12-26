@@ -20,7 +20,7 @@ const drawUntil = async (page, words) => { for (let at = 0; at < all.length; at+
 
 async function expectFits(page, width, where) {
   const report = await page.evaluate(limit => {
-    const shown = [...document.querySelectorAll("main a,main button,main p,h1,#note,#panel")].filter(node => node.offsetParent && !node.matches(".spoken"));
+    const shown = [...document.querySelectorAll("main a,main button,main p,h1,#panel")].filter(node => node.offsetParent && !node.matches(":empty"));
     const name = node => node.tagName + "#" + node.id + " " + node.textContent.trim().slice(0, 24), box = node => node.getBoundingClientRect();
     const range = document.createRange(), note = document.querySelector("#mission"), bubble = document.querySelector("#say");
     const text = node => { range.selectNodeContents(node); return range.getBoundingClientRect(); };
@@ -31,8 +31,8 @@ async function expectFits(page, width, where) {
       small: shown.filter(node => node.matches("button,a")).filter(node => box(node).width < 43.5 || box(node).height < 43.5).map(name),
       tiny: shown.filter(node => parseFloat(getComputedStyle(node).fontSize) < 14).map(name),
       bubble: text(bubble).height > box(bubble).height - 8 ? "too full" : "",
-      pocket: note.offsetParent && text(note).bottom > front.top + front.height * 72 / 170 + 6 ? "covers the mission" : "",
-      overlap: note.offsetParent && box(document.querySelector("#note")).top < box(bubble).bottom ? "note on bubble" : ""
+      pocket: note.textContent && text(note).bottom > front.top + front.height * 72 / 170 + 6 ? "covers the mission" : "",
+      overlap: note.textContent && box(note).top < box(bubble).bottom ? "note on bubble" : ""
     };
     return report;
   }, width);
@@ -50,7 +50,7 @@ for (const [width, height] of [[320, 640], [375, 667], [390, 844], [768, 1024], 
     page.on("response", response => { if (response.status() >= 400) problems.push(response.status() + " " + response.url()); });
     await open(page);
     await expect(page.locator("#say")).toHaveText(SAY.start);
-    await expect(page.locator("#note")).toBeHidden();
+    await expect(page.locator("#mission")).toBeEmpty();
     for (const id of ["#draw", "#lot", "#lo"]) await expect(page.locator(id)).toBeInViewport({ ratio: .99 });
     await expectFits(page, width, "start");
 
@@ -88,13 +88,13 @@ for (const [width, height] of [[320, 640], [375, 667], [390, 844], [768, 1024], 
 test("hours later the page has loaded again: both buttons work with no mission", async ({ page }) => {
   await open(page);
   await page.locator("#draw").click();
-  await expect(page.locator("#note")).toBeVisible();
+  await expect(page.locator("#mission")).not.toBeEmpty();
   await page.reload();
-  await expect(page.locator("#note")).toBeHidden(); // no new mission by itself, that would only confuse
+  await expect(page.locator("#mission")).toBeEmpty(); // no new mission by itself, that would only confuse
   await page.locator("#lo").click();
   expect(JOKES.lo).toContain(await page.locator("#say").textContent());
   await expect(page.locator("#panel")).toHaveAttribute("data-state", "lo");
-  await expect(page.locator("#note")).toBeHidden();
+  await expect(page.locator("#mission")).toBeEmpty();
   await page.waitForTimeout(400);
   await page.locator("#lot").click(); // pressed the wrong one? the other still answers
   expect(JOKES.lot).toContain(await page.locator("#say").textContent());
@@ -136,7 +136,7 @@ test("a screen reader gets names, a group and the changes, and no drawing", asyn
     - heading "Nhiệm vụ mật" [level=1]
     - status: ${SAY.rule}
     - status:
-      - paragraph: "Nhiệm vụ: ${all[0]}"
+      - paragraph: ${all[0]}
     - button "${DRAW.swap}"
     - link "Coi cách rửa"
     - paragraph: Làm xong rồi hả?
@@ -144,6 +144,9 @@ test("a screen reader gets names, a group and the changes, and no drawing", asyn
       - button "Trót lọt"
       - button "Bị lộ rồi"
   `);
+  await page.evaluate(() => { window.said = []; for (const node of document.querySelectorAll("main [role=status]")) new MutationObserver(() => window.said.push(node.textContent)).observe(node, { childList: true, subtree: true, characterData: true }); });
+  await key(page, "#draw");
+  expect(await page.evaluate(() => window.said)).toEqual([await page.locator("#mission").textContent()]); // a swap says the mission only
   expect(await main.ariaSnapshot()).not.toMatch(/MẬT|LỌT|LỘ\b/);
 });
 

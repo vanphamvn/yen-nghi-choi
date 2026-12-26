@@ -1,6 +1,5 @@
 /* Nhiệm vụ mật: an envelope on a dark table at Yên. Caught means the lights go on.
    Panel, bubble, caption box and buttons come from the comic kit, /choi/truyen-tranh/truyen-tranh.css. */
-.spoken{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 #panel{--nen:url(/choi/truyen-tranh/tranh/dem.webp);--nen-at:50% 60%;align-items:center}
 h1{align-self:flex-start;font-size:clamp(29px,9.6vw,84px)}
 .night{position:absolute;z-index:-1;inset:0;background:#120a2ecc;transition:opacity .2s}
@@ -17,11 +16,12 @@ h1{align-self:flex-start;font-size:clamp(29px,9.6vw,84px)}
 #envelope .front-side{z-index:2;pointer-events:none}
 #envelope text{font-family:var(--font);font-weight:800;text-anchor:middle}
 .table-top > [role=status]{position:relative;z-index:1;padding:0 6% 11%}
-#note{margin:0;padding:8px 8px 23%;border:3px solid var(--ink);background:#fff;text-align:center;text-wrap:balance;font:800 clamp(17px,5vw,25px)/1.22 var(--font)}
-#note b{font-weight:inherit}
+/* always in the page, so a screen reader hears the first mission too */
+#mission:empty{opacity:0}
+#mission{margin:0;padding:8px 8px 23%;border:3px solid var(--ink);background:#fff;text-align:center;text-wrap:balance;font:800 clamp(17px,5vw,25px)/1.22 var(--font)}
 .flap-open,.mark{opacity:0}
-#panel:not([data-state=start]):has(#note:not([hidden])) .flap-open{opacity:1}
-#panel:has(#note:not([hidden])) .flap-shut{opacity:0}
+#panel:has(#mission:not(:empty)) .flap-open{opacity:1}
+#panel:has(#mission:not(:empty)) .flap-shut{opacity:0}
 [data-state=lot] .good,[data-state=lo] .seen{opacity:1}
 
 .actions{display:flex;gap:var(--gap)}
@@ -42,7 +42,7 @@ h1{align-self:flex-start;font-size:clamp(29px,9.6vw,84px)}
   #page #panel{padding:6px 12px}
   #say{min-height:62px;margin:0 0 16px;padding:5px 26px 7px;font-size:16px}
   .table-top{width:min(100%,290px)}
-  #note{font-size:16px}
+  #mission{font-size:16px}
   #page .actions .go:nth-child(n){flex:1 1 50%;padding:4px 8px;font-size:18px}
   .after{gap:4px}.after .tt-caption{border-bottom:2px solid var(--ink)}
 }

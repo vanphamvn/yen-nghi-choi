@@ -8,10 +8,10 @@ export const MISSIONS = [
   { words: "Xếp dép trước cửa cho ngay. Coi ai để ý đầu tiên." },
   { words: "Lau chỗ ngồi ăn trước khi dọn cơm." },
   { words: "Bịch rác gần đầy? Cột lại, thay bịch mới." },
-  { words: "Để ly nước kế bên người đang bận. Rồi biến." },
+  { words: "Có ai sắp về tới? Để sẵn ly nước chỗ người đó hay ngồi." },
   { words: "Cất chén khô về chỗ cũ. Không được kêu leng keng." },
   { words: "Quét một góc nhà. Đúng một góc thôi, rồi rút." },
-  { words: "Mớ đồ khô còn nằm đó? Xếp vài cái rồi rút êm." },
+  { words: "Đồ phơi khô rồi? Xếp vài cái rồi rút êm." },
   { words: "Cái remote, cây bút, cục gôm: món nào đi lạc thì đem về chỗ cũ." },
   { words: "Cơm ngon? Ghi ra giấy, để chỗ người nấu thấy. Khỏi ký tên." }
 ];
