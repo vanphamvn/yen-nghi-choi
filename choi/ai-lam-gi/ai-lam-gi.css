@@ -1,0 +1,84 @@
+/* "Ai làm gì?": paper slips on one of Yên's tables, a cup for each person. The look is the comic kit; only what is new stands here.
+   --cup and --on are the colour of a cup and of the words on it, set in page.js. */
+.wall{--nen:url(/choi/truyen-tranh/tranh/ban.webp);--nen-at:50% 60%}
+#start .wall{min-height:min(46dvh,420px)}
+.wall h2{margin-bottom:22px}
+.lede,.choose{text-wrap:pretty}
+.slip{margin:0;padding:8px 12px 10px;font-weight:700}
+.slip:empty{display:none}
+.cup{display:block;width:100%;height:100%}
+.drawing{display:block;flex:none;width:34px;height:37px}
+.row-of-cups{display:flex;align-items:flex-end;justify-content:center;gap:clamp(4px,2vw,20px);width:100%;order:1}
+.row-of-cups .drawing{width:min(21%,110px);height:auto;aspect-ratio:92/100}
+
+.numbers{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--gap)}
+.number,.tick,.job,.choice,.paper{border:4px solid var(--ink);background:#fff;cursor:pointer;touch-action:manipulation;font-weight:700}
+.number{min-height:84px;padding:0 0 6px;background:var(--sky);font:800 42px/1 var(--font)}
+.number:nth-child(even){background:#ffc2de}
+
+.ticks{display:grid;grid-template-columns:repeat(auto-fill,minmax(136px,1fr));gap:7px}
+.tick{position:relative;min-height:50px;padding:5px 8px 7px 42px;border-width:3px;text-align:left;font-size:17px;line-height:1.2;overflow-wrap:anywhere}
+.tick::before{content:"";box-sizing:border-box;position:absolute;left:9px;top:50%;width:25px;height:25px;margin-top:-13px;border:3px solid var(--ink);background:#fff}
+.tick[aria-pressed=true]{background:var(--yellow)}
+.tick[aria-pressed=true]::before{background:var(--ink) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M3 10l5 5 9-11' fill='none' stroke='%23ffd21a' stroke-width='4'/%3E%3C/svg%3E") center/100%}
+.own{display:flex;align-items:center;gap:7px}
+.own label{flex:none;font-weight:700}
+.own input{flex:1;min-width:0;height:48px;padding:0 10px;border:3px solid var(--ink);border-radius:0;background:#fff;font-size:17px}
+
+.cups{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:0;padding:0;list-style:none}
+.cups li{display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 0 0;border:4px solid var(--ink);background:#fff}
+.cups .drawing{width:64px;height:70px}
+.cups:has(li:nth-child(4):last-child){grid-template-columns:repeat(4,1fr)}
+.cups b{flex:1;display:grid;place-items:center;width:100%;min-height:34px;padding:2px 3px 4px;border-top:3px solid var(--ink);background:var(--cup);color:var(--on);font-size:15px;line-height:1.15;text-align:center}
+
+#draw .card{--nen:url(/choi/truyen-tranh/tranh/ban-tra.webp);--nen-at:50% 100%}
+#turn{display:flex;align-items:center;gap:10px;min-height:66px}
+.slips{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.slips[data-many=true]{grid-template-columns:repeat(3,1fr)}
+.paper{display:flex;flex-direction:column;align-items:stretch;justify-content:center;min-width:0;min-height:76px;padding:0;overflow:hidden;font-size:17px;line-height:1.15}
+.paper i{font:800 34px/1 var(--font);text-align:center}
+.paper:not(.open){background:linear-gradient(135deg,transparent 50%,#d9d4e4 51%) top left/22px 22px no-repeat,#fff}
+.paper.open{justify-content:flex-start;cursor:default;animation:turn-over .24s ease-out}
+.paper b{padding:2px 3px 4px;border-bottom:3px solid var(--ink);background:var(--cup);color:var(--on);font-size:14px}
+.paper span{margin:auto;padding:4px;overflow-wrap:anywhere}
+.slips[data-many=true] .paper{font-size:15px}
+@keyframes turn-over{from{transform:scaleX(0)}}
+
+.plan{display:grid;gap:7px;margin:0;padding:0;list-style:none}
+.plan li{display:grid;grid-template-columns:104px 1fr;border:4px solid var(--ink);background:#fff}
+.who{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:5px 3px 7px;border-right:4px solid var(--ink);background:var(--cup);color:var(--on);font:800 15px/1.1 var(--font);text-align:center}
+.mine{display:flex;flex-wrap:wrap;align-content:center;gap:6px;padding:7px}
+.job{flex:1 1 auto;min-height:46px;padding:4px 10px 6px;border-width:3px;background:var(--caption);text-align:left;font-size:17px;line-height:1.2;overflow-wrap:anywhere}
+.job small{display:block;font-size:14px;font-weight:500}
+/* never yellow: that means ticked, or that the yellow cup agrees */
+@media (hover:hover){:is(.number,.job):hover,:is(.choice,.tick):not([aria-pressed=true]):hover,.paper:not(.open):hover{background:#d5f2ff}}
+
+.bill p{margin:0 0 6px;overflow-wrap:anywhere}
+.bill p:first-child{font-weight:800}
+.bill p:last-child{margin:0}
+
+dialog{width:min(560px,calc(100vw - 20px));max-height:calc(100dvh - 20px);padding:14px;border:4px solid var(--ink);background:#fff;color:var(--ink);overflow:auto;overscroll-behavior:contain}
+dialog::backdrop{background:#1a0e2cb0}
+dialog h2{overflow-wrap:anywhere}
+dialog p{margin:4px 0 0}
+dialog h3{margin:14px 0 7px;font:700 17px/1.3 var(--font)}
+.choices{display:grid;gap:7px;margin:7px 0}
+.choice{display:flex;align-items:center;gap:10px;min-height:52px;padding:4px 10px;border-width:3px;text-align:left;font-size:17px;line-height:1.2;overflow-wrap:anywhere}
+.choices.pairs{grid-template-columns:1fr 1fr}.pairs .choice{padding:4px 6px}.pairs .all{grid-column:1/-1;justify-content:center;text-align:center}
+.choice[aria-pressed=true]{background:var(--cup);color:var(--on)}
+dialog .back{position:sticky;bottom:0;width:100%;min-height:50px;margin-top:7px;border:3px solid var(--ink);border-radius:0;background:#fff;font-size:17px;font-weight:700}
+
+@media (max-width:350px){.plan li{grid-template-columns:88px 1fr}.number{min-height:70px}.cups .drawing{width:52px;height:57px}}
+@media (min-width:700px){
+  .ticks{grid-template-columns:repeat(5,1fr)}
+  .cups:nth-child(n){grid-template-columns:repeat(auto-fit,minmax(110px,1fr))}.cups .drawing{width:96px;height:104px}.cups b{font-size:18px}
+  .slips,.slips[data-many=true]{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}.paper{min-height:120px}.slips[data-many=true] .paper{font-size:18px}.paper b{font-size:16px}
+  .plan{grid-template-columns:1fr 1fr}
+}
+@media (orientation:landscape) and (max-height:480px){
+  .cups:nth-child(n){grid-template-columns:repeat(3,1fr)}.cups:has(li:nth-child(4):last-child){grid-template-columns:1fr 1fr}.cups .drawing{width:44px;height:48px}
+  .numbers{grid-template-columns:1fr 1fr}.number{min-height:60px}
+  .ticks,.plan{grid-template-columns:1fr}
+  .slips{grid-template-columns:repeat(3,1fr)}.slips[data-many=true]{grid-template-columns:repeat(4,1fr)}.paper{min-height:58px}
+  #turn{min-height:0}
+}
