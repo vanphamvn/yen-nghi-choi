@@ -45,6 +45,13 @@
   status = 404
   force = true
 
+# "Đi đâu đây?": offline by owner decision 2026-12-26.
+[[redirects]]
+  from = "/choi/di-dau-day/*"
+  to = "/404.html"
+  status = 404
+  force = true
+
 [[headers]]
   for = "/admin/hr-shared/*"
   [headers.values]

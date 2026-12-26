@@ -59,11 +59,14 @@ for (const players of R.PLAYERS) test(`${players} players: no seat has a clear a
 });
 
 const game = read("choi/di-dau-day/game.js"), html = read("choi/di-dau-day/index.html");
-test("nothing is stored or sent, and the play corner links here", () => {
+const ONLINE = false; // owner, 26/12/2026: only "Xạo!" stays online. See docs/teen-corner/di-dau-day.md
+test("nothing is stored or sent, and the play corner links here only while the game is online", () => {
   const code = ["index.html", "game.js", "art.js", "rules.js", "words.js"].map(f => read("choi/di-dau-day/" + f)).join("\n");
   assert.doesNotMatch(code, /localStorage|sessionStorage|document\.cookie|indexedDB|fetch\(|XMLHttpRequest|sendBeacon|WebSocket/);
-  assert.ok(html.includes('href="/choi/"')); assert.ok(read("choi/index.html").includes('href="/choi/di-dau-day/"'));
-  assert.ok(read("sitemap.xml").includes("<loc>https://yencafeday.com/choi/di-dau-day/</loc>"));
+  assert.ok(html.includes('href="/choi/"')); assert.equal(read("choi/index.html").includes("/choi/di-dau-day/"), ONLINE);
+  assert.equal(read("sitemap.xml").includes("<loc>https://yencafeday.com/choi/di-dau-day/</loc>"), ONLINE);
+  assert.equal(/^\/choi\/di-dau-day$/m.test(read(".vercelignore")), !ONLINE);
+  assert.equal(/from = "\/choi\/di-dau-day\/\*"\n {2}to = "\/404\.html"\n {2}status = 404\n {2}force = true/.test(read("netlify.toml")), !ONLINE);
 });
 test("the link picture and the panel picture are there and small enough", () => {
   assert.ok(html.includes('content="https://yencafeday.netlify.app/choi/di-dau-day/chia-se.jpg"'));
@@ -86,7 +89,7 @@ test("every word on the page is in the list for the owner", () => {
   const list = read("docs/teen-corner/di-dau-day.md"), clean = text => text.replace(/<[^>]+>/g, "").replace(/&amp;/g, "&").replace(/\s+/g, " ").trim();
   const words = [...W.PLAYER, ...Object.values(W.PLACE).flat(), ...W.SAID, ...Object.values(W.WAY), ...Object.values(W.T)];
   const page = [...html.slice(html.indexOf("<main")).matchAll(/<(h1|h2|p|li|button|a)\b[^>]*>(.*?)<\/\1>/gs)].map(m => clean(m[2]));
-  const card = read("choi/index.html").match(/href="\/choi\/di-dau-day\/".*?<b[^>]*>(.*?)<\/b><span>(.*?)<\/span>/).slice(1), meta = [...html.matchAll(/(?:name="description"|property="og:(?:title|description|image:alt)") content="([^"]+)"/g)].map(m => clean(m[1]));
+  const card = ONLINE ? read("choi/index.html").match(/href="\/choi\/di-dau-day\/".*?<b[^>]*>(.*?)<\/b><span>(.*?)<\/span>/).slice(1) : [], meta = [...html.matchAll(/(?:name="description"|property="og:(?:title|description|image:alt)") content="([^"]+)"/g)].map(m => clean(m[1]));
   assert.ok(page.length > 15 && meta.length === 4);
   for (const line of [...words, ...page, ...card, ...meta].filter(Boolean)) assert.ok(list.includes(line), "not in docs/teen-corner/di-dau-day.md: " + line);
   assert.doesNotMatch(game.replace(/(^|\s)\/\/ .*$/gm, "").replace(/\/\*\*.*?\*\//gs, "").replaceAll("Yên", ""), /[ăâđêôơưạảấầẩậắằẵặẹẻẽếềểễệỉịọỏốồổỗộớờởỡợụủứừửữự]/i, "words belong in words.js");

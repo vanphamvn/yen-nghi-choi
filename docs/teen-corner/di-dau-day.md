@@ -1,8 +1,10 @@
 # Đi đâu đây?
 
-A second group game for Góc chơi, next to "Xạo!": `/choi/di-dau-day/`. Three to five friends, one phone, about 2 minutes.
+A second group game for Góc chơi: `/choi/di-dau-day/`. Three to five friends, one phone, about 2 minutes.
 
-**Status: the owner approved the text below and publishing on 25 December 2026. Not yet played by real groups or on real phones.**
+**Status: offline since 26 December 2026. The owner decided to keep only "Xạo!". The game was online from 25 December 2026; its text below was approved. It was never played by real groups or on real phones.**
+
+To bring it back, if the owner asks: remove it from `.vercelignore` and `netlify.toml`, put its card back in `choi/index.html` and its line in `sitemap.xml`, and set `ONLINE` to `true` in `tests/di-dau-day.test.mjs` and `tests/di-dau-day.spec.mjs`. The card is in Git: `git show 65bc208:choi/index.html`.
 
 ## How it plays
 

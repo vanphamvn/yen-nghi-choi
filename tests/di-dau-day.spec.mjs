@@ -119,11 +119,13 @@ test("a guess can be taken back, and two helmets never stand on one place", asyn
   await tap(2); await expect(page.locator(".nguoi")).toHaveCount(3); await tap(5); await expect(page.locator(".nguoi")).toHaveCount(3); await tap(2); await expect(page.locator(".nguoi")).toHaveCount(2); await expect(page.locator("#loi h2")).toContainText("Nón đỏ");
 });
 
+const ONLINE = false; // offline since 26/12/2026, so the play corner has no card to come from. See docs/teen-corner/di-dau-day.md
 // Back during a game. An iPhone never shows the browser's own "leave this page?", so the game asks by itself, as "Xạo!" does.
 // silent: a browser like that one. The page's leave handler is kept from running at all.
 const silent = page => page.addInitScript(() => addEventListener("beforeunload", e => e.stopImmediatePropagation(), true));
 const goBack = page => page.evaluate(() => { setTimeout(() => history.back()); }), pathOf = page => new URL(page.url()).pathname;
 for (const [from, music] of [["/choi/", false], ["/choi/", true], ["/", true]]) test(`back asks before it ends a game: from ${from}, ${music ? "with" : "no"} music`, async ({ page }) => {
+  test.skip(!ONLINE, "the game is offline: no card in the play corner");
   const native = []; page.on("dialog", d => { native.push(d.type()); return d.accept(); });
   await silent(page); await page.goto(from + "?theme=noel"); if (music) await page.click(".season-music");
   const game = music ? page.frameLocator(".season-page") : page, link = 'a[href="/choi/di-dau-day/"]';
@@ -143,7 +145,7 @@ for (const [from, music] of [["/choi/", false], ["/choi/", true], ["/", true]]) 
   await goBack(page); await expect.poll(() => pathOf(page), { timeout: 20_000 }).toBe("/choi/"); expect(native).toEqual([]);
 });
 test("back from the end goes to the first screen without a question, and a reload does not break it", async ({ page }) => {
-  page.on("dialog", d => d.accept()); await page.goto("/choi/"); await page.click('a[href="/choi/di-dau-day/"]'); await begin(page); await pass(page);
+  page.on("dialog", d => d.accept()); await page.goto("/choi/"); await page.goto(HOME); await begin(page); await pass(page);
   while (await page.locator(".di").count()) { await page.waitForTimeout(410); await page.locator(".di").last().click(); } await page.waitForTimeout(410); await page.click("#hoi"); await page.waitForTimeout(410); await page.click("#thiet");
   await goBack(page); await expect(page.locator("h1")).toBeVisible(); await expect(page.locator("#bo")).toBeHidden();
   await begin(page); await page.reload(); await expect(page.locator("h1")).toBeVisible(); await begin(page); await goBack(page); await expect(page.locator("#bo")).toBeVisible();
