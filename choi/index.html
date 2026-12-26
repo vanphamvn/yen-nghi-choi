@@ -15,6 +15,16 @@
 <title>Góc chơi | Yên Coffee &amp; Tea</title>
 <link rel="canonical" href="https://yencafeday.com/choi/">
 <style>
+/* Four groups by who is here. The links on top jump to them; a group and its link share one colour. */
+.jump{display:grid;grid-template-columns:1fr 1fr;gap:var(--gap)}
+.jump a{display:grid;place-items:center;min-height:52px;padding:4px 6px 6px;border:3px solid var(--ink);background:var(--tone);color:var(--ink);font:800 19px/1.15 var(--font);text-align:center;text-decoration:none}
+.jump a:hover,.jump a:focus-visible{background:var(--ink);color:var(--yellow)}
+.jump a:nth-child(1),.jump ~ .nhom:nth-of-type(1){--tone:var(--yellow)}
+.jump a:nth-child(2),.jump ~ .nhom:nth-of-type(2){--tone:#ffc2de}
+.jump a:nth-child(3),.jump ~ .nhom:nth-of-type(3){--tone:var(--sky)}
+.jump a:nth-child(4),.jump ~ .nhom:nth-of-type(4){--tone:#a9e8b8}
+.nhom{margin-top:12px}
+.nhom h2{width:max-content;max-width:100%;margin:0;padding:4px 40px 8px 14px;background:linear-gradient(var(--tone),var(--tone)) padding-box;border:4px solid var(--ink);border-bottom:0;font-size:clamp(25px,7.4vw,38px);scroll-margin-top:12px}
 /* A comic page: every game is one panel, three or two in a row with slanted gaps. On a phone a wide panel and a pair take turns. */
 .page{padding-left:8px;padding-right:8px}
 .page > *{max-width:1160px}
@@ -24,7 +34,7 @@
 .page > .top > .back:hover{background:var(--yellow);text-decoration:none}
 h1{font-size:min(20vw,150px);line-height:.98}
 .title .lede{display:inline-block;margin:8px 0 2px;background:#fff}
-.games{--cut:28px;display:flex;flex-wrap:wrap;row-gap:var(--gap);margin:0;padding:0;list-style:none}
+.games{--cut:28px;display:flex;flex-wrap:wrap;row-gap:var(--gap);margin:0;padding:0;list-style:""}
 .games li{--l:0px;--r:0px;--g:0px;--w:100%;flex:0 0 calc(var(--w) + var(--l) - var(--g));margin-left:calc(var(--g) - var(--l));min-width:0;height:272px;background:var(--ink);clip-path:polygon(var(--l) 0,100% 0,calc(100% - var(--r)) 100%,0 100%)}
 .games .L{--w:50%;--r:var(--cut)}
 .games .R{--w:50%;--l:var(--cut);--g:var(--gap)}
@@ -65,20 +75,18 @@ h1{font-size:min(20vw,150px);line-height:.98}
 .card.cake:hover b,.card.cake:focus-visible b{color:#fff}
 .card .pair{position:absolute;z-index:-1;top:0;bottom:0;left:0;width:50%;margin:0;padding:0;border:0;overflow:hidden}
 .card .pair + .pair{left:50%;border-left:7px solid #fff;box-shadow:-4px 0 0 var(--ink)}
-@media (max-width:374px){.page > .top{gap:5px}[data-season] .page > header.top > a.back{padding:0 4px;font-size:15px}.card b{font-size:22px}.L .card b,.R .card b{padding:13px 7px 15px;font-size:17px}.card .big{font-size:37px}.card.halves b{margin-left:-4px;padding:0 12px 0 0;font-size:18px}.halves b i{padding:1px 3px;font-size:13px}.card b + span,.L .card span,.R .card span{font-size:13px}}
-@media (min-width:600px) and (max-width:899px){.games li{height:300px}.card b,.L .card b,.R .card b{font-size:29px;padding:22px 26px 24px;max-width:300px}.card b + span,.L .card span,.R .card span{font-size:16px}.card .big{font-size:60px}.card.halves b{max-width:none;font-size:42px}}
+@media (max-width:599px){.card.halves b{margin-left:-6px;font-size:21px}}
+@media (max-width:374px){.jump a{font-size:17px}.page > .top{gap:5px}[data-season] .page > header.top > a.back{padding:0 4px;font-size:15px}.card b{font-size:22px}.L .card b,.R .card b{padding:13px 7px 15px;font-size:17px}.card .big{font-size:37px}.card.halves b{margin-left:-4px;padding:0 12px 0 0;font-size:18px}.halves b i{padding:1px 3px;font-size:13px}.card b + span,.L .card span,.R .card span{font-size:13px}}
+@media (min-width:600px) and (max-width:899px){.card:has(.lit) img{object-position:50% 100%}.games li{height:300px}.card b,.L .card b,.R .card b{font-size:29px;padding:22px 26px 24px;max-width:300px}.card b + span,.L .card span,.R .card span{font-size:16px}.card .big{font-size:60px}.card.halves b{max-width:none;font-size:42px}}
 @media (min-width:900px){
   .title{display:flex;align-items:flex-end;gap:26px}.title h1{white-space:nowrap}.title .lede{margin-bottom:16px;font-size:21px}
   .games{--cut:44px}
   .games li{height:330px}
   .games :is(.a,.b,.c){--w:var(--wide);--l:0px;--r:0px;--g:0px}
   .games .a{--r:var(--cut)}.games .b{--l:var(--cut);--r:var(--cut);--g:var(--gap)}.games .c{--l:var(--cut);--g:var(--gap)}
-  .games li:first-child{--w:34%;--r:var(--cut)}
-  /* when "Hôm nay đọc gì?" is on show it closes its row, and the last three games share the next one */
-  #card-doc-gi{--w:38%;--l:var(--cut);--g:var(--gap)}
-  #card-doc-gi:not([hidden]) + li{--w:29%;--l:0px;--g:0px;--r:var(--cut)}
-  #card-doc-gi:not([hidden]) + li + li{--w:41%;--l:var(--cut);--g:var(--gap)}
-  #card-doc-gi:not([hidden]) + li + li + li{--w:30%}
+  #ca-dam + .games li:first-child{--w:34%;--r:var(--cut)}
+  .jump{grid-template-columns:repeat(4,1fr)}.jump a{min-height:60px;font-size:24px}
+  .nhom{margin-top:20px}
   .card{padding-top:20px}
   .card img{object-position:var(--desk,var(--phone,50% 50%))}
   .card b,.L .card b,.R .card b{max-width:300px;padding:22px 26px 25px;font-size:29px}
@@ -105,26 +113,55 @@ h1{font-size:min(20vw,150px);line-height:.98}
     <p class="lede">Mấy trò nhỏ, chơi trong lúc chờ ly nước.</p>
   </div>
 
-  <ul class="games">
-    <li><a class="card" href="/choi/keo-tuan/"><i class="tt-rays" aria-hidden="true"></i><b class="plain loud big">Kèo của tuần</b><span>Hai người trở lên, chừng 30 giây. Thứ Hai đổi kèo.</span></a></li>
-    <li class="c" style="--wide:66%"><a class="card cake" href="/choi/xao/"><img src="/choi/xao/anh/san.webp" width="1000" height="1333" alt="" loading="lazy" decoding="async"><svg viewBox="0 0 64 64" aria-hidden="true"><ellipse cx="32" cy="53" rx="29" ry="8" fill="#fff" stroke="#1a0e2c" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><path d="M9 30V47Q32 60 55 47V30z" fill="#ffd9a0" stroke="#1a0e2c" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><path d="M9 39Q32 51 55 39" fill="none" stroke="#d8102b" stroke-width="4"/><path d="M9 30Q9 20 32 20T55 30Q54 38 49 34Q46 43 40 37Q35 46 29 38Q24 44 19 36Q12 40 9 30z" fill="#fff6e6" stroke="#1a0e2c" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><circle cx="32" cy="17" r="7.5" fill="#d8102b" stroke="#1a0e2c" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><path d="M32 10Q34 3 41 3" fill="none" stroke="#1a0e2c" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/></svg><b class="plain">Xạo!</b><span>Hai tới sáu người, một điện thoại. Giành cái bánh cuối cùng.</span></a></li>
-    <li class="a" style="--wide:56%"><a class="card" href="/choi/chuyen-o-yen/"><img src="/choi/chuyen-o-yen/san.webp" width="1080" height="720" alt="" loading="lazy" decoding="async" style="--phone:50% 60%;--desk:50% 70%"><b>Chuyện ở Yên</b><span>Video ngắn: tới sớm, né nắng, gọi nước, đẩy nhầm cửa.</span></a></li>
-    <li class="L c" style="--wide:44%"><a class="card" href="/choi/chua-ai-chi/"><img src="/choi/truyen-tranh/tranh/quay.webp" width="1000" height="720" alt="" loading="lazy" decoding="async" style="--phone:78% 50%;--desk:60% 75%"><b>Chưa ai chỉ hả?</b><span>Video ngắn: nấu cơm, đơm nút áo, gọi điện cho người lạ.</span></a></li>
-    <li class="R a" style="--wide:52%"><a class="card" href="/choi/hieu-nhau/"><img src="/choi/truyen-tranh/tranh/ban.webp" width="1000" height="708" alt="" loading="lazy" decoding="async" style="--phone:35% 50%;--desk:50% 65%"><b class="right">Hiểu nhau cỡ nào?</b><span>Hai người, một điện thoại, khoảng 2 phút.</span></a></li>
-    <li class="c" style="--wide:48%"><a class="card" href="/choi/xin/"><img src="/choi/truyen-tranh/tranh/xay.webp" width="1000" height="721" alt="" loading="lazy" decoding="async" style="--phone:70% 50%;--desk:50% 45%"><b>Xin sao cho được?</b><span>Nói khéo hơn một chút. Được hay không thì chưa biết.</span></a></li>
-    <li class="L a" style="--wide:40%"><a class="card halves" href="/choi/tin-hay-xao/"><b class="plain">Tin <i>hay</i> xạo?</b><span>Đoán trước, mở giấy ra sau.</span></a></li>
-    <li class="R b" style="--wide:28%"><a class="card money" href="/choi/mot-tuan/"><svg viewBox="0 0 220 270" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><g fill="#ffd21a" stroke="#1a0e2c" stroke-width="4"><circle cx="62" cy="166" r="21"/><circle cx="118" cy="146" r="15"/><circle cx="176" cy="172" r="25"/></g><g fill="none" stroke="#1a0e2c" stroke-width="3" stroke-linecap="round"><path d="M30 142q-8 12-6 26M96 124q-8 8-8 20M142 146q-9 12-7 30" /><path stroke-dasharray="3 5" stroke-width="2" d="M78 166a16 16 0 1 1-32 0a16 16 0 1 1 32 0M196 172a20 20 0 1 1-40 0a20 20 0 1 1 40 0"/></g></svg><b class="right">Một tuần 200.000đ</b><span>Tiền đi đâu hết rồi ta?</span></a></li>
-    <li class="c" style="--wide:32%"><a class="card" href="/choi/sau-tam-hinh/"><img src="/choi/truyen-tranh/tranh/hoa.webp" width="1000" height="744" alt="" loading="lazy" decoding="async" style="--phone:0 60%;--desk:0 70%"><b class="right">Phía sau tấm hình</b><span>Sao ai cũng hơn mình vậy ta?</span></a></li>
-    <li class="L a" style="--wide:27%"><a class="card early" href="/choi/con-som-chan/"><svg viewBox="0 0 220 270" preserveAspectRatio="xMaxYMid slice" aria-hidden="true"><circle cx="176" cy="150" r="40" fill="#fff6c4" stroke="#1a0e2c" stroke-width="4"/></svg><b>Còn sớm chán</b><span>Soạn cặp mất mấy giây? Đoán trước đi.</span></a></li>
-    <li class="R b" style="--wide:33%"><a class="card" href="/choi/co-ai-thay/"><img src="/choi/truyen-tranh/tranh/dem.webp" width="1000" height="886" alt="" loading="lazy" decoding="async" style="--phone:0 50%;--desk:50% 60%"><b class="plain lit">Có ai thấy không?</b><span>Một người giấu, một người đếm mèo.</span></a></li>
-    <li class="c" style="--wide:40%"><a class="card" href="/choi/nho-may/"><img src="/choi/truyen-tranh/tranh/may.webp" width="1000" height="721" alt="" loading="lazy" decoding="async" style="--phone:100% 35%;--desk:50% 45%"><b>Nhờ máy làm giùm</b><span>Có máy rồi, học chi nữa ta?</span></a></li>
-    <li class="L a" style="--wide:31%"><a class="card pink" href="/choi/lam-thu/"><i class="tt-rays" aria-hidden="true"></i><b class="plain loud">Làm thử một ca</b><span>Lớn lên làm gì? Vô làm thử coi.</span></a></li>
-    <li class="R b" style="--wide:31%"><a class="card" href="/choi/doc-sach/"><img src="/choi/truyen-tranh/tranh/sach.webp" width="1000" height="719" alt="" loading="lazy" decoding="async" style="--phone:34% 50%;--desk:20% 60%"><b class="right">Sách này chơi được</b><span>Mỗi cuốn một trò. Khỏi đọc trước.</span></a></li>
-    <li id="card-doc-gi" hidden><a class="card" href="/doc-gi/"><img src="/choi/truyen-tranh/tranh/ke.webp" width="1000" height="750" alt="" loading="lazy" decoding="async" style="--phone:30% 45%;--desk:30% 52%"><b>Hôm nay đọc gì?</b><span>Lắc kệ sách, rớt ra một cuốn.</span></a></li>
-    <li class="c" style="--wide:38%"><a class="card" href="/meo-ngu/"><img src="/choi/truyen-tranh/tranh/vuon.webp" width="1000" height="667" alt="" loading="lazy" decoding="async" style="--phone:50% 60%"><b class="right">Mèo ngủ ở đâu?</b><span>Con mèo trốn trong quán. Tìm thử coi.</span></a></li>
-    <li class="a" style="--wide:54%"><a class="card" href="/tim-khac/"><i class="pair" aria-hidden="true"><img src="/choi/truyen-tranh/tranh/ngay.webp" width="1000" height="894" alt="" loading="lazy" decoding="async" style="--phone:40% 60%;--desk:40% 70%"></i><i class="pair" aria-hidden="true"><img src="/choi/truyen-tranh/tranh/khac.webp" width="1000" height="894" alt="" loading="lazy" decoding="async" style="--phone:40% 60%;--desk:40% 70%"></i><b class="mid">Tìm điểm khác nhau</b><span>10 bộ hình giấy, mỗi bộ 5 điểm khác nhau.</span></a></li>
-    <li class="c" style="--wide:46%"><a class="card roof" href="/ve-mai/"><img src="/choi/truyen-tranh/tranh/mai.webp" width="1400" height="996" alt="" loading="lazy" decoding="async" style="--phone:60% 40%;--desk:0 56%"><b class="right">Vẽ lên mái nhà Yên</b><span>Mái trắng như tờ giấy. Vẽ rồi bay lên nhìn.</span></a></li>
-  </ul>
+  <nav class="jump" aria-label="Góc chơi">
+    <a href="#ca-dam">Cả đám</a>
+    <a href="#hai-dua">Hai đứa</a>
+    <a href="#coi-thoi">Lười, coi thôi</a>
+    <a href="#mot-minh">Đi một mình</a>
+  </nav>
+
+  <section class="nhom" aria-labelledby="ca-dam">
+    <h2 id="ca-dam" tabindex="-1">Cả đám</h2>
+    <ul class="games">
+      <li><a class="card" href="/choi/keo-tuan/"><i class="tt-rays" aria-hidden="true"></i><b class="plain loud big">Kèo của tuần</b><span>Hai người trở lên, chừng 30 giây. Thứ Hai đổi kèo.</span></a></li>
+      <li class="c" style="--wide:66%"><a class="card cake" href="/choi/xao/"><img src="/choi/xao/anh/san.webp" width="1000" height="1333" alt="" loading="lazy" decoding="async"><svg viewBox="0 0 64 64" aria-hidden="true"><ellipse cx="32" cy="53" rx="29" ry="8" fill="#fff" stroke="#1a0e2c" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><path d="M9 30V47Q32 60 55 47V30z" fill="#ffd9a0" stroke="#1a0e2c" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><path d="M9 39Q32 51 55 39" fill="none" stroke="#d8102b" stroke-width="4"/><path d="M9 30Q9 20 32 20T55 30Q54 38 49 34Q46 43 40 37Q35 46 29 38Q24 44 19 36Q12 40 9 30z" fill="#fff6e6" stroke="#1a0e2c" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><circle cx="32" cy="17" r="7.5" fill="#d8102b" stroke="#1a0e2c" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><path d="M32 10Q34 3 41 3" fill="none" stroke="#1a0e2c" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/></svg><b class="plain">Xạo!</b><span>Hai tới sáu người, một điện thoại. Giành cái bánh cuối cùng.</span></a></li>
+    </ul>
+  </section>
+
+  <section class="nhom" aria-labelledby="hai-dua">
+    <h2 id="hai-dua" tabindex="-1">Hai đứa</h2>
+    <ul class="games">
+      <li class="L a" style="--wide:35%"><a class="card" href="/choi/hieu-nhau/"><img src="/choi/truyen-tranh/tranh/ban.webp" width="1000" height="708" alt="" loading="lazy" decoding="async" style="--phone:35% 50%;--desk:50% 65%"><b class="right">Hiểu nhau cỡ nào?</b><span>Hai người, một điện thoại, khoảng 2 phút.</span></a></li>
+      <li class="R b" style="--wide:29%"><a class="card" href="/choi/co-ai-thay/"><img src="/choi/truyen-tranh/tranh/dem.webp" width="1000" height="886" alt="" loading="lazy" decoding="async" style="--phone:0 50%;--desk:50% 60%"><b class="plain lit">Có ai thấy không?</b><span>Một người giấu, một người đếm mèo.</span></a></li>
+      <li class="c" style="--wide:36%"><a class="card" href="/choi/do-tao-di/"><img src="/choi/truyen-tranh/tranh/ban-tra.webp" width="1000" height="1095" alt="" loading="lazy" decoding="async" style="--phone:50% 60%;--desk:50% 60%"><svg viewBox="-20 -90 260 290" preserveAspectRatio="xMaxYMax meet" aria-hidden="true" font-family="Shantell Sans,sans-serif" font-weight="800" text-anchor="middle"><g transform="translate(100 154) rotate(0) scale(1)"><path d="M58 -108q44 4 38 40t-30 34" fill="none" stroke="#1a0e2c" stroke-width="22" stroke-linecap="round"/><path d="M58 -108q44 4 38 40t-30 34" fill="none" stroke="#7a1520" stroke-width="13" stroke-linecap="round"/><path d="M-52 -132Q-54 -138 -48 -138H48Q54 -138 52 -132L78 0Q0 26 -78 0Z" fill="#7a1520" stroke="#1a0e2c" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><ellipse cx="0" cy="-138" rx="50" ry="11" fill="#a32a37" stroke="#1a0e2c" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><ellipse cx="0" cy="-138" rx="32" ry="6" fill="#7a1520" stroke="#1a0e2c" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><path d="M-40 -112L-58 -14" fill="none" stroke="#ffffff88" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><text class="sign" x="6" y="-34" font-size="84" fill="#ffd21a">?</text></g></svg><b>Đố tao đi</b><span>Mai kiểm tra hả? Năm câu thôi, rồi nghỉ.</span></a></li>
+    </ul>
+  </section>
+
+  <section class="nhom" aria-labelledby="coi-thoi">
+    <h2 id="coi-thoi" tabindex="-1">Lười, coi thôi</h2>
+    <ul class="games">
+      <li class="L a" style="--wide:56%"><a class="card" href="/choi/chuyen-o-yen/"><img src="/choi/chuyen-o-yen/san.webp" width="1080" height="720" alt="" loading="lazy" decoding="async" style="--phone:50% 60%;--desk:50% 70%"><b>Chuyện ở Yên</b><span>Video ngắn: tới sớm, né nắng, gọi nước, đẩy nhầm cửa.</span></a></li>
+      <li class="R c" style="--wide:44%"><a class="card" href="/choi/chua-ai-chi/"><img src="/choi/truyen-tranh/tranh/quay.webp" width="1000" height="720" alt="" loading="lazy" decoding="async" style="--phone:78% 50%;--desk:60% 75%"><b>Chưa ai chỉ hả?</b><span>Video ngắn: nấu cơm, đơm nút áo, gọi điện cho người lạ.</span></a></li>
+    </ul>
+  </section>
+
+  <section class="nhom" aria-labelledby="mot-minh">
+    <h2 id="mot-minh" tabindex="-1">Đi một mình</h2>
+    <ul class="games">
+      <li class="a" style="--wide:34%"><a class="card" href="/choi/xin/"><img src="/choi/truyen-tranh/tranh/xay.webp" width="1000" height="721" alt="" loading="lazy" decoding="async" style="--phone:70% 50%;--desk:50% 45%"><b>Xin sao cho được?</b><span>Nói khéo hơn một chút. Được hay không thì chưa biết.</span></a></li>
+      <li class="L b" style="--wide:38%"><a class="card halves" href="/choi/tin-hay-xao/"><b class="plain">Tin <i>hay</i> xạo?</b><span>Đoán trước, mở giấy ra sau.</span></a></li>
+      <li class="R c" style="--wide:28%"><a class="card money" href="/choi/mot-tuan/"><svg viewBox="0 0 220 270" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><g fill="#ffd21a" stroke="#1a0e2c" stroke-width="4"><circle cx="62" cy="166" r="21"/><circle cx="118" cy="146" r="15"/><circle cx="176" cy="172" r="25"/></g><g fill="none" stroke="#1a0e2c" stroke-width="3" stroke-linecap="round"><path d="M30 142q-8 12-6 26M96 124q-8 8-8 20M142 146q-9 12-7 30" /><path stroke-dasharray="3 5" stroke-width="2" d="M78 166a16 16 0 1 1-32 0a16 16 0 1 1 32 0M196 172a20 20 0 1 1-40 0a20 20 0 1 1 40 0"/></g></svg><b class="right">Một tuần 200.000đ</b><span>Tiền đi đâu hết rồi ta?</span></a></li>
+      <li class="a" style="--wide:35%"><a class="card" href="/choi/sau-tam-hinh/"><img src="/choi/truyen-tranh/tranh/hoa.webp" width="1000" height="744" alt="" loading="lazy" decoding="async" style="--phone:0 60%;--desk:0 70%"><b class="right">Phía sau tấm hình</b><span>Sao ai cũng hơn mình vậy ta?</span></a></li>
+      <li class="L b" style="--wide:28%"><a class="card early" href="/choi/con-som-chan/"><svg viewBox="0 0 220 270" preserveAspectRatio="xMaxYMid slice" aria-hidden="true"><circle cx="176" cy="150" r="40" fill="#fff6c4" stroke="#1a0e2c" stroke-width="4"/></svg><b>Còn sớm chán</b><span>Soạn cặp mất mấy giây? Đoán trước đi.</span></a></li>
+      <li class="R c" style="--wide:37%"><a class="card" href="/choi/nho-may/"><img src="/choi/truyen-tranh/tranh/may.webp" width="1000" height="721" alt="" loading="lazy" decoding="async" style="--phone:100% 35%;--desk:50% 45%"><b>Nhờ máy làm giùm</b><span>Có máy rồi, học chi nữa ta?</span></a></li>
+      <li class="a" style="--wide:60%"><a class="card" href="/tim-khac/"><i class="pair" aria-hidden="true"><img src="/choi/truyen-tranh/tranh/ngay.webp" width="1000" height="894" alt="" loading="lazy" decoding="async" style="--phone:40% 60%;--desk:40% 70%"></i><i class="pair" aria-hidden="true"><img src="/choi/truyen-tranh/tranh/khac.webp" width="1000" height="894" alt="" loading="lazy" decoding="async" style="--phone:40% 60%;--desk:40% 70%"></i><b class="mid">Tìm điểm khác nhau</b><span>10 bộ hình giấy, mỗi bộ 5 điểm khác nhau.</span></a></li>
+      <li class="L c" style="--wide:40%"><a class="card pink" href="/choi/lam-thu/"><i class="tt-rays" aria-hidden="true"></i><b class="plain loud">Làm thử một ca</b><span>Lớn lên làm gì? Vô làm thử coi.</span></a></li>
+      <li class="R a" style="--wide:32%"><a class="card" href="/choi/doc-sach/"><img src="/choi/truyen-tranh/tranh/sach.webp" width="1000" height="719" alt="" loading="lazy" decoding="async" style="--phone:34% 50%;--desk:20% 60%"><b class="right">Sách này chơi được</b><span>Mỗi cuốn một trò. Khỏi đọc trước.</span></a></li>
+      <li class="L b" style="--wide:34%"><a class="card" href="/meo-ngu/"><img src="/choi/truyen-tranh/tranh/vuon.webp" width="1000" height="667" alt="" loading="lazy" decoding="async" style="--phone:50% 60%"><b class="right">Mèo ngủ ở đâu?</b><span>Con mèo trốn trong quán. Tìm thử coi.</span></a></li>
+      <li class="R c" style="--wide:34%"><a class="card roof" href="/ve-mai/"><img src="/choi/truyen-tranh/tranh/mai.webp" width="1400" height="996" alt="" loading="lazy" decoding="async" style="--phone:60% 40%;--desk:0 56%"><b class="right">Vẽ lên mái nhà Yên</b><span>Mái trắng như tờ giấy. Vẽ rồi bay lên nhìn.</span></a></li>
+      <li id="card-doc-gi" hidden><a class="card" href="/doc-gi/"><img src="/choi/truyen-tranh/tranh/ke.webp" width="1000" height="750" alt="" loading="lazy" decoding="async" style="--phone:30% 45%;--desk:30% 52%"><b>Hôm nay đọc gì?</b><span>Lắc kệ sách, rớt ra một cuốn.</span></a></li>
+    </ul>
+  </section>
 
   <p class="fine">Không xếp hạng, không lưu gì hết. Chán thì nghỉ.</p>
 </main>

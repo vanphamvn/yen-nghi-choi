@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<meta name="description" content="Đố tao đi. Chép tới năm câu trong tập ra, đưa máy cho nhau rồi đố. Hai người hay một mình đều chơi được.">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="connect-src 'none'; form-action 'none'">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shantell+Sans:wght@500;700;800&display=swap">
+<link rel="stylesheet" href="/choi/choi.css">
+<link rel="stylesheet" href="/choi/hieu-nhau/hieu-nhau.css">
+<link rel="stylesheet" href="/choi/truyen-tranh/truyen-tranh.css">
+<link rel="stylesheet" href="/choi/do-tao-di/do-tao-di.css">
+<title>Đố tao đi | Góc chơi</title>
+<link rel="canonical" href="https://yencafeday.com/choi/do-tao-di/">
+<link rel="stylesheet" href="/season/season.css">
+<script src="/season/season.js"></script>
+</head>
+<body>
+<main class="page" id="page">
+  <header class="top">
+    <a class="home" id="home" href="/" aria-label="Yên Coffee &amp; Tea, về trang chủ"><span class="logo"></span></a>
+    <a class="back" id="hub" href="/choi/">Góc chơi</a>
+    <button class="back" id="quit" type="button" hidden>Thoát</button>
+  </header>
+
+  <section id="start">
+    <div class="wall">
+      <h1 id="start-title" tabindex="-1">Đố tao đi</h1>
+      <p class="lede">Chép vài câu trong tập ra. Nói đáp án trước, lật ly coi sau.</p>
+    </div>
+    <div class="actions">
+      <button class="go" id="two" type="button" disabled>Chơi hai người</button>
+      <button class="back" id="one" type="button" disabled>Chơi một mình</button>
+    </div>
+    <p class="fine">Không lưu, không gửi gì hết. Đóng trang là mất câu hỏi.</p>
+    <noscript><p class="slip">Trò này cần JavaScript để chạy.</p></noscript>
+  </section>
+
+  <section id="write" hidden>
+    <div class="sheet" id="sheet">
+      <h2 class="tt-caption" id="write-title" tabindex="-1"><b id="number"></b> <span id="hint"></span></h2>
+      <label for="question">Câu hỏi</label>
+      <textarea id="question" rows="1" autocomplete="off" spellcheck="false" enterkeyhint="next" aria-describedby="note"></textarea>
+      <label for="answer">Đáp án</label>
+      <textarea id="answer" rows="1" autocomplete="off" spellcheck="false" enterkeyhint="done" aria-describedby="note"></textarea>
+      <div class="actions"><button class="back" id="add" type="button"></button><button class="back" id="drop" type="button" hidden>Bỏ câu này</button></div>
+    </div>
+    <p class="slip" id="note" role="status"></p>
+    <ol id="written"></ol>
+    <div class="actions"><button class="go" id="ready" type="button"></button></div>
+    <p class="fine">Đóng trang là mất câu hỏi.</p>
+  </section>
+
+  <section id="pass" hidden>
+    <div class="wall"><h2 id="pass-title" tabindex="-1">Đưa máy cho người kia.</h2><div class="hand" id="hand" aria-hidden="true"></div><p class="lede">Đáp án nằm dưới ly. Nói lớn trước, lật ly sau.</p></div>
+    <div class="actions"><button class="go" id="took" type="button">Cầm máy rồi, đố đi</button></div>
+  </section>
+
+  <section id="ask" hidden>
+    <article class="tt-panel" id="card">
+      <p class="tt-caption"><b id="left"></b> <span id="again"></span></p>
+      <h2 class="words" id="asked" tabindex="-1" dir="auto"></h2>
+      <div class="table-top" id="spot">
+        <div class="paper" id="paper" role="status"></div>
+        <span class="cup" id="cup" aria-hidden="true"></span>
+      </div>
+      <div class="cups" id="cups" aria-hidden="true"></div>
+    </article>
+    <div class="actions" id="closed"><button class="go" id="open" type="button">Lật ly</button></div>
+    <div id="opened" hidden>
+      <p class="tt-caption" id="judge"></p>
+      <div class="tt-pair" role="group" aria-labelledby="judge"><button id="got" type="button"><span>Trúng</span></button><button id="later" type="button"><span>Hỏi lại</span></button></div>
+    </div>
+  </section>
+
+  <section id="end" hidden>
+    <div class="wall"><h2 id="end-title" tabindex="-1">Hết câu rồi.</h2><div class="cups" id="all-cups" aria-hidden="true"></div></div>
+    <p class="bill" id="line"></p>
+    <div class="actions">
+      <button class="go" id="replay" type="button"></button>
+      <button class="back" id="fresh" type="button">Viết câu mới</button>
+    </div>
+  </section>
+</main>
+<dialog id="box" aria-labelledby="box-title"><h2 id="box-title"></h2><p id="box-text"></p><div class="actions"><button class="go" id="stay" type="button" autofocus></button><button class="back" id="leave" type="button"></button></div></dialog>
+<script type="module" src="/choi/do-tao-di/game.js"></script>
+</body>
+</html>

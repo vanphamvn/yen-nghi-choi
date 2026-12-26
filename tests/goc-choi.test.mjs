@@ -79,3 +79,70 @@ test("the cards do not move on hover: they would slip away from a pointer on the
     assert.doesNotMatch(css, /\.card:hover[^{]*\{[^}]*(transform|translate|margin|top:)/);
   }
 });
+
+// ── four groups by who is here. The list is written out, so a card that is lost, moved or reworded shows up.
+const GROUPS = {
+  "ca-dam": ["Cả đám", [
+    ["/choi/keo-tuan/", "Kèo của tuần", "Hai người trở lên, chừng 30 giây. Thứ Hai đổi kèo."],
+    ["/choi/xao/", "Xạo!", "Hai tới sáu người, một điện thoại. Giành cái bánh cuối cùng."]]],
+  "hai-dua": ["Hai đứa", [
+    ["/choi/hieu-nhau/", "Hiểu nhau cỡ nào?", "Hai người, một điện thoại, khoảng 2 phút."],
+    ["/choi/co-ai-thay/", "Có ai thấy không?", "Một người giấu, một người đếm mèo."],
+    ["/choi/do-tao-di/", "Đố tao đi", "Mai kiểm tra hả? Năm câu thôi, rồi nghỉ."]]],
+  "coi-thoi": ["Lười, coi thôi", [
+    ["/choi/chuyen-o-yen/", "Chuyện ở Yên", "Video ngắn: tới sớm, né nắng, gọi nước, đẩy nhầm cửa."],
+    ["/choi/chua-ai-chi/", "Chưa ai chỉ hả?", "Video ngắn: nấu cơm, đơm nút áo, gọi điện cho người lạ."]]],
+  "mot-minh": ["Đi một mình", [
+    ["/choi/xin/", "Xin sao cho được?", "Nói khéo hơn một chút. Được hay không thì chưa biết."],
+    ["/choi/tin-hay-xao/", "Tin hay xạo?", "Đoán trước, mở giấy ra sau."],
+    ["/choi/mot-tuan/", "Một tuần 200.000đ", "Tiền đi đâu hết rồi ta?"],
+    ["/choi/sau-tam-hinh/", "Phía sau tấm hình", "Sao ai cũng hơn mình vậy ta?"],
+    ["/choi/con-som-chan/", "Còn sớm chán", "Soạn cặp mất mấy giây? Đoán trước đi."],
+    ["/choi/nho-may/", "Nhờ máy làm giùm", "Có máy rồi, học chi nữa ta?"],
+    ["/tim-khac/", "Tìm điểm khác nhau", "10 bộ hình giấy, mỗi bộ 5 điểm khác nhau."],
+    ["/choi/lam-thu/", "Làm thử một ca", "Lớn lên làm gì? Vô làm thử coi."],
+    ["/choi/doc-sach/", "Sách này chơi được", "Mỗi cuốn một trò. Khỏi đọc trước."],
+    ["/meo-ngu/", "Mèo ngủ ở đâu?", "Con mèo trốn trong quán. Tìm thử coi."],
+    ["/ve-mai/", "Vẽ lên mái nhà Yên", "Mái trắng như tờ giấy. Vẽ rồi bay lên nhìn."],
+    ["/doc-gi/", "Hôm nay đọc gì?", "Lắc kệ sách, rớt ra một cuốn."]]],
+};
+const text = html => html.replace(/<[^>]+>/g, "").trim();
+const cardsIn = html => [...html.matchAll(/<a class="card[^"]*" href="([^"]+)">(.*?)<\/a>/gs)].map(([, href, inside]) => { const [, title, words] = inside.match(/<b[^>]*>(.*?)<\/b><span>(.*?)<\/span>$/s); return [href, text(title), text(words)]; });
+
+test("every card is in exactly one group, with its link and words, and none is lost", () => {
+  const sections = [...hub.matchAll(/<section class="nhom" aria-labelledby="([^"]+)">(.*?)<\/section>/gs)];
+  assert.deepEqual(sections.map(([, id]) => id), Object.keys(GROUPS));
+  for (const [, id, inside] of sections) {
+    const [name, cards] = GROUPS[id];
+    assert.ok(inside.includes(`<h2 id="${id}" tabindex="-1">${name}</h2>`), id);
+    assert.deepEqual(cardsIn(inside), cards, name);
+  }
+  const all = cardsIn(hub).map(([href]) => href);
+  assert.equal(all.length, 19, "no card outside a group");
+  assert.equal(new Set(all).size, 19, "no card twice");
+  for (const href of all) assert.ok(existsSync(new URL(".." + href + "index.html", import.meta.url)), href);
+});
+
+test("the links on top are plain links to the groups, in the order of the page", () => {
+  const nav = hub.match(/<nav class="jump" aria-label="[^"]+">(.*?)<\/nav>/s)[1];
+  assert.deepEqual([...nav.matchAll(/<a href="#([^"]+)">([^<]+)<\/a>/g)].map(([, id, name]) => [id, name]), Object.entries(GROUPS).map(([id, [name]]) => [id, name]));
+  assert.ok(hub.indexOf("</nav>") < hub.indexOf('<section class="nhom"'));
+});
+
+test("games that are offline are not on the page", () => {
+  assert.doesNotMatch(hub, /di-dau-day|\/lab\/|\/tinh-huong\/|\/quet-la\//);
+});
+
+test("the cards of a desktop row fill it exactly", () => {
+  for (const [, inside] of hub.matchAll(/<ul class="games">(.*?)<\/ul>/gs)) {
+    let sum = 0;
+    for (const [, attributes] of inside.matchAll(/<li([^>]*)>/g)) {
+      if (attributes.includes("hidden")) continue; // "Hôm nay đọc gì?" takes a row of its own
+      const place = attributes.match(/class="(?:[LR] )?([abc])"/)?.[1] ?? "a", width = Number(attributes.match(/--wide:(\d+)%/)?.[1] ?? 34); // the very first card gets its 34% in the style sheet
+      if (place === "a") assert.equal(sum, 0, "a row starts when the last one is full");
+      sum += width;
+      if (place === "c") { assert.equal(sum, 100); sum = 0; }
+    }
+    assert.equal(sum, 0, "the last row is full");
+  }
+});
