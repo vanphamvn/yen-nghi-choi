@@ -1,6 +1,6 @@
-# Gửi ba mẹ coi: every sentence, for the owner to approve
+# Gửi ba mẹ coi: every sentence, approved by the owner
 
-Written 26/12/2026. **Not approved yet.** Page: `/choi/gui-ba-me/`. The words are in `choi/gui-ba-me/index.html`, `rules.js` and `page.js`.
+Written 26/12/2026. **The owner approved the wording on 26/12/2026** (“Wording is OK”). The link preview and the screen reader text below were only pointed to, not shown. Page: `/choi/gui-ba-me/`. The words are in `choi/gui-ba-me/index.html`, `rules.js` and `page.js`.
 
 ## 1. The page, from top to bottom
 - **Gửi ba mẹ coi**
