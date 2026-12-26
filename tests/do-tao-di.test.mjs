@@ -76,7 +76,7 @@ test("nothing is stored or sent, and typed text is never read as HTML", () => {
 });
 
 test("no marks, no praise or scolding, no subject question of our own, no mascot", () => {
-  assert.doesNotMatch(all, /điểm|xếp hạng|kỷ lục|giỏi|xuất sắc|hay quá|\bdở\b|\btệ\b|\bsai\b|trật|ví dụ|placeholder|Cục Yên/i);
+  assert.doesNotMatch(all, /điểm|xếp hạng|kỷ lục|giỏi|xuất sắc|hay quá|(?<!\p{L})(?:dở|tệ|sai)(?!\p{L})|trật|ví dụ|placeholder|Cục Yên/iu);
   assert.match(read("index.html"), /Đóng trang là mất câu hỏi/);
 });
 

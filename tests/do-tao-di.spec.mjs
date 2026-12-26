@@ -58,10 +58,10 @@ for (const [width, height] of [[320, 640], [375, 667], [768, 1024], [844, 390], 
   test.describe(width + "px " + button, () => {
     test.use({ viewport: { width, height }, isMobile: width < 900, hasTouch: width < 900 });
     test("a whole round with long text and odd characters: every screen fits, nothing is stored or sent", async ({ page, context }) => {
-      const problems = [], hosts = new Set();
+      const problems = [], hosts = new Set(), sent = [];
       page.on("console", message => { if (["error", "warning"].includes(message.type())) problems.push(message.text()); });
       page.on("pageerror", error => problems.push(String(error)));
-      page.on("request", request => { if (/^http/.test(request.url())) hosts.add(new URL(request.url()).hostname); expect(request.method()).toBe("GET"); expect(decodeURIComponent(request.url())).not.toMatch(/Nghiêng|onerror/); });
+      page.on("request", request => { if (/^http/.test(request.url())) hosts.add(new URL(request.url()).hostname); sent.push(request.method() + " " + decodeURIComponent(request.url())); });
       await page.goto(URL_PATH);
       await expect(page.locator(button)).toBeInViewport({ ratio: 1 });
       await fits(page, width, "start");
@@ -92,6 +92,8 @@ for (const [width, height] of [[320, 640], [375, 667], [768, 1024], [844, 390], 
       expect(await page.evaluate(async () => [localStorage.length, sessionStorage.length, document.cookie, (await indexedDB.databases()).length, JSON.stringify(history.state), location.href.split("/choi/")[1]])).toEqual([0, 0, "", 0, '{"doTaoDi":true}', "do-tao-di/"]);
       expect(await context.cookies()).toEqual([]);
       expect([...hosts].filter(host => !/^(127\.0\.0\.1|fonts\.(googleapis|gstatic)\.com)$/.test(host))).toEqual([]);
+      expect(sent.length).toBeGreaterThan(5);
+      expect(sent.filter(request => !request.startsWith("GET ") || /Nghiêng|onerror|xxxx/.test(request))).toEqual([]);
       expect(problems).toEqual([]);
     });
   });
