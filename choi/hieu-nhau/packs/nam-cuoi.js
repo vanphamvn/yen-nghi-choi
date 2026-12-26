@@ -5,8 +5,8 @@ export default {
   questions: [
     ["Đứa bạn hỏi: \"Ôn tới đâu rồi?\"", "Nói thiệt", "Hỏi ngược lại"],
     ["Má bưng trái cây vô lần thứ ba.", "Ăn hết, học sau", "Mời má ăn chung"],
-    ["Cả nhà đi nhẹ nói khẽ cho mình học.", "Học cho đáng", "\"Nói chuyện lại đi!\""],
     ["Áo trắng cuối năm, ai ký đầu tiên?", "Đứa ngồi kế", "Đứa hay cãi nhất"],
+    ["Cả nhà đi nhẹ nói khẽ cho mình học.", "Học cho đáng", "\"Nói chuyện lại đi!\""],
     ["Thi xong, làm gì trước?", "Ngủ tới trưa", "Đi đâu đó liền"],
     ["Được giữ một thứ trong lớp.", "Cái bàn của mình", "Tiếng trống ra chơi"]
   ],
@@ -14,10 +14,10 @@ export default {
   endings: [
     "Trật gần hết. May là mấy câu này không ra thi.",
     "Trúng vài câu. Còn lại để ra chơi hỏi tiếp.",
-    "Trúng gần hết. Trong lớp toàn ngó nhau hả?",
+    "Trúng gần hết. Có ôn trước rồi phải không?",
     "Trúng hết. Khỏi ký áo cũng nhớ nhau rồi."
   ],
-  idea: "Chơi chung lâu, chắc nhóm mình có mấy thói quen không giống ai. Ngồi kể lại thử, coi được mấy cái.",
+  idea: "Nhóm mình chắc có chuyện nhỏ nào bữa nào cũng làm. Kể ra thử coi, có khi thấy nó đặc biệt hẳn.",
   book: "The Ritual Effect",
   shelf: "the-ritual-effect", // its page in /choi/doc-sach/
   author: "Michael Norton"
