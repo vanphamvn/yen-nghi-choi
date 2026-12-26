@@ -4,7 +4,7 @@ Page: `/choi/ai-lam-gi/`. Three to six classmates around one phone split a schoo
 
 **The idea is our own judgement.** There is no study behind it and no teenager has tried it yet. Do not claim that it takes a minute, that it is fair by effort, or that it helps anyone.
 
-**Not open yet.** The owner has not approved the wording. The page has `noindex`, is not in `sitemap.xml`, and nothing links to it.
+**Not open yet.** The owner approved the wording on 26/12/2026, but has not yet said to open the page. It has `noindex`, is not in `sitemap.xml`, and nothing links to it.
 
 ## The problems it solves, and how
 
@@ -45,7 +45,7 @@ node_modules/.bin/playwright test -c playwright.ai-lam-gi.config.mjs
 
 The browser tests use port 4873 (`AI_LAM_GI_PORT`). `SHOTS=<folder>` saves a picture of every screen.
 
-## All words on the page (waiting for the owner)
+## All words on the page (approved by the owner on 26/12/2026)
 
 `{…}` is filled in by the page.
 
