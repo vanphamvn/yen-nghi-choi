@@ -3,7 +3,7 @@ import { test, expect } from "@playwright/test";
 
 const HUB = "/choi/";
 const NAMES = ["Cả đám", "Hai đứa", "Lười, coi thôi", "Đi một mình"];
-const COUNTS = [2, 2, 2, 11]; // on show; "Hôm nay đọc gì?" waits for its books
+const COUNTS = [2, 3, 2, 11]; // on show; "Hôm nay đọc gì?" waits for its books
 const openShelf = page => page.route("**/doc-gi/sach.js", async route => {
   const response = await route.fetch();
   await route.fulfill({ response, body: (await response.text()).replace("YEN_SACH_AN = true", "YEN_SACH_AN = false") });
@@ -16,7 +16,7 @@ for (const [width, height] of [[320, 640], [375, 812], [768, 1024], [844, 390], 
     await page.setViewportSize({ width, height });
     if (shelf) await openShelf(page);
     await page.goto(HUB);
-    await expect(page.locator(".games li:visible")).toHaveCount(shelf ? 18 : 17);
+    await expect(page.locator(".games li:visible")).toHaveCount(shelf ? 19 : 18);
     const found = await page.evaluate(() => {
       const wrong = [], round = Math.round, box = node => node.getBoundingClientRect();
       if (document.documentElement.scrollWidth > innerWidth) wrong.push("page scrolls sideways");
