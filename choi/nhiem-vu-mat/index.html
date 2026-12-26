@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<meta name="description" content="Nhiệm vụ mật: rút một việc nhỏ trong nhà, làm xong mà không ai hay. Bị bắt gặp là thua.">
+<!-- a draft: the owner has not approved the words yet. Take this line out, and add the page to sitemap.xml, on release -->
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shantell+Sans:wght@500;700;800&display=swap">
+<link rel="stylesheet" href="/choi/choi.css">
+<link rel="stylesheet" href="/choi/truyen-tranh/truyen-tranh.css">
+<link rel="stylesheet" href="/choi/nhiem-vu-mat/nhiem-vu-mat.css">
+<title>Nhiệm vụ mật | Góc chơi</title>
+<link rel="canonical" href="https://yencafeday.com/choi/nhiem-vu-mat/">
+<link rel="stylesheet" href="/season/season.css">
+<script src="/season/season.js"></script>
+</head>
+<body>
+<main class="page" id="page">
+  <header class="top"><a class="home" href="/" aria-label="Yên Coffee &amp; Tea, về trang chủ"><span class="logo"></span></a><a class="back" href="/choi/">Góc chơi</a></header>
+
+  <section>
+    <div class="tt-panel" id="panel" data-state="start">
+      <i class="night" aria-hidden="true"></i>
+      <div class="lamp" id="lamp" aria-hidden="true"></div>
+      <h1>Nhiệm vụ mật</h1>
+      <p class="tt-bubble" id="say" role="status"></p>
+      <div class="table-top">
+        <div id="envelope" aria-hidden="true"></div>
+        <div role="status"><p id="note" hidden><span class="spoken">Nhiệm vụ: </span><b id="mission"></b></p></div>
+      </div>
+    </div>
+    <div class="actions">
+      <button class="go" id="draw" type="button" disabled>Rút nhiệm vụ</button>
+      <a class="back" id="how" href="/choi/chua-ai-chi/" hidden></a>
+    </div>
+    <div class="after">
+      <p class="tt-caption" id="done">Làm xong rồi hả?</p>
+      <div class="tt-pair" role="group" aria-labelledby="done">
+        <button id="lot" type="button" disabled><span>Trót lọt</span></button><button id="lo" type="button" disabled><span>Bị lộ rồi</span></button>
+      </div>
+    </div>
+    <p class="fine">Nhớ nhiệm vụ trong đầu nha, trang này không lưu gì hết. Đóng trang cũng được, làm xong quay lại bấm.</p>
+    <noscript><p class="slip">Trò này cần JavaScript để chạy.</p></noscript>
+  </section>
+</main>
+<script type="module" src="/choi/nhiem-vu-mat/page.js"></script>
+</body>
+</html>
