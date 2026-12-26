@@ -44,7 +44,7 @@ export const SITUATIONS = [
     questions: [
       question("han", "Hạn nộp", "Tới hạn nộp chưa?", [
         { id: "chua", label: "Chưa tới hạn", says: ["{Em} xin nộp trễ bài ___."] },
-        { id: "roi", label: "Qua hạn rồi", says: ["Bài ___ quá hạn rồi mà {em} chưa nộp.", "{Em} xin lỗi {ai}."] }
+        { id: "roi", label: "Quá hạn rồi", says: ["Bài ___ quá hạn rồi mà {em} chưa nộp.", "{Em} xin lỗi {ai}."] }
       ]),
       question("khi", "Nộp lúc", "Chừng nào nộp được?", [
         { id: "toi-nay", label: "Tối nay" }, { id: "mai", label: "Ngày mai" }, { id: "khac", label: "Bữa khác", when: "Bữa ___" }
@@ -65,7 +65,7 @@ export const SITUATIONS = [
       question("bua", "Nghỉ", "Nghỉ bữa nào?", [
         { id: "nay", label: "Hôm nay", says: "Hôm nay {em} nghỉ học.", then: "bữa nay" },
         { id: "qua", label: "Hôm qua", says: "Hôm qua {em} nghỉ học.", then: "bữa đó" },
-        { id: "may", label: "Mấy bữa nay", says: "Mấy bữa nay {em} nghỉ học.", then: "mấy bữa đó" },
+        { id: "may", label: "Mấy bữa nay", says: "Mấy bữa nay {em} nghỉ học.", then: "mấy bữa nay" },
         { id: "khac", label: "Bữa khác", says: "Bữa ___ {em} nghỉ học.", then: "bữa đó" }
       ]),
       question("can", "Cần hỏi", "Cần hỏi gì?", [

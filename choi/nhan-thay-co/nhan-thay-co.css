@@ -40,6 +40,14 @@
 #page #answers .back{height:auto;padding:8px 14px;text-align:left}
 
 @media (max-width:359px){.case{grid-template-columns:80px minmax(0,1fr)}.message{margin-left:0}#ask .wall h2{max-width:calc(100% - 84px)}#page #ask .wall .ve{height:50%}}
+/* a short phone: the message and its button come first, so the picture above them gets small */
+@media (max-width:899px) and (max-height:700px) and (orientation:portrait){
+  #end .wall{min-height:0;padding:6px 10px}
+  #end .wall .ve{display:none}
+  #end .wall h2{max-width:100%;margin-bottom:18px}
+  #page #end .people span{min-height:44px}
+  .message textarea{min-height:0;padding-block:9px 11px;line-height:1.36}
+}
 @media (min-width:900px){
   .case{grid-template-columns:130px minmax(0,1fr);min-height:84px}
   .case .art svg{height:70px}

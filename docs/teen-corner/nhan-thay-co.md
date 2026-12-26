@@ -115,7 +115,7 @@ Shown for "cô" and "em". "Thầy" and "con" take their place without any other 
 
 ### 2. Xin nộp trễ
 
-- **Tới hạn nộp chưa?** Chưa tới hạn · Qua hạn rồi
+- **Tới hạn nộp chưa?** Chưa tới hạn · Quá hạn rồi
 - **Chừng nào nộp được?** Tối nay · Ngày mai · Bữa khác (note: Chọn bữa mình làm kịp thiệt.)
 - **Có muốn nói lý do không?** Khỏi nói · Có, để mình tự ghi (note: Có thì ghi lý do thiệt. Không muốn nói thì thôi, đừng bịa.)
 - Tip at the end: Cô có thể không cho. Mình hỏi đàng hoàng là được rồi.
@@ -150,32 +150,32 @@ Shown for "cô" and "em". "Thầy" and "con" take their place without any other 
 - Ngắn: Dạ cô ơi, em là ___, lớp ___. Em xin nộp trễ bài ___. Lý do là ___. Bữa ___ em nộp được không cô?
 - Đủ hơn: Dạ em chào cô. Em là ___, lớp ___. Em xin nộp trễ bài ___. Lý do là ___. Bữa ___ em nộp được không cô? Nếu không được thì cô nhắn em biết nha. Em cám ơn cô.
 
-**Qua hạn rồi + Tối nay + Khỏi nói**
+**Quá hạn rồi + Tối nay + Khỏi nói**
 
 - Ngắn: Dạ cô ơi, em là ___, lớp ___. Bài ___ quá hạn rồi mà em chưa nộp. Em xin lỗi cô. Tối nay em nộp được không cô?
 - Đủ hơn: Dạ em chào cô. Em là ___, lớp ___. Bài ___ quá hạn rồi mà em chưa nộp. Em xin lỗi cô. Tối nay em nộp được không cô? Nếu không được thì cô nhắn em biết nha. Em cám ơn cô.
 
-**Qua hạn rồi + Tối nay + Có, để mình tự ghi**
+**Quá hạn rồi + Tối nay + Có, để mình tự ghi**
 
 - Ngắn: Dạ cô ơi, em là ___, lớp ___. Bài ___ quá hạn rồi mà em chưa nộp. Em xin lỗi cô. Lý do là ___. Tối nay em nộp được không cô?
 - Đủ hơn: Dạ em chào cô. Em là ___, lớp ___. Bài ___ quá hạn rồi mà em chưa nộp. Em xin lỗi cô. Lý do là ___. Tối nay em nộp được không cô? Nếu không được thì cô nhắn em biết nha. Em cám ơn cô.
 
-**Qua hạn rồi + Ngày mai + Khỏi nói**
+**Quá hạn rồi + Ngày mai + Khỏi nói**
 
 - Ngắn: Dạ cô ơi, em là ___, lớp ___. Bài ___ quá hạn rồi mà em chưa nộp. Em xin lỗi cô. Ngày mai em nộp được không cô?
 - Đủ hơn: Dạ em chào cô. Em là ___, lớp ___. Bài ___ quá hạn rồi mà em chưa nộp. Em xin lỗi cô. Ngày mai em nộp được không cô? Nếu không được thì cô nhắn em biết nha. Em cám ơn cô.
 
-**Qua hạn rồi + Ngày mai + Có, để mình tự ghi**
+**Quá hạn rồi + Ngày mai + Có, để mình tự ghi**
 
 - Ngắn: Dạ cô ơi, em là ___, lớp ___. Bài ___ quá hạn rồi mà em chưa nộp. Em xin lỗi cô. Lý do là ___. Ngày mai em nộp được không cô?
 - Đủ hơn: Dạ em chào cô. Em là ___, lớp ___. Bài ___ quá hạn rồi mà em chưa nộp. Em xin lỗi cô. Lý do là ___. Ngày mai em nộp được không cô? Nếu không được thì cô nhắn em biết nha. Em cám ơn cô.
 
-**Qua hạn rồi + Bữa khác + Khỏi nói**
+**Quá hạn rồi + Bữa khác + Khỏi nói**
 
 - Ngắn: Dạ cô ơi, em là ___, lớp ___. Bài ___ quá hạn rồi mà em chưa nộp. Em xin lỗi cô. Bữa ___ em nộp được không cô?
 - Đủ hơn: Dạ em chào cô. Em là ___, lớp ___. Bài ___ quá hạn rồi mà em chưa nộp. Em xin lỗi cô. Bữa ___ em nộp được không cô? Nếu không được thì cô nhắn em biết nha. Em cám ơn cô.
 
-**Qua hạn rồi + Bữa khác + Có, để mình tự ghi**
+**Quá hạn rồi + Bữa khác + Có, để mình tự ghi**
 
 - Ngắn: Dạ cô ơi, em là ___, lớp ___. Bài ___ quá hạn rồi mà em chưa nộp. Em xin lỗi cô. Lý do là ___. Bữa ___ em nộp được không cô?
 - Đủ hơn: Dạ em chào cô. Em là ___, lớp ___. Bài ___ quá hạn rồi mà em chưa nộp. Em xin lỗi cô. Lý do là ___. Bữa ___ em nộp được không cô? Nếu không được thì cô nhắn em biết nha. Em cám ơn cô.
@@ -218,18 +218,18 @@ Shown for "cô" and "em". "Thầy" and "con" take their place without any other 
 
 **Mấy bữa nay + Bài tập về nhà**
 
-- Ngắn: Dạ cô ơi, em là ___, lớp ___. Mấy bữa nay em nghỉ học. Cô cho em hỏi mấy bữa đó có bài tập gì không cô?
-- Đủ hơn: Dạ em chào cô. Em là ___, lớp ___. Mấy bữa nay em nghỉ học. Cô cho em hỏi mấy bữa đó có bài tập gì, chừng nào nộp vậy cô? Lúc nào rảnh cô nhắn em biết nha. Em cám ơn cô.
+- Ngắn: Dạ cô ơi, em là ___, lớp ___. Mấy bữa nay em nghỉ học. Cô cho em hỏi mấy bữa nay có bài tập gì không cô?
+- Đủ hơn: Dạ em chào cô. Em là ___, lớp ___. Mấy bữa nay em nghỉ học. Cô cho em hỏi mấy bữa nay có bài tập gì, chừng nào nộp vậy cô? Lúc nào rảnh cô nhắn em biết nha. Em cám ơn cô.
 
 **Mấy bữa nay + Bài đã học trên lớp**
 
-- Ngắn: Dạ cô ơi, em là ___, lớp ___. Mấy bữa nay em nghỉ học. Cô cho em hỏi mấy bữa đó lớp học bài nào vậy cô?
-- Đủ hơn: Dạ em chào cô. Em là ___, lớp ___. Mấy bữa nay em nghỉ học. Cô cho em hỏi mấy bữa đó lớp học bài nào, em nên coi phần nào trước vậy cô? Lúc nào rảnh cô nhắn em biết nha. Em cám ơn cô.
+- Ngắn: Dạ cô ơi, em là ___, lớp ___. Mấy bữa nay em nghỉ học. Cô cho em hỏi mấy bữa nay lớp học bài nào vậy cô?
+- Đủ hơn: Dạ em chào cô. Em là ___, lớp ___. Mấy bữa nay em nghỉ học. Cô cho em hỏi mấy bữa nay lớp học bài nào, em nên coi phần nào trước vậy cô? Lúc nào rảnh cô nhắn em biết nha. Em cám ơn cô.
 
 **Mấy bữa nay + Cả hai**
 
-- Ngắn: Dạ cô ơi, em là ___, lớp ___. Mấy bữa nay em nghỉ học. Cô cho em hỏi mấy bữa đó lớp học bài nào, có bài tập gì không cô?
-- Đủ hơn: Dạ em chào cô. Em là ___, lớp ___. Mấy bữa nay em nghỉ học. Cô cho em hỏi mấy bữa đó lớp học bài nào, có bài tập gì, chừng nào nộp vậy cô? Lúc nào rảnh cô nhắn em biết nha. Em cám ơn cô.
+- Ngắn: Dạ cô ơi, em là ___, lớp ___. Mấy bữa nay em nghỉ học. Cô cho em hỏi mấy bữa nay lớp học bài nào, có bài tập gì không cô?
+- Đủ hơn: Dạ em chào cô. Em là ___, lớp ___. Mấy bữa nay em nghỉ học. Cô cho em hỏi mấy bữa nay lớp học bài nào, có bài tập gì, chừng nào nộp vậy cô? Lúc nào rảnh cô nhắn em biết nha. Em cám ơn cô.
 
 **Bữa khác + Bài tập về nhà**
 
