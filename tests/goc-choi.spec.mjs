@@ -59,8 +59,8 @@ test("with the keyboard: a group link brings you to its group, and Tab goes on t
   for (const [at, first] of ["/choi/keo-tuan/", "/choi/hieu-nhau/", "/choi/chuyen-o-yen/", "/choi/xin/"].entries()) {
     await page.locator(".jump a").nth(at).focus();
     await page.keyboard.press("Enter");
-    await expect(page.locator(".group h2").nth(at)).toBeFocused();
-    await expect(page.locator(".group h2").nth(at)).toBeInViewport({ ratio: 1 });
+    await expect(page.locator(".nhom h2").nth(at)).toBeFocused();
+    await expect(page.locator(".nhom h2").nth(at)).toBeInViewport({ ratio: 1 });
     await page.keyboard.press(tab);
     await expect(page.locator(`.card[href="${first}"]`)).toBeFocused();
   }
@@ -82,7 +82,7 @@ test.describe("without scripts", () => {
   test.use({ javaScriptEnabled: false });
   test("all groups and cards are there, and the links work", async ({ page }) => {
     await page.goto(HUB);
-    for (const [at, count] of COUNTS.entries()) await expect(page.locator(".group").nth(at).locator(".card:visible")).toHaveCount(count);
+    for (const [at, count] of COUNTS.entries()) await expect(page.locator(".nhom").nth(at).locator(".card:visible")).toHaveCount(count);
     await page.locator(".jump a").nth(3).click();
     await expect(page.locator("#mot-minh")).toBeInViewport({ ratio: 1 });
     await page.locator('.card[href="/ve-mai/"]').click();

@@ -109,7 +109,7 @@ const text = html => html.replace(/<[^>]+>/g, "").trim();
 const cardsIn = html => [...html.matchAll(/<a class="card[^"]*" href="([^"]+)">(.*?)<\/a>/gs)].map(([, href, inside]) => { const [, title, words] = inside.match(/<b[^>]*>(.*?)<\/b><span>(.*?)<\/span>$/s); return [href, text(title), text(words)]; });
 
 test("every card is in exactly one group, with its link and words, and none is lost", () => {
-  const sections = [...hub.matchAll(/<section class="group" aria-labelledby="([^"]+)">(.*?)<\/section>/gs)];
+  const sections = [...hub.matchAll(/<section class="nhom" aria-labelledby="([^"]+)">(.*?)<\/section>/gs)];
   assert.deepEqual(sections.map(([, id]) => id), Object.keys(GROUPS));
   for (const [, id, inside] of sections) {
     const [name, cards] = GROUPS[id];
@@ -125,7 +125,7 @@ test("every card is in exactly one group, with its link and words, and none is l
 test("the links on top are plain links to the groups, in the order of the page", () => {
   const nav = hub.match(/<nav class="jump" aria-label="[^"]+">(.*?)<\/nav>/s)[1];
   assert.deepEqual([...nav.matchAll(/<a href="#([^"]+)">([^<]+)<\/a>/g)].map(([, id, name]) => [id, name]), Object.entries(GROUPS).map(([id, [name]]) => [id, name]));
-  assert.ok(hub.indexOf("</nav>") < hub.indexOf('<section class="group"'));
+  assert.ok(hub.indexOf("</nav>") < hub.indexOf('<section class="nhom"'));
 });
 
 test("games that are offline are not on the page", () => {

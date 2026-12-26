@@ -19,12 +19,12 @@
 .jump{display:grid;grid-template-columns:1fr 1fr;gap:var(--gap)}
 .jump a{display:grid;place-items:center;min-height:52px;padding:4px 6px 6px;border:3px solid var(--ink);background:var(--tone);color:var(--ink);font:800 19px/1.15 var(--font);text-align:center;text-decoration:none}
 .jump a:hover,.jump a:focus-visible{background:var(--ink);color:var(--yellow)}
-.jump a:nth-child(1),.jump ~ .group:nth-of-type(1){--tone:var(--yellow)}
-.jump a:nth-child(2),.jump ~ .group:nth-of-type(2){--tone:#ffc2de}
-.jump a:nth-child(3),.jump ~ .group:nth-of-type(3){--tone:var(--sky)}
-.jump a:nth-child(4),.jump ~ .group:nth-of-type(4){--tone:#a9e8b8}
-.group{margin-top:12px}
-.group h2{width:max-content;max-width:100%;margin:0;padding:4px 40px 8px 14px;background:linear-gradient(var(--tone),var(--tone)) padding-box;border:4px solid var(--ink);border-bottom:0;font-size:clamp(25px,7.4vw,38px);scroll-margin-top:12px}
+.jump a:nth-child(1),.jump ~ .nhom:nth-of-type(1){--tone:var(--yellow)}
+.jump a:nth-child(2),.jump ~ .nhom:nth-of-type(2){--tone:#ffc2de}
+.jump a:nth-child(3),.jump ~ .nhom:nth-of-type(3){--tone:var(--sky)}
+.jump a:nth-child(4),.jump ~ .nhom:nth-of-type(4){--tone:#a9e8b8}
+.nhom{margin-top:12px}
+.nhom h2{width:max-content;max-width:100%;margin:0;padding:4px 40px 8px 14px;background:linear-gradient(var(--tone),var(--tone)) padding-box;border:4px solid var(--ink);border-bottom:0;font-size:clamp(25px,7.4vw,38px);scroll-margin-top:12px}
 /* A comic page: every game is one panel, three or two in a row with slanted gaps. On a phone a wide panel and a pair take turns. */
 .page{padding-left:8px;padding-right:8px}
 .page > *{max-width:1160px}
@@ -86,7 +86,7 @@ h1{font-size:min(20vw,150px);line-height:.98}
   .games .a{--r:var(--cut)}.games .b{--l:var(--cut);--r:var(--cut);--g:var(--gap)}.games .c{--l:var(--cut);--g:var(--gap)}
   #ca-dam + .games li:first-child{--w:34%;--r:var(--cut)}
   .jump{grid-template-columns:repeat(4,1fr)}.jump a{min-height:60px;font-size:24px}
-  .group{margin-top:20px}
+  .nhom{margin-top:20px}
   .card{padding-top:20px}
   .card img{object-position:var(--desk,var(--phone,50% 50%))}
   .card b,.L .card b,.R .card b{max-width:300px;padding:22px 26px 25px;font-size:29px}
@@ -120,7 +120,7 @@ h1{font-size:min(20vw,150px);line-height:.98}
     <a href="#mot-minh">Đi một mình</a>
   </nav>
 
-  <section class="group" aria-labelledby="ca-dam">
+  <section class="nhom" aria-labelledby="ca-dam">
     <h2 id="ca-dam" tabindex="-1">Cả đám</h2>
     <ul class="games">
       <li><a class="card" href="/choi/keo-tuan/"><i class="tt-rays" aria-hidden="true"></i><b class="plain loud big">Kèo của tuần</b><span>Hai người trở lên, chừng 30 giây. Thứ Hai đổi kèo.</span></a></li>
@@ -128,7 +128,7 @@ h1{font-size:min(20vw,150px);line-height:.98}
     </ul>
   </section>
 
-  <section class="group" aria-labelledby="hai-dua">
+  <section class="nhom" aria-labelledby="hai-dua">
     <h2 id="hai-dua" tabindex="-1">Hai đứa</h2>
     <ul class="games">
       <li class="L a" style="--wide:54%"><a class="card" href="/choi/hieu-nhau/"><img src="/choi/truyen-tranh/tranh/ban.webp" width="1000" height="708" alt="" loading="lazy" decoding="async" style="--phone:35% 50%;--desk:50% 65%"><b class="right">Hiểu nhau cỡ nào?</b><span>Hai người, một điện thoại, khoảng 2 phút.</span></a></li>
@@ -136,7 +136,7 @@ h1{font-size:min(20vw,150px);line-height:.98}
     </ul>
   </section>
 
-  <section class="group" aria-labelledby="coi-thoi">
+  <section class="nhom" aria-labelledby="coi-thoi">
     <h2 id="coi-thoi" tabindex="-1">Lười, coi thôi</h2>
     <ul class="games">
       <li class="L a" style="--wide:56%"><a class="card" href="/choi/chuyen-o-yen/"><img src="/choi/chuyen-o-yen/san.webp" width="1080" height="720" alt="" loading="lazy" decoding="async" style="--phone:50% 60%;--desk:50% 70%"><b>Chuyện ở Yên</b><span>Video ngắn: tới sớm, né nắng, gọi nước, đẩy nhầm cửa.</span></a></li>
@@ -144,7 +144,7 @@ h1{font-size:min(20vw,150px);line-height:.98}
     </ul>
   </section>
 
-  <section class="group" aria-labelledby="mot-minh">
+  <section class="nhom" aria-labelledby="mot-minh">
     <h2 id="mot-minh" tabindex="-1">Đi một mình</h2>
     <ul class="games">
       <li class="a" style="--wide:34%"><a class="card" href="/choi/xin/"><img src="/choi/truyen-tranh/tranh/xay.webp" width="1000" height="721" alt="" loading="lazy" decoding="async" style="--phone:70% 50%;--desk:50% 45%"><b>Xin sao cho được?</b><span>Nói khéo hơn một chút. Được hay không thì chưa biết.</span></a></li>
