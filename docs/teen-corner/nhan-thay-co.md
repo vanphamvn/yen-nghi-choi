@@ -1,6 +1,6 @@
 # "Nhắn thầy cô": a short, polite message to a teacher
 
-Status: built 26/12/2026 at `/choi/nhan-thay-co/`. **Wording not approved by the owner yet.** Not published, not linked from Góc chơi, `noindex`.
+Status: built 26/12/2026 at `/choi/nhan-thay-co/`. **The owner approved the wording on 26/12/2026.** A new or changed sentence needs a new yes. Not published, not linked from Góc chơi, `noindex`.
 
 The idea is our own judgement. There is no study behind it, and no real teenager or teacher has tried it.
 
