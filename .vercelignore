@@ -2,3 +2,5 @@
 # Netlify does the same with the forced 404 rules in netlify.toml. To bring a section back, remove it from both files.
 /lab
 /tinh-huong
+# "Đi đâu đây?", offline by owner decision 2026-12-26 ("keep game Xạo only"). How to bring it back: docs/teen-corner/di-dau-day.md
+/choi/di-dau-day

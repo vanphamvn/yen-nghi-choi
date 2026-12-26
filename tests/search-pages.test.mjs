@@ -25,7 +25,7 @@ test('every page in the sitemap can be shown by Google', () => {
 test('every other page stays hidden on yencafeday.com', () => {
   for (const file of pages) {
     const path = '/' + file.replace(/index\.html$/, '');
-    if (listed.includes(path) || /^(lab|tinh-huong)\//.test(file)) continue; // those two are not published
+    if (listed.includes(path) || /^(lab|tinh-huong|choi\/di-dau-day)\//.test(file)) continue; // these are not published
     assert.ok(headerHides(path) || hidden(read(file)), `${path} is neither in the sitemap nor hidden`);
   }
   for (const path of ['/admin/hr/', '/admin/hr-shared/', '/sop/', '/sop/checklist/', '/trang-chu.html', '/docs/x.md', '/quet-la/', '/choix/'])
