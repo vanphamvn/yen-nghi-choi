@@ -38,3 +38,15 @@
 !/choi/xin/xin.css
 !/choi/xin/chung.js
 !/choi/xin/hinh.js
+
+# Owner 2026-12-27: publish only the employee checklist landing page and six shift forms under /sop.
+/sop/*
+!/sop/checklist
+/sop/checklist/*
+!/sop/checklist/index.html
+!/sop/checklist/morning-open
+!/sop/checklist/morning-close
+!/sop/checklist/noon-open
+!/sop/checklist/noon-close
+!/sop/checklist/evening-open
+!/sop/checklist/evening-close
