@@ -16,7 +16,8 @@ const open = async (page, theme = "nam-moi") => {
   await expect(page.locator("#draw")).toBeEnabled();
 };
 const key = async (page, id) => { await page.locator(id).focus(); await page.keyboard.press("Enter"); };
-const drawUntil = async (page, words) => { for (let at = 0; at < all.length; at++) { await key(page, "#draw"); if (await page.locator("#mission").textContent() === words) return; } throw new Error("not drawn: " + words); };
+// Two decks: in the middle of one, the mission may be gone already and come last in the next.
+const drawUntil = async (page, words) => { for (let at = 0; at < 2 * all.length; at++) { await key(page, "#draw"); if (await page.locator("#mission").textContent() === words) return; } throw new Error("not drawn: " + words); };
 
 async function expectFits(page, width, where) {
   const report = await page.evaluate(limit => {
