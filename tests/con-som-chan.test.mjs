@@ -6,6 +6,7 @@ import { readFileSync, readdirSync, existsSync } from "node:fs";
 import * as story from "../choi/con-som-chan/story.js";
 import { draw, strip } from "../choi/con-som-chan/art.js";
 import { pack, tap, tickets, receipt, time, kind, compare } from "../choi/con-som-chan/rules.js";
+import { offline } from "../tools/offline.mjs";
 
 const root = new URL("../", import.meta.url);
 const read = path => readFileSync(new URL(path, root), "utf8");
@@ -90,6 +91,6 @@ test("no visible clock, nothing stored, sent or typed, and every local file exis
   assert.doesNotMatch(all, /(?<!\p{L})anh(?!\p{L})|cục yên/iu);
   for (const [, path] of html.matchAll(/(?:href|src)="(\/[^"]+\.\w+)"/g)) assert.ok(existsSync(new URL(path.slice(1), root)), path);
   for (const [, id] of read(dir + "game.js").matchAll(/element\("([^"]+)"\)/g)) assert.ok(html.includes(`id="${id}"`), "missing #" + id);
-  assert.ok(read("choi/index.html").includes('href="/choi/con-som-chan/"'));
+  assert.equal(read("choi/index.html").includes('href="/choi/con-som-chan/"'), !offline("/choi/con-som-chan/"));
   assert.ok(existsSync(new URL(dir + "cap.svg", root)));
 });

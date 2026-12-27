@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<meta name="description" content="Nhắn thầy cô: bấm vài cái, ra một tin nhắn ngắn, lễ phép, để tự gửi.">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shantell+Sans:wght@500;700;800&display=swap">
+<link rel="stylesheet" href="/choi/choi.css">
+<link rel="stylesheet" href="/choi/hieu-nhau/hieu-nhau.css">
+<link rel="stylesheet" href="/choi/truyen-tranh/truyen-tranh.css">
+<link rel="stylesheet" href="/choi/xin/xin.css">
+<link rel="stylesheet" href="/choi/nhan-thay-co/nhan-thay-co.css">
+<title>Nhắn thầy cô | Góc chơi</title>
+<link rel="canonical" href="https://yencafeday.com/choi/nhan-thay-co/">
+<link rel="stylesheet" href="/season/season.css">
+<script src="/season/season.js"></script>
+</head>
+<body>
+<main class="page" id="page">
+  <header class="top"><a class="home" href="/" aria-label="Yên Coffee &amp; Tea, về trang chủ"><span class="logo"></span></a><a class="back" href="/choi/">Góc chơi</a></header>
+
+  <section id="start">
+    <div class="wall"><h1 tabindex="-1">Nhắn thầy cô</h1><span class="ve" id="cover" aria-hidden="true"></span><p class="lede">Bấm vài cái, ra tin nhắn để gửi.</p></div>
+    <div class="table">
+      <div class="who" id="who"></div>
+      <p class="choose" id="which">Chuyện gì?</p>
+      <div class="cases" id="cases" role="group" aria-labelledby="which"></div>
+      <p class="fine">Không lưu gì hết. Tin chỉ đi khi bạn tự gửi.</p>
+      <noscript><p class="slip">Trang này cần JavaScript để chạy. Không có thì mượn tin này: “Dạ cô ơi, em là ___, lớp ___. Em chưa hiểu bài ___. Giờ ra chơi cô chỉ lại giùm em được không cô?”</p></noscript>
+    </div>
+  </section>
+
+  <section id="ask" hidden>
+    <div class="wall"><h2 tabindex="-1" id="question"></h2><span class="ve phone" aria-hidden="true"></span><p class="lede" id="count"></p></div>
+    <div class="table">
+      <p class="slip urgent" hidden></p>
+      <p class="slip" id="note" hidden></p>
+      <div class="options" id="options" role="group" aria-labelledby="question"></div>
+      <div class="actions" id="step"></div>
+    </div>
+  </section>
+
+  <section id="end" hidden>
+    <div class="wall"><h2 class="speaks-child" tabindex="-1">Tin nè, coi lại đi</h2><span class="ve phone" aria-hidden="true"></span></div>
+    <div class="table">
+      <p class="slip urgent" hidden></p>
+      <div class="lengths" id="lengths"></div>
+      <p class="fine" id="edit">Bấm vô tin để sửa.</p>
+      <div class="message"><textarea id="text" aria-label="Tin nhắn" rows="4" autocomplete="off" autocapitalize="sentences" spellcheck="false" aria-describedby="edit open"></textarea></div>
+      <p class="slip" id="open"></p>
+      <div class="actions" id="send"></div>
+      <p class="slip" id="told" role="status"></p>
+      <div class="slip" id="tips"></div>
+      <div class="change"><h3 class="choose">Đổi lựa chọn</h3><p class="fine" id="lost" hidden>Đổi ở đây thì tin được viết lại, chỗ bạn sửa sẽ mất.</p><div class="actions" id="answers"></div></div>
+      <div class="actions" id="restart"></div>
+      <p class="fine">Không lưu gì hết. Tin chỉ đi khi bạn tự gửi.</p>
+    </div>
+  </section>
+</main>
+<script type="module" src="/choi/nhan-thay-co/page.js"></script>
+</body>
+</html>

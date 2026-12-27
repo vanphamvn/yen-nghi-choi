@@ -5,6 +5,7 @@ import assert from "node:assert/strict";
 import { readFileSync, readdirSync, existsSync } from "node:fs";
 import { DARES } from "../choi/keo-tuan/keo.js";
 import { weekAt, askedWeek, shown, nextMonday, souvenirText } from "../choi/keo-tuan/week.js";
+import { offline } from "../tools/offline.mjs";
 
 const root = new URL("../", import.meta.url);
 const read = path => readFileSync(new URL(path, root), "utf8");
@@ -114,6 +115,6 @@ test("every word on the page is in the document, and every local file exists", (
   for (const text of [...words, ...said]) assert.ok(doc.includes(text), text);
   for (const [, path] of html.matchAll(/(?:href|src)="(\/[^"]+\.\w+)"/g)) assert.ok(existsSync(new URL(path.slice(1), root)), path);
   const hub = read("choi/index.html");
-  assert.match(hub, /<ul class="games">\s*<li><a class="card" href="\/choi\/keo-tuan\/"/, "first card in Góc chơi");
+  assert.equal(/<ul class="games">\s*<li><a class="card" href="\/choi\/keo-tuan\/"/.test(hub), !offline("/choi/keo-tuan/"), "first card in Góc chơi");
   assert.ok(existsSync(new URL(dir + "keo.svg", root)));
 });

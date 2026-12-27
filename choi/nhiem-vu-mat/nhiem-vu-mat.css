@@ -1,0 +1,49 @@
+/* Nhiệm vụ mật: an envelope on a dark table at Yên. Caught means the lights go on.
+   Panel, bubble, caption box and buttons come from the comic kit, /choi/truyen-tranh/truyen-tranh.css. */
+#panel{--nen:url(/choi/truyen-tranh/tranh/dem.webp);--nen-at:50% 60%;align-items:center}
+h1{align-self:flex-start;font-size:clamp(29px,9.6vw,84px)}
+.night{position:absolute;z-index:-1;inset:0;background:#120a2ecc;transition:opacity .2s}
+[data-state=lo] .night{opacity:0}
+.lamp{position:absolute;z-index:-1;top:0;right:3px;width:clamp(38px,12.4vw,120px)}
+.lamp svg{display:block;width:100%;overflow:visible}
+.lamp :is(.glow,.on){opacity:0}.lamp .glow{transform:scale(1.5);transform-origin:40px 72px}
+[data-state=lo] .lamp .on{opacity:1}[data-state=lo] .lamp .glow{opacity:.55}
+
+#say{display:grid;place-items:center;width:min(100%,600px);min-height:96px;margin:2px 0 18px;padding:9px 18px 11px;font-size:clamp(17px,4.8vw,28px);scroll-margin-top:8px}
+/* as high as the open envelope from the start, so nothing jumps when it opens */
+.table-top{position:relative;display:grid;align-items:end;width:min(100%,430px);aspect-ratio:320/190;margin-top:auto}
+#envelope svg{position:absolute;left:0;bottom:0;display:block;width:100%;overflow:visible}
+#envelope .front-side{z-index:2;pointer-events:none}
+#envelope text{font-family:var(--font);font-weight:800;text-anchor:middle}
+.table-top > [role=status]{position:relative;z-index:1;padding:0 6% 11%}
+/* always in the page, so a screen reader hears the first mission too */
+#mission:empty{opacity:0}
+#mission{margin:0;padding:8px 8px 23%;border:3px solid var(--ink);background:#fff;text-align:center;text-wrap:balance;font:800 clamp(17px,5vw,25px)/1.22 var(--font)}
+.flap-open,.mark{opacity:0}
+#panel:has(#mission:not(:empty)) .flap-open{opacity:1}
+#panel:has(#mission:not(:empty)) .flap-shut{opacity:0}
+[data-state=lot] .good,[data-state=lo] .seen{opacity:1}
+
+.actions{display:flex;gap:var(--gap)}
+#page #how{display:grid;place-items:center;flex:1 1 40%;text-align:center;text-decoration:none}
+#page #how[hidden]{display:none}
+/* with a mission in hand the next step is away from the page, so the button steps back */
+#panel[data-state=mission] + .actions .go{border:4px solid var(--ink);background:#fff;color:var(--ink)}
+#panel[data-state=mission] + .actions .go:hover{background:var(--yellow)}
+#panel + .actions:has(#how:not([hidden])) .go{font-size:clamp(17px,5.2vw,30px)}
+.after{display:grid}
+.after .tt-caption{border-bottom:0;justify-self:start}
+.tt-pair > button{font-size:clamp(23px,7.4vw,60px)}
+@media (orientation:portrait) and (max-height:700px){.tt-pair{height:72px}}
+@media (min-width:600px){#panel{--nen-at:50% 100%}.lamp{right:4%}}
+@media (orientation:landscape) and (max-height:480px){
+  h1{font-size:30px;padding:0 0 4px}
+  .lamp{width:58px}
+  #page #panel{padding:6px 12px}
+  #say{min-height:62px;margin:0 0 16px;padding:5px 26px 7px;font-size:16px}
+  .table-top{width:min(100%,290px)}
+  #mission{font-size:16px}
+  #page .actions .go:nth-child(n){flex:1 1 50%;padding:4px 8px;font-size:18px}
+  .after{gap:4px}.after .tt-caption{border-bottom:2px solid var(--ink)}
+}
+@media (scripting:none){#panel > :not(h1),.actions,.after,.fine{display:none}}

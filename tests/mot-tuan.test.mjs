@@ -6,6 +6,7 @@ import { readFileSync, readdirSync, existsSync } from "node:fs";
 import { SCENES, DAYS, START, IDEA, BOOK, AUTHOR } from "../choi/mot-tuan/week.js";
 import { PICTURES, PLACES, wallet, cover, front, token } from "../choi/mot-tuan/art.js";
 import { plan, left, verdict, leak, pieces, money, SHOWN } from "../choi/mot-tuan/rules.js";
+import { offline } from "../tools/offline.mjs";
 
 const root = new URL("../", import.meta.url);
 const read = path => readFileSync(new URL(path, root), "utf8");
@@ -58,7 +59,7 @@ test("nothing is stored, sent or typed, and every local file exists", () => {
   const html = read(dir + "index.html");
   for (const [, path] of html.matchAll(/(?:href|src)="(\/[^"]+\.\w+)"/g)) assert.ok(existsSync(new URL(path.slice(1), root)), path);
   for (const [, id] of read(dir + "game.js").matchAll(/element\("([^"]+)"\)/g)) assert.ok(html.includes(`id="${id}"`), "missing #" + id);
-  assert.ok(read("choi/index.html").includes('href="/choi/mot-tuan/"'));
+  assert.equal(read("choi/index.html").includes('href="/choi/mot-tuan/"'), !offline("/choi/mot-tuan/"));
   assert.ok(existsSync(new URL(dir + "vi.svg", root)));
   const art = read(dir + "art.js");
   for (const scene of SCENES) assert.match(art, new RegExp(`^  ${scene.id}: picture`, "m"));

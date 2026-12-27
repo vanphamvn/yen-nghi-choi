@@ -5,6 +5,7 @@ import assert from "node:assert/strict";
 import { readFileSync, readdirSync, existsSync } from "node:fs";
 import { ITEMS, DRINKS, DAY, NIGHT, NAMES, THANKS, LINES, IDEA, BOOK, AUTHOR } from "../choi/nho-may/drinks.js";
 import { drinkOf, wrong, ready, nextStep, hintFor, verdict } from "../choi/nho-may/rules.js";
+import { offline } from "../tools/offline.mjs";
 
 const root = new URL("../", import.meta.url);
 const read = path => readFileSync(new URL(path, root), "utf8");
@@ -85,6 +86,6 @@ test("no real AI, no product name, nothing stored, sent or typed, and every loca
   const html = read(dir + "index.html");
   for (const [, path] of html.matchAll(/(?:href|src)="(\/[^"]+\.\w+)"/g)) assert.ok(existsSync(new URL(path.slice(1), root)), path);
   for (const [, id] of read(dir + "game.js").matchAll(/element\("([^"]+)"\)/g)) assert.ok(html.includes(`id="${id}"`), "missing #" + id);
-  assert.ok(read("choi/index.html").includes('href="/choi/nho-may/"'));
+  assert.equal(read("choi/index.html").includes('href="/choi/nho-may/"'), !offline("/choi/nho-may/"));
   assert.ok(existsSync(new URL(dir + "may.svg", root)));
 });

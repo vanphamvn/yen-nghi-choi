@@ -8,7 +8,7 @@ const html = read("nha-co-con/index.html");
 const links = part => [...part.matchAll(/class="card" href="\/([^"]+)"/g)].map(m => m[1]);
 
 test("every card opens a page that exists and has its picture", () => {
-  assert.ok(links(html).length >= 4);
+  assert.ok(links(html).length >= 1);
   for (const path of links(html)) assert.ok(existsSync(at(path + "index.html")), path);
   for (const [, path] of html.matchAll(/<img src="\/([^"]+)"/g)) assert.ok(existsSync(at(path)), path);
 });

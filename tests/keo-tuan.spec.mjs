@@ -1,6 +1,7 @@
 // Kèo của tuần in real browsers: node_modules/.bin/playwright test -c playwright.keo-tuan.config.mjs
 import { test as base, expect } from "@playwright/test";
 import { testPhoto } from "./ky-niem-photo.mjs";
+import { offline } from "../tools/offline.mjs";
 
 const PAGE = "/choi/keo-tuan/";
 const PAUSE = 60_000;
@@ -232,7 +233,7 @@ test("the page never asks for the camera or microphone", async ({ page }) => {
 
 test("it works inside a frame of the same site, as the season music needs", async ({ page }) => {
   await page.goto("/choi/");
-  await expect(page.locator(".games a").first()).toHaveAttribute("href", PAGE);
+  if (!offline(PAGE)) await expect(page.locator(".games a").first()).toHaveAttribute("href", PAGE);
   await page.evaluate(path => { const frame = document.createElement("iframe"); frame.src = path; frame.className = "season-page"; document.body.append(frame); }, PAGE);
   await page.frameLocator("iframe").locator("#begin").click();
   await expect(page.frameLocator("iframe").locator("#stop")).toBeVisible();

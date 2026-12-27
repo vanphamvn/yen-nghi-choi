@@ -25,6 +25,7 @@ import { GROUPS } from "../choi/hieu-nhau/packs/all.js";
 import { PICTURES, branch } from "../choi/hieu-nhau/art.js";
 import { tally, endingIndex, nextToGuess, onShow, souvenirText } from "../choi/hieu-nhau/rules.js";
 import { insideAnotherApp } from "../choi/ky-niem.js";
+import { offline } from "../tools/offline.mjs";
 
 const root = new URL("../", import.meta.url);
 const read = path => readFileSync(new URL(path, root), "utf8");
@@ -68,7 +69,7 @@ test("the guesser never sees a question the first person skipped", () => {
 
 test("Góc chơi links to the game, the game links back, and no score is promised away", () => {
   const hub = read("choi/index.html");
-  assert.ok(hub.includes('href="/choi/hieu-nhau/"'));
+  assert.equal(hub.includes('href="/choi/hieu-nhau/"'), !offline("/choi/hieu-nhau/"));
   assert.ok(existsSync(new URL(dir + "ban.svg", root)));
   assert.ok(read(dir + "index.html").includes('href="/choi/"'));
   assert.doesNotMatch(hub, /Không tính điểm/, "this game shows how many guesses matched");

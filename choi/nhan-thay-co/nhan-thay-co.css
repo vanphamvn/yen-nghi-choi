@@ -1,0 +1,67 @@
+/* Nhắn thầy cô, in the comic look. Shared parts come from /choi/xin/xin.css: people, slip, the wide layout.
+   The phone in the picture writes one line per answer; at the end the message is a bubble that can be edited. */
+#start .wall{--nen:url(/choi/truyen-tranh/tranh/ban-tra.webp);--nen-at:50% 60%}
+#page:is([data-chuyen=hieu-bai],[data-chuyen=kiem-tra]) :is(#ask,#end) .wall{--nen:url(/choi/truyen-tranh/tranh/sach.webp)}
+#page[data-chuyen=nop-tre] :is(#ask,#end) .wall{--nen:url(/choi/truyen-tranh/tranh/dem.webp)}
+#page[data-chuyen=nghi-hoc] :is(#ask,#end) .wall{--nen:url(/choi/truyen-tranh/tranh/khac.webp)}
+#page[data-chuyen=noi-rieng] :is(#ask,#end) .wall{--nen:url(/choi/truyen-tranh/tranh/vuon.webp)}
+
+.who{display:flex;flex-wrap:wrap;gap:8px 26px;font:inherit}
+.cases{display:grid;gap:var(--gap)}
+.case{display:grid;grid-template-columns:96px minmax(0,1fr);align-items:stretch;min-height:72px;padding:0;border:4px solid var(--ink);background:#fff;color:var(--ink);text-align:left;cursor:pointer}
+.case .art{display:grid;align-items:center;height:auto;padding:5px;border-right:4px solid var(--ink);background:radial-gradient(#ffffff9e 18%,#fff0 20%) 0 0/9px 9px var(--sky)}
+.case:nth-child(even) .art{background-color:#ffc2de}
+.case .art svg{display:block;width:100%;height:58px}
+.case b{align-self:center;padding:6px 12px 8px;font:800 clamp(18px,5vw,25px)/1.2 var(--font)}
+@media (hover:hover){.case:hover{background:var(--yellow)}}
+
+/* the phone stands on the lower edge of its picture */
+#page .wall .ve{position:absolute;inset:auto 12px 0 auto;width:auto;height:58%;margin:0}
+#page .wall .ve svg{width:auto;height:100%;max-height:none;overflow:hidden}
+#page #start .wall .ve{height:52%}
+#ask .wall{position:relative;min-height:230px}
+#ask .wall h2{align-self:flex-start;max-width:calc(100% - 104px)}
+#end .wall{position:relative;min-height:128px;justify-content:center}
+#end .wall h2{align-self:flex-start;max-width:calc(100% - 110px);margin-bottom:20px}
+#page #end .wall .ve{height:84%}
+.phone .full{stroke-dasharray:110;animation:write .4s ease-out}
+@keyframes write{from{stroke-dashoffset:110}}
+
+/* the message: a bubble to write in */
+.message{position:relative;margin:0 0 20px 6%}
+.message textarea{display:block;width:100%;min-height:120px;margin:0;padding:13px 18px 15px;border:3px solid var(--ink);border-radius:26px;background:#c4ecff;color:var(--ink);font:700 18px/1.45 var(--font);resize:none;overflow:hidden}
+.message textarea:focus-visible{border-radius:26px}
+.message::after{content:"";position:absolute;right:18px;bottom:-29px;width:34px;height:32px;background:var(--tail-child) no-repeat;pointer-events:none}
+.urgent{border-width:4px;background:var(--shout);color:#fff;font-weight:700}
+#told:empty{height:0;margin-top:calc(-1*var(--gap));padding:0;border:0} /* stays in the page, so a screen reader hears the message arrive */
+.change h3{margin:4px 0 var(--gap);font-size:17px}
+.change .fine{margin:0 0 var(--gap)}
+.choose{display:inline-block}
+#page #answers .back{height:auto;padding:8px 14px;text-align:left}
+
+@media (max-width:359px){.case{grid-template-columns:80px minmax(0,1fr)}.message{margin-left:0}#ask .wall h2{max-width:calc(100% - 84px)}#page #ask .wall .ve{height:50%}}
+/* a short phone: the message and its button come first, so the picture above them gets small */
+@media (max-width:899px) and (max-height:700px) and (orientation:portrait){
+  #end .wall{min-height:0;padding:6px 10px}
+  #end .wall .ve{display:none}
+  #end .wall h2{max-width:100%;margin-bottom:18px}
+  #page #end .people span{min-height:44px}
+  .message textarea{min-height:0;padding-block:9px 11px;line-height:1.36}
+}
+@media (min-width:900px){
+  .case{grid-template-columns:130px minmax(0,1fr);min-height:84px}
+  .case .art svg{height:70px}
+  .message textarea{font-size:21px;padding:18px 24px 20px}
+  #page :is(#start,#ask,#end) .wall .ve{right:24px;height:48%}
+  #page #start .wall .ve{left:auto;bottom:0;width:auto;height:40%;margin:0}
+  #page #start .wall .lede{max-width:38%}
+  #ask .wall h2,#end .wall h2{align-self:center;max-width:min(100%,600px)}
+  #end .wall{justify-content:flex-start}
+}
+@media (orientation:landscape) and (max-height:480px){
+  #page :is(#start,#ask,#end) .wall .ve{height:52%}
+  #end .wall{justify-content:flex-start}
+  .case{grid-template-columns:70px minmax(0,1fr);min-height:56px}.case .art svg{height:40px}.case b{font-size:16px}
+  .message{margin-left:0}.message textarea{font-size:16px;padding:9px 14px 11px}
+  .who{gap:6px}
+}

@@ -8,18 +8,19 @@
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { TABLES, picture } from "../nha-co-con/ban/bia.js";
+import { offline } from "./offline.mjs";
 
 const root = new URL("../", import.meta.url), at = p => new URL(p, root);
 const read = p => readFileSync(at(p), "utf8"), write = (p, words) => writeFileSync(at(p), words);
 const HIDE = '<meta name="robots" content="noindex">\n';
 const GROUPS = [["nho", "Con nhỏ"], ["hoc", "Con đi học"], ["lon", "Con lớn rồi?"]];
 
-// every tool: its folder, its title and card, and whether it is still a draft
+// every tool: its folder, its title and card, whether it is still a draft, and whether it was taken offline (docs/OFFLINE.md)
 export function tools() {
   const folders = readdirSync(at("nha-co-con/"), { withFileTypes: true }).filter(it => it.isDirectory() && existsSync(at(`nha-co-con/${it.name}/index.html`))).map(it => `nha-co-con/${it.name}/`);
   return ["goi-nuoc/", ...folders].map(folder => {
     const html = read(folder + "index.html");
-    return { folder, html, draft: html.includes(HIDE), title: html.match(/<h1>([^<]+)<\/h1>/)[1], ...JSON.parse(read(folder + "the.json")) };
+    return { folder, html, draft: html.includes(HIDE), offline: offline(folder), title: html.match(/<h1>([^<]+)<\/h1>/)[1], ...JSON.parse(read(folder + "the.json")) };
   }).sort((a, b) => a.order - b.order);
 }
 
@@ -32,7 +33,7 @@ const between = (words, name, inner) => {
 };
 // the landing page: one plain list while there are only a few tools, groups by age after that
 export function landing(html = read("nha-co-con/index.html"), all = tools()) {
-  const shown = all.filter(it => !it.draft), plain = shown.length < 4;
+  const shown = all.filter(it => !it.draft && !it.offline), plain = shown.length < 4;
   const list = (its, heading = "") => `  <ul class="tables">\n${its.map((it, at) => card(it, at ? "" : heading)).join("")}  </ul>\n`;
   const groups = GROUPS.map(([group, title]) => [group, title, shown.filter(it => it.group === group)]).filter(([, , its]) => its.length);
   return between(html, "tools", plain ? list(shown) : groups.map(([group, title, its]) => `  <section class="group" aria-labelledby="${group}">\n${list(its, `<h2 id="${group}">${title}</h2>`)}  </section>\n`).join(""));
@@ -40,7 +41,7 @@ export function landing(html = read("nha-co-con/index.html"), all = tools()) {
 export function sitemap(xml = read("sitemap.xml"), all = tools()) {
   const line = path => `  <url><loc>https://yencafeday.com/${path}</loc></url>\n`;
   const rest = xml.replace(/ {2}<url><loc>https:\/\/yencafeday\.com\/nha-co-con\/[^<]+<\/loc><\/url>\n/g, "");
-  return rest.replace(line("nha-co-con/"), line("nha-co-con/") + all.filter(it => !it.draft && it.folder !== "goi-nuoc/").map(it => it.folder).sort().map(line).join(""));
+  return rest.replace(line("nha-co-con/"), line("nha-co-con/") + all.filter(it => !it.draft && !it.offline && it.folder !== "goi-nuoc/").map(it => it.folder).sort().map(line).join(""));
 }
 const rewrite = () => { write("nha-co-con/index.html", landing()); write("sitemap.xml", sitemap()); };
 
@@ -192,4 +193,4 @@ if (command === "moi") {
   console.log(`${folder} now has a card and is in the sitemap. It is public after the merge.`);
 } else if (command === "the") rewrite();
 else if (command === "bia") for (const tool of Object.keys(TABLES)) write(tool === "goi-nuoc" ? "goi-nuoc/bia.svg" : `nha-co-con/${tool}/bia.svg`, picture(tool));
-else if (command === "xem") for (const it of tools()) console.log(`${it.draft ? "draft    " : "published"} ${it.group} ${it.folder} ${it.title}`);
+else if (command === "xem") for (const it of tools()) console.log(`${it.offline ? "offline  " : it.draft ? "draft    " : "published"} ${it.group} ${it.folder} ${it.title}`);

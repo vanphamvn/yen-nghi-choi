@@ -6,6 +6,7 @@ import { readFileSync, readdirSync, existsSync } from "node:fs";
 import { THINGS, NONE, FEAR, RESULTS, ENDINGS, IDEA, STUDY, CHEAT } from "../choi/co-ai-thay/words.js";
 import { cafe, spotlight } from "../choi/co-ai-thay/art.js";
 import { CAST, PLACES, PERCHES, room, numbers, result, ending } from "../choi/co-ai-thay/rules.js";
+import { offline } from "../tools/offline.mjs";
 
 const root = new URL("../", import.meta.url);
 const read = path => readFileSync(new URL(path, root), "utf8");
@@ -88,7 +89,7 @@ test("nothing stored, sent or typed, and every local file exists", () => {
   const html = read(dir + "index.html");
   for (const [, path] of html.matchAll(/(?:href|src)="(\/[^"]+\.\w+)"/g)) assert.ok(existsSync(new URL(path.slice(1), root)), path);
   for (const [, id] of read(dir + "game.js").matchAll(/element\("([^"]+)"\)/g)) assert.ok(html.includes(`id="${id}"`), "missing #" + id);
-  assert.ok(read("choi/index.html").includes('href="/choi/co-ai-thay/"'));
+  assert.equal(read("choi/index.html").includes('href="/choi/co-ai-thay/"'), !offline("/choi/co-ai-thay/"));
   assert.ok(existsSync(new URL(dir + "den.svg", root)));
   assert.ok(html.includes('id="try" href="/choi/doc-sach/wisest-one-in-the-room/"') && existsSync(new URL("choi/doc-sach/wisest-one-in-the-room/index.html", root)));
 });

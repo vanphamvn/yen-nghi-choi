@@ -4,6 +4,7 @@ import assert from "node:assert/strict";
 import { readFileSync, readdirSync } from "node:fs";
 import { ART } from "../../choi/xin/hinh.js";
 import { PEOPLE, REQUESTS, TOOLS, address, chosen, say } from "../../choi/xin/chung.js";
+import { offline } from "../../tools/offline.mjs";
 
 const root = new URL("../../choi/xin/", import.meta.url), read = path => readFileSync(new URL(path, root), "utf8");
 const files = readdirSync(root, { recursive: true }).map(String).filter(path => /\.(html|js|css)$/.test(path));
@@ -36,9 +37,9 @@ test("nothing is stored, sent, timed or scored, and no mascot", () => {
 });
 test("the play corner offers the set, and Google may show every page", () => {
   const site = path => readFileSync(new URL("../../" + path, import.meta.url), "utf8");
-  assert.ok(site("choi/index.html").includes('href="/choi/xin/"'));
+  assert.equal(site("choi/index.html").includes('href="/choi/xin/"'), !offline("/choi/xin/"));
   for (const path of ["", ...TOOLS.map(tool => tool.id + "/")]) {
-    assert.ok(site("sitemap.xml").includes(`https://yencafeday.com/choi/xin/${path}</loc>`), path);
+    assert.equal(site("sitemap.xml").includes(`https://yencafeday.com/choi/xin/${path}</loc>`), !offline("/choi/xin/" + path), path);
     assert.doesNotMatch(read(path + "index.html"), /noindex/, path);
   }
 });
