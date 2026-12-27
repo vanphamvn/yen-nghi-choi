@@ -60,8 +60,8 @@ test("the cat's hiding places are on the picture and big enough to tap", () => {
   assert.ok(html.includes("max(44px"), "the cat is a button at least 44px across");
 });
 
-// The invitation offers the play corner from scene 03 on (#280); the homepage links to it too (#316).
-test("the play corner is offered on the homepage and from scene 03 of the invitation", () => {
+// The invitation offers the play corner from scene 03 on (#280). The homepage links to the videos instead (owner, 2026-12-27).
+test("the homepage links to the videos, and the invitation offers the play corner from scene 03 on", () => {
   const soon = read("soon/index.html");
   assert.ok(soon.includes('<a class="e-more" href="/choi/">'), "the invitation links to the play corner");
   assert.ok(/\.e-more\{[^}]*display:none/.test(soon), "the link is hidden by default");
@@ -71,7 +71,9 @@ test("the play corner is offered on the homepage and from scene 03 of the invita
   const scene = soon.slice(soon.indexOf("{ id: '" + start[1] + "'"));
   assert.equal(scene.match(/stamp: \{[^}]*no: '(\d+)'/)[1], "03", "it opens at scene 03");
   assert.ok(soon.includes("classList.toggle('play-corner-open', i >= playCornerStart)"), "it stays from there on");
-  assert.ok(read("index.html").includes('<a class="play" href="/choi/">'), "the homepage links to the play corner"); // owner, 2026-12-23
+  const home = read("index.html");
+  assert.match(home, /<a class="play" href="\/choi\/chuyen-o-yen\/">\s*<svg[^]*?<\/svg>\s*Chuyện ở Yên\s*<\/a>/, "the homepage links to the videos by their name");
+  assert.ok(!home.includes("Góc chơi") && !home.includes('href="/choi/"'), "the homepage does not name the play corner");
 });
 
 test("the cards do not move on hover: they would slip away from a pointer on their bottom edge and flicker", () => {
