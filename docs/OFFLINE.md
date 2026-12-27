@@ -29,3 +29,6 @@ Revert the merge of the pull request "All games go offline", then run the tests.
 
 ## Staff SOP: offline except checklist forms (owner decision 2026-12-27)
 Only `/sop/checklist/` and its six opening/closing form pages are published. The `.vercelignore` allowlist excludes all other `/sop/` files; Netlify prunes its build checkout via `tools/prune-sop-publish.mjs`. This includes former cloud checklist, legacy dashboard, recipe, training, management and inventory paths. No database or browser localStorage records are deleted. The employee forms keep their existing v2 keys, require a name to copy a report, and support a manual-copy fallback. Source remains in Git; this is not repository access control. Restore via reviewed changes to both deployment allowlists and navigation, not by silently publishing more SOP pages.
+
+### Owner checklist exception
+The owner explicitly requested publishing `/sop/checklist/chu-quan/` as an unlisted direct-link page. This is the only extra SOP page; no link in public or staff navigation or sitemap. It is not authentication or access control. It has no remote data calls, stores progress locally, and keeps 37 owner tasks plus 91 matching staff verification tasks. Other SOP remains offline.

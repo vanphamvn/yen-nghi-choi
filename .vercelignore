@@ -62,3 +62,8 @@
 !/sop/checklist/evening-close
 /sop/checklist/evening-close/*
 !/sop/checklist/evening-close/index.html
+
+# Explicit owner-only direct link (not linked from employee navigation).
+!/sop/checklist/chu-quan
+/sop/checklist/chu-quan/*
+!/sop/checklist/chu-quan/index.html
