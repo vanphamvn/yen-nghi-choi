@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import { existsSync, readFileSync } from 'node:fs';
 import { RULES, offline } from '../tools/offline.mjs';
+import { allowedSopPath } from '../tools/prune-sop-publish.mjs';
 const root = new URL('../', import.meta.url);
 const read = p => readFileSync(new URL(p, root), 'utf8');
 const files = execFileSync('git', ['ls-files', '-co', '--exclude-standard'], { cwd: root, encoding: 'utf8' }).split('\n').filter(Boolean);
@@ -19,8 +20,9 @@ test('Netlify hides exactly what Vercel does not publish', () => {
   const rules = read('netlify.toml').split('[[redirects]]').slice(1).map(r => Object.fromEntries([...r.split('[[')[0].matchAll(/^ {2}(\w+) = "?([^"\n]+)"?$/gm)].map(([, key, value]) => [key, value])));
   const answer = path => rules.find(r => r.from.endsWith('/*') ? path === r.from.slice(0, -2) || path.startsWith(r.from.slice(0, -1)) : path === r.from); // the first rule that fits
   for (const r of rules) assert.ok(r.force === 'true' && (r.status === '404' ? r.to === '/404.html' : r.status === '200' && r.to === r.from), JSON.stringify(r));
-  for (const file of files) for (const path of ['/' + file, '/' + file.replace(/index\.html$/, '')]) assert.equal(answer(path)?.status === '404', offline(path), path);
-  for (const { path } of RULES.filter(r => !r.keep && !/\.html$/.test(r.path))) for (const end of ['', '/']) assert.equal(answer(path + end)?.status, '404', path + end);
+  for (const file of files) for (const path of ['/' + file, '/' + file.replace(/index\.html$/, '')]) assert.equal(path==='/sop'||path.startsWith('/sop/') ? !allowedSopPath(path) : answer(path)?.status === '404', offline(path), path);
+  for (const { path } of RULES.filter(r => !r.keep && !/\.html$/.test(r.path) && !r.path.startsWith('/sop'))) for (const end of ['', '/']) assert.equal(answer(path + end)?.status, '404', path + end);
+  assert.match(read('netlify.toml'), /node tools\/prune-sop-publish\.mjs/); // SOP files are physically pruned during build
   assert.equal(answer('/trang-chu')?.status, '404'); // Netlify also answers without .html
 });
 
