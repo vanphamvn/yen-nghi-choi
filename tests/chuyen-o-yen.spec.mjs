@@ -45,6 +45,7 @@ for (const [width, height] of [[320, 640], [360, 800], [390, 844], [768, 1024], 
 test("every video plays, in order, and the last one leads back to the first", async ({ page }) => {
   await page.goto(PAGE);
   const ids = await page.locator("[data-video]").evaluateAll(all => all.map(a => a.dataset.video));
+  test.setTimeout(30_000 + ids.length * 3_000); // one test plays them all; plays() still gives each video 15 seconds
   await card(page, ids[0]).click();
   for (const [n, id] of ids.entries()) {
     await plays(page);

@@ -31,7 +31,7 @@ test("videos stay light enough for a phone, and start before they are fully load
 // Eight more came on 26/12/2026 ("Put all online").
 // "Nó đi làm rồi", "Máy chung với má" and "Một tập nữa thôi" were approved, videos and words, on 27/12/2026.
 // A new video joins this list only after the owner has said yes to it.
-test("only the 31 videos the owner approved, and no thank-you video", () => {
+test("only the 28 videos the owner released and the three approved after them, and no thank-you video", () => {
   assert.deepEqual([...ids].sort(), ["ai-ngoi-day", "ba-dua-ke", "ban-cu", "ban-ke-ben", "cai-ghe", "cho-cai-cong", "chup-gium", "coi-guong", "con-gi-day", "day-hay-keo", "doan-coi", "dung-quay-lai", "goi-nuoc", "hoc-nhom", "ma-hoi", "mat-cai-gi", "may-chung-voi-ma", "may-con-gau", "may-len-ghe", "mot-tap-nua", "mua-roi", "nang-dep", "ne-nang", "nhu-cu", "no-di-lam-roi", "pin-4", "quat-quay", "sang-chieu", "ten-cho-cay", "toi-som", "xao"]);
   assert.doesNotMatch(html, /cam-on|tri ân/i);
 });
