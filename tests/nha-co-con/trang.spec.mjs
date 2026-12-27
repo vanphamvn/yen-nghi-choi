@@ -6,8 +6,8 @@ const test = base.extend({ context: async ({ context }, use) => { await context.
 test("to the tool and back", async ({ page }) => {
   await page.goto("/nha-co-con/");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Nhà có con");
-  await page.getByRole("link", { name: /Để con gọi nước/ }).click();
-  await expect(page.locator("#bubble")).toHaveText("Con uống gì nè?");
+  await page.getByRole("link", { name: /Để con đọc cho nghe/ }).click();
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Để con đọc cho nghe");
   await page.getByRole("link", { name: "Nhà có con" }).click();
   await expect(page).toHaveURL(/\/nha-co-con\/$/);
 });

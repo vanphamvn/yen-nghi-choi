@@ -3,6 +3,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync, readdirSync } from "node:fs";
 import { FAST_MS, FULL, LEVEL, ending, poured, straight, stroke } from "../choi/lam-thu/rules.js";
+import { offline } from "../tools/offline.mjs";
 
 const read = path => readFileSync(new URL("../" + path, import.meta.url), "utf8");
 // The page loads its modules from the site root, so the test reads the jobs with that one import pointed at the file.
@@ -54,6 +55,6 @@ test("no verdict on what suits anyone, no mascot, no storage, no clock on the pa
 });
 
 test("Góc chơi links to it, and it links back", () => {
-  assert.match(read("choi/index.html"), /href="\/choi\/lam-thu\/"/);
+  assert.equal(read("choi/index.html").includes('href="/choi/lam-thu/"'), !offline("/choi/lam-thu/"));
   assert.match(read("choi/lam-thu/index.html"), /href="\/choi\/"/);
 });

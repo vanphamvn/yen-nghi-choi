@@ -5,6 +5,7 @@ import assert from "node:assert/strict";
 import { readFileSync, readdirSync, existsSync } from "node:fs";
 import { MISSIONS, JOKES, SAY, DRAW, deck } from "../choi/nhiem-vu-mat/viec.js";
 import { envelope, lamp } from "../choi/nhiem-vu-mat/art.js";
+import { offline } from "../tools/offline.mjs";
 
 const root = new URL("../", import.meta.url);
 const read = path => readFileSync(new URL(path, root), "utf8");
@@ -75,6 +76,7 @@ test("every word on the page is in the document for the owner, and every local f
 });
 
 test("a draft stays out of search and off the sitemap until it is released", () => {
+  if (offline("/choi/nhiem-vu-mat/")) return;
   assert.equal(/name="robots" content="noindex"/.test(html), !read("sitemap.xml").includes("/choi/nhiem-vu-mat/"));
 });
 

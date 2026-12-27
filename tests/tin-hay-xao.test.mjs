@@ -10,6 +10,7 @@ import { drawPicture } from "../choi/truyen-tranh/truyen-tranh.js";
 import numbers from "../choi/tin-hay-xao/topics/con-so.js";
 import sources from "../choi/tin-hay-xao/topics/ai-noi.js";
 import tricks from "../choi/tin-hay-xao/topics/chieu-tro.js";
+import { offline } from "../tools/offline.mjs";
 
 const root = new URL("../", import.meta.url);
 const read = path => readFileSync(new URL(path, root), "utf8");
@@ -89,7 +90,7 @@ test("nothing is stored, sent or typed, and every local file exists", () => {
   for (const [, path] of html.matchAll(/(?:href|src)="(\/[^"]+\.\w+)"/g)) assert.ok(existsSync(new URL(path.slice(1), root)), path);
   for (const [, id] of read(dir + "game.js").matchAll(/element\("([^"]+)"\)/g)) assert.ok(html.includes(`id="${id}"`), "missing #" + id);
   assert.ok(html.includes('href="/choi/"'));
-  assert.ok(read("choi/index.html").includes('href="/choi/tin-hay-xao/"'));
+  assert.equal(read("choi/index.html").includes('href="/choi/tin-hay-xao/"'), !offline("/choi/tin-hay-xao/"));
   assert.ok(existsSync(new URL(dir + "to-giay.svg", root)));
 });
 

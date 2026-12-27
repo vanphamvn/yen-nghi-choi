@@ -1,5 +1,6 @@
 // Xạo! in a real browser, whole games by touch: node_modules/.bin/playwright test -c playwright.xao.config.mjs
 import { test as base, expect } from "@playwright/test";
+import { offline } from "../tools/offline.mjs";
 
 const test = base.extend({
   context: async ({ context }, use) => { await context.route(/^https:\/\/fonts\./, route => route.fulfill({ contentType: "text/css", body: "" })); await use(context); }
@@ -47,6 +48,7 @@ for (const [width, height, n] of [[320, 568, 6], [360, 640, 5], [390, 844, 3], [
 }
 
 test("music from the play corner can be switched off in the middle of a game", async ({ page }) => {
+  test.skip(offline("/choi/xao/"), "the play corner has no card for it now: docs/OFFLINE.md");
   await page.setViewportSize({ width: 320, height: 568 }); await page.clock.install({ time: new Date("2026-12-24T10:00:00") });
   await page.goto("/choi/"); await page.click(".season-music"); await page.click('a[href="/choi/xao/"]');
   const game = page.frameLocator(".season-page"); await expect(game.locator('[data-n="2"]')).toBeVisible(); await page.clock.runFor(450); await game.locator('[data-n="2"]').click();
@@ -84,6 +86,7 @@ const goBack = page => page.evaluate(() => { setTimeout(() => history.back()); }
 const pathOf = page => new URL(page.url()).pathname;
 for (const [from, how] of [["/choi/", "no music"], ["/choi/", "music"], ["/", "music"]]) {
   test(`back asks before it ends a game: from ${from}, ${how}`, async ({ page }) => {
+    test.skip(offline("/choi/xao/"), "the play corner has no card for it now: docs/OFFLINE.md");
     const music = how === "music", native = []; page.on("dialog", d => { native.push(d.type()); return d.accept(); });
     await silent(page); await page.goto(from + "?theme=noel"); if (music) await page.click(".season-music");
     const game = music ? page.frameLocator(".season-page") : page, inside = code => music ? page.evaluate(c => document.querySelector(".season-page").contentWindow.eval(c), code) : page.evaluate(code);
@@ -105,6 +108,7 @@ for (const [from, how] of [["/choi/", "no music"], ["/choi/", "music"], ["/", "m
   });
 }
 test("back from the win screen goes to the first screen without a question, and a reload does not break it", async ({ page }) => {
+  test.skip(offline("/choi/xao/"), "the play corner has no card for it now: docs/OFFLINE.md");
   page.on("dialog", d => d.accept()); await page.goto("/choi/"); await page.click('a[href="/choi/xao/"]'); await page.waitForTimeout(450); await page.click('[data-n="2"]');
   await page.evaluate("V.thang = 0, het()"); await goBack(page); await expect(page.locator("h1")).toBeVisible(); await expect(page.locator("#bo")).toBeHidden(); await page.waitForTimeout(450);
   await page.click('[data-n="2"]'); await page.reload(); await expect(page.locator("h1")).toBeVisible(); await page.waitForTimeout(450); await page.click('[data-n="2"]');
@@ -112,6 +116,7 @@ test("back from the win screen goes to the first screen without a question, and 
 });
 // The shared music code asks for any other page that has something to lose.
 test("with music on, a page in the frame can still ask before back closes it", async ({ page }) => {
+  test.skip(offline("/choi/keo-tuan/"), "the play corner has no card for it now: docs/OFFLINE.md");
   let answer = false, asked = 0; page.on("dialog", d => { asked++; return answer ? d.accept() : d.dismiss(); });
   await page.goto("/choi/?theme=noel"); await page.click(".season-music"); await page.locator('a[href="/choi/keo-tuan/"]').click(); await expect.poll(() => pathOf(page)).toBe("/choi/keo-tuan/");
   await expect(page.frameLocator(".season-page").locator(".season-music")).toBeVisible();

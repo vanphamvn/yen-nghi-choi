@@ -1,5 +1,6 @@
 // Đọc sách in a real browser: node_modules/.bin/playwright test -c playwright.doc-sach.config.mjs
 import { test as base, expect } from "@playwright/test";
+import { offline } from "../tools/offline.mjs";
 
 const SHELF = "/choi/doc-sach/";
 const SIZES = [[320, 640], [360, 800], [390, 844], [768, 1024], [1440, 900]];
@@ -40,8 +41,8 @@ for (const [width, height] of SIZES) {
       page.on("pageerror", error => problems.push(String(error)));
       page.on("response", response => { if (response.status() >= 400) problems.push(response.status() + " " + response.url()); });
       page.on("request", request => { const { host } = new URL(request.url()); if (host !== new URL(baseURL).host) hosts.add(host); });
-      await page.goto("/choi/");
-      await page.locator(`a[href="${SHELF}"]`).click();
+      if (offline(SHELF)) await page.goto(SHELF);
+      else { await page.goto("/choi/"); await page.locator(`a[href="${SHELF}"]`).click(); }
       await expect(page.locator("a.book")).toHaveCount(14);
       await expectFits(page, width, "shelf");
       for (let at = 0; at < 14; at++) {
@@ -63,6 +64,7 @@ for (const [width, height] of SIZES) {
 
 // "Hôm nay đọc gì?" (/doc-gi/) has its own switch, YEN_SACH_AN. This book shelf must not change it.
 test("the other shelf stays hidden, and its switch still opens it", async ({ page }) => {
+  test.skip(offline("/doc-gi/"), "the play corner has no card for it now: docs/OFFLINE.md");
   await page.goto("/choi/");
   await expect(page.locator("#card-doc-gi")).toBeHidden();
   await expect(page.locator('a[href="/choi/doc-sach/"]')).toBeVisible();
