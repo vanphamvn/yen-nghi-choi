@@ -1,0 +1,25 @@
+name: Employee checklist QA
+on:
+  pull_request:
+    paths:
+      - 'sop/**'
+      - '.vercelignore'
+      - 'vercel.json'
+      - 'netlify.toml'
+      - 'tools/prune-sop-publish.mjs'
+      - 'tools/offline.mjs'
+      - 'tests/employee-checklist-publish.test.mjs'
+      - 'tests/yen-ops-six-shifts.test.mjs'
+      - 'tests/not-found-offline.test.mjs'
+      - '.github/workflows/employee-checklist-qa.yml'
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: node --test tests/employee-checklist-publish.test.mjs tests/yen-ops-six-shifts.test.mjs tests/not-found-offline.test.mjs

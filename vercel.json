@@ -57,5 +57,7 @@
         }
       ]
     }
-  ]
+  ],
+  "buildCommand": "node tools/prune-sop-publish.mjs",
+  "outputDirectory": "."
 }
