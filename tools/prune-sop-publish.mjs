@@ -4,7 +4,7 @@ import { fileURLToPath } from "node:url";
 import path from "node:path";
 export const SHIFT_SLUGS = ["morning-open","morning-close","noon-open","noon-close","evening-open","evening-close"];
 export const OWNER_SLUG = "chu-quan";
-const PUBLISHED_SLUGS = [...SHIFT_SLUGS, OWNER_SLUG];
+const PUBLISHED_SLUGS = [...SHIFT_SLUGS, OWNER_SLUG, "nguyen-lieu"];
 export const SOP_PUBLISHED = new Set(["sop/checklist/index.html", ...PUBLISHED_SLUGS.map(s=>"sop/checklist/"+s+"/index.html")]);
 export function allowedSopPath(p) {
   const n=("/"+p).replace(/^\/+/, "").replace(/[?#].*$/, "").replace(/\/+$/, "");
@@ -22,5 +22,5 @@ export function pruneSop(root) {
 if(process.argv[1]&&path.resolve(process.argv[1])===fileURLToPath(import.meta.url)){
   if(process.env.NETLIFY!=="true"&&process.env.VERCEL!=="1")throw Error("Refusing to prune source outside hosting build checkout");
   pruneSop(fileURLToPath(new URL("../",import.meta.url)));
-  console.log("SOP publish allowlist: 7 employee HTML pages and 1 unlisted owner page.");
+  console.log("SOP publish allowlist: 8 employee HTML pages and 1 unlisted owner page.");
 }
