@@ -5,7 +5,7 @@ export const STAFF_SHIFTS = [
     "tasks": [
       {
         "id": "t-0-1",
-        "label": "Bật nhạc tạo năng lượng buổi sáng",
+        "label": "Bật nhạc không lời, âm lượng vừa phải",
         "group": "Khởi động quán"
       },
       {
@@ -242,7 +242,7 @@ export const STAFF_SHIFTS = [
       },
       {
         "id": "t-2-3",
-        "label": "Kiểm tra máy lạnh, quạt, nhạc; ưu tiên phục vụ khách",
+        "label": "Kiểm tra máy lạnh, quạt và nhạc không lời; bật nhạc nếu chưa bật, giữ âm lượng vừa phải",
         "group": "Không gian"
       },
       {
@@ -369,7 +369,7 @@ export const STAFF_SHIFTS = [
       },
       {
         "id": "t-2-3",
-        "label": "Kiểm tra đèn sân, bảng hiệu, máy lạnh, quạt và nhạc",
+        "label": "Kiểm tra đèn sân, bảng hiệu, máy lạnh, quạt và nhạc không lời; bật nhạc nếu chưa bật, giữ âm lượng vừa phải",
         "group": "Không gian tối"
       },
       {
