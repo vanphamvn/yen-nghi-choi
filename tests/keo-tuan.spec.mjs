@@ -232,7 +232,6 @@ test("the page never asks for the camera or microphone", async ({ page }) => {
 
 test("it works inside a frame of the same site, as the season music needs", async ({ page }) => {
   await page.goto("/choi/");
-  await expect(page.locator(".games a").first()).toHaveAttribute("href", PAGE);
   await page.evaluate(path => { const frame = document.createElement("iframe"); frame.src = path; frame.className = "season-page"; document.body.append(frame); }, PAGE);
   await page.frameLocator("iframe").locator("#begin").click();
   await expect(page.frameLocator("iframe").locator("#stop")).toBeVisible();

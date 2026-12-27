@@ -3,7 +3,7 @@ import { test, expect } from "@playwright/test";
 
 const HUB = "/choi/";
 const NAMES = ["Cả đám", "Hai đứa", "Lười, coi thôi", "Đi một mình"];
-const COUNTS = [2, 3, 2, 12]; // on show; "Hôm nay đọc gì?" waits for its books
+const COUNTS = [1, 3, 2, 12]; // on show; "Hôm nay đọc gì?" waits for its books
 const openShelf = page => page.route("**/doc-gi/sach.js", async route => {
   const response = await route.fetch();
   await route.fulfill({ response, body: (await response.text()).replace("YEN_SACH_AN = true", "YEN_SACH_AN = false") });
@@ -16,7 +16,7 @@ for (const [width, height] of [[320, 640], [375, 812], [768, 1024], [844, 390], 
     await page.setViewportSize({ width, height });
     if (shelf) await openShelf(page);
     await page.goto(HUB);
-    await expect(page.locator(".games li:visible")).toHaveCount(shelf ? 20 : 19);
+    await expect(page.locator(".games li:visible")).toHaveCount(shelf ? 19 : 18);
     const found = await page.evaluate(() => {
       const wrong = [], round = Math.round, box = node => node.getBoundingClientRect();
       if (document.documentElement.scrollWidth > innerWidth) wrong.push("page scrolls sideways");
@@ -56,7 +56,7 @@ test("a screen reader gets four named groups, each a heading and a list", async 
 test("with the keyboard: a group link brings you to its group, and Tab goes on to its first card", async ({ page, browserName }) => {
   const tab = browserName === "webkit" ? "Alt+Tab" : "Tab"; // Safari reaches links with Option+Tab
   await page.goto(HUB);
-  for (const [at, first] of ["/choi/keo-tuan/", "/choi/hieu-nhau/", "/choi/chuyen-o-yen/", "/choi/xin/"].entries()) {
+  for (const [at, first] of ["/choi/xao/", "/choi/hieu-nhau/", "/choi/chuyen-o-yen/", "/choi/xin/"].entries()) {
     await page.locator(".jump a").nth(at).focus();
     await page.keyboard.press("Enter");
     await expect(page.locator(".nhom h2").nth(at)).toBeFocused();

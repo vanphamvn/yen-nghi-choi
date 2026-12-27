@@ -6,6 +6,7 @@ import { readFileSync, readdirSync, existsSync } from "node:fs";
 import { DARES } from "../choi/keo-tuan/keo.js";
 import { weekAt, askedWeek, shown, nextMonday, souvenirText } from "../choi/keo-tuan/week.js";
 
+const ONLINE = false; // owner, 27/12/2026: hidden from visitors. See docs/teen-corner/keo-tuan.md
 const root = new URL("../", import.meta.url);
 const read = path => readFileSync(new URL(path, root), "utf8");
 const dir = "choi/keo-tuan/";
@@ -113,7 +114,13 @@ test("every word on the page is in the document, and every local file exists", (
   assert.ok(words.length === 6 && said.length >= 5, words + " / " + said);
   for (const text of [...words, ...said]) assert.ok(doc.includes(text), text);
   for (const [, path] of html.matchAll(/(?:href|src)="(\/[^"]+\.\w+)"/g)) assert.ok(existsSync(new URL(path.slice(1), root)), path);
-  const hub = read("choi/index.html");
-  assert.match(hub, /<ul class="games">\s*<li><a class="card" href="\/choi\/keo-tuan\/"/, "first card in Góc chơi");
   assert.ok(existsSync(new URL(dir + "keo.svg", root)));
+});
+
+test("visitors reach the page only while it is online: card, sitemap and both hosts", () => {
+  assert.equal(/<ul class="games">\s*<li><a class="card" href="\/choi\/keo-tuan\/"/.test(read("choi/index.html")), ONLINE, "first card in Góc chơi");
+  assert.equal(read("choi/index.html").includes("/choi/keo-tuan/"), ONLINE);
+  assert.equal(read("sitemap.xml").includes("<loc>https://yencafeday.com/choi/keo-tuan/</loc>"), ONLINE);
+  assert.equal(/^\/choi\/keo-tuan$/m.test(read(".vercelignore")), !ONLINE);
+  assert.equal(/from = "\/choi\/keo-tuan\/\*"\n {2}to = "\/404\.html"\n {2}status = 404\n {2}force = true/.test(read("netlify.toml")), !ONLINE);
 });

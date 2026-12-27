@@ -113,10 +113,10 @@ test("back from the win screen goes to the first screen without a question, and 
 // The shared music code asks for any other page that has something to lose.
 test("with music on, a page in the frame can still ask before back closes it", async ({ page }) => {
   let answer = false, asked = 0; page.on("dialog", d => { asked++; return answer ? d.accept() : d.dismiss(); });
-  await page.goto("/choi/?theme=noel"); await page.click(".season-music"); await page.locator('a[href="/choi/keo-tuan/"]').click(); await expect.poll(() => pathOf(page)).toBe("/choi/keo-tuan/");
+  await page.goto("/choi/?theme=noel"); await page.click(".season-music"); await page.locator('a[href="/choi/hieu-nhau/"]').click(); await expect.poll(() => pathOf(page)).toBe("/choi/hieu-nhau/");
   await expect(page.frameLocator(".season-page").locator(".season-music")).toBeVisible();
   await page.evaluate(() => document.querySelector(".season-page").contentWindow.addEventListener("beforeunload", e => e.preventDefault()));
-  await goBack(page); await expect.poll(() => asked).toBe(1); await expect.poll(() => pathOf(page)).toBe("/choi/keo-tuan/"); await expect(page.locator(".season-page")).toHaveCount(1);
+  await goBack(page); await expect.poll(() => asked).toBe(1); await expect.poll(() => pathOf(page)).toBe("/choi/hieu-nhau/"); await expect(page.locator(".season-page")).toHaveCount(1);
   answer = true; await goBack(page); await expect(page.locator(".season-page")).toHaveCount(0); expect(pathOf(page)).toBe("/choi/");
 });
 test("a double tap on “Chơi tiếp” does not shout “Xạo!” underneath", async ({ page }) => {

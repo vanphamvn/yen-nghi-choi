@@ -83,7 +83,6 @@ test("the cards do not move on hover: they would slip away from a pointer on the
 // ── four groups by who is here. The list is written out, so a card that is lost, moved or reworded shows up.
 const GROUPS = {
   "ca-dam": ["Cả đám", [
-    ["/choi/keo-tuan/", "Kèo của tuần", "Hai người trở lên, chừng 30 giây. Thứ Hai đổi kèo."],
     ["/choi/xao/", "Xạo!", "Hai tới sáu người, một điện thoại. Giành cái bánh cuối cùng."]]],
   "hai-dua": ["Hai đứa", [
     ["/choi/hieu-nhau/", "Hiểu nhau cỡ nào?", "Hai người, một điện thoại, khoảng 2 phút."],
@@ -119,8 +118,8 @@ test("every card is in exactly one group, with its link and words, and none is l
     assert.deepEqual(cardsIn(inside), cards, name);
   }
   const all = cardsIn(hub).map(([href]) => href);
-  assert.equal(all.length, 20, "no card outside a group");
-  assert.equal(new Set(all).size, 20, "no card twice");
+  assert.equal(all.length, 19, "no card outside a group");
+  assert.equal(new Set(all).size, 19, "no card twice");
   for (const href of all) assert.ok(existsSync(new URL(".." + href + "index.html", import.meta.url)), href);
 });
 
@@ -131,7 +130,7 @@ test("the links on top are plain links to the groups, in the order of the page",
 });
 
 test("games that are offline are not on the page", () => {
-  assert.doesNotMatch(hub, /di-dau-day|\/lab\/|\/tinh-huong\/|\/quet-la\//);
+  assert.doesNotMatch(hub, /di-dau-day|keo-tuan|\/lab\/|\/tinh-huong\/|\/quet-la\//);
 });
 
 test("the cards of a desktop row fill it exactly", () => {
@@ -139,7 +138,8 @@ test("the cards of a desktop row fill it exactly", () => {
     let sum = 0;
     for (const [, attributes] of inside.matchAll(/<li([^>]*)>/g)) {
       if (attributes.includes("hidden")) continue; // "Hôm nay đọc gì?" takes a row of its own
-      const place = attributes.match(/class="(?:[LR] )?([abc])"/)?.[1] ?? "a", width = Number(attributes.match(/--wide:(\d+)%/)?.[1] ?? 34); // the very first card gets its 34% in the style sheet
+      const place = attributes.match(/class="(?:[LR] )?([abc])"/)?.[1], width = Number(attributes.match(/--wide:(\d+)%/)?.[1]);
+      if (!place) { assert.equal(sum, 0, "a card without a place has a row of its own"); continue; }
       if (place === "a") assert.equal(sum, 0, "a row starts when the last one is full");
       sum += width;
       if (place === "c") { assert.equal(sum, 100); sum = 0; }

@@ -52,6 +52,13 @@
   status = 404
   force = true
 
+# "Kèo của tuần": offline by owner decision 2026-12-27.
+[[redirects]]
+  from = "/choi/keo-tuan/*"
+  to = "/404.html"
+  status = 404
+  force = true
+
 [[headers]]
   for = "/admin/hr-shared/*"
   [headers.values]

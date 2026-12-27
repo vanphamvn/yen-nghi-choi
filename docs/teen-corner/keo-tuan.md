@@ -1,6 +1,8 @@
 # "Kèo của tuần": one dare a week
 
-Status: released 23/12/2026. The picture to keep was added after that. At `/choi/keo-tuan/`. A printed QR code will point there, so the address must not change.
+**Status: offline since 27/12/2026, by owner decision. The page answers 404 on both hosts and has no card in Góc chơi. Do not bring it back, or link to it, unless the owner asks.** It was online from 23/12/2026 at `/choi/keo-tuan/`; the picture to keep was added after that. The planned QR stand points at that address, so do not put the stand on a table while the page is offline, and do not change the address.
+
+To bring it back, if the owner asks: remove it from `.vercelignore` and `netlify.toml`, put its line back in `sitemap.xml`, and put its card, the width of the "Xạo!" card and the `#ca-dam + .games li:first-child` rule back in `choi/index.html` (all in Git: `git show 2d76010:choi/index.html`). Set `ONLINE` to `true` in `tests/keo-tuan.test.mjs`, take `keo-tuan` out of the offline lists in `tests/goc-choi.test.mjs` and `tests/search-pages.test.mjs`, and put the card back in the lists of `tests/goc-choi.test.mjs` and `tests/goc-choi.spec.mjs`.
 
 Piece B from [COVERAGE-PLAN.md](COVERAGE-PLAN.md). The owner approved the four dares. The other words on the page are not approved yet.
 
