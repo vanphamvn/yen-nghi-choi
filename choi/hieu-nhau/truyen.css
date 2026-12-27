@@ -18,7 +18,9 @@
 [data-pack=me-du-lam]{--nen:url(/choi/truyen-tranh/tranh/may.webp);--mau:#ffc2de}
 [data-pack=tai-le]{--nen:url(/choi/truyen-tranh/tranh/xay.webp);--mau:#ffbe7a}
 [data-pack=ai-noi-vay]{--nen:url(/choi/truyen-tranh/tranh/vuon.webp);--mau:#d3b8ff}
-[data-pack=sap-di-xa]{--nen:url(/choi/truyen-tranh/tranh/den.webp);--mau:#ffa58f}
+[data-pack=sap-di-xa]{--nen:url(/choi/truyen-tranh/tranh/den.webp);--mau:#ffe36e}
+[data-pack=cuoi-lop-9]{--nen:url(/choi/truyen-tranh/tranh/ban.webp);--mau:#ffe36e}
+[data-pack=nam-cuoi]{--nen:url(/choi/truyen-tranh/tranh/mai.webp);--mau:#ffa58f}
 #start .wall{--nen:url(/choi/truyen-tranh/tranh/ngay.webp);--nen-at:50% 78%}
 
 /* the menu: small panels, each in its own colour with printed dots */

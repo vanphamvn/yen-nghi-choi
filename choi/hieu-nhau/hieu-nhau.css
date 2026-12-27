@@ -36,9 +36,9 @@ h2{margin:0;font:600 clamp(24px,6.8vw,36px)/1.2 var(--serif);text-wrap:balance;c
 .card:has(.envelope:not([hidden])) .art svg{width:calc(100% - 76px);justify-self:start}
 .cut{filter:drop-shadow(-1.500px 2.500px 0 rgba(40,18,10,.26))}
 /* one colour per pack, on its card and on its questions; no two in one group are alike (see packs/all.js) */
-:is(#page,.pack)[data-pack=ban-be]{--tint:#e9cda6}:is(#page,.pack)[data-pack=than-tho]{--tint:#d8cce0}:is(#page,.pack)[data-pack=gian-nhau-roi]{--tint:#c9ced6}:is(#page,.pack)[data-pack=dung-ke-ai-nha]{--tint:#b9d6cc}:is(#page,.pack)[data-pack=lau-qua-khong-gap]{--tint:#f1c9bb}
+:is(#page,.pack)[data-pack=ban-be]{--tint:#e9cda6}:is(#page,.pack)[data-pack=than-tho]{--tint:#d8cce0}:is(#page,.pack)[data-pack=gian-nhau-roi]{--tint:#c9ced6}:is(#page,.pack)[data-pack=dung-ke-ai-nha]{--tint:#b9d6cc}:is(#page,.pack)[data-pack=lau-qua-khong-gap]{--tint:#f1c9bb}:is(#page,.pack)[data-pack=cuoi-lop-9]{--tint:#e9dc94}
 :is(#page,.pack)[data-pack=ba-me]{--tint:#eac3b4}:is(#page,.pack)[data-pack=tet]{--tint:#f3d68c}:is(#page,.pack)[data-pack=anh-chi-em]{--tint:#d3dba6}:is(#page,.pack)[data-pack=lon-roi-nha]{--tint:#c5d3ea}:is(#page,.pack)[data-pack=con-nha-nguoi-ta]{--tint:#b9d9cd}
-:is(#page,.pack)[data-pack=di-hoc]{--tint:#cfd6ac}:is(#page,.pack)[data-pack=dien-thoai]{--tint:#c2d5e3}:is(#page,.pack)[data-pack=me-du-lam]{--tint:#f1bfd0}:is(#page,.pack)[data-pack=tai-le]{--tint:#d8cfe2}:is(#page,.pack)[data-pack=ai-noi-vay]{--tint:#dcc7ae}:is(#page,.pack)[data-pack=sap-di-xa]{--tint:#f2dc9b}
+:is(#page,.pack)[data-pack=di-hoc]{--tint:#cfd6ac}:is(#page,.pack)[data-pack=dien-thoai]{--tint:#c2d5e3}:is(#page,.pack)[data-pack=me-du-lam]{--tint:#f1bfd0}:is(#page,.pack)[data-pack=tai-le]{--tint:#d8cfe2}:is(#page,.pack)[data-pack=ai-noi-vay]{--tint:#dcc7ae}:is(#page,.pack)[data-pack=sap-di-xa]{--tint:#d9cbe4}:is(#page,.pack)[data-pack=nam-cuoi]{--tint:#f2dc9b}
 @keyframes lay{from{opacity:0;transform:translateY(-16px) rotate(2deg)}}
 .options{display:grid;gap:12px}
 .option{position:relative;display:grid;align-content:center;min-height:64px;padding:10px 18px;border:0;border-radius:3px;text-align:left;font-size:18px;font-weight:600;line-height:1.35;cursor:pointer}
@@ -91,7 +91,7 @@ h2{margin:0;font:600 clamp(24px,6.8vw,36px)/1.2 var(--serif);text-wrap:balance;c
 
 /* choosing a topic */
 .packs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0;padding:0;border:0;min-width:0}
-/* sixteen packs in three groups: the tabs of a paper folder, and one group of cards at a time, so the start buttons stay in view.
+/* eighteen packs in three groups: the tabs of a paper folder, and one group of cards at a time, so the start buttons stay in view.
    "Tin hay xạo?" shares .packs and has three cards without tabs. */
 .menu{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:10px}
 .choose{justify-self:start;margin:0;padding:3px 14px;background:var(--paper);font-weight:600;transform:rotate(-1deg)}
