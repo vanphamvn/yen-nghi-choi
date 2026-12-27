@@ -20,6 +20,8 @@ Offline: a page the visitor plays. Online: a page they only watch or read, and o
 3. Put its card back. In Góc chơi: `git show 2d76010:choi/index.html` has all the cards, the four groups and the words of the page, `git show 2d76010:tests/goc-choi.test.mjs` and `git show 2d76010:tests/goc-choi.spec.mjs` their tests. A family tool: `node tools/nha-co-con.mjs the` writes the card and the sitemap line by itself (only `/goi-nuoc/` needs its sitemap line by hand).
 4. Links from other pages to it were removed too: `git show 2d76010:nha-co-con/index.html` ("Bên Góc chơi").
 
+5. The homepage button has gone to the videos, "Chuyện ở Yên", since 2026-12-27 (owner). Before that it was "Góc chơi" and opened `/choi/`. Ask the owner which one it should be; the browser tests of Xạo! and "Đi đâu đây?" that start on `/` expect a link to `/choi/` there.
+
 `robots.txt` and `vercel.json` still name the game folders on purpose: Google has to be able to visit an address to see that it is gone.
 
 ## Bring everything back

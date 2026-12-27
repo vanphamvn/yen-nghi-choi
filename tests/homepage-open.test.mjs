@@ -17,8 +17,8 @@ test("the map sits in the block that other pages link to as /#yen-ngoai-doi", ()
   assert.ok(block.includes('href="https://maps.app.goo.gl/ikdsGnpXakZt47of8"'));
 });
 
-test("the play corner and the invitation are one tap away and exist", () => {
-  for (const path of ["choi/", "soon/"]) {
+test("the videos and the invitation are one tap away and exist", () => {
+  for (const path of ["choi/chuyen-o-yen/", "soon/"]) {
     assert.ok(html.includes('href="/' + path + '"'), path);
     assert.ok(existsSync(new URL(path + "index.html", root)), path);
   }

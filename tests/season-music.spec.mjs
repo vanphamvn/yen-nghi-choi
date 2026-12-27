@@ -45,12 +45,12 @@ test("the same music plays on over three pages, and back again", async ({ page }
 test("turned off on a later page, it stops, and links go back to normal", async ({ page }) => {
   await page.goto("/?theme=nam-moi");
   await page.locator(".season-music").click();
-  await page.locator('a[href="/choi/"]').first().click();
+  await page.locator('a[href="/choi/chuyen-o-yen/"]').first().click();
   await top(page).locator(".season-music").click();
   await expect(top(page).locator(".season-music")).toHaveText("Bật nhạc");
   await expect.poll(async () => (await player(page))[0][0]).toBe("closed");
-  await top(page).locator('a[href="/choi/chuyen-o-yen/"]').first().click();
-  await expect(page).toHaveURL(/chuyen-o-yen/);
+  await top(page).locator(".top .back").click();
+  await expect(page).toHaveURL(/\/choi\/$/);
   await expect(page.locator("iframe.season-page")).toHaveCount(0);
   await expect(page.locator("h1")).toBeVisible();
 });
