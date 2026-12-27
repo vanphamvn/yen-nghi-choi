@@ -1,6 +1,6 @@
 # "Nhiệm vụ mật": a good deed nobody may notice
 
-Status: built 26/12/2026 at `/choi/nhiem-vu-mat/`. The owner approved the missions, jokes and page text on 26/12/2026. **Not released yet**: no page links to it, and no real teenager has tried it. It has a `noindex` tag and is not in `sitemap.xml`.
+Status: built 26/12/2026 at `/choi/nhiem-vu-mat/`. The owner approved the missions, jokes and page text on 26/12/2026. The owner said to publish it on 27/12/2026, with its card in "Đi một mình". No real teenager has tried it.
 
 For one teenager at home. Draw one mission, do it without the family noticing. Getting caught means losing.
 
@@ -73,12 +73,7 @@ Other words on the page:
 - Without JavaScript: Trò này cần JavaScript để chạy.
 - For search and shared links: Nhiệm vụ mật: rút một việc nhỏ trong nhà, làm xong mà không ai hay. Bị bắt gặp là thua.
 
-Suggested card in Góc chơi (confirm with the owner when it is added), group "Đi một mình": **Nhiệm vụ mật** · Một việc nhỏ trong nhà. Làm sao đừng ai hay.
-
-## To release it
-1. The owner says yes to publishing.
-2. Take the `noindex` line out of `index.html` and add `/choi/nhiem-vu-mat/` to `sitemap.xml`. A test asks for both together.
-3. Add the card to `choi/index.html` and to `GROUPS` in `tests/goc-choi.test.mjs`.
+Card in Góc chơi (shown to the owner before the yes to publish, 27/12/2026), group "Đi một mình": **Nhiệm vụ mật** · Một việc nhỏ trong nhà. Làm sao đừng ai hay.
 
 ## Checks
 - `node --test tests/nhiem-vu-mat.test.mjs`
