@@ -45,6 +45,7 @@ for (const [width, height] of [[320, 640], [360, 800], [390, 844], [768, 1024], 
 test("every video plays, in order, and the last one leads back to the first", async ({ page }) => {
   await page.goto(PAGE);
   const ids = await page.locator("[data-video]").evaluateAll(all => all.map(a => a.dataset.video));
+  test.setTimeout(30_000 + ids.length * 3_000); // one test plays them all; plays() still gives each video 15 seconds
   await card(page, ids[0]).click();
   for (const [n, id] of ids.entries()) {
     await plays(page);
@@ -140,7 +141,7 @@ test("the music of the page before stops too, when this page lies in its frame",
 test("without scripts a card is a plain link to its video", async ({ browser, baseURL }) => {
   const context = await browser.newContext({ baseURL, javaScriptEnabled: false }), page = await context.newPage();
   await page.goto(PAGE);
-  await expect(page.locator("[data-video]")).toHaveCount(28);
+  await expect(page.locator("[data-video]")).toHaveCount(31);
   expect((await context.request.get(await card(page, "may-con-gau").getAttribute("href"))).headers()["content-type"]).toBe("video/mp4");
   await context.close();
 });

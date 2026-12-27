@@ -1,7 +1,11 @@
-/* Chuyện ở Yên: 28 short videos made on photos of the café. Cards and player come from /choi/chua-ai-chi/chua-ai-chi.css. */
+/* Chuyện ở Yên: short videos made on photos of the café. Cards and player come from /choi/chua-ai-chi/chua-ai-chi.css. */
 .wall{--nen:url(/choi/chuyen-o-yen/san.webp);--nen-at:50% 62%}
 /* these covers have no white frame, and their words stand high or low, so they show more of the picture; --cat moves the crop */
 .card img{width:100%;margin:0;aspect-ratio:3/4;object-position:50% var(--cat,22%)}
-/* 28 videos fill every row with 2, 4 or 7 beside each other */
-@media (min-width:600px){.videos{grid-template-columns:repeat(4,minmax(0,1fr))}.card b{padding:8px 10px 6px;font-size:18px}}
-@media (min-width:1000px){.videos{grid-template-columns:repeat(7,minmax(0,1fr))}}
+/* 2, 4 or 7 beside each other. A last row that is not full stands in the middle: every card is two columns wide, so a row can move by half a card.
+   :nth-child(7n+1):nth-last-child(3) = the first card of a last row of three. */
+.videos{grid-template-columns:repeat(4,minmax(0,1fr))}.videos>li{grid-column-end:span 2}
+@media (max-width:599.98px){.videos>li:nth-child(2n+1):nth-last-child(1){grid-column-start:2}}
+@media (min-width:600px){.videos{grid-template-columns:repeat(8,minmax(0,1fr))}.card b{padding:8px 10px 6px;font-size:18px}}
+@media (min-width:600px) and (max-width:999.98px){.videos>li:nth-child(4n+1):nth-last-child(3){grid-column-start:2}.videos>li:nth-child(4n+1):nth-last-child(2){grid-column-start:3}.videos>li:nth-child(4n+1):nth-last-child(1){grid-column-start:4}}
+@media (min-width:1000px){.videos{grid-template-columns:repeat(14,minmax(0,1fr))}.videos>li:nth-child(7n+1):nth-last-child(6){grid-column-start:2}.videos>li:nth-child(7n+1):nth-last-child(5){grid-column-start:3}.videos>li:nth-child(7n+1):nth-last-child(4){grid-column-start:4}.videos>li:nth-child(7n+1):nth-last-child(3){grid-column-start:5}.videos>li:nth-child(7n+1):nth-last-child(2){grid-column-start:6}.videos>li:nth-child(7n+1):nth-last-child(1){grid-column-start:7}}
