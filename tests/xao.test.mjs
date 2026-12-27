@@ -3,6 +3,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync, statSync, readdirSync } from "node:fs";
 import L from "../choi/xao/rules.js";
+import { offline } from "../tools/offline.mjs";
 
 const root = new URL("../", import.meta.url), read = p => readFileSync(new URL(p, root), "utf8");
 // mulberry32: the same games on every run. A plain linear generator is too regular here and favours one seat.
@@ -64,6 +65,6 @@ test("games end, and no seat has a clear advantage", () => {
 test("nothing is stored or sent, and the play corner links here", () => {
   const all = ["index.html", "game.js", "art.js", "rules.js"].map(f => read("choi/xao/" + f)).join("\n");
   assert.doesNotMatch(all, /localStorage|sessionStorage|document\.cookie|indexedDB|fetch\(|XMLHttpRequest|sendBeacon|WebSocket/);
-  assert.ok(read("choi/xao/index.html").includes('href="/choi/"')); assert.ok(read("choi/index.html").includes('href="/choi/xao/"'));
+  assert.ok(read("choi/xao/index.html").includes('href="/choi/"')); assert.equal(read("choi/index.html").includes('href="/choi/xao/"'), !offline("/choi/xao/"));
   for (const f of readdirSync(new URL("choi/xao/anh/", root))) assert.ok(statSync(new URL("choi/xao/anh/" + f, root)).size < 200_000, f);
 });

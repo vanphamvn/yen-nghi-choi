@@ -4,3 +4,37 @@
 /tinh-huong
 # "Đi đâu đây?", offline by owner decision 2026-12-26 ("keep game Xạo only"). How to bring it back: docs/teen-corner/di-dau-day.md
 /choi/di-dau-day
+# All games, offline by owner decision 2026-12-27. What stays online, and how to bring a game back: docs/OFFLINE.md
+/choi/keo-tuan
+/choi/xao
+/choi/co-ai-thay
+/choi/do-tao-di
+/choi/tin-hay-xao
+/choi/mot-tuan
+/choi/sau-tam-hinh
+/choi/con-som-chan
+/choi/nho-may
+/choi/lam-thu
+/choi/doc-sach
+/choi/nhiem-vu-mat
+/tim-khac
+/meo-ngu
+/ve-mai
+/quet-la
+/doc-gi
+/goi-nuoc
+/nha-co-con/day-lai
+/nha-co-con/di-cho
+/nha-co-con/don-com
+/nha-co-con/li-xi
+/nha-co-con/lo-bua-com
+/nha-co-con/soan-cap
+/docs/yen-lab
+/trang-chu.html
+/choi/hieu-nhau/*
+/choi/xin/*
+# used by /choi/nhan-thay-co/, which stays online
+!/choi/hieu-nhau/hieu-nhau.css
+!/choi/xin/xin.css
+!/choi/xin/chung.js
+!/choi/xin/hinh.js

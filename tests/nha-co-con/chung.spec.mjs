@@ -33,7 +33,7 @@ const report = page => page.evaluate(() => {
 });
 const fine = { wide: 0, outside: [], small: [], tiny: [], bubble: true };
 
-for (const it of tools().filter(it => !live || !it.draft)) {
+for (const it of tools().filter(it => !live || !it.draft && !it.offline)) {
   const path = "/" + it.folder;
   for (const [width, height] of [[320, 640], [360, 740], [390, 844], [768, 1024], [1440, 900]]) {
     test(`${it.title} fits at ${width}, in every step`, async ({ page }) => {

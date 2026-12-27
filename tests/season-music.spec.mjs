@@ -19,19 +19,19 @@ test.afterEach(({ page }) => { expect(page.problems).toEqual([]); });
 test("the same music plays on over three pages, and back again", async ({ page }) => {
   await page.goto("/choi/?theme=noel");
   await page.locator(".season-music").click();
-  await page.locator('a[href="/choi/hieu-nhau/"]').first().click();
+  await page.locator('a[href="/choi/chuyen-o-yen/"]').first().click();
   await expect(top(page).locator(".season-music")).toHaveText("Tắt nhạc");
-  await expect.poll(() => path(page)).toBe("/choi/hieu-nhau/");
-  await expect(page).toHaveTitle(/Hiểu nhau/);
-  await top(page).locator("#hub").click();
+  await expect.poll(() => path(page)).toBe("/choi/chuyen-o-yen/");
+  await expect(page).toHaveTitle(/Chuyện ở Yên/);
+  await top(page).locator(".top .back").click();
   await expect.poll(() => path(page)).toBe("/choi/");
-  await top(page).locator('a[href="/choi/doc-sach/"]').first().click();
-  await expect.poll(() => path(page)).toBe("/choi/doc-sach/");
+  await top(page).locator('a[href="/choi/chua-ai-chi/"]').first().click();
+  await expect.poll(() => path(page)).toBe("/choi/chua-ai-chi/");
   const [[state, time], ...more] = await player(page);
   expect([state, more]).toEqual(["running", []]);
   await page.waitForTimeout(300);
   expect((await player(page))[0][1]).toBeGreaterThan(time);
-  for (const at of ["/choi/", "/choi/hieu-nhau/"]) { await back(page); await expect.poll(() => path(page)).toBe(at); await expect(top(page).locator(".season-music")).toHaveText("Tắt nhạc"); }
+  for (const at of ["/choi/", "/choi/chuyen-o-yen/"]) { await back(page); await expect.poll(() => path(page)).toBe(at); await expect(top(page).locator(".season-music")).toHaveText("Tắt nhạc"); }
   await back(page);
   await expect(page.locator("iframe.season-page")).toHaveCount(0);
   await expect(page.locator(".season-music")).toHaveText("Tắt nhạc");
@@ -49,21 +49,21 @@ test("turned off on a later page, it stops, and links go back to normal", async 
   await top(page).locator(".season-music").click();
   await expect(top(page).locator(".season-music")).toHaveText("Bật nhạc");
   await expect.poll(async () => (await player(page))[0][0]).toBe("closed");
-  await top(page).locator('a[href="/choi/mot-tuan/"]').first().click();
-  await expect(page).toHaveURL(/mot-tuan/);
+  await top(page).locator('a[href="/choi/chuyen-o-yen/"]').first().click();
+  await expect(page).toHaveURL(/chuyen-o-yen/);
   await expect(page.locator("iframe.season-page")).toHaveCount(0);
-  await expect(page.locator("#page")).toBeVisible();
+  await expect(page.locator("h1")).toBeVisible();
 });
 
 test("reloading a page on top shows that page, and back still works", async ({ page }) => {
   await page.goto("/choi/?theme=noel");
   await page.locator(".season-music").click();
-  await page.locator('a[href="/choi/mot-tuan/"]').first().click();
-  await expect.poll(() => path(page)).toBe("/choi/mot-tuan/");
-  await expect(page).toHaveTitle(/tuần/);
+  await page.locator('a[href="/choi/chuyen-o-yen/"]').first().click();
+  await expect.poll(() => path(page)).toBe("/choi/chuyen-o-yen/");
+  await expect(page).toHaveTitle(/Chuyện ở Yên/);
   await page.reload();
   await expect(page.locator("iframe.season-page")).toHaveCount(0);
-  await expect(page.locator("h1")).toContainText("tuần");
+  await expect(page.locator("h1")).toHaveText("Chuyện ở Yên");
   await back(page);
   await expect.poll(() => path(page)).toBe("/choi/");
   await expect(page.locator("h1")).toHaveAttribute("aria-label", "Góc chơi");
@@ -77,7 +77,7 @@ test("the music rests during the invitation, and links work as before without mu
   await back(page);
   await expect.poll(async () => (await player(page))[0][0]).toBe("running");
   await page.locator(".season-music").click();
-  await page.locator('a[href="/choi/tin-hay-xao/"]').first().click();
-  await expect(page).toHaveURL(/tin-hay-xao/);
+  await page.locator('a[href="/choi/chua-ai-chi/"]').first().click();
+  await expect(page).toHaveURL(/chua-ai-chi/);
   await expect(page.locator("iframe.season-page")).toHaveCount(0);
 });

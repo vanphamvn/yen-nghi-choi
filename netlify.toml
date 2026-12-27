@@ -52,6 +52,206 @@
   status = 404
   force = true
 
+# All games: offline by owner decision 2026-12-27, the same list as in .vercelignore. See docs/OFFLINE.md
+# These four files come first: /choi/nhan-thay-co/ stays online and uses them.
+[[redirects]]
+  from = "/choi/hieu-nhau/hieu-nhau.css"
+  to = "/choi/hieu-nhau/hieu-nhau.css"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/choi/xin/xin.css"
+  to = "/choi/xin/xin.css"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/choi/xin/chung.js"
+  to = "/choi/xin/chung.js"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/choi/xin/hinh.js"
+  to = "/choi/xin/hinh.js"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/choi/keo-tuan/*"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/choi/xao/*"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/choi/co-ai-thay/*"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/choi/do-tao-di/*"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/choi/tin-hay-xao/*"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/choi/mot-tuan/*"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/choi/sau-tam-hinh/*"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/choi/con-som-chan/*"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/choi/nho-may/*"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/choi/lam-thu/*"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/choi/doc-sach/*"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/choi/nhiem-vu-mat/*"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/tim-khac/*"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/meo-ngu/*"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/ve-mai/*"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/quet-la/*"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/doc-gi/*"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/goi-nuoc/*"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/nha-co-con/day-lai/*"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/nha-co-con/di-cho/*"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/nha-co-con/don-com/*"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/nha-co-con/li-xi/*"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/nha-co-con/lo-bua-com/*"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/nha-co-con/soan-cap/*"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/docs/yen-lab/*"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/choi/hieu-nhau/*"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/choi/xin/*"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/trang-chu.html"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/trang-chu"
+  to = "/404.html"
+  status = 404
+  force = true
+
 [[headers]]
   for = "/admin/hr-shared/*"
   [headers.values]

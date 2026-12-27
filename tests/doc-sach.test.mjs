@@ -3,13 +3,14 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync, existsSync } from "node:fs";
+import { offline } from "../tools/offline.mjs";
 
 const root = new URL("../", import.meta.url);
 const read = path => readFileSync(new URL(path, root), "utf8");
 
 test("play corner and shelf link to each other, and the shelf holds only books that exist", () => {
   const shelf = read("choi/doc-sach/index.html");
-  assert.ok(read("choi/index.html").includes('href="/choi/doc-sach/"'), "play corner to shelf");
+  assert.equal(read("choi/index.html").includes('href="/choi/doc-sach/"'), !offline("/choi/doc-sach/"), "play corner to shelf");
   assert.ok(shelf.includes('href="/choi/"'), "shelf to play corner");
   const books = [...shelf.matchAll(/class="book" href="\/([^"]+)"/g)].map(([, path]) => path);
   assert.deepEqual(books, Object.keys(PLAYABLE).map(name => "choi/doc-sach/" + name + "/"));

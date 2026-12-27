@@ -3,6 +3,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
+import { offline } from "../tools/offline.mjs";
 
 const src = readFileSync(new URL("../doc-gi/sach.js", import.meta.url), "utf8");
 const html = readFileSync(new URL("../doc-gi/index.html", import.meta.url), "utf8");
@@ -54,6 +55,7 @@ test("one switch hides the game: the page shows a waiting line, and the play cor
   assert.equal(typeof win.YEN_SACH_AN, "boolean", "sach.js sets YEN_SACH_AN");
   assert.ok(html.includes("if (window.YEN_SACH_AN)") && html.includes('id="wait" hidden'), "the page has a waiting line it shows when hidden");
   assert.ok(/\.an \.shelfwrap,[^{]*\{display:none\}/.test(html), "the shelf, the button and the questions disappear when hidden");
+  if (offline("/doc-gi/")) return; // no card at all
   const hub = readFileSync(new URL("../choi/index.html", import.meta.url), "utf8");
   assert.ok(hub.includes('<li id="card-doc-gi" hidden>'), "the card is hidden unless the switch says otherwise");
   assert.ok(hub.includes("window.YEN_SACH_AN === false"), "the play corner reads the same switch");

@@ -41,8 +41,8 @@ for (const it of all) {
   const name = it.folder.split("/").at(-2);
 
   test(`${it.title}: a draft stays hidden, a published tool has its card`, () => {
-    assert.equal(hub.includes(`href="/${it.folder}"`), !it.draft);
-    assert.equal(map.includes(`https://yencafeday.com/${it.folder}<`), !it.draft);
+    assert.equal(hub.includes(`href="/${it.folder}"`), !it.draft && !it.offline);
+    assert.equal(map.includes(`https://yencafeday.com/${it.folder}<`), !it.draft && !it.offline);
     assert.ok(["nho", "hoc", "lon"].includes(it.group) && it.words && it.age);
     if (!it.draft) assert.ok(!words.includes("@@"), "unfinished words");
   });
