@@ -2,7 +2,7 @@
 
 31 short videos (22 to 32 seconds) made on photos of the café: `/choi/chuyen-o-yen/`. The owner asked to put the first ones online on 25 December 2026 and eight more on 26 December 2026.
 
-**Three wait for the owner's approval (made 26 December 2026): "Nó đi làm rồi", "Máy chung với má", "Một tập nữa thôi".** Do not publish them before the owner has said yes to the videos and their wording. All words are in `chuyen-o-yen-ba-video-moi.md`. The test keeps them in their own list, `CHO_DUYET`.
+**"Nó đi làm rồi", "Máy chung với má" and "Một tập nữa thôi" (made 26 December 2026): the owner approved the videos and their words on 27 December 2026.** All words are in `chuyen-o-yen-ba-video-moi.md`. Nobody has checked their sound by ear, and no real teenagers have seen them.
 
 **Status of the other 28: online by the owner's request. Nobody has checked the sound by ear or the wording with real teenagers yet. The page's own words (title, card, written versions) were not approved line by line.**
 

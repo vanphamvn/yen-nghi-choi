@@ -1,6 +1,6 @@
 # Chuyện ở Yên: the words of three new videos
 
-**Status: waiting for the owner's approval. The owner has not seen this wording yet.** Nobody has checked the sound by ear, and no real teenagers have seen the videos.
+**Status: the owner approved the three videos and their words on 27 December 2026.** Nobody has checked the sound by ear, and no real teenagers have seen the videos.
 
 Same rules as the other videos (`chuyen-o-yen.md`): a teenager's eyes are the camera, the place is a real photo of Yên, hands and things are drawn. No faces, no people, no animals, no prices, no real brands or shows. No lesson at the end.
 

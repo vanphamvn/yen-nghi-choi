@@ -29,11 +29,10 @@ test("videos stay light enough for a phone, and start before they are fully load
 // The owner asked to put these online on 25/12/2026, and to keep the five thank-you videos ("cam-on") offline.
 // "Đi đâu đây?" was taken down on 26/12/2026, because its game is offline too.
 // Eight more came on 26/12/2026 ("Put all online").
-// The three of CHO_DUYET were made on 26/12/2026. The owner has not approved their wording yet: move a name up only after the owner says so.
-const CHO_DUYET = ["may-chung-voi-ma", "mot-tap-nua", "no-di-lam-roi"];
-test("the 28 videos the owner released, three that wait for the owner's approval, and no thank-you video", () => {
-  assert.deepEqual(ids.filter(id => CHO_DUYET.includes(id)).sort(), CHO_DUYET);
-  assert.deepEqual(ids.filter(id => !CHO_DUYET.includes(id)).sort(), ["ai-ngoi-day", "ba-dua-ke", "ban-cu", "ban-ke-ben", "cai-ghe", "cho-cai-cong", "chup-gium", "coi-guong", "con-gi-day", "day-hay-keo", "doan-coi", "dung-quay-lai", "goi-nuoc", "hoc-nhom", "ma-hoi", "mat-cai-gi", "may-con-gau", "may-len-ghe", "mua-roi", "nang-dep", "ne-nang", "nhu-cu", "pin-4", "quat-quay", "sang-chieu", "ten-cho-cay", "toi-som", "xao"]);
+// "Nó đi làm rồi", "Máy chung với má" and "Một tập nữa thôi" were approved, videos and words, on 27/12/2026.
+// A new video joins this list only after the owner has said yes to it.
+test("only the 31 videos the owner approved, and no thank-you video", () => {
+  assert.deepEqual([...ids].sort(), ["ai-ngoi-day", "ba-dua-ke", "ban-cu", "ban-ke-ben", "cai-ghe", "cho-cai-cong", "chup-gium", "coi-guong", "con-gi-day", "day-hay-keo", "doan-coi", "dung-quay-lai", "goi-nuoc", "hoc-nhom", "ma-hoi", "mat-cai-gi", "may-chung-voi-ma", "may-con-gau", "may-len-ghe", "mot-tap-nua", "mua-roi", "nang-dep", "ne-nang", "nhu-cu", "no-di-lam-roi", "pin-4", "quat-quay", "sang-chieu", "ten-cho-cay", "toi-som", "xao"]);
   assert.doesNotMatch(html, /cam-on|tri ân/i);
 });
 
