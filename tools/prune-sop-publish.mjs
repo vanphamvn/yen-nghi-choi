@@ -1,4 +1,4 @@
-// Netlify checkout only: prune the published /sop tree. Source stays in Git.
+// Hosting build checkout only: prune the published /sop tree. Source stays in Git.
 import { readdirSync, rmSync, statSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import path from "node:path";
@@ -18,7 +18,7 @@ export function pruneSop(root) {
   for(const slug of SHIFT_SLUGS)for(const e of readdirSync(path.join(c,slug)))if(e!=="index.html")rmSync(path.join(c,slug,e),{recursive:true,force:true});
 }
 if(process.argv[1]&&path.resolve(process.argv[1])===fileURLToPath(import.meta.url)){
-  if(process.env.NETLIFY!=="true")throw Error("Refusing to prune source outside Netlify build checkout");
+  if(process.env.NETLIFY!=="true"&&process.env.VERCEL!=="1")throw Error("Refusing to prune source outside hosting build checkout");
   pruneSop(fileURLToPath(new URL("../",import.meta.url)));
   console.log("SOP publish allowlist: 7 employee HTML pages.");
 }
