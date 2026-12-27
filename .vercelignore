@@ -67,3 +67,8 @@
 !/sop/checklist/chu-quan
 /sop/checklist/chu-quan/*
 !/sop/checklist/chu-quan/index.html
+
+# Menu ingredient readiness checklist; not a recipe or inventory publication.
+!/sop/checklist/nguyen-lieu
+/sop/checklist/nguyen-lieu/*
+!/sop/checklist/nguyen-lieu/index.html
