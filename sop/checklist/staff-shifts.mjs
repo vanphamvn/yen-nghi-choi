@@ -40,12 +40,12 @@ export const STAFF_SHIFTS = [
       },
       {
         "id": "t-2-2",
-        "label": "Làm trà đá bằng trà mới hoặc cốt trà còn hạn, có nhãn và được bảo quản đúng SOP; ưu tiên bình còn ít hoặc hết hạn sớm nhất nhưng vẫn còn hạn. Không dùng trà đã ủ 5 ngày hoặc quá hạn",
+        "label": "Làm trà đá bằng cốt trà đá chuyên dùng, còn hạn và bảo quản đúng quy định; báo chủ quán nếu thiếu",
         "group": "Trà đá và nguyên liệu"
       },
       {
         "id": "t-2-3",
-        "label": "Cho đá sạch và trà vào bình đã vệ sinh",
+        "label": "Cho đá sạch và trà đá đã pha vào bình đã vệ sinh",
         "group": "Trà đá và nguyên liệu"
       },
       {
@@ -146,7 +146,7 @@ export const STAFF_SHIFTS = [
       },
       {
         "id": "t-1-0",
-        "label": "Kiểm tra đá, trà đá và lá trang trí; bổ sung nếu cần",
+        "label": "Kiểm tra đá, trà đá và lá trang trí; bổ sung trà đá bằng cốt trà đá còn hạn nếu cần",
         "group": "Bàn giao nguyên liệu"
       },
       {
@@ -197,7 +197,7 @@ export const STAFF_SHIFTS = [
       },
       {
         "id": "t-1-0",
-        "label": "Kiểm tra đá bi, đá viên và trà đá; bổ sung nếu thiếu bằng nguyên liệu còn hạn",
+        "label": "Kiểm tra đá bi, đá viên và trà đá; bổ sung trà đá bằng cốt trà đá còn hạn nếu cần",
         "group": "Nguyên liệu"
       },
       {
@@ -283,7 +283,7 @@ export const STAFF_SHIFTS = [
       },
       {
         "id": "t-1-0",
-        "label": "Kiểm tra đá, trà đá, lá trang trí; bổ sung theo nhu cầu ca tối",
+        "label": "Kiểm tra đá, trà đá, lá trang trí; bổ sung trà đá bằng cốt trà đá còn hạn theo nhu cầu ca tối",
         "group": "Chuẩn bị ca tối"
       },
       {
@@ -329,7 +329,7 @@ export const STAFF_SHIFTS = [
       },
       {
         "id": "t-1-0",
-        "label": "Kiểm tra đá, trà đá, lá trang trí; bổ sung nếu thiếu bằng nguyên liệu còn hạn",
+        "label": "Kiểm tra đá, trà đá, lá trang trí; bổ sung trà đá bằng cốt trà đá còn hạn nếu cần",
         "group": "Chuẩn bị phục vụ"
       },
       {
