@@ -102,6 +102,7 @@ const GROUPS = {
     ["/tim-khac/", "Tìm điểm khác nhau", "10 bộ hình giấy, mỗi bộ 5 điểm khác nhau."],
     ["/choi/lam-thu/", "Làm thử một ca", "Lớn lên làm gì? Vô làm thử coi."],
     ["/choi/doc-sach/", "Sách này chơi được", "Mỗi cuốn một trò. Khỏi đọc trước."],
+    ["/choi/nhiem-vu-mat/", "Nhiệm vụ mật", "Một việc nhỏ trong nhà. Làm sao đừng ai hay."],
     ["/meo-ngu/", "Mèo ngủ ở đâu?", "Con mèo trốn trong quán. Tìm thử coi."],
     ["/ve-mai/", "Vẽ lên mái nhà Yên", "Mái trắng như tờ giấy. Vẽ rồi bay lên nhìn."],
     ["/doc-gi/", "Hôm nay đọc gì?", "Lắc kệ sách, rớt ra một cuốn."]]],
@@ -118,8 +119,8 @@ test("every card is in exactly one group, with its link and words, and none is l
     assert.deepEqual(cardsIn(inside), cards, name);
   }
   const all = cardsIn(hub).map(([href]) => href);
-  assert.equal(all.length, 19, "no card outside a group");
-  assert.equal(new Set(all).size, 19, "no card twice");
+  assert.equal(all.length, 20, "no card outside a group");
+  assert.equal(new Set(all).size, 20, "no card twice");
   for (const href of all) assert.ok(existsSync(new URL(".." + href + "index.html", import.meta.url)), href);
 });
 
