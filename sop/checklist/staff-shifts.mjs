@@ -94,8 +94,13 @@ export const STAFF_SHIFTS = [
         "group": "Sẵn sàng phục vụ"
       },
       {
-        "id": "t-4-2",
-        "label": "Kiểm tra ly, nắp, ống hút, bao mang đi",
+        "id": "supplies-takeaway",
+        "label": "Chuẩn bị đủ ly, nắp, muỗng, ống hút và bao mang đi; bổ sung nếu thiếu, báo chủ quán nếu hết",
+        "group": "Sẵn sàng phục vụ"
+      },
+      {
+        "id": "supplies-dinein-straws",
+        "label": "Cắt ống hút dùng tại quán theo kích thước phù hợp; dùng kéo sạch và bảo quản trong hộp sạch",
         "group": "Sẵn sàng phục vụ"
       },
       {
@@ -206,8 +211,18 @@ export const STAFF_SHIFTS = [
         "group": "Nguyên liệu"
       },
       {
-        "id": "t-1-3",
-        "label": "Kiểm tra lá trang trí, ly, nắp, ống hút và bao mang đi",
+        "id": "t-1-3-leaves",
+        "label": "Kiểm tra và bổ sung lá trang trí sạch",
+        "group": "Nguyên liệu"
+      },
+      {
+        "id": "supplies-takeaway",
+        "label": "Chuẩn bị đủ ly, nắp, muỗng, ống hút và bao mang đi; bổ sung nếu thiếu, báo chủ quán nếu hết",
+        "group": "Nguyên liệu"
+      },
+      {
+        "id": "supplies-dinein-straws",
+        "label": "Cắt ống hút dùng tại quán theo kích thước phù hợp; dùng kéo sạch và bảo quản trong hộp sạch",
         "group": "Nguyên liệu"
       },
       {
@@ -323,8 +338,13 @@ export const STAFF_SHIFTS = [
         "group": "Chuẩn bị phục vụ"
       },
       {
-        "id": "t-1-2",
-        "label": "Bổ sung ly, nắp, ống hút, bao mang đi; báo quản lý nếu sắp hết",
+        "id": "supplies-takeaway",
+        "label": "Chuẩn bị đủ ly, nắp, muỗng, ống hút và bao mang đi; bổ sung nếu thiếu, báo chủ quán nếu hết",
+        "group": "Chuẩn bị phục vụ"
+      },
+      {
+        "id": "supplies-dinein-straws",
+        "label": "Cắt ống hút dùng tại quán theo kích thước phù hợp; dùng kéo sạch và bảo quản trong hộp sạch",
         "group": "Chuẩn bị phục vụ"
       },
       {
