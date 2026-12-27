@@ -173,11 +173,6 @@ export const STAFF_SHIFTS = [
         "id": "t-2-2",
         "label": "Bàn giao công việc cho người nhận ca; báo chủ quán nếu chưa có người nhận",
         "group": "Kết ca và bàn giao"
-      },
-      {
-        "id": "t-2-3",
-        "label": "Không tự tắt thiết bị vận hành hoặc đóng cửa quán khi bàn giao",
-        "group": "Kết ca và bàn giao"
       }
     ]
   },
