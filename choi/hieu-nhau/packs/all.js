@@ -16,9 +16,11 @@ import hobbies from "./me-du-lam.js";
 import skills from "./tai-le.js";
 import rules from "./ai-noi-vay.js";
 import leaving from "./sap-di-xa.js";
+import nine from "./cuoi-lop-9.js";
+import lastYear from "./nam-cuoi.js";
 
 export const GROUPS = [
-  { title: "Với bạn", packs: [friends, venting, quarrel, secrets, longTime] },
-  { title: "Ở nhà", packs: [parents, tet, siblings, growing, othersChild] },
-  { title: "Chuyện mình", packs: [school, phone, hobbies, skills, rules, leaving] }
+  { title: "Với bạn", packs: [friends, venting, quarrel, secrets, longTime, nine] },
+  { title: "Ở nhà", packs: [parents, tet, siblings, growing, othersChild, leaving] },
+  { title: "Chuyện mình", packs: [school, lastYear, phone, hobbies, skills, rules] }
 ];
