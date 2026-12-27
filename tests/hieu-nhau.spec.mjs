@@ -35,9 +35,9 @@ async function check(page, width, name) {
 
 // The menu: its groups, and the packs in each. Tết is on show at the date above.
 const MENU = [
-  ["Với bạn", ["Bạn bè", "Than thở", "Giận nhau rồi", "Đừng kể ai nha", "Lâu quá không gặp"]],
-  ["Ở nhà", ["Ba mẹ", "Tết", "Anh chị em", "Lớn rồi nha", "Con nhà người ta"]],
-  ["Chuyện mình", ["Đi học", "Điện thoại", "Mê dữ lắm", "Tài lẻ", "Ai nói vậy?", "Sắp đi xa"]]
+  ["Với bạn", ["Bạn bè", "Than thở", "Giận nhau rồi", "Đừng kể ai nha", "Lâu quá không gặp", "Cuối lớp 9"]],
+  ["Ở nhà", ["Ba mẹ", "Tết", "Anh chị em", "Lớn rồi nha", "Con nhà người ta", "Sắp đi xa"]],
+  ["Chuyện mình", ["Đi học", "Năm cuối", "Điện thoại", "Mê dữ lắm", "Tài lẻ", "Ai nói vậy?"]]
 ];
 async function pick(page, name) {
   await page.locator(".group", { hasText: MENU.find(([, packs]) => packs.includes(name))[0] }).click();
@@ -255,7 +255,7 @@ test("keyboard only, with reduced motion", async ({ page, browserName }) => {
   await expect(page.getByRole("radio", { name: "Đi học" })).toBeChecked();
   await page.keyboard.press(tab);
   await page.keyboard.press("ArrowRight");
-  await expect(page.getByRole("radio", { name: "Điện thoại" })).toBeChecked();
+  await expect(page.getByRole("radio", { name: "Năm cuối" })).toBeChecked();
   await page.keyboard.press("ArrowLeft");
   await page.keyboard.press(tab);
   await page.keyboard.press("Enter");
@@ -421,6 +421,32 @@ test("with the leaving pack, playing alone means guessing a close friend, and th
   await page.locator("#try").click();
   await expect(page).toHaveURL(/doc-sach\/range\/$/);
   await expect(page.locator("h1")).toHaveText("Range");
+});
+
+test("with the Cuối lớp 9 pack, playing alone means guessing a close friend, and the end opens its book", async ({ page }) => {
+  await page.goto(URL_PATH);
+  await pick(page, "Cuối lớp 9");
+  await page.locator("#one").click();
+  await answer(page, [0, 0, 0, 0, 0, 0]);
+  await expect(page.locator("#who")).toHaveText("Còn đứa bạn thân thì chọn gì? Đoán thử.");
+  await answer(page, [1, 1, 1, 1, 1, 1]);
+  await expect(page.locator("#end")).toContainText("Đoán đứa bạn chọn: Khi nào nhớ thì gặp");
+  await page.locator("#try").click();
+  await expect(page).toHaveURL(/doc-sach\/youre-not-listening\/$/);
+  await expect(page.locator("h1")).toHaveText("You're Not Listening");
+});
+
+test("with the Năm cuối pack, playing alone means guessing a close friend, and the end opens its book", async ({ page }) => {
+  await page.goto(URL_PATH);
+  await pick(page, "Năm cuối");
+  await page.locator("#one").click();
+  await answer(page, [0, 0, 0, 0, 0, 0]);
+  await expect(page.locator("#who")).toHaveText("Còn đứa bạn thân thì chọn gì? Đoán thử.");
+  await answer(page, [1, 1, 1, 1, 1, 1]);
+  await expect(page.locator("#end")).toContainText("Đoán đứa bạn chọn: Mời má ăn chung");
+  await page.locator("#try").click();
+  await expect(page).toHaveURL(/doc-sach\/the-ritual-effect\/$/);
+  await expect(page.locator("h1")).toHaveText("The Ritual Effect");
 });
 
 // Safety: a pack about keeping secrets must always say, in full, that danger goes straight to an adult.

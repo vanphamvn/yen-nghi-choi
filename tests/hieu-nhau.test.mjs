@@ -19,6 +19,8 @@ import quarrel from "../choi/hieu-nhau/packs/gian-nhau-roi.js";
 import hobbies from "../choi/hieu-nhau/packs/me-du-lam.js";
 import rules from "../choi/hieu-nhau/packs/ai-noi-vay.js";
 import leaving from "../choi/hieu-nhau/packs/sap-di-xa.js";
+import nine from "../choi/hieu-nhau/packs/cuoi-lop-9.js";
+import lastYear from "../choi/hieu-nhau/packs/nam-cuoi.js";
 import { GROUPS } from "../choi/hieu-nhau/packs/all.js";
 import { PICTURES, branch } from "../choi/hieu-nhau/art.js";
 import { tally, endingIndex, nextToGuess, onShow, souvenirText } from "../choi/hieu-nhau/rules.js";
@@ -28,7 +30,7 @@ const root = new URL("../", import.meta.url);
 const read = path => readFileSync(new URL(path, root), "utf8");
 const dir = "choi/hieu-nhau/";
 // in the order of the document
-const ALL = [friends, school, phone, parents, tet, venting, othersChild, longTime, skills, secrets, growing, siblings, quarrel, hobbies, rules, leaving];
+const ALL = [friends, school, phone, parents, tet, venting, othersChild, longTime, skills, secrets, growing, siblings, quarrel, hobbies, rules, leaving, nine, lastYear];
 const FILES = ["index.html", "game.js", "rules.js", "art.js", "hieu-nhau.css", "packs/all.js", ...ALL.map(pack => "packs/" + pack.id + ".js")].map(name => dir + name).concat("choi/ky-niem.js");
 
 test("every pack says exactly what the document says", () => {
@@ -287,6 +289,26 @@ test("the leaving pack treats going and staying alike, assumes no university, an
   }
   for (const ending of leaving.endings) assert.ok(ending.length <= 52, ending);
   assert.ok(leaving.idea.length <= 110);
+});
+
+test("the two exam-year packs give no marks, no school names and no advice, and every line fits its paper", () => {
+  const doc = read("docs/teen-corner/hieu-nhau-packs.md");
+  for (const [pack, number, code] of [[nine, 17, "CL"], [lastYear, 18, "NC"]]) {
+    const section = doc.split("## Pack " + number + ": " + pack.title + "\n")[1].split(/^## /m)[0];
+    const spares = [...section.matchAll(new RegExp("^\\| " + code + "\\d \\(spare\\) \\| (.+?) \\| (.+?) \\| (.+?) \\|$", "gm"))].map(row => row.slice(1));
+    assert.equal(spares.length, 2, pack.title);
+    const words = [...pack.questions.flat(), ...spares.flat(), ...pack.endings, pack.idea].join("\n");
+    assert.doesNotMatch(words, /điểm|hạng|đậu|rớt|đại học|cao đẳng|trường chuyên|trường nghề|học giỏi|thất vọng|xấu hổ|so sánh|tương lai|phải học|nên học|cố lên|áp lực|căng thẳng|trầm cảm|tiền|nghèo|người yêu|đánh|la mắng|phạt/i, pack.title);
+    for (const line of ["until", "ask", "guess", "guessAlone", "guessedAlone"]) assert.equal(pack[line], undefined, pack.title + " " + line + ": two friends play all year, so the usual lines stay");
+    for (const [question, ...choices] of [...pack.questions, ...spares]) {
+      assert.ok(question.length <= 40, question);
+      for (const choice of choices) assert.ok(choice.length <= 25, choice);
+    }
+    for (const ending of pack.endings) assert.ok(ending.length <= 50, ending);
+    assert.ok(pack.idea.length <= 110, pack.idea);
+  }
+  const stops = nine.questions.find(([question]) => question.includes("không học tiếp"));
+  assert.doesNotMatch(stops.slice(1).join(" "), /sao|đừng|uổng|suy nghĩ lại/i, "nobody argues with the friend who stops studying");
 });
 
 test("every pack lies in exactly one group, five or six to a group, and has its own colour next to the others", () => {
