@@ -26,3 +26,6 @@ Offline: a page the visitor plays. Online: a page they only watch or read, and o
 
 ## Bring everything back
 Revert the merge of the pull request "All games go offline", then run the tests.
+
+## Staff SOP: offline except checklist forms (owner decision 2026-12-27)
+Only `/sop/checklist/` and its six opening/closing form pages are published. The `.vercelignore` allowlist excludes all other `/sop/` files; Netlify prunes its build checkout via `tools/prune-sop-publish.mjs`. This includes former cloud checklist, legacy dashboard, recipe, training, management and inventory paths. No database or browser localStorage records are deleted. The employee forms keep their existing v2 keys, require a name to copy a report, and support a manual-copy fallback. Source remains in Git; this is not repository access control. Restore via reviewed changes to both deployment allowlists and navigation, not by silently publishing more SOP pages.
