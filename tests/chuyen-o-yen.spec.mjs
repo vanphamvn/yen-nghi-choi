@@ -4,6 +4,7 @@ import { test as base, expect } from "@playwright/test";
 const PAGE = "/choi/chuyen-o-yen/";
 const test = base.extend({
   context: async ({ context }, use) => {
+    if (process.env.CHUYEN_O_YEN_DAY) await context.clock.setFixedTime(new Date(process.env.CHUYEN_O_YEN_DAY)); // run everything as on another day
     await context.route(/^https:\/\/fonts\./, route => route.fulfill({ contentType: "text/css", body: "" }));
     await use(context);
   }
@@ -254,7 +255,28 @@ test("without scripts a story's own address still plays it, and the group button
 test("without scripts a card is a plain link to its video", async ({ browser, baseURL }) => {
   const context = await browser.newContext({ baseURL, javaScriptEnabled: false }), page = await context.newPage();
   await page.goto(PAGE);
-  await expect(page.locator("[data-video]")).toHaveCount(101);
+  // the cards in a <template> wait for their day
+  const listed = (await (await context.request.get(PAGE)).text()).replace(/<template[^]*?<\/template>/g, "").match(/data-video="/g).length;
+  await expect(page.locator("[data-video]")).toHaveCount(listed);
   expect((await context.request.get(await card(page, "may-con-gau").getAttribute("href"))).headers()["content-type"]).toBe("video/mp4");
   await context.close();
+});
+
+for (const [when, shown] of [["2027-01-03T23:59:00+07:00", false], ["2027-01-04T00:01:00+07:00", true]]) test(`the three series at ${when}: ${shown ? "shown" : "hidden"}`, async ({ page }) => {
+  await page.clock.setFixedTime(new Date(when));
+  await page.goto(PAGE + "#giay-lot-ly"); // a link to a story that is not shown yet leads to the list
+  if (!shown) {
+    await expect(page.locator("#dang")).toHaveText(/^Tất cả/);
+    await expect(page.locator("#player")).toBeHidden();
+    await expect(page.locator('[data-chon="gio"], [data-chon="viet"], [data-chon="bay"], [data-video="giay-lot-ly"], [data-video="thu-bay-nay"]')).toHaveCount(0);
+    return;
+  }
+  await expect(page.locator("#ten")).toHaveText("Giấy lót ly");
+  await page.locator("#close").click();
+  for (const [group, name, first, last] of [["gio", "Một cơn gió: 6 chuyện", "giay-lot-ly", "yen-roi"], ["viet", "Cây viết mượn: 5 chuyện", "co-len-nha", "chu-minh-ma"], ["bay", "Thứ bảy. Chỗ cũ.: 4 chuyện", "ba-cai-ly", "thu-bay-nay"]]) {
+    await page.locator(`[data-chon="${group}"]`).click();
+    await expect(page.locator("#dang")).toHaveText(name);
+    const ids = await page.locator(".videos > li:visible [data-video]").evaluateAll(all => all.map(a => a.dataset.video));
+    expect([ids[0], ids.at(-1)]).toEqual([first, last]);
+  }
 });

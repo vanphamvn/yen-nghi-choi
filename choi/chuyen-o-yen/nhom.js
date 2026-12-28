@@ -2,7 +2,7 @@
 // The cards and the player work without this file (/choi/chua-ai-chi/page.js). Nothing is stored or sent from here.
 const $ = id => document.getElementById(id);
 const film = $("film"), items = [...document.querySelectorAll(".videos > li")], tiles = [...document.querySelectorAll("[data-chon]")];
-const NEW = 14, SITE = "https://yencafeday.com/choi/chuyen-o-yen/"; // always the real address, also from a preview or the season's frame
+const NEW = 15, SITE = "https://yencafeday.com/choi/chuyen-o-yen/"; // always the real address, also from a preview or the season's frame
 const cardOf = item => item.querySelector("[data-video]"), inGroup = (item, group) => !group || (group === "moi" ? items.indexOf(item) >= items.length - NEW : item.dataset.nhom === group);
 
 /* groups: the list keeps its order, a group only hides the others */
