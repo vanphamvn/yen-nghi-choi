@@ -58,7 +58,10 @@ test("the seasonal button is hidden without script, and falling paper stops with
 
 test("every visitor page loads the season, in the head, and staff pages do not", () => {
   // every page under choi/ is found by itself, so a new game cannot be released without the season
-  const games = readdirSync(new URL("choi/", root), { recursive: true }).filter((f) => f.endsWith("index.html")).map((f) => "choi/" + f.replace(/index\.html$/, ""));
+  const games = readdirSync(new URL("choi/", root), { recursive: true }).filter((f) => f.endsWith("index.html")).map((f) => "choi/" + f.replace(/index\.html$/, ""))
+    // the address of a single video only leads on to /choi/chuyen-o-yen/, which has the season (tools/chuyen-o-yen-links.mjs)
+    .filter((p) => !readFileSync(new URL(p + "index.html", root), "utf8").includes('<script>location.replace("/choi/chuyen-o-yen/#'));
+  assert.ok(games.includes("choi/chuyen-o-yen/"));
   assert.ok(games.length >= 13);
   const pages = [...games, "doc-gi/", "meo-ngu/", "quet-la/", "tim-khac/", "ve-mai/", "soon/"];
   const head = (p) => { const s = readFileSync(new URL(p + "index.html", root), "utf8"); return s.slice(0, s.indexOf("</head>")); };
