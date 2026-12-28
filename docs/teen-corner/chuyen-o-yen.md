@@ -1,6 +1,6 @@
 # Chuyện ở Yên
 
-65 short videos (22 to 32 seconds) made on photos of the café: `/choi/chuyen-o-yen/`. The owner asked to put the first ones online on 25 December 2026 and eight more on 26 December 2026.
+71 short videos (22 to 32 seconds) made on photos of the café: `/choi/chuyen-o-yen/`. The owner asked to put the first ones online on 25 December 2026 and eight more on 26 December 2026.
 
 **"Nó đi làm rồi", "Máy chung với má" and "Một tập nữa thôi" (made 26 December 2026): the owner approved the videos and their words on 27 December 2026.** All words are in `chuyen-o-yen-ba-video-moi.md`. Nobody has checked their sound by ear, and no real teenagers have seen them.
 
@@ -9,6 +9,8 @@
 **Eleven more, from "Chạy chậm thôi con!" to "Ngó lên" (made 28 December 2026): online by the owner's request of the same day ("put finished videos online").** Their lines are made up and were not approved one by one. Nobody has told us yet that they checked the sound by ear.
 
 **"Đơn hàng đầu tiên", "Chữ Yên ngược", "Quán tên Yên", "Bốn người và 172 ly nước", "Mười tám gram trà lài", "Một món nước ít tiền hơn", "Nghỉ một ngày", "Một ngàn cái ly", "Hết bao đôi", "Tiền lẻ", "Hai món biến mất", "Mười ký cà phê", "Hai mươi bảy giây", "Một ngày có bao nhiêu khách?", "Cái bảng chấm công", "Ba mùa trên một cái ly", "Món chưa có tên": online by the owner's request of 28/12/2026 ("Publish the 17").** They are the diary series "Chuyện mở quán": the handwritten sentences are the owner's own text, the pictures and sound words are ours. The series has more stories than these; the others are not online. Nobody has told us yet that they checked the sound by ear.
+
+**"Bạn tóc dài ơi!", "Ai có dây cột tóc hông?", "Đưa bạn tóc dài nha", "Tóc ai đây?", "Học nghề", "Chiều Chủ nhật": online by the owner's request of 28/12/2026 ("publish created videos").** The words in "Học nghề" and "Chiều Chủ nhật" are the owner's own text, the others are made up. "Ngó lên" was replaced by its final version on the same day. Nobody has told us yet that they checked the sound by ear.
 
 **Status of the first 28: online by the owner's request. Nobody has checked the sound by ear or the wording with real teenagers yet. The page's own words (title, card, written versions) were not approved line by line.**
 
