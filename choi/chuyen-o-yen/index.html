@@ -260,6 +260,15 @@
     <li data-nhom="hoc" id="v-chuyen-thu-101"><a class="card" href="/choi/chuyen-o-yen/video/chuyen-thu-101.mp4" data-video="chuyen-thu-101"><img src="/choi/chuyen-o-yen/hinh/chuyen-thu-101.jpg" alt="" width="432" height="768" loading="lazy"><b>Chuyện thứ 101</b><span>29 giây</span></a>
       <div class="chu" hidden><p>“Ê, coi cái này nè.” Một cuốn sổ được đẩy ra giữa bàn, bìa ghi: Chuyện ở Yên. “Chuyện ở Yên?” Lật ra, mấy tấm hình nhỏ bay lên khắp bàn. “Nhiều chuyện ghê.”</p><p>Trang 99, trang 100. “Một trăm luôn hả?” Lật thêm một trang nữa, chỉ có cái khung trống. “Ủa, trang này trống mà?” “Có rồi mà.” “Đâu?”</p><p>Một bạn cầm viết, ghi dưới khung: “Chuyện của tụi mình nè.” Trong khung từ từ hiện ra chính cái bàn đó, ba ly nước đó.</p><p>Ba cái ly cụng nhau. Ngoài trời tối dần, bảng hiệu Yên sáng lên.</p></div></li>
   </ul>
+  <!-- not shown before the day in data-tu; then the script below moves them into the page, before the player and the groups start -->
+  <template data-tu="2027-01-04T00:00:00+07:00" data-vao=".nhom">
+    <button type="button" data-chon="gio" aria-pressed="false"><img src="/choi/chuyen-o-yen/nhom/gio.jpg" alt="" width="152" height="152"><b>Một cơn gió</b><span></span></button>
+    <button type="button" data-chon="viet" aria-pressed="false"><img src="/choi/chuyen-o-yen/nhom/viet.jpg" alt="" width="152" height="152"><b>Cây viết mượn</b><span></span></button>
+    <button type="button" data-chon="bay" aria-pressed="false"><img src="/choi/chuyen-o-yen/nhom/bay.jpg" alt="" width="152" height="152"><b>Thứ bảy. Chỗ cũ.</b><span></span></button>
+  </template>
+  <template data-tu="2027-01-04T00:00:00+07:00" data-vao=".videos">
+  </template>
+  <script>for (const hen of document.querySelectorAll("template[data-tu]")) if (Date.now() >= Date.parse(hen.dataset.tu)) document.querySelector(hen.dataset.vao).append(hen.content);</script>
   <button class="dai" id="len" type="button" hidden>Chọn nhóm khác</button>
 
 </main>

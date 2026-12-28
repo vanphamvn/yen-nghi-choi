@@ -254,7 +254,9 @@ test("without scripts a story's own address still plays it, and the group button
 test("without scripts a card is a plain link to its video", async ({ browser, baseURL }) => {
   const context = await browser.newContext({ baseURL, javaScriptEnabled: false }), page = await context.newPage();
   await page.goto(PAGE);
-  await expect(page.locator("[data-video]")).toHaveCount(101);
+  // the cards in a <template> wait for their day
+  const listed = (await (await context.request.get(PAGE)).text()).replace(/<template[^]*?<\/template>/g, "").match(/data-video="/g).length;
+  await expect(page.locator("[data-video]")).toHaveCount(listed);
   expect((await context.request.get(await card(page, "may-con-gau").getAttribute("href"))).headers()["content-type"]).toBe("video/mp4");
   await context.close();
 });
