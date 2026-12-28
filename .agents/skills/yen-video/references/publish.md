@@ -44,7 +44,7 @@ Never publish from the main folder; it holds other unfinished work.
 node <skill>/scripts/publish.mjs cards.json
 ```
 
-It makes the web copies (under 4.5 MB) and covers (under 80 kB), and adds the cards, each video's own address and link picture (`tools/chuyen-o-yen-links.mjs`), the list in the tests and the note in `docs/teen-corner/chuyen-o-yen.md`.
+It makes the web copies and covers (under 80 kB), and adds the cards, each video's own address and link picture (`tools/chuyen-o-yen-links.mjs`), the list in the tests and the note in `docs/teen-corner/chuyen-o-yen.md`.
 
 ## 3. Check
 
