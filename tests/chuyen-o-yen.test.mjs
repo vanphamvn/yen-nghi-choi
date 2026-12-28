@@ -30,9 +30,10 @@ test("videos stay light enough for a phone, and start before they are fully load
 // "Đi đâu đây?" was taken down on 26/12/2026, because its game is offline too.
 // Eight more came on 26/12/2026 ("Put all online").
 // "Nó đi làm rồi", "Máy chung với má" and "Một tập nữa thôi" were approved, videos and words, on 27/12/2026.
+// Six about guests and an umbrella came on 28/12/2026 ("put all six online").
 // A new video joins this list only after the owner has said yes to it.
-test("only the 28 videos the owner released and the three approved after them, and no thank-you video", () => {
-  assert.deepEqual([...ids].sort(), ["ai-ngoi-day", "ba-dua-ke", "ban-cu", "ban-ke-ben", "cai-ghe", "cho-cai-cong", "chup-gium", "coi-guong", "con-gi-day", "day-hay-keo", "doan-coi", "dung-quay-lai", "goi-nuoc", "hoc-nhom", "ma-hoi", "mat-cai-gi", "may-chung-voi-ma", "may-con-gau", "may-len-ghe", "mot-tap-nua", "mua-roi", "nang-dep", "ne-nang", "nhu-cu", "no-di-lam-roi", "pin-4", "quat-quay", "sang-chieu", "ten-cho-cay", "toi-som", "xao"]);
+test("only the 37 videos the owner released, and no thank-you video", () => {
+  assert.deepEqual([...ids].sort(), ["ai-ngoi-day", "alo-ra-yen-ne", "ba-dua-ke", "ban-cu", "ban-ke-ben", "be-ly", "cai-ghe", "cay-du", "cho-cai-cong", "chup-gium", "coi-guong", "con-gi-day", "day-hay-keo", "doan-coi", "dung-quay-lai", "goi-nuoc", "hoc-nhom", "ma-hoi", "mat-cai-gi", "may-chung-voi-ma", "may-con-gau", "may-len-ghe", "mot-tap-nua", "mua-roi", "nang-dep", "ne-nang", "nhu-cu", "no-di-lam-roi", "pin-4", "quat-quay", "sang-chieu", "tac-nha-tui", "ten-cho-cay", "toi-som", "tra-da-thoi", "ua-chu-quan-ha", "xao"]);
   assert.doesNotMatch(html, /cam-on|tri ân/i);
 });
 
