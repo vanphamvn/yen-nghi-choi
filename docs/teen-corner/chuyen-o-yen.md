@@ -1,14 +1,17 @@
 # Chuyện ở Yên
 
-37 short videos (22 to 32 seconds) made on photos of the café: `/choi/chuyen-o-yen/`. The owner asked to put the first ones online on 25 December 2026 and eight more on 26 December 2026.
+48 short videos (22 to 32 seconds) made on photos of the café: `/choi/chuyen-o-yen/`. The owner asked to put the first ones online on 25 December 2026 and eight more on 26 December 2026.
 
 **"Nó đi làm rồi", "Máy chung với má" and "Một tập nữa thôi" (made 26 December 2026): the owner approved the videos and their words on 27 December 2026.** All words are in `chuyen-o-yen-ba-video-moi.md`. Nobody has checked their sound by ear, and no real teenagers have seen them.
 
 **"Trà đá thôi", "Alo, ra Yên nè", "Ủa, chủ quán hả?", "Tắc nhà tui", "Bể ly" and "Cây dù một mình" (made 28 December 2026): online by the owner's request of the same day.** Their lines are made up and were not approved one by one. Nobody has told us yet that they checked the sound by ear.
 
+**Eleven more, from "Chạy chậm thôi con!" to "Ngó lên" (made 28 December 2026): online by the owner's request of the same day ("put finished videos online").** Their lines are made up and were not approved one by one. Nobody has told us yet that they checked the sound by ear.
+
 **Status of the first 28: online by the owner's request. Nobody has checked the sound by ear or the wording with real teenagers yet. The page's own words (title, card, written versions) were not approved line by line.**
 
 - The camera is a teenager's eyes. In "Trà đá thôi", "Alo, ra Yên nè", "Ủa, chủ quán hả?" and "Tắc nhà tui" it is the owner's; each of the four has a different, made-up guest. In "Cây dù một mình" the umbrella only thinks: it has no face. The place is a real photo; hands, things and speech bubbles are drawn on top. No people, prices, payment codes or Christmas things.
+- "Vừa mở cửa", "Đang đông" and "Đóng cửa rồi" belong together, in this order. "Đang đông" and "Đóng cửa rồi" have short silences on purpose.
 - Player and cards come from `/choi/chua-ai-chi/` (`page.js`, `chua-ai-chi.css`). A change there changes both pages.
 - The five thank-you videos (`cam-on-…`) stay offline: owner, 25 December 2026.
 - The video "Đi đâu đây?" was taken down on 26 December 2026 (owner), because its game is offline. It is in Git at `260179c`; bring it back only together with the game (`di-dau-day.md`).
