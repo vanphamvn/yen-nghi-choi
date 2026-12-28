@@ -35,9 +35,10 @@ test("covers stay light, and videos start before they are fully loaded", () => {
 // 17 more came on 28/12/2026 ("Publish the 17").
 // 6 more came on 28/12/2026 ("publish created videos").
 // 30 more came on 28/12/2026 ("put 30 films online").
+// 15 more, the three 60-second series, came on 28/12/2026 and stay hidden until 4/1/2027 ("merge and publish video too, but hide them for now. show them in a week").
 // A new video joins this list only after the owner has said yes to it.
-test("only the 101 videos the owner released, and no thank-you video", () => {
-  assert.deepEqual([...ids].sort(), ["ai-ngoi-day", "alo-ra-yen-ne", "ba-dua-ke", "ba-mua", "bach-duong-ru-di", "ban-cu", "ban-ke-ben", "ban-toc-dai", "bang-cham-cong", "bao-binh-hoi-thiet", "bao-nhieu-khach", "be-ly", "bo-cap-biet-roi", "bon-nguoi", "cai-ghe", "cai-ghe-de-trong", "cau-nay-hay", "cay-du", "chay-cham", "chiec-la-di-ke", "chieu-chu-nhat", "cho-cai-cong", "chu-yen-nguoc", "chua-muon-ve", "chup-gium", "chuyen-thu-101", "coi-guong", "con-gi-day", "con-hac", "cu-giai-mang-theo", "dang-dong", "day-cot-toc", "day-hay-keo", "doan-coi", "don-hang-dau-tien", "dong-cua-roi", "dua-ban-toc-dai", "dua-chup-hinh-nhom", "dua-giu-bi-mat", "dua-khong-uong", "dua-nho-ngay", "dung-quay-lai", "goi-nuoc", "hai-cai-bong", "hai-mon", "hai-muoi-bay-giay", "het-bao-doi", "hoc-nghe", "hoc-nhom", "khong-co-chuyen-gi", "khong-duoc-noi", "kim-nguu-giu-ghe", "lan-cuoi-coi-gio", "len-cap-ba", "ma-hoi", "ma-ket-nghi-giai-lao", "mat-cai-gi", "may-chung-voi-ma", "may-con-gau", "may-len-ghe", "mon-chua-ten", "mon-it-tien", "mot-ngan-cai-ly", "mot-tap-nua", "mua-roi", "muoi-ky-ca-phe", "muoi-nam-nua", "muoi-tam-gram", "nang-dep", "ne-nang", "nghi-mot-ngay", "ngo-len", "nha-ai-day", "nhan-ma-co-ke-hoach", "nhin-day-ne", "nhu-cu", "no-di-lam-roi", "no-ten-loc", "pin-4", "qua-gop", "quan-ten-yen", "quat-quay", "sang-chieu", "soan-roi-xoa", "song-ngu-tuong-tuong", "song-tu-ke-chuyen", "su-tu-chup-hinh", "tac-nha-tui", "ten-cho-cay", "thien-binh-chon-cho", "tien-le", "toc-ai-day", "toi-som", "tra-da-thoi", "ua-chu-quan-ha", "uong-truoc-di", "ve-thiet-nha", "vong-tron-tren-ban", "vua-mo-cua", "xao", "xu-nu-ngoi-khong-yen"]);
+test("only the 116 videos the owner released, and no thank-you video", () => {
+  assert.deepEqual([...ids].sort(), ["ai-ngoi-day", "ai-xin-loi-ai", "alo-ra-yen-ne", "ba-cai-ly", "ba-dua-ke", "ba-mua", "bach-duong-ru-di", "ban-cu", "ban-ke-ben", "ban-toc-dai", "bang-cham-cong", "bao-binh-hoi-thiet", "bao-nhieu-khach", "be-ly", "bo-cap-biet-roi", "bon-nguoi", "cai-ghe", "cai-ghe-de-trong", "cam-tay-ngoai", "cau-nay-hay", "cay-du", "chay-cham", "chiec-la-di-ke", "chieu-chu-nhat", "cho-cai-cong", "chu-minh-ma", "chu-yen-nguoc", "chua-muon-ve", "chup-gium", "chuyen-thu-101", "co-len-nha", "co-ra-ma", "coi-guong", "con-gi-day", "con-hac", "cu-giai-mang-theo", "da-lang-nghe", "dang-dong", "day-cot-toc", "day-hay-keo", "doan-coi", "don-hang-dau-tien", "dong-cua-roi", "dua-ban-toc-dai", "dua-chup-hinh-nhom", "dua-giu-bi-mat", "dua-khong-uong", "dua-nho-ngay", "dung-quay-lai", "giay-lot-ly", "goi-nuoc", "hac-ngoi-do", "hai-cai-bong", "hai-mon", "hai-muoi-bay-giay", "het-bao-doi", "hoc-nghe", "hoc-nhom", "khoan-dung-ngoi", "khong-co-chuyen-gi", "khong-duoc-noi", "kim-nguu-giu-ghe", "lan-cuoi-coi-gio", "len-cap-ba", "ma-hoi", "ma-ket-nghi-giai-lao", "mat-cai-gi", "may-chung-voi-ma", "may-con-gau", "may-len-ghe", "mon-chua-ten", "mon-it-tien", "mot-ngan-cai-ly", "mot-tap-nua", "mua-roi", "muoi-ky-ca-phe", "muoi-nam-nua", "muoi-tam-gram", "nang-dep", "ne-nang", "nghi-mot-ngay", "ngo-len", "nha-ai-day", "nhan-ma-co-ke-hoach", "nhin-day-ne", "nhu-cu", "no-di-lam-roi", "no-ten-loc", "noi-tu-khuc-cuoi", "pin-4", "qua-gop", "quan-ten-yen", "quat-quay", "sang-chieu", "soan-roi-xoa", "song-ngu-tuong-tuong", "song-tu-ke-chuyen", "su-tu-chup-hinh", "tac-nha-tui", "tan-het-da", "ten-cho-cay", "thien-binh-chon-cho", "thu-bay-nay", "tien-le", "toc-ai-day", "toi-som", "tra-da-thoi", "ua-chu-quan-ha", "uong-truoc-di", "ve-thiet-nha", "vong-tron-tren-ban", "vua-mo-cua", "xao", "xau-cung-duoc", "xu-nu-ngoi-khong-yen", "yen-roi"]);
   assert.doesNotMatch(html, /cam-on|tri ân/i);
 });
 
@@ -80,4 +81,15 @@ test("nothing loads before a tap, nothing is stored or sent, no mascot", () => {
   assert.ok(!/cục yên/i.test(html));
   assert.ok(html.includes("/season/season.js") && html.includes('href="/choi/"'));
   assert.ok(read("choi/index.html").includes('href="/choi/chuyen-o-yen/"'));
+});
+
+// The owner, 28/12/2026: "hide them for now. show them in a week".
+test("the three series wait for 4 January 2027, cards and group buttons together", () => {
+  const waiting = [...html.matchAll(/<template data-tu="([^"]+)" data-vao="([^"]+)">([^]*?)<\/template>/g)], listed = html.replace(/<template[^]*?<\/template>/g, "");
+  assert.deepEqual(waiting.map(m => [m[1], m[2]]), [["2027-01-04T00:00:00+07:00", ".nhom"], ["2027-01-04T00:00:00+07:00", ".videos"]]);
+  const groups = [...waiting[0][3].matchAll(/data-chon="([a-z]+)"/g)].map(m => m[1]);
+  assert.deepEqual(groups, ["gio", "viet", "bay"]);
+  assert.deepEqual([...waiting[1][3].matchAll(/<li data-nhom="([a-z]+)"/g)].map(m => m[1]), Array(6).fill("gio").concat(Array(5).fill("viet"), Array(4).fill("bay")));
+  for (const group of groups) assert.ok(!listed.includes(`"${group}"`), group);
+  assert.ok(html.indexOf("template[data-tu]") < html.indexOf("/choi/chua-ai-chi/page.js"), "they join the list before the player starts");
 });

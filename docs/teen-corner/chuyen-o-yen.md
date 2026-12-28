@@ -1,6 +1,6 @@
 # Chuyện ở Yên
 
-101 short videos (22 to 32 seconds) made on photos of the café: `/choi/chuyen-o-yen/`. The owner asked to put the first ones online on 25 December 2026 and eight more on 26 December 2026.
+116 short videos (22 to 32 seconds, and 15 of 60 seconds) made on photos of the café: `/choi/chuyen-o-yen/`. The owner asked to put the first ones online on 25 December 2026 and eight more on 26 December 2026.
 
 **"Nó đi làm rồi", "Máy chung với má" and "Một tập nữa thôi" (made 26 December 2026): the owner approved the videos and their words on 27 December 2026.** All words are in `chuyen-o-yen-ba-video-moi.md`. Nobody has checked their sound by ear, and no real teenagers have seen them.
 
@@ -13,6 +13,8 @@
 **"Bạn tóc dài ơi!", "Ai có dây cột tóc hông?", "Đưa bạn tóc dài nha", "Tóc ai đây?", "Học nghề", "Chiều Chủ nhật": online by the owner's request of 28/12/2026 ("publish created videos").** The words in "Học nghề" and "Chiều Chủ nhật" are the owner's own text, the others are made up. "Ngó lên" was replaced by its final version on the same day. Nobody has told us yet that they checked the sound by ear.
 
 **"Quà gộp", "Thiên Bình chọn chỗ", "Về thiệt nha", "Soạn rồi xoá", "Vòng tròn trên bàn", "Song Tử kể chuyện", "Kim Ngưu giữ ghế", "Đứa không uống", "Cái ghế để trống", "Không được nói", "Bạch Dương rủ đi", "Cự Giải mang theo", "Đứa giữ bí mật", "Hai cái bóng", "Không có chuyện gì", "Sư Tử chụp hình", "Xử Nữ ngồi không yên", "Bọ Cạp biết rồi", "Lần cuối coi giờ", "Đứa nhớ ngày", "Nhân Mã có kế hoạch", "Ma Kết nghỉ giải lao", "Bảo Bình hỏi thiệt", "Song Ngư tưởng tượng", "Đứa chụp hình nhóm", "Chưa muốn về", "Chiếc lá đi ké", "Lên cấp ba", "Mười năm nữa", "Chuyện thứ 101": online by the owner's request of 28/12/2026 ("put 30 films online").** Their lines were not approved one by one. Nobody has told us yet that they checked the sound by ear.
+
+**The three 60-second series "Một cơn gió" (6), "Cây viết mượn" (5) and "Thứ bảy. Chỗ cũ." (4): the owner approved the films on 28/12/2026 ("All good") and asked the same day: "merge and publish video too, but hide them for now. show them in a week".** The files are online; the page shows them from 4 January 2027, 00:00 in Việt Nam. The stories are made up. Their written versions were not approved line by line. Nobody has told us yet that they checked the sound by ear.
 
 **Status of the first 28: online by the owner's request. Nobody has checked the sound by ear or the wording with real teenagers yet. The page's own words (title, card, written versions) were not approved line by line.**
 
@@ -28,10 +30,17 @@
 ## Groups, watching on, sending
 
 - `nhom.js` adds all of this on top of the shared player. Without scripts the page is the plain list.
-- **Groups:** `data-nhom` on each `<li>`; the tiles above the list hide the others. The order of the list never changes, because the owner's own files are numbered by it. "Mới nhất" is always the last 14. `#nhom-cung` opens one group.
+- **Groups:** `data-nhom` on each `<li>`; the tiles above the list hide the others. The order of the list never changes, because the owner's own files are numbered by it. "Mới nhất" is always the last 15. `#nhom-cung` opens one group.
 - **Next:** "Coi tiếp" stays inside the chosen group. At the end the button turns yellow. The next story starts by itself only if the visitor ticks the box, and never after the last one of the group; the choice is not stored.
 - **Sending:** "Gửi bạn" opens the phone's share sheet, else copies the link. Every story has its own address, `/choi/chuyen-o-yen/<name>/`, only so that a sent link shows that story's title and picture (`gui/<name>.jpg`); it goes straight on to the player. `node tools/chuyen-o-yen-links.mjs` writes these pages; a test checks that they fit the list.
 - After a change to a title or cover: delete `gui/<name>.jpg` and run the tool again.
+
+## Cards that wait for a day
+
+- Cards and group buttons inside `<template data-tu="…" data-vao="…">` are not in the page until that moment; then a small script moves them to the end of the list. It uses the visitor's own clock, so nothing has to be published on the day.
+- "Hidden" is not secret: the files, the page's source and each story's own address are already online.
+- Without scripts these cards never appear. After the day, move the cards into the list and the buttons into `.nhom`, and delete the templates, the script and their two tests.
+- Run the browser tests as on another day: `CHUYEN_O_YEN_DAY=2027-01-04T08:00:00+07:00`.
 
 ## Add a video
 
