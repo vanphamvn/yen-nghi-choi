@@ -203,6 +203,15 @@ test("the end marks the next story; it goes on by itself only when the box is ti
   await expect(page.locator("#player")).toBeHidden();
 });
 
+test("watching on stops after the last story of the group", async ({ page }) => {
+  await page.goto(PAGE + "#nhom-cung");
+  await card(page, "song-ngu-tuong-tuong").click(); await plays(page);
+  await page.locator("#lien-tuc").check(); await toEnd(page);
+  await expect(page.locator("#next")).toHaveClass(/het/);
+  await page.waitForTimeout(3200);
+  await expect(page.locator("#ten")).toHaveText("Song Ngư tưởng tượng");
+});
+
 for (const way of ["sheet", "closed sheet", "copy", "by hand"]) test(`sending a story: ${way}`, async ({ page }) => {
   await page.addInitScript(way => {
     window.sent = []; window.copied = [];

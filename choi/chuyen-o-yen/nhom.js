@@ -41,7 +41,8 @@ let wait = 0;
 const stay = () => { clearTimeout(wait); wait = 0; };
 film.addEventListener("ended", () => {
   $("next").classList.add("het");
-  if ($("lien-tuc").checked) wait = setTimeout(() => { if ($("player").open && film.ended) $("next").click(); }, 2500);
+  const shown = items.filter(item => !item.hidden); // it stops after the last one, so a forgotten phone does not load videos for ever
+  if ($("lien-tuc").checked && $("next").dataset.id !== cardOf(shown[0]).dataset.video) wait = setTimeout(() => { if ($("player").open && film.ended) $("next").click(); }, 2500);
 });
 for (const name of ["play", "seeking", "emptied"]) film.addEventListener(name, () => { stay(); $("next").classList.remove("het"); $("chep").textContent = ""; });
 $("lien-tuc").addEventListener("change", stay);
