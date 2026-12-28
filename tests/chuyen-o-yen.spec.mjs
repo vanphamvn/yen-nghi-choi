@@ -141,7 +141,7 @@ test("the music of the page before stops too, when this page lies in its frame",
 test("without scripts a card is a plain link to its video", async ({ browser, baseURL }) => {
   const context = await browser.newContext({ baseURL, javaScriptEnabled: false }), page = await context.newPage();
   await page.goto(PAGE);
-  await expect(page.locator("[data-video]")).toHaveCount(71);
+  await expect(page.locator("[data-video]")).toHaveCount(101);
   expect((await context.request.get(await card(page, "may-con-gau").getAttribute("href"))).headers()["content-type"]).toBe("video/mp4");
   await context.close();
 });
