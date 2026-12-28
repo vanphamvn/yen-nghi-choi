@@ -1,0 +1,13 @@
+// Plays the finished mp4 in WebKit, checks length and sound, writes xem-nhanh.png from the file itself, removes the leftovers of lam.sh. node play-check.mjs <folder>
+import fs from "node:fs"; import path from "node:path"; import { info, playwright, serve, stop } from "./common.mjs";
+const D = path.resolve(process.argv[2] || stop("which folder?")), n = path.basename(D), f = path.join(D, n + ".mp4"); if (!fs.existsSync(f)) stop("no " + f); if (!fs.existsSync(path.join(D, n + ".jpg"))) stop("no cover");
+const i = info(f), want = JSON.parse(fs.readFileSync(path.join(D, "out/timeline.json"), "utf8")).at(-1); if (Math.abs(i.seconds - want.start - want.dur) > .25) stop(`the file is ${i.seconds.toFixed(1)} s long, the plan says ${(want.start + want.dur).toFixed(1)} s`); if (!i.sound) stop("no sound track");
+const s = await serve(D), b = await playwright().webkit.launch(), p = await b.newPage({ viewport: { width: 1440, height: 400 } }); fs.writeFileSync(path.join(D, "out/play.html"), "<body>");
+try { await p.goto(s.url + "out/play.html"); const r = await p.evaluate(async ([src, len]) => { const v = document.createElement("video"); v.muted = true; v.playsInline = true; v.src = src; document.body.append(v); document.body.style.cssText = "margin:8px;display:grid;grid-template-columns:repeat(8,1fr);gap:8px;font:12px sans-serif;background:#fff";
+    const wait = (e, ms = 15000) => new Promise((r, j) => { v.addEventListener(e, r, { once: true }); setTimeout(() => j(new Error("waited for " + e)), ms); }); await wait("loadeddata"); await v.play(); await new Promise(r => setTimeout(r, 2500)); const at = v.currentTime; v.pause();
+    for (let t = .7; t < len - .1; t += 1.5) { const w = wait("seeked"); v.currentTime = t; await w; await new Promise(r => setTimeout(r, 60)); const d = document.createElement("div"), c = document.createElement("canvas"); c.width = 342; c.height = 608; c.style.width = "100%"; c.getContext("2d").drawImage(v, 0, 0, 342, 608); d.append(t.toFixed(1) + "s", c); document.body.append(d); }
+    const o = { at, w: v.videoWidth, h: v.videoHeight }; v.remove(); return o; }, ["/" + n + ".mp4", i.seconds]);
+  if (r.at < 1 || r.w !== 1080 || r.h !== 1920) stop("does not play right in WebKit: " + JSON.stringify(r)); await p.screenshot({ path: path.join(D, "xem-nhanh.png"), fullPage: true });
+} finally { await b.close(); s.close(); fs.rmSync(path.join(D, "out/play.html"), { force: true }); }
+for (const x of fs.readdirSync(D)) if (x === n + "-nhe.mp4" || (x.startsWith(n) && x.includes(".sb-"))) fs.rmSync(path.join(D, x));
+console.log(`plays in WebKit, ${i.seconds.toFixed(1)} s, 1080 x 1920, has a sound track (nobody has listened to it). Now look at ${path.join(D, "xem-nhanh.png")}`);
