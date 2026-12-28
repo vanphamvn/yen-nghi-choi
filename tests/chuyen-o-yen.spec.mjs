@@ -138,6 +138,110 @@ test("the music of the page before stops too, when this page lies in its frame",
   await expect.poll(() => page.evaluate(() => window.said.at(-1))).toBe(false);
 });
 
+test("a group shows only its stories, the next one stays in it, and a reload keeps it", async ({ page }) => {
+  await page.goto(PAGE);
+  await page.locator('[data-chon="cung"]').click();
+  const shown = page.locator(".videos > li:visible");
+  await expect(shown).toHaveCount(12);
+  await expect(page.locator("#dang")).toHaveText("12 cung: 12 chuyện");
+  await expect(page.locator('[data-chon="cung"]')).toHaveAttribute("aria-pressed", "true");
+  await card(page, "song-ngu-tuong-tuong").click(); await plays(page);
+  await page.locator("#next").click(); // the last one leads to the first of the group
+  await expect(page.locator("#ten")).toHaveText("Thiên Bình chọn chỗ");
+  await page.goBack();
+  await expect(page.locator("#player")).toBeHidden();
+  await expect(shown).toHaveCount(12);
+  await page.reload();
+  await expect(shown).toHaveCount(12);
+  await page.locator('[data-chon=""]').click();
+  await expect(shown).toHaveCount(await page.locator("[data-video]").count());
+  expect(new URL(page.url()).hash).toBe("");
+});
+
+test("every group fits, at every size", async ({ page }) => {
+  await page.goto(PAGE);
+  for (const [width, height] of [[320, 640], [390, 844], [768, 1024], [1440, 900]]) {
+    await page.setViewportSize({ width, height });
+    for (const tile of await page.locator("[data-chon]").all()) {
+      await tile.click();
+      expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBe(0);
+      expect(await tile.evaluate(n => n.scrollWidth <= n.clientWidth && n.scrollHeight <= n.clientHeight + 1)).toBe(true);
+      const [n, told] = await page.evaluate(() => [[...document.querySelectorAll(".videos > li")].filter(li => li.offsetParent).length, document.querySelector('[data-chon][aria-pressed="true"] span').textContent]);
+      expect(told).toBe(n + " chuyện");
+    }
+  }
+});
+
+test("one by chance comes from the group, and never the same one twice in a row", async ({ page }) => {
+  await page.goto(PAGE + "#nhom-do");
+  const inside = await page.locator(".videos > li:visible [data-video]").evaluateAll(all => all.map(a => a.dataset.video));
+  expect(inside).toHaveLength(5);
+  for (let n = 0, before = ""; n < 8; n++) {
+    await page.locator("#dai").click();
+    await expect(page.locator("#player")).toBeVisible();
+    const id = new URL(page.url()).hash.slice(1);
+    expect(inside).toContain(id); expect(id).not.toBe(before); before = id;
+    await page.locator("#close").click(); await expect(page.locator("#player")).toBeHidden();
+    await expect.poll(() => new URL(page.url()).hash).toBe("#nhom-do");
+  }
+});
+
+const toEnd = page => film(page).evaluate(v => { v.currentTime = v.duration - .4; });
+test("the end marks the next story; it goes on by itself only when the box is ticked", async ({ page }) => {
+  await page.goto(PAGE);
+  await card(page, "ne-nang").click(); await plays(page); await toEnd(page);
+  await expect(page.locator("#next")).toHaveClass(/het/);
+  await page.waitForTimeout(3200);
+  await expect(page.locator("#ten")).toHaveText("Né nắng");
+  await page.locator("#lien-tuc").check();
+  await film(page).evaluate(v => v.play()); await expect(page.locator("#next")).not.toHaveClass(/het/); await toEnd(page);
+  await expect(page.locator("#ten")).toHaveText("Gọi nước", { timeout: 10_000 });
+  await plays(page);
+  // closing in the pause between two stories ends it
+  await toEnd(page); await expect(page.locator("#next")).toHaveClass(/het/);
+  await page.locator("#close").click(); await page.waitForTimeout(3000);
+  await expect(page.locator("#player")).toBeHidden();
+});
+
+for (const way of ["sheet", "closed sheet", "copy", "by hand"]) test(`sending a story: ${way}`, async ({ page }) => {
+  await page.addInitScript(way => {
+    window.sent = []; window.copied = [];
+    const set = (name, value) => Object.defineProperty(navigator, name, { configurable: true, value });
+    set("share", way === "sheet" ? async data => { window.sent.push(data); } : way === "closed sheet" ? async () => { throw new DOMException("", "AbortError"); } : undefined);
+    set("clipboard", { writeText: async text => { if (way === "by hand") throw new Error("no"); window.copied.push(text); } });
+  }, way);
+  await page.goto(PAGE + "?theme=noel");
+  await card(page, "goi-nuoc").click(); await plays(page);
+  await page.locator("#next").click(); await plays(page); // the link belongs to the story on screen
+  await page.locator("#gui").click();
+  const url = "https://yencafeday.com/choi/chuyen-o-yen/nhu-cu/", told = page.locator("#chep");
+  await expect.poll(() => film(page).evaluate(v => v.paused)).toBe(true);
+  if (way === "copy") await expect(told).toContainText("Chép link rồi đó");
+  else if (way === "by hand") await expect(told).toContainText(url);
+  else await expect(told).toBeEmpty();
+  expect(await page.evaluate(() => window.sent)).toEqual(way === "sheet" ? [{ title: "Như cũ là sao? | Chuyện ở Yên", url }] : []);
+  expect(await page.evaluate(() => window.copied)).toEqual(way === "copy" ? [url] : []);
+});
+
+test("a story's own address opens it in the player, and Back does not get stuck there", async ({ page }) => {
+  await page.goto("/choi/");
+  await page.goto(PAGE + "nhu-cu/");
+  await expect(page.locator("#ten")).toHaveText("Như cũ là sao?");
+  expect(new URL(page.url()).pathname + new URL(page.url()).hash).toBe(PAGE + "#nhu-cu");
+  await page.goBack();
+  await expect(page).toHaveURL(/\/choi\/$/);
+});
+
+test("without scripts a story's own address still plays it, and the group buttons are not there", async ({ browser, baseURL }) => {
+  const context = await browser.newContext({ baseURL, javaScriptEnabled: false }), page = await context.newPage();
+  await page.goto(PAGE + "nhu-cu/");
+  await expect(page.locator("h1")).toHaveText("Như cũ là sao?");
+  expect((await context.request.get(await page.locator("video").getAttribute("src"))).headers()["content-type"]).toBe("video/mp4");
+  await page.goto(PAGE);
+  await expect(page.locator("#nhom")).toBeHidden(); await expect(page.locator("#dai")).toBeHidden();
+  await context.close();
+});
+
 test("without scripts a card is a plain link to its video", async ({ browser, baseURL }) => {
   const context = await browser.newContext({ baseURL, javaScriptEnabled: false }), page = await context.newPage();
   await page.goto(PAGE);

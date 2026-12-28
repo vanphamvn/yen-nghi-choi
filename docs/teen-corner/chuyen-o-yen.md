@@ -25,9 +25,17 @@
 - "Một tập nữa thôi" shows a film, "Chiếc dép còn lại". The film is invented, and its label "Phim" is there from the first second.
 - "Mất cái gì?", "Sáng với chiều khác chỗ nào?", "Con gì đây?" and "Đoán coi cái gì" end with an open question. Never put the answer in the written version; a test checks this.
 
+## Groups, watching on, sending
+
+- `nhom.js` adds all of this on top of the shared player. Without scripts the page is the plain list.
+- **Groups:** `data-nhom` on each `<li>`; the tiles above the list hide the others. The order of the list never changes, because the owner's own files are numbered by it. "Mới nhất" is always the last 14. `#nhom-cung` opens one group.
+- **Next:** "Coi tiếp" stays inside the chosen group. At the end the button turns yellow. The next story starts by itself only if the visitor ticks the box; the choice is not stored.
+- **Sending:** "Gửi bạn" opens the phone's share sheet, else copies the link. Every story has its own address, `/choi/chuyen-o-yen/<name>/`, only so that a sent link shows that story's title and picture (`gui/<name>.jpg`); it goes straight on to the player. `node tools/chuyen-o-yen-links.mjs` writes these pages; a test checks that they fit the list.
+- After a change to a title or cover: delete `gui/<name>.jpg` and run the tool again.
+
 ## Add a video
 
 1. Make a web copy: 720 × 1280, under 4.5 MB, with the index at the start of the file (`video/<name>.mp4`), and a cover of 432 × 768 under 80 kB (`hinh/<name>.jpg`).
-2. Add its `<li>` to `index.html`: title, length in seconds, and the story in words. `--cat` moves the crop of the cover.
-3. Add the name to the list in `tests/chuyen-o-yen.test.mjs`. Cards stand 2, 4 or 7 beside each other; a last row that is not full moves to the middle by itself (`chuyen-o-yen.css`).
+2. Add its `<li>` to `index.html`: group (`data-nhom`), title, length in seconds, and the story in words. `--cat` moves the crop of the cover.
+3. Run `node tools/chuyen-o-yen-links.mjs` for its address and link picture. Add the name to the list in `tests/chuyen-o-yen.test.mjs`. Cards stand 2, 4 or 7 beside each other; a last row that is not full moves to the middle by itself (`chuyen-o-yen.css`).
 4. Run `node --test tests/chuyen-o-yen.test.mjs` and `node_modules/.bin/playwright test -c playwright.chuyen-o-yen.config.mjs` (needs the installed Google Chrome).

@@ -9,3 +9,36 @@
 @media (min-width:600px){.videos{grid-template-columns:repeat(8,minmax(0,1fr))}.card b{padding:8px 10px 6px;font-size:18px}}
 @media (min-width:600px) and (max-width:999.98px){.videos>li:nth-child(4n+1):nth-last-child(3){grid-column-start:2}.videos>li:nth-child(4n+1):nth-last-child(2){grid-column-start:3}.videos>li:nth-child(4n+1):nth-last-child(1){grid-column-start:4}}
 @media (min-width:1000px){.videos{grid-template-columns:repeat(14,minmax(0,1fr))}.videos>li:nth-child(7n+1):nth-last-child(6){grid-column-start:2}.videos>li:nth-child(7n+1):nth-last-child(5){grid-column-start:3}.videos>li:nth-child(7n+1):nth-last-child(4){grid-column-start:4}.videos>li:nth-child(7n+1):nth-last-child(3){grid-column-start:5}.videos>li:nth-child(7n+1):nth-last-child(2){grid-column-start:6}.videos>li:nth-child(7n+1):nth-last-child(1){grid-column-start:7}}
+
+/* choosing a group: small tiles above the list. nhom.js shows them; without it the page is the plain list */
+.nhom{scroll-margin-top:8px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gap)}
+.nhom button{display:grid;grid-template-columns:58px minmax(0,1fr);grid-template-rows:1fr auto;column-gap:8px;min-height:66px;padding:0 6px 0 0;border:4px solid var(--ink);border-radius:0;background:#fff;color:var(--ink);text-align:left;cursor:pointer}
+.nhom img{grid-row:1/span 2;width:58px;height:100%;object-fit:cover;border-right:4px solid var(--ink)}
+.nhom b{align-self:center;padding-top:3px;font:800 16px/1.12 var(--font);text-wrap:balance}
+.nhom span{padding-bottom:4px;font-size:14px;line-height:1.2}
+.nhom button:hover{background:var(--caption)}
+.nhom button[aria-pressed=true]{background:var(--yellow)}
+.dang{margin:6px 0 0;scroll-margin-top:8px;font:800 24px/1.2 var(--font)}
+.dang:focus{outline:0}
+.dai{min-height:48px;padding:5px 16px 7px;border:3px solid var(--ink);border-radius:0;background:var(--yellow);color:var(--ink);font:800 18px/1.2 var(--font);cursor:pointer}
+.dai:hover{background:#fff}
+.page > .dai{background:var(--ink);color:var(--yellow)}
+.page > .dai:hover{color:#fff}
+@media (max-width:374px){.nhom button{grid-template-columns:42px minmax(0,1fr);column-gap:6px;padding-right:2px}.nhom img{width:42px}.nhom b{font-size:15px}}
+@media (min-width:600px){.nhom{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (min-width:1000px){.nhom{grid-template-columns:repeat(6,minmax(0,1fr))}.nhom b{font-size:17px}.dang{font-size:30px}}
+/* a group hides cards, so counting them for the middle of the last row no longer works: it starts at the left */
+.videos.loc > li:nth-child(n){grid-column-start:auto}
+
+/* the player: sending stands beside the next story, so the picture keeps its height */
+.hai-nut{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px}
+.hai-nut:has(#gui[hidden]){grid-template-columns:minmax(0,1fr)}
+#gui{min-height:52px;padding:4px 12px 6px;border:3px solid var(--ink);border-radius:0;background:#fff;color:var(--ink);font:800 17px/1.15 var(--font);cursor:pointer}
+#gui:hover{background:var(--yellow)}
+#next.het{background:var(--yellow);color:var(--ink);outline:3px solid var(--ink);outline-offset:-3px}
+#next.het:focus-visible{outline:4px solid var(--shout);outline-offset:2px}
+.chep:empty{display:none}
+.chep{margin:0;padding:6px 10px 8px;border:3px solid var(--ink);background:var(--caption);font-weight:700;overflow-wrap:anywhere}
+.lien{display:flex;align-items:center;gap:10px;min-height:48px;padding:4px 12px;border:3px solid var(--ink);background:#fff;font-weight:700;cursor:pointer}
+.lien input{flex:none;width:22px;height:22px;margin:0;accent-color:var(--plaque)}
+@media (max-width:430px){#next{padding:4px 10px 6px;font-size:16px;line-height:1.12}#gui{font-size:16px;padding-inline:10px}}
