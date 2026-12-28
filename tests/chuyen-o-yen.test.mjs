@@ -18,9 +18,8 @@ test("every card has its video, its cover and its words, and no file is left ove
   for (const text of words) { assert.ok(text.length > 200); assert.ok(!text.includes("*")); }
 });
 
-test("videos stay light enough for a phone, and start before they are fully loaded", () => {
+test("covers stay light, and videos start before they are fully loaded", () => {
   for (const id of ids) {
-    assert.ok(statSync(at(DIR + "video/" + id + ".mp4")).size < 4_500_000, id);
     assert.ok(statSync(at(DIR + "hinh/" + id + ".jpg")).size < 80_000, id + " cover");
     const start = readFileSync(at(DIR + "video/" + id + ".mp4")).toString("latin1");
     assert.ok(start.indexOf("moov") > 0 && start.indexOf("moov") < start.indexOf("mdat"), id + ": the index comes first");

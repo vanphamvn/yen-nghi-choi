@@ -35,7 +35,7 @@
 
 ## Add a video
 
-1. Make a web copy: 720 × 1280, under 4.5 MB, with the index at the start of the file (`video/<name>.mp4`), and a cover of 432 × 768 under 80 kB (`hinh/<name>.jpg`).
+1. Make a web copy: 720 × 1280, with the index at the start of the file (`video/<name>.mp4`), and a cover of 432 × 768 under 80 kB (`hinh/<name>.jpg`).
 2. Add its `<li>` to `index.html`: group (`data-nhom`), title, length in seconds, and the story in words. `--cat` moves the crop of the cover.
 3. Run `node tools/chuyen-o-yen-links.mjs` for its address and link picture. Add the name to the list in `tests/chuyen-o-yen.test.mjs`. Cards stand 2, 4 or 7 beside each other; a last row that is not full moves to the middle by itself (`chuyen-o-yen.css`).
 4. Run `node --test tests/chuyen-o-yen.test.mjs` and `node_modules/.bin/playwright test -c playwright.chuyen-o-yen.config.mjs` (needs the installed Google Chrome).
