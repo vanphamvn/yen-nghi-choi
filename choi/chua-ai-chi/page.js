@@ -14,7 +14,9 @@ const hush = is => {
 };
 
 function show(card, play) {
-  const name = card.querySelector("b").textContent, after = cards[(cards.indexOf(card) + 1) % cards.length];
+  const name = card.querySelector("b").textContent;
+  // the next one of those the list shows: /choi/chuyen-o-yen/ can show one group only
+  const shown = cards.filter(one => !one.parentNode.hidden), list = shown.includes(card) ? shown : cards, after = list[(list.indexOf(card) + 1) % list.length];
   $("ten").textContent = name;
   $("oops").textContent = "";
   $("next").textContent = "Coi tiếp: " + after.querySelector("b").textContent;

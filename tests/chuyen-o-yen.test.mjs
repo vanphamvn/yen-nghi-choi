@@ -1,10 +1,11 @@
 // Chuyện ở Yên (/choi/chuyen-o-yen/): node --test tests/chuyen-o-yen.test.mjs
 import test from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync, readdirSync, statSync } from "node:fs";
+import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
+import { page, stories } from "../tools/chuyen-o-yen-links.mjs";
 
 const at = p => new URL("../" + p, import.meta.url), read = p => readFileSync(at(p), "utf8");
-const DIR = "choi/chuyen-o-yen/", html = read(DIR + "index.html"), script = read("choi/chua-ai-chi/page.js"); // the player is shared
+const DIR = "choi/chuyen-o-yen/", html = read(DIR + "index.html"), script = read("choi/chua-ai-chi/page.js") + read(DIR + "nhom.js"); // the player is shared
 const ids = [...html.matchAll(/data-video="([^"]+)"/g)].map(m => m[1]);
 
 test("every card has its video, its cover and its words, and no file is left over", () => {
@@ -47,6 +48,24 @@ test("open questions stay open: the written version does not give the last answe
   assert.doesNotMatch(words("sang-chieu"), /số bàn/i);
   assert.doesNotMatch(words("con-gi-day"), /ba đứa/i);
   assert.doesNotMatch(words("doan-coi"), /lavabo|bồn|rửa|đá hoa|cẩm thạch/i);
+});
+
+test("every video is in one group, and every group has its tile and picture", () => {
+  const of = [...html.matchAll(/<li data-nhom="([a-z]+)" id="v-([^"]+)">/g)], tiles = [...html.matchAll(/data-chon="([a-z]*)"/g)].map(m => m[1]);
+  assert.deepEqual(of.map(m => m[2]), ids);
+  assert.deepEqual(new Set(tiles), new Set(["", "moi", ...of.map(m => m[1])]));
+  assert.equal(new Set(tiles).size, tiles.length);
+  for (const tile of tiles) assert.ok(statSync(at(DIR + `nhom/${tile || "tat-ca"}.jpg`)).size < 20_000, tile);
+});
+
+test("every video has its own address with its own title and picture: node tools/chuyen-o-yen-links.mjs", () => {
+  assert.deepEqual(stories().map(one => one.id), ids);
+  for (const one of stories()) assert.equal(read(DIR + one.id + "/index.html"), page(one), one.id);
+  assert.deepEqual(readdirSync(at(DIR + "gui")).sort(), ids.map(id => id + ".jpg").sort());
+  for (const id of ids) assert.ok(statSync(at(DIR + `gui/${id}.jpg`)).size < 120_000, id);
+  // no page is left behind by a video that was taken down
+  const pages = readdirSync(at(DIR), { withFileTypes: true }).filter(e => e.isDirectory() && existsSync(at(DIR + e.name + "/index.html"))).map(e => e.name);
+  assert.deepEqual(pages.sort(), [...ids].sort());
 });
 
 test("a shared link has its picture, and search can find the page", () => {

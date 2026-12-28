@@ -27,6 +27,7 @@ Never publish from the main folder; it holds other unfinished work.
       "folder": "48-con-hac-nay-hong-bay",
       "id": "con-hac",
       "title": "Con hạc này hông bay",
+      "group": "vat",
       "crop": 75,
       "words": ["One paragraph for each part of the story.", "All lines of the video are in it, in “…”.", "Three to five paragraphs, together more than 200 characters."]
     }
@@ -35,6 +36,7 @@ Never publish from the main folder; it holds other unfinished work.
 ```
 
 - `request`: the owner's own words.
+- `group`: where the page lists it. `dam` a whole group of friends, `hai` two friends, `dua` the one friend every group has, `cung` zodiac signs, `do` riddles, `hoc` school and mother, `khach` guests, `vat` things that have a story, `quan` opening the café, `quay` the staff. A new group needs a tile in `index.html` and a picture in `nhom/`.
 - `words` is for people who cannot see or hear the video. If the video ends with an open question, do not answer it here.
 - `crop` (0 to 100, optional) moves the part of the cover that the card shows, from top to bottom.
 
@@ -42,7 +44,7 @@ Never publish from the main folder; it holds other unfinished work.
 node <skill>/scripts/publish.mjs cards.json
 ```
 
-It makes the web copies (under 4.5 MB) and covers (under 80 kB), and adds the cards, the list in the tests and the note in `docs/teen-corner/chuyen-o-yen.md`.
+It makes the web copies (under 4.5 MB) and covers (under 80 kB), and adds the cards, each video's own address and link picture (`tools/chuyen-o-yen-links.mjs`), the list in the tests and the note in `docs/teen-corner/chuyen-o-yen.md`.
 
 ## 3. Check
 
