@@ -114,11 +114,11 @@ test("games that are offline are not on the page", () => {
 });
 
 // owner, 2026-12-29: each kind of content has a card style of its own
-test("no two cards look alike, and each says what it opens", () => {
-  const cards = [...hub.matchAll(/<a class="card ([^"]+)"[^]*?<i class="loai">([^<]+)<\/i>/g)];
+test("no two cards look alike, and the two kinds of videos say which kind they are", () => {
+  const cards = [...hub.matchAll(/<a class="card ([^"]+)"(?:(?!<\/a>)[^])*?(?:<i class="loai">([^<]+)<\/i>)?<b>/g)];
   assert.equal(cards.length, 3);
   assert.equal(new Set(cards.map(([, look]) => look)).size, 3);
-  assert.equal(new Set(cards.map(([, , kind]) => kind)).size, 3);
+  assert.deepEqual(cards.map(([, , kind]) => kind), ["Video ngắn", "Video chỉ cách làm", undefined]); // the flyer needs none (owner)
   for (const [, look] of cards) assert.ok(hub.includes(`\n.${look}{`), look);
   for (const [, file] of hub.matchAll(/src="(\/choi\/hinh\/[^"]+)"/g)) assert.ok(statSync(new URL(".." + file, import.meta.url)).size < 40_000, file);
 });
