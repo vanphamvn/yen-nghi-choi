@@ -9,7 +9,8 @@ const html = readFileSync(new URL("index.html", root), "utf8");
 
 test("no text or script from before opening day is left", () => {
   for (const old of [/sắp khai trương/i, /12\s*[.·]\s*12\s*[.·]\s*2026/, /mở thử/i, /đếm ngược/i, /Date\.UTC/]) assert.ok(!old.test(html), String(old));
-  assert.ok(html.includes('<h1 id="words" aria-label="Mở cửa rồi">'));
+  assert.ok(html.includes('<h1 id="words" aria-label="Ghé Yên chơi">'));
+  assert.doesNotMatch(html, /mở cửa rồi/i); // owner, 2026-12-29: that was news for the opening, not for later
 });
 
 test("the map sits in the block that other pages link to as /#yen-ngoai-doi", () => {

@@ -103,10 +103,10 @@ test("the way to the café stands next to the address, and the last button is cl
     await page.setViewportSize({ width, height });
     await page.goto("/?theme=nam-moi");
     const seen = await page.evaluate(() => { const box = q => document.querySelector(q).getBoundingClientRect(), map = box(".map");
-      // the real font is not loaded here, and the one in its place is wider: "MỞ CỬA" is 3.9em wide in Fraunces
-      const word = box('#words').left + 3.9 * parseFloat(getComputedStyle(document.querySelector('#words')).fontSize), info = box('.info'), side = info.top < box('#words').bottom;
+      // the real font is not loaded here, and the one in its place is wider: "GHÉ YÊN" is 4.3em wide in Fraunces
+      const word = box('#words').left + 4.3 * parseFloat(getComputedStyle(document.querySelector('#words')).fontSize), info = box('.info'), side = info.top < box('#words').bottom;
       return { free: side ? info.left - word : 99, beside: map.left - box('.place b').right, level: Math.abs(map.top + map.bottom - box('.place b').top - box('.place b').bottom) / 2, above: box('.tape').top - box('.play').bottom, tall: map.height, wide: document.documentElement.scrollWidth - innerWidth }; });
-    expect(seen.free, width + "").toBeGreaterThanOrEqual(8);
+    expect(seen.free, width + "").toBeGreaterThanOrEqual(24);
     expect(seen.beside, width + "").toBeGreaterThanOrEqual(8); expect(seen.level, width + "").toBeLessThan(4); expect(seen.above, width + "").toBeGreaterThanOrEqual(8);
     expect(seen.tall).toBeGreaterThanOrEqual(44); expect(seen.wide).toBeLessThanOrEqual(0);
   }
