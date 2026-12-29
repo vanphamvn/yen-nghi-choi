@@ -26,6 +26,7 @@ export const PAGES = [
   ["soon/index.html", "gon", "<script>console.warn"],
   ["404.html", "", "</main>"],
   ["choi/index.html", "", "</main>"], ["choi/chuyen-o-yen/index.html", "gon", "<button class=\"dai\" id=\"dai\""], ["choi/chuyen-o-yen/index.html", "", "</main>"],
+  ["choi/chuyen-o-yen-english/index.html", "gon", "<button class=\"dai\" id=\"dai\""], ["choi/chuyen-o-yen-english/index.html", "", "</main>"],
   ["choi/chua-ai-chi/index.html", "", "</main>"], ["choi/nhan-thay-co/index.html", "", "</main>"],
   ["nha-co-con/index.html", "", "</main>"], ["nha-co-con/doc-cho-nghe/index.html", "", "</main>"],
 ];

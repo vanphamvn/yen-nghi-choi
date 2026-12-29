@@ -4,7 +4,7 @@ const external = process.env.CHUYEN_O_YEN_BASE_URL;
 const port = Number(process.env.CHUYEN_O_YEN_PORT || 4597);
 export default defineConfig({
   testDir: "./tests",
-  testMatch: "chuyen-o-yen.spec.mjs",
+  testMatch: ["chuyen-o-yen.spec.mjs", "chuyen-o-yen-english.spec.mjs"],
   timeout: 45_000,
   retries: 0,
   fullyParallel: true,
