@@ -54,6 +54,24 @@ for (const lecture of lectures) lecture.addEventListener("toggle", () => {
   if (lecture.open && lecture.getBoundingClientRect().top < 0) lecture.scrollIntoView({ block: "start" });
 });
 for (const chip of chips) chip.addEventListener("click", () => show(chip.dataset.khoa));
+// The trailer: the season's music waits while it plays, and turning a tablet carries on in the other shape.
+const films = [...document.querySelectorAll(".phim video")];
+const quiet = is => {
+  let music = window.YenMusic && window.YenMusic.player;
+  try { music = music || window.parent.YenMusic.player; } catch { /* no music on this page */ }
+  if (music) music.quiet(is);
+};
+for (const film of films) {
+  film.addEventListener("play", () => quiet(true));
+  for (const stop of ["pause", "ended"]) film.addEventListener(stop, () => quiet(films.some(other => !other.paused && !other.ended)));
+}
+addEventListener("resize", () => {
+  const from = films.find(film => !film.paused && !film.offsetParent), to = films.find(film => film.offsetParent);
+  if (!from || !to) return;
+  to.currentTime = from.currentTime;
+  to.play().catch(() => {});
+  from.pause();
+});
 document.getElementById("khoa").hidden = false;
 addEventListener("popstate", follow);
 addEventListener("hashchange", follow);

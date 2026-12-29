@@ -43,6 +43,13 @@ main,footer{position:relative;z-index:1}
 main{background:var(--sheet);padding:40px var(--side) 56px}
 main > *{max-width:1000px;margin:0 auto}
 h2{font:400 clamp(32px,8vw,48px)/1.1 var(--serif)}
+/* the trailer: a screen in the wooden frame of the blackboard, tall on phones and wide where there is room */
+.phim{margin-bottom:64px}
+.phim p{margin-top:8px;color:var(--soft)}
+.phim video{display:block;box-sizing:content-box;height:auto;margin-top:20px;border:7px solid #6d4a2c;box-shadow:0 0 0 1px #3b2616;background:var(--pine)}
+.phim .doc{width:min(100% - 14px,346px);aspect-ratio:9/16;margin-inline:auto}
+.phim .ngang{display:none;width:calc(100% - 14px);aspect-ratio:16/9}
+@media (min-width:700px) and (min-height:500px){.phim .doc{display:none}.phim .ngang{display:block}}
 .khoa{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
 .khoa button{min-height:44px;padding:6px 14px;border:1px solid var(--rule);border-radius:0;background:transparent;font-size:15px;cursor:pointer;transition:background-color .16s ease-out}
 .khoa button:hover{background:var(--card)}

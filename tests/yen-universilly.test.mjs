@@ -1,7 +1,7 @@
 // Yên Universilly (/choi/yen-universilly/): node --test tests/yen-universilly.test.mjs
 import test from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { readFileSync, statSync } from "node:fs";
 import { FACULTIES, LECTURES, OFFICE, ENDINGS } from "../tools/yen-universilly/lectures.mjs";
 import { page } from "../tools/yen-universilly/build.mjs";
 
@@ -19,6 +19,15 @@ test("the identity keeps its exact words, and the page says it is not a real sch
 
 test("family edition: no swear words anywhere, in either language", () => {
   assert.doesNotMatch(html + JSON.stringify([LECTURES, OFFICE]), /shit|fuck|damn|bitch|\bass\b|cứt|địt|đéo|\blồn\b|\bcặc\b/i);
+});
+
+test("the trailer: both shapes and their covers are there, and light enough for a phone", () => {
+  for (const name of ["ngang", "doc"]) for (const [type, most] of [["mp4", 11e6], ["jpg", 25e4]]) {
+    const file = `/choi/yen-universilly/phim/yu000-${name}.${type}`;
+    assert.ok(html.includes(file), file);
+    assert.ok(statSync(new URL(".." + file, import.meta.url)).size < most, file);
+  }
+  assert.equal(html.match(/preload="none"/g).length, 2);
 });
 
 test("eight faculties, and every one teaches something", () => {
