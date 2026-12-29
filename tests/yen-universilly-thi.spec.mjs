@@ -169,7 +169,7 @@ for (const path of [THI, BANG]) for (const theme of ["noel", "nam-moi"]) test(`$
   await page.waitForLoadState("networkidle");
   const found = await page.evaluate(() => {
     const box = n => n.getBoundingClientRect(), parts = [...document.querySelectorAll(".top > *")].filter(n => n.offsetParent).map(box).sort((a, b) => a.left - b.left);
-    return { loose: document.querySelectorAll("body > :is(.season-btn,.season-music,.season-lights,.season-fall)").length, wide: document.documentElement.scrollWidth - innerWidth, touching: parts.slice(1).filter((b, k) => b.left < parts[k].right).length };
+    return { loose: document.querySelectorAll("body > :is(.season-btn,.season-music,.season-lights)").length, wide: document.documentElement.scrollWidth - innerWidth, touching: parts.slice(1).filter((b, k) => b.left < parts[k].right).length };
   });
   expect(found).toEqual({ loose: 0, wide: 0, touching: 0 });
 });

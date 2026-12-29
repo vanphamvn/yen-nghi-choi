@@ -19,7 +19,7 @@
   const music = () => { const s = document.createElement('script'); s.src = '/season/music.js'; document.head.append(s); };
   if (!theme || page === 'home') return;
 
-  const root = document.documentElement, still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const root = document.documentElement;
   const noel = theme === 'noel', name = noel ? 'Noel' : 'Năm mới';
   const make = (tag, cls) => { const el = document.createElement(tag); el.className = cls; el.setAttribute('aria-hidden', 'true'); return el; };
   const rays = [0, 45, 90, 135, 180, 225, 270, 315].map((a) => `<path transform="rotate(${a} 12 13)" d="M12 8.5V3"/>`).join('');
@@ -32,12 +32,7 @@
   const build = () => {
     const env = page === 'soon' && document.querySelector('#env'), host = env || document.querySelector('.page') || document.body, top = document.querySelector('.page > .top');
     const lights = make('div', 'season-lights'); lights.append(make('i', ''), make('i', ''));
-    const fall = make('div', 'season-fall');
-    if (!still) { const n = Math.round((innerWidth < 600 ? 18 : 34) * (noel ? 1 : .7)), paper = ['#e9b44c', '#c9242e', '#d9b98a', '#7fa8c9'];
-      for (let k = 0; k < n; k++) { const f = noel && k % 4 === 0, el = document.createElement('i'); if (f) el.className = 'f';
-        const w = !noel ? 6 + (k * 3) % 4 : f ? 14 + (k * 3) % 8 : 4 + (k * 7) % 5, set = (p, v) => el.style.setProperty(p, v);
-        set('--x', ((k * 61.8) % 100).toFixed(1) + '%'); set('--w', w + 'px'); set('--c', paper[k % 4]); set('--d', 11 + (k * 5) % 9 + 's'); set('--dl', -((k * 4.3) % 20).toFixed(1) + 's'); fall.append(el); } }
-    host.append(fall, lights);
+    host.append(lights);
 
     const btn = document.createElement('button'); btn.type = 'button'; btn.className = 'season-btn'; btn.innerHTML = icon + '<span></span>';
     const set = (on) => { if (on) root.dataset.season = theme; else delete root.dataset.season; btn.setAttribute('aria-pressed', on); btn.lastChild.textContent = (on ? 'Tắt ' : 'Bật ') + name; };
@@ -48,7 +43,7 @@
 
     if (page !== 'soon') music();
     // the invitation is its own little film: the season is only on the envelope, and leaves when it opens
-    if (env) { const seen = new MutationObserver(() => { if (env.classList.contains('closed')) return; seen.disconnect(); [fall, lights, btn].forEach((el) => el.remove()); delete root.dataset.season; }); seen.observe(env, { attributes: true, attributeFilter: ['class'] }); }
+    if (env) { const seen = new MutationObserver(() => { if (env.classList.contains('closed')) return; seen.disconnect(); [lights, btn].forEach((el) => el.remove()); delete root.dataset.season; }); seen.observe(env, { attributes: true, attributeFilter: ['class'] }); }
   };
   root.dataset.season = theme;
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', build); else build();

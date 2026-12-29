@@ -42,8 +42,6 @@ h1{text-wrap:balance;font:900 clamp(52px,17.4vw,118px)/.92 var(--serif);letter-s
 .phim .ngang{display:none;aspect-ratio:16/9}
 @media (min-width:700px) and (min-height:500px){.phim{justify-self:stretch}.phim .doc{display:none}.phim .ngang{display:block}}
 
-/* what falls in the season hangs in the header: the rest of the page stays above it */
-main,footer{position:relative;z-index:1}
 main{padding:46px var(--side) 60px}
 main > section + section{margin-top:64px}
 h2{font:900 clamp(36px,10.6vw,60px)/1 var(--serif);letter-spacing:-.02em;word-spacing:.13em;color:var(--burg)}

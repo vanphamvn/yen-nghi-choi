@@ -154,5 +154,5 @@ dialog .go{min-height:56px;border:0;border-radius:0;background:var(--ink);color:
 @media (max-width:350px){#bungai small{max-width:76px}.nghi{padding:4px 11px 6px}#so svg{margin:0 -3px}.noi{padding:5px 9px 8px;font-size:15px}#may .fine{font-size:14px}}
 @media (prefers-reduced-motion:reduce){.di i,.fresh{animation:none}}
 /* the season's lights and button stay on the first screen; while playing only the button that turns running music off is left */
-#page:not([data-luc=dau]) :is(.season-lights,.season-fall,.season-btn,.season-music[aria-pressed=false]),#page:not([data-luc=dau]) .season-orn{display:none}
+#page:not([data-luc=dau]) :is(.season-lights,.season-btn,.season-music[aria-pressed=false]),#page:not([data-luc=dau]) .season-orn{display:none}
 [data-season] #page:not([data-luc=dau]) > .top{margin-top:0}

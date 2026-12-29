@@ -56,10 +56,11 @@ test("the season follows the date: Noel to 25 December, New Year from 26 Decembe
 });
 
 // owner, 2026-12-29: New Year is a morning, and the homepage has no switches
-test("the homepage has no buttons for music, season or light, and falling paper stops with reduced motion", () => {
+test("the homepage has no buttons for music, season or light, and nothing falls or bursts there or on any page with the season", () => {
   assert.doesNotMatch(html, /<button|season-music|Bật nhạc|mặt trời/);
   assert.doesNotMatch(readFileSync(new URL("season/season.js", root), "utf8"), /page === 'home'\) document/);
-  assert.match(html, /prefers-reduced-motion:reduce\)\{[^@]*\.snow\{display:none!important\}/);
+  const season = ["season.js", "season.css"].map(f => readFileSync(new URL("season/" + f, root), "utf8")).join("");
+  assert.doesNotMatch(html + season, /class="(snow|leaves|sky-fire)|season-fall|keyframes [\w-]*(fall|drift|flutter)|firework|flake\.svg/i);
 });
 
 test("every visitor page loads the season, in the head, and staff pages do not", () => {
