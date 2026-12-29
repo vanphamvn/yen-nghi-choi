@@ -96,7 +96,7 @@ test("without scripts the exam is a paper with answers, and nothing is dead", as
 });
 
 test("the campus page leads to both pages, and both lead back", async ({ page }) => {
-  for (const [name, path] of [["Thi cuối kỳ", THI], ["Bằng đùa Cử nhân Vô tri", BANG]]) {
+  for (const [name, path] of [["Thi cuối kỳ", THI], ["Bằng Cử nhân Vô tri", BANG]]) {
     await page.goto("/choi/yen-universilly/");
     await page.getByRole("link", { name, exact: true }).click();
     await expect(page).toHaveURL(new RegExp(path + "$"));

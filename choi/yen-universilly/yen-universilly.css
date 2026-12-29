@@ -45,8 +45,7 @@ main > *{max-width:1000px;margin:0 auto}
 h2{font:400 clamp(32px,8vw,48px)/1.1 var(--serif)}
 /* the trailer: a screen in the wooden frame of the blackboard, tall on phones and wide where there is room */
 .phim{margin-bottom:64px}
-.phim p{margin-top:8px;color:var(--soft)}
-.phim video{display:block;box-sizing:content-box;height:auto;margin-top:20px;border:7px solid #6d4a2c;box-shadow:0 0 0 1px #3b2616;background:var(--pine)}
+.phim video{display:block;box-sizing:content-box;height:auto;border:7px solid #6d4a2c;box-shadow:0 0 0 1px #3b2616;background:var(--pine)}
 .phim .doc{width:min(100% - 14px,346px);aspect-ratio:9/16;margin-inline:auto}
 .phim .ngang{display:none;width:calc(100% - 14px);aspect-ratio:16/9}
 @media (min-width:700px) and (min-height:500px){.phim .doc{display:none}.phim .ngang{display:block}}
@@ -106,7 +105,6 @@ small{font-size:15px;line-height:1.5;color:var(--soft)}
 
 /* the doors to the exam and the certificate; not .ke, which page.js keeps on this page */
 .cuoi{margin-top:64px}
-.cuoi p{max-width:44ch;margin-top:12px}
 .cuoi div{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
 .cua{display:inline-flex;align-items:center;justify-content:center;flex:1 1 230px;max-width:340px;min-height:54px;padding:10px 22px;background:var(--pine);color:var(--chalk);font-size:17px;font-weight:600;text-align:center;text-decoration:none;transition:background-color .16s ease-out}
 .cua:hover{background:#1f4d3e}
