@@ -47,12 +47,18 @@ test("every lecture is complete, in both languages", () => {
   assert.equal(new Set(all.map(l => l.code)).size, 34);
   for (const l of all) {
     assert.ok(l.board.length || l.draw || l.code === "PHI102", `${l.code}: empty board`);
-    for (const key of ["title", "vi", "stage", "fig", "note"]) assert.ok(l[key], `${l.code} ${key}`);
+    for (const key of ["title", "vi", "ad", "stage", "fig", "note"]) assert.ok(l[key], `${l.code} ${key}`);
     assert.ok(l.say.length >= 5, l.code);
     for (const pair of l.say) assert.ok(pair.length === 2 && pair.every(Boolean), `${l.code}: ${pair[0]}`);
     assert.ok(l.end === null || ENDINGS[l.end], l.code);
     assert.ok(html.includes(`id="${l.code.toLowerCase()}"`), l.code);
   }
+});
+
+test("every flyer has its own ad, and none offers a job", () => {
+  const ads = [...LECTURES, ...OFFICE].map(l => l.ad);
+  assert.equal(new Set(ads).size, 34);
+  assert.doesNotMatch(ads.join("\n"), /tuyển(?! sinh)|lương|việc làm/i);
 });
 
 test("wrong English is put right in the same lecture", () => {

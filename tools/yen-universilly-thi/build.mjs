@@ -2,11 +2,9 @@
 import { writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { QUESTIONS, IMPOSSIBLE, RESULTS } from "./questions.mjs";
-import { page as campus } from "../yen-universilly/build.mjs";
+import { crest } from "../yen-universilly/build.mjs";
 
 const HOME = "/choi/yen-universilly/";
-// the crest comes from the campus page, so there is only one drawing of it
-const crest = campus.match(/<svg class="huy"[^]*?<\/svg>/)[0];
 const en = s => s.replace(/<b>/g, '<b lang="en">');
 
 const head = (dir, title, about) => `<!doctype html>
@@ -14,13 +12,15 @@ const head = (dir, title, about) => `<!doctype html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#14352b">
+<meta name="theme-color" content="#f2f1ea">
 <meta name="description" content="${about}">
 <meta name="referrer" content="no-referrer">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600&family=Old+Standard+TT:ital,wght@0,400;0,700;1,400&display=swap">
+${dir === "bang" ? `<!-- the letters of the certificate itself -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Old+Standard+TT:ital,wght@0,400;0,700;1,400&display=swap">
+` : ""}<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Fraunces:opsz,wght@144,900&family=Lobster&display=swap">
 <link rel="stylesheet" href="${HOME}yen-universilly.css">
 <link rel="stylesheet" href="${HOME}${dir}/${dir}.css">
 <title>${title} | Yên Universilly</title>
@@ -52,11 +52,13 @@ ${q.say.map(([text, reply, lang]) => `<li data-loi="${reply}"><span class="chu"$
 </section>`;
 
 export const thi = `${head("thi", "Thi cuối kỳ", "Bài thi cuối kỳ của Yên Universilly: mười câu tiếng Anh có đáp án và ba câu không ai trả lời được.")}
+<div class="mat">
 <div class="dau">
 <p class="ma-mon">EXM001 · <span lang="en">Final Exam</span></p>
 <h1>Thi cuối kỳ</h1>
 <p class="hieu">Ai cũng đậu. Cứ bình tĩnh.</p>
 <p class="that-ra">Không tính giờ, không xếp hạng, không gửi điểm đi đâu. Bỏ trống cũng được.</p>
+</div>
 </div>
 </header>
 <main class="de">
@@ -88,11 +90,13 @@ ${IMPOSSIBLE.say.map(([text, vi, reply]) => `<li data-loi="${reply}"><span class
 ${foot("Bài thi này để vui và để nhớ vài chữ tiếng Anh. Trang này không lưu gì hết.")}`;
 
 export const bang = `${head("bang", "Cử nhân Vô tri", "Tấm bằng đùa của Yên Universilly: Cử nhân Vô tri, vì đã hoang mang một cách xuất sắc bình thường. Không có giá trị học thuật.")}
+<div class="mat">
 <div class="dau">
 <p class="ma-mon">Lễ tốt nghiệp · <span lang="en">Graduation</span></p>
 <h1>Cử nhân Vô tri</h1>
 <p class="hieu">Một tấm bằng không giúp được gì.</p>
 <p class="that-ra">Bằng đùa cho vui: không phải văn bằng, không có giá trị học thuật, không dùng được ở đâu hết.</p>
+</div>
 </div>
 </header>
 <main class="le">
