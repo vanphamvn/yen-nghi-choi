@@ -25,6 +25,7 @@
 <link rel="stylesheet" href="/choi/choi.css">
 <link rel="stylesheet" href="/choi/truyen-tranh/truyen-tranh.css">
 <!-- the player and the cards are those of "Chưa ai chỉ hả?" -->
+<link rel="stylesheet" href="/assets/nut-coi.css">
 <link rel="stylesheet" href="/choi/chua-ai-chi/chua-ai-chi.css">
 <link rel="stylesheet" href="/choi/chuyen-o-yen/chuyen-o-yen.css">
 <title>Yên Stories: Chuyện ở Yên bằng tiếng Anh</title>
@@ -236,7 +237,7 @@
 
 <dialog id="player" aria-labelledby="ten">
   <div class="bar"><h2 id="ten"></h2><button class="back" id="close" type="button">Đóng</button></div>
-  <video id="film" controls playsinline preload="none"></video>
+  <span class="coi"><video id="film" controls playsinline preload="none"></video></span>
   <div class="side">
     <p class="say" id="oops" role="status"></p>
     <div class="hai-nut"><button id="gui" type="button" hidden>Gửi bạn</button><button class="go" id="next" type="button"></button></div>
@@ -245,6 +246,7 @@
     <details><summary>Đọc lại bằng chữ</summary><div id="words"></div></details>
   </div>
 </dialog>
+<script src="/assets/nut-coi.js" defer></script>
 <script type="module" src="/choi/chua-ai-chi/page.js"></script>
 <script type="module" src="/choi/chuyen-o-yen/nhom.js" onerror="document.documentElement.classList.remove('hang')"></script>
 </body>

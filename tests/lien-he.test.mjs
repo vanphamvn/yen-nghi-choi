@@ -29,3 +29,12 @@ test("the links carry no tracking codes, and nothing of these companies loads by
   for (const href of Object.values(LINKS)) assert.doesNotMatch(href, /[?&#]/);
   assert.doesNotMatch(contact() + contact("gon"), /<script|<iframe|<img/);
 });
+
+// owner, 2026-12-29: a video that waits has a big play button in the middle (assets/nut-coi.js)
+test("every video on a visitor page has the play button", () => {
+  for (const path of pages.filter(path => /<video[ >]/.test(read(path)))) {
+    const html = read(path);
+    assert.equal(html.match(/<video[ >]/g).length, (html.match(/<span class="coi"><video /g) ?? []).length, path);
+    assert.ok(html.includes("/assets/nut-coi.js") && html.includes("/assets/nut-coi.css"), path);
+  }
+});
