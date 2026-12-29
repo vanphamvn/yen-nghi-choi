@@ -54,18 +54,26 @@ for (const lecture of lectures) lecture.addEventListener("toggle", () => {
   else if (!lecture.open && asked() === lecture) history.replaceState(null, "", location.pathname);
   if (lecture.open && lecture.getBoundingClientRect().top < 0) lecture.scrollIntoView({ block: "start" });
 });
-const films = [...document.querySelectorAll("video")];
+const films = [...document.querySelectorAll("video")], trailer = [...document.querySelectorAll(".phim video")];
 // the music can also come from the page that this one was opened on top of (/season/music.js)
 const hush = is => { for (const page of [window, parent]) try { page.YenMusic?.player?.quiet(is); } catch { /* framed by another site */ } };
 for (const film of films) {
   film.addEventListener("play", () => { for (const other of films) if (other !== film) other.pause(); hush(true); });
-  for (const event of ["pause", "ended"]) film.addEventListener(event, () => { if (films.every(other => other.paused || other.ended)) hush(false); });
-  film.closest(".bai").addEventListener("toggle", event => {
+  for (const stop of ["pause", "ended"]) film.addEventListener(stop, () => hush(films.some(other => !other.paused && !other.ended)));
+  film.closest(".bai")?.addEventListener("toggle", event => {
     if (event.target.open) film.poster = film.dataset.bia; // the cover loads only for a lecture that somebody opens
     else film.pause();
   });
 }
 for (const chip of chips) chip.addEventListener("click", () => show(chip.dataset.khoa));
+// Turning a tablet carries the trailer on in its other shape.
+addEventListener("resize", () => {
+  const from = trailer.find(film => !film.paused && !film.offsetParent), to = trailer.find(film => film.offsetParent);
+  if (!from || !to) return;
+  to.currentTime = from.currentTime;
+  to.play().catch(() => {});
+  from.pause();
+});
 document.getElementById("khoa").hidden = false;
 addEventListener("popstate", follow);
 addEventListener("hashchange", follow);

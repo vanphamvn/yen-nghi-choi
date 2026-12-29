@@ -16,6 +16,9 @@ Five lectures have a video since 29 December 2026: ENG102, ENG103, ENG105, ENG11
 - Nothing loads before somebody presses play. One video at a time; the season music waits. The words in both languages are in the picture and next to it.
 - The list in `tests/yen-universilly.test.mjs` names the videos that may be online.
 
+## The trailer
+YU000, 55 seconds, online since 29 December 2026 (owner). `choi/yen-universilly/phim/` has it twice: `yu000-ngang` (wide, 1920 x 1080) and `yu000-doc` (tall, 720 x 1280), each with a cover. The css shows the one that fits; nothing loads before somebody presses play. The season's music waits while it plays.
+
 ## Rules
 - Keep "Một ngu trường học đại." exactly as it is.
 - The page is the family edition. No swear words; ENG101 and ENG107 use the clean versions.

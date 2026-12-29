@@ -153,6 +153,50 @@ test("the music of the season is quiet while a video plays", async ({ page }) =>
   await expect.poll(() => page.evaluate(() => window.told.at(-1))).toBe(false);
 });
 
+for (const [width, height, shape] of [[390, 844, "doc"], [844, 390, "doc"], [768, 1024, "ngang"], [1440, 900, "ngang"]]) test(`trailer at ${width}x${height}: one player, the right shape, and it plays`, async ({ page }) => {
+  const asked = [];
+  page.on("request", r => /\.mp4/.test(r.url()) && asked.push(r.url()));
+  await page.setViewportSize({ width, height });
+  await page.goto(PAGE, { waitUntil: "networkidle" });
+  expect(asked, "nothing loads before play").toEqual([]);
+  const film = page.locator(".phim video:visible");
+  await expect(film).toHaveCount(1);
+  await expect(film).toHaveClass(shape);
+  await film.scrollIntoViewIfNeeded();
+  await film.evaluate(v => { v.muted = true; return v.play(); });
+  await expect.poll(() => film.evaluate(v => v.currentTime)).toBeGreaterThan(.5);
+  const size = await film.evaluate(v => ({ w: v.videoWidth, h: v.videoHeight, s: Math.round(v.duration) }));
+  expect(size).toEqual(shape === "doc" ? { w: 720, h: 1280, s: 55 } : { w: 1920, h: 1080, s: 55 });
+  expect(asked.every(url => url.includes("-" + shape))).toBe(true);
+});
+
+test("turning a tablet carries the trailer over, and the music waits while it plays", async ({ page }) => {
+  await page.setViewportSize({ width: 1024, height: 768 });
+  await page.goto(PAGE + "?theme=nam-moi");
+  await expect(page.locator(".season-music")).toBeVisible();
+  await page.evaluate(() => { window.said = []; const player = window.YenMusic.player, was = player.quiet; player.quiet = is => { window.said.push(is); was(is); }; });
+  await page.locator(".phim .ngang").evaluate(async v => { for (const f of document.querySelectorAll(".phim video")) f.muted = true; await v.play(); });
+  await expect.poll(() => page.locator(".phim .ngang").evaluate(v => v.currentTime)).toBeGreaterThan(1);
+  expect(await page.evaluate(() => window.said.at(-1))).toBe(true);
+  await page.setViewportSize({ width: 600, height: 960 });
+  await expect.poll(() => page.locator(".phim .doc").evaluate(v => !v.paused && v.currentTime > 1)).toBe(true);
+  expect(await page.locator(".phim .ngang").evaluate(v => v.paused)).toBe(true);
+  expect(await page.evaluate(() => window.said.at(-1))).toBe(true);
+  await page.locator(".phim .doc").evaluate(v => v.pause());
+  await expect.poll(() => page.evaluate(() => window.said.at(-1))).toBe(false);
+});
+
+test("the trailer and a lecture never play together", async ({ page }) => {
+  await page.goto(PAGE);
+  await page.locator("#eng102 summary").click();
+  const lecture = page.locator("#eng102 video"), trailer = page.locator(".phim video:visible"), play = v => { v.muted = true; return v.play(); };
+  await trailer.evaluate(play);
+  await lecture.evaluate(play);
+  await expect.poll(() => trailer.evaluate(v => v.paused)).toBe(true);
+  await trailer.evaluate(play);
+  await expect.poll(() => lecture.evaluate(v => v.paused)).toBe(true);
+});
+
 test("no error and no missing file", async ({ page }) => {
   const wrong = [];
   page.on("console", m => m.type() === "error" && wrong.push(m.text()));

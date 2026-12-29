@@ -54,8 +54,8 @@ const DRAW = {
 const pair = ([en, vi], cls = "") => `<p${cls}><span lang="en">${curl(en)}</span> <small>${vi}</small></p>`;
 
 // The words of the video are the words of the lecture next to it, and both languages are written in the picture.
-const film = ({ code, title, video }) => `
-<figure class="phim"><video controls playsinline preload="none" width="1080" height="1920" data-bia="/choi/yen-universilly/hinh/${id(code)}.jpg" src="/choi/yen-universilly/video/${id(code)}.mp4" aria-label="Video: ${curl(title)}, tiếng Anh, có chữ hai thứ tiếng"></video><figcaption>Hình 2. Bài giảng này bằng video, ${video} giây, có tiếng.</figcaption></figure>`;
+const lectureFilm = ({ code, title, video }) => `
+<figure class="phim-bai"><video controls playsinline preload="none" width="1080" height="1920" data-bia="/choi/yen-universilly/hinh/${id(code)}.jpg" src="/choi/yen-universilly/video/${id(code)}.mp4" aria-label="Video: ${curl(title)}, tiếng Anh, có chữ hai thứ tiếng"></video><figcaption>Hình 2. Bài giảng này bằng video, ${video} giây, có tiếng.</figcaption></figure>`;
 
 function row(lecture, at) {
   const next = ALL[(at + 1) % ALL.length], last = lecture.say.length - 1;
@@ -64,7 +64,7 @@ function row(lecture, at) {
   return `<details class="bai" name="bai" id="${id(lecture.code)}" data-khoa="${faculty(lecture)?.[0] ?? ""}">
 <summary><span class="ma">${lecture.code}</span><span class="tua"><b lang="en">${curl(lecture.title)}</b><span>${lecture.vi}${lecture.video ? ` <span class="co-phim">Có video</span>` : ""}</span></span></summary>
 <div class="trong">
-<figure><div class="bang-den">${lecture.draw ? `<div class="hai">${DRAW[lecture.draw]}</div>` : ""}${lecture.board.map(line => `<p lang="${lang}">${line}</p>`).join("")}</div><figcaption>Hình 1. ${lecture.fig}</figcaption></figure>${lecture.video ? film(lecture) : ""}
+<figure><div class="bang-den">${lecture.draw ? `<div class="hai">${DRAW[lecture.draw]}</div>` : ""}${lecture.board.map(line => `<p lang="${lang}">${line}</p>`).join("")}</div><figcaption>Hình 1. ${lecture.fig}</figcaption></figure>${lecture.video ? lectureFilm(lecture) : ""}
 <div class="loi">
 ${lecture.say.slice(0, last).map(p => pair(p)).join("\n")}
 <p class="lang">(${lecture.stage})</p>
@@ -78,6 +78,9 @@ ${pair(lecture.say[last], ' class="chot"')}
 </div>
 </details>`;
 }
+
+// The trailer twice, wide and tall. The css shows the one that fits the screen; nothing loads before somebody presses play.
+const film = (name, width, height) => `<video class="${name}" controls playsinline preload="none" width="${width}" height="${height}" poster="/choi/yen-universilly/phim/yu000-${name}.jpg" src="/choi/yen-universilly/phim/yu000-${name}.mp4" aria-label="Phim giới thiệu Yên Universilly"></video>`;
 
 const term = (no, title, name, list) => `<section class="hoc-ky" aria-labelledby="ky-${no}">
 <h3 id="ky-${no}">${title} <small>${name}</small></h3>
@@ -120,6 +123,12 @@ ${crest}
 </div>
 </header>
 <main>
+<section class="phim" aria-labelledby="phim">
+<h2 id="phim">Phim giới thiệu trường</h2>
+<p>55 giây, nói tiếng Anh, có phụ đề tiếng Việt.</p>
+${film("ngang", 1920, 1080)}
+${film("doc", 1080, 1920)}
+</section>
 <section class="muc-luc" aria-labelledby="bai-giang">
 <h2 id="bai-giang">Bài giảng</h2>
 <div class="khoa" id="khoa" role="group" aria-label="Chọn khoa" hidden>

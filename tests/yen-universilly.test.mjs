@@ -21,6 +21,15 @@ test("family edition: no swear words anywhere, in either language", () => {
   assert.doesNotMatch(html + JSON.stringify([LECTURES, OFFICE]), /shit|fuck|damn|bitch|\bass\b|cứt|địt|đéo|\blồn\b|\bcặc\b/i);
 });
 
+test("the trailer: both shapes and their covers are there, and light enough for a phone", () => {
+  for (const name of ["ngang", "doc"]) for (const [type, most] of [["mp4", 11e6], ["jpg", 25e4]]) {
+    const file = `/choi/yen-universilly/phim/yu000-${name}.${type}`;
+    assert.ok(html.includes(file), file);
+    assert.ok(statSync(new URL(".." + file, import.meta.url)).size < most, file);
+  }
+  assert.equal(html.match(/<video class="(ngang|doc)" controls playsinline preload="none"/g).length, 2);
+});
+
 test("eight faculties, and every one teaches something", () => {
   assert.equal(FACULTIES.length, 8);
   for (const [code] of FACULTIES) assert.ok(LECTURES.some(l => l.code.startsWith(code)), code);
@@ -70,6 +79,7 @@ test("only the five videos with a yes, each with its cover and a size for mobile
     assert.ok(statSync(new URL(`../choi/yen-universilly/hinh/${x}.jpg`, import.meta.url)).size < 90_000, x);
   }
   assert.equal(html.match(/<video controls playsinline preload="none"/g).length, 5);
+  assert.equal(html.match(/<video /g).length, 7, "five lectures and the trailer in two shapes");
   assert.doesNotMatch(html, /autoplay/);
 });
 
