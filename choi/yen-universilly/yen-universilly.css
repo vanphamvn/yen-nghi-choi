@@ -151,6 +151,7 @@ figcaption{font-size:15px;line-height:1.4}
 .thu dd span{display:block;font-weight:600}
 .thu dd small{color:var(--soft)}
 footer{padding:34px 18px calc(40px + env(safe-area-inset-bottom));background:var(--burg);color:#f6ecd9;text-align:center;font-size:15px}
+footer .lien-he{padding:0 0 18px}
 footer .hieu{margin-bottom:10px;font:900 27px/1.2 var(--serif)}
 footer p{max-width:60ch;margin:0 auto;text-wrap:balance}
 footer :focus-visible{outline-color:#fff}

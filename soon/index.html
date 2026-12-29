@@ -317,6 +317,9 @@ body{font-family:var(--sans);color:var(--black);touch-action:manipulation;user-s
 #env.eleven .e-file{opacity:1;transform:rotate(.8deg)}
 /* after the invitation: one way on, to the play corner. It appears only on the very last step, a moment after the story stops. */
 .e-more{position:fixed;right:var(--play-right,max(16px,env(safe-area-inset-right)));bottom:calc(var(--play-center,max(36px,env(safe-area-inset-bottom))) - 22px);z-index:20;display:none;align-items:center;min-height:44px;padding:0 14px;border-radius:999px;background:var(--black);color:var(--paper);font:600 16px/1 var(--sans);white-space:nowrap;text-decoration:none;box-shadow:0 .5em 1.2em rgba(15,18,20,.38)}
+/* the ways to write to the café: only on the envelope, before and after the film */
+.e-more ~ .lien-he{position:fixed;left:max(10px,env(safe-area-inset-left));bottom:max(14px,env(safe-area-inset-bottom));z-index:20;display:none;color:var(--black)}
+body:not(.capture):has(#env:is(.closed,.end)) .e-more ~ .lien-he{display:inline-flex}
 .e-more:focus-visible{outline:3px solid #a64b1d;outline-offset:3px}
 body:not(.capture) #app.play-corner-open + .e-more{display:inline-flex}
 @media (orientation:landscape){#app.play-corner-open #bar{bottom:max(64px,calc(env(safe-area-inset-bottom) + 56px))}}
@@ -404,6 +407,7 @@ body:not(.capture) #app.play-corner-open + .e-more{display:inline-flex}
 
 </style><link rel="stylesheet" href="/season/season.css">
 <script src="/season/season.js" data-page="soon"></script>
+<link rel="stylesheet" href="/assets/lien-he.css">
 </head><body>
 <svg width="0" height="0" style="position:absolute"><filter id="ink"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="3.2"/></filter>
 <filter id="ink2"><feTurbulence type="fractalNoise" baseFrequency=".035 .5" numOctaves="2" seed="8" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -2.2 1.75" result="m"/><feComposite in="SourceGraphic" in2="m" operator="in" result="c"/><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="3" result="n2"/><feDisplacementMap in="c" in2="n2" scale="3"/></filter></svg>
@@ -453,8 +457,7 @@ body:not(.capture) #app.play-corner-open + .e-more{display:inline-flex}
     <footer><button id="n-prev">← Lùi</button><button id="n-next-b">Tiếp →</button><button id="n-skip">Bỏ qua trang ⇥</button></footer>
   </aside>
 </div>
-<a class="e-more" href="/choi/">Góc chơi</a>
-
+<a class="e-more" href="/choi/">Góc chơi</a><!-- lien-he --><span role="group" class="lien-he gon" aria-label="Nhắn cho quán"><a href="https://www.facebook.com/DoanPTC" target="_blank" rel="noopener noreferrer" aria-label="Facebook của quán"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M14 8.5V6.6c0-.9.5-1.4 1.6-1.4H17V2h-2.6C11.4 2 10 3.7 10 6.2v2.3H7.5V12H10v10h4V12h2.7l.5-3.5Z"/></svg></a><a href="https://zalo.me/0775722586" target="_blank" rel="noopener noreferrer" aria-label="Zalo của quán"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M12 3C6.5 3 2 6.7 2 11.3c0 2.6 1.4 4.9 3.7 6.4L5 21.5l4.2-2c.9.2 1.8.3 2.8.3 5.5 0 10-3.8 10-8.4S17.5 3 12 3Zm-3.6 4.8h7.2v1.5l-4.7 4.9h4.8v1.7H8.2v-1.5l4.7-4.9H8.4Z"/></svg></a><a href="https://www.tiktok.com/@yencafeday" target="_blank" rel="noopener noreferrer" aria-label="TikTok của quán"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M16.5 2h-3.4v13.3a2.7 2.7 0 1 1-2-2.6V9.2a6.2 6.2 0 1 0 5.4 6.1V8.6a7.6 7.6 0 0 0 4.3 1.3V6.5a4.3 4.3 0 0 1-4.3-4.5Z"/></svg></a></span><!-- /lien-he -->
 <script>console.warn('Scripts "build/three.js" and "build/three.min.js" are deprecated with r150+, and will be removed with r160. Please use ES Modules or alternatives: https://threejs.org/docs/index.html#manual/en/introduction/Installation'),
 /**
  * @license

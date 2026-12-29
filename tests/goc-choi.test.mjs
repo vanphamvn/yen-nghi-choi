@@ -78,8 +78,8 @@ test("the homepage links to the videos, and the invitation offers the play corne
 
 test("the cards do not move on hover: they would slip away from a pointer on their bottom edge and flicker", () => {
   for (const css of [hub, read("choi/chua-ai-chi/chua-ai-chi.css")]) {
-    assert.match(css, /\.card:hover[^{]*\{/);
-    assert.doesNotMatch(css, /\.card:hover[^{]*\{[^}]*(transform|translate|margin|top:)/);
+    assert.match(css, /\.(card|phim|bay|to):hover[^{]*\{/);
+    assert.doesNotMatch(css, /\.(card|phim|bay|to):hover[^{]*\{[^}]*(transform|translate|margin|top:)/);
   }
 });
 
@@ -87,9 +87,9 @@ test("the cards do not move on hover: they would slip away from a pointer on the
 // Until 2026-12-27 there were four groups with all the games: docs/OFFLINE.md
 const GROUPS = {
   "coi-thoi": ["Lười, coi thôi", [
-    ["/choi/chuyen-o-yen/", "Chuyện ở Yên", "Video ngắn: tới sớm, né nắng, gọi nước, đẩy nhầm cửa."],
-    ["/choi/chua-ai-chi/", "Chưa ai chỉ hả?", "Video ngắn: nấu cơm, đơm nút áo, gọi điện cho người lạ."],
-    ["/choi/yen-universilly/", "Yên Universilly", "Trường bịa, bài đọc ngắn: ai phục vụ ai, cắt pizza, không làm gì."]]],
+    ["/choi/chuyen-o-yen/", "Chuyện ở Yên", "Đẩy nhầm cửa, né nắng, máy còn 4% pin. Chuyện nhỏ xíu mà ai cũng dính."],
+    ["/choi/chua-ai-chi/", "Chưa ai chỉ hả?", "Nấu cơm, đơm nút áo, đi chợ lần đầu. Ai cũng tưởng mình biết rồi, nên không ai chỉ."],
+    ["/choi/yen-universilly/", "Yên Universilly", "Vô học đại đi. Không học cũng đậu."]]],
 };
 const text = html => html.replace(/<[^>]+>/g, "").trim();
 const cardsIn = html => [...html.matchAll(/<a class="card[^"]*" href="([^"]+)">(.*?)<\/a>/gs)].map(([, href, inside]) => { const [, title, words] = inside.match(/<b[^>]*>(.*?)<\/b><span>(.*?)<\/span>$/s); return [href, text(title), text(words)]; });
@@ -113,16 +113,12 @@ test("games that are offline are not on the page", () => {
   assert.doesNotMatch(hub, /\btrò\b|xếp hạng/i, "the words do not promise games");
 });
 
-test("the cards of a desktop row fill it exactly", () => {
-  for (const [, inside] of hub.matchAll(/<ul class="games">(.*?)<\/ul>/gs)) {
-    let sum = 0;
-    for (const [, attributes] of inside.matchAll(/<li([^>]*)>/g)) {
-      if (attributes.includes("hidden")) continue; // "Hôm nay đọc gì?" takes a row of its own
-      const place = attributes.match(/class="(?:[LR] )?([abc])"/)?.[1] ?? "a", width = Number(attributes.match(/--wide:(\d+)%/)?.[1] ?? 34); // the very first card gets its 34% in the style sheet
-      if (place === "a") assert.equal(sum, 0, "a row starts when the last one is full");
-      sum += width;
-      if (place === "c") { assert.equal(sum, 100); sum = 0; }
-    }
-    assert.equal(sum, 0, "the last row is full");
-  }
+// owner, 2026-12-29: each kind of content has a card style of its own
+test("no two cards look alike, and each says what it opens", () => {
+  const cards = [...hub.matchAll(/<a class="card ([^"]+)"[^]*?<i class="loai">([^<]+)<\/i>/g)];
+  assert.equal(cards.length, 3);
+  assert.equal(new Set(cards.map(([, look]) => look)).size, 3);
+  assert.equal(new Set(cards.map(([, , kind]) => kind)).size, 3);
+  for (const [, look] of cards) assert.ok(hub.includes(`\n.${look}{`), look);
+  for (const [, file] of hub.matchAll(/src="(\/choi\/hinh\/[^"]+)"/g)) assert.ok(statSync(new URL(".." + file, import.meta.url)).size < 40_000, file);
 });

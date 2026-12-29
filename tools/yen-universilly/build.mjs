@@ -1,6 +1,7 @@
 // Writes choi/yen-universilly/index.html from lectures.mjs: node tools/yen-universilly/build.mjs
 import { writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
+import { contact, SHEET } from "../lien-he.mjs";
 import { FACULTIES, WELCOME, LECTURES, OFFICE, ENDINGS } from "./lectures.mjs";
 
 const curl = s => s.replace(/(\w)'(\w)/g, "$1’$2");
@@ -107,6 +108,7 @@ export const page = `<!doctype html>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Fraunces:opsz,wght@144,900&family=Lobster&display=swap">
 <link rel="stylesheet" href="/choi/yen-universilly/yen-universilly.css">
+${SHEET}
 <title>Yên Universilly | Một ngu trường học đại.</title>
 <link rel="canonical" href="https://yencafeday.com/choi/yen-universilly/">
 <link rel="stylesheet" href="/season/season.css">
@@ -159,6 +161,7 @@ ${WELCOME.map(p => pair(p)).join("\n")}
 </section>
 </main>
 <footer>
+${contact()}
 <p class="hieu">Học đại, hiểu gì hiểu.</p>
 <p>Yên Universilly là trường tưởng tượng của Yên Coffee &amp; Tea, không phải cơ sở giáo dục và không liên quan tới trường nào có thật. Trang này không lưu gì hết.</p>
 </footer>
