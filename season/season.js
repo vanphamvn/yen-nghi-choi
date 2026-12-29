@@ -14,9 +14,8 @@
   addEventListener('popstate', () => { if (!(window.YenMusic && window.YenMusic.moved && window.YenMusic.moved()) && location.pathname !== own) location.reload(); });
   if (page === 'soon') { try { if (window.parent !== window) window.parent.YenMusic.player.quiet(true); } catch { /* not opened from a page with music */ } }
 
-  // the invitation has its own sound; everywhere else the music button joins the season button once that exists
+  // the homepage has no buttons for the season or the music (owner, 29 December 2026), and the invitation has its own sound; everywhere else the music button joins the season button once that exists
   const music = () => { const s = document.createElement('script'); s.src = '/season/music.js'; document.head.append(s); };
-  if (theme && page === 'home') document.addEventListener('DOMContentLoaded', music);
   if (!theme || page === 'home') return;
 
   const root = document.documentElement, still = matchMedia('(prefers-reduced-motion: reduce)').matches;
