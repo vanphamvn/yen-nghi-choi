@@ -1,11 +1,12 @@
 // Writes choi/yen-universilly/index.html from lectures.mjs: node tools/yen-universilly/build.mjs
 import { writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
-import { FACULTIES, WELCOME, LECTURES, ENDINGS } from "./lectures.mjs";
+import { FACULTIES, WELCOME, LECTURES, OFFICE, ENDINGS } from "./lectures.mjs";
 
 const curl = s => s.replace(/(\w)'(\w)/g, "$1’$2");
 const id = code => code.toLowerCase();
 const faculty = lecture => FACULTIES.find(([code]) => lecture.code.startsWith(code));
+const ALL = [...LECTURES, ...OFFICE];
 const n = x => Math.round(x * 10) / 10;
 
 // One coffee branch, drawn leaf by leaf along a curve; the other side is its mirror.
@@ -40,16 +41,26 @@ const crest = `<svg class="huy" viewBox="0 0 400 452" aria-hidden="true" focusab
 // The same circle twice, cut in four and in eight.
 const pizza = [4, 8].map(cuts => `<svg class="pizza" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><circle cx="50" cy="50" r="46"/><circle cx="50" cy="50" r="40"/>${Array.from({ length: cuts / 2 }, (_, k) => { const a = Math.PI * k * 2 / cuts, x = 46 * Math.cos(a), y = 46 * Math.sin(a); return `<path d="M${n(50 - x)} ${n(50 - y)}L${n(50 + x)} ${n(50 + y)}"/>`; }).join("")}</svg>`).join("");
 
+const sketch = (box, inner, cls = "") => `<svg class="ve${cls}" viewBox="0 0 ${box}" aria-hidden="true" focusable="false">${inner}</svg>`;
+const DRAW = {
+  pizza,
+  duck: sketch("120 100", '<path d="M14 56Q22 64 40 60Q50 57 50 48A21 21 0 1 1 86 48Q104 58 98 74Q90 92 58 92Q20 92 14 56Z"/><path class="to-vang" d="M88 30Q104 30 108 37Q102 44 89 42Z"/><circle class="cham" cx="76" cy="31" r="2.8"/><path d="M42 72Q56 84 74 72"/>'),
+  // a thought inside a thought, five times
+  bubbles: sketch("240 118", [[60, 1], [180, -1]].map(([x, way]) => [0, 1, 2, 3, 4].map(k => { const s = .66 ** k; return `<ellipse cx="${n(x + way * 22 * (1 - s))}" cy="${n(44 - 9 * (1 - s))}" rx="${n(54 * s)}" ry="${n(40 * s)}"/>`; }).join("") + `<circle cx="${x - way * 22}" cy="95" r="6"/><circle cx="${x - way * 32}" cy="110" r="3.5"/>`).join(""), " rong"),
+  ice: sketch("120 100", '<path d="M26 34L62 20L98 34V72L62 88L26 72Z"/><path d="M26 34L62 48L98 34M62 48V88"/><path d="M36 48V62M84 46L74 50"/>'),
+  chair: sketch("120 120", '<path d="M36 10H76L74 62H38Z"/><path d="M44 20H68M43 32H69M43 44H69"/><path d="M34 62H78L90 76H28Z"/><path d="M28 76V114M90 76V114M40 76V104M78 76V104"/>'),
+};
+
 const pair = ([en, vi], cls = "") => `<p${cls}><span lang="en">${curl(en)}</span> <small>${vi}</small></p>`;
 
 function row(lecture, at) {
-  const next = LECTURES[(at + 1) % LECTURES.length], last = lecture.say.length - 1;
+  const next = ALL[(at + 1) % ALL.length], last = lecture.say.length - 1;
   const [end, endVi] = lecture.end === null ? ENDINGS.at(-1) : ENDINGS[lecture.end];
   const lang = lecture.boardLang || "en";
-  return `<details class="bai" name="bai" id="${id(lecture.code)}" data-khoa="${faculty(lecture)[0]}">
+  return `<details class="bai" name="bai" id="${id(lecture.code)}" data-khoa="${faculty(lecture)?.[0] ?? ""}">
 <summary><span class="ma">${lecture.code}</span><span class="tua"><b lang="en">${curl(lecture.title)}</b><span>${lecture.vi}</span></span></summary>
 <div class="trong">
-<figure><div class="bang-den">${lecture.pizza ? `<div class="hai">${pizza}</div>` : ""}${lecture.board.map(line => `<p lang="${lang}">${line}</p>`).join("")}</div><figcaption>Hình 1. ${lecture.fig}</figcaption></figure>
+<figure><div class="bang-den">${lecture.draw ? `<div class="hai">${DRAW[lecture.draw]}</div>` : ""}${lecture.board.map(line => `<p lang="${lang}">${line}</p>`).join("")}</div><figcaption>Hình 1. ${lecture.fig}</figcaption></figure>
 <div class="loi">
 ${lecture.say.slice(0, last).map(p => pair(p)).join("\n")}
 <p class="lang">(${lecture.stage})</p>
@@ -64,9 +75,9 @@ ${pair(lecture.say[last], ' class="chot"')}
 </details>`;
 }
 
-const term = (no, name, list) => `<section class="hoc-ky" aria-labelledby="ky-${no}">
-<h3 id="ky-${no}">Học kỳ ${no} <small>${name}</small></h3>
-${list.map(l => row(l, LECTURES.indexOf(l))).join("\n")}
+const term = (no, title, name, list) => `<section class="hoc-ky" aria-labelledby="ky-${no}">
+<h3 id="ky-${no}">${title} <small>${name}</small></h3>
+${list.map(l => row(l, ALL.indexOf(l))).join("\n")}
 </section>`;
 const english = LECTURES.filter(l => l.code.startsWith("ENG")), others = LECTURES.filter(l => !l.code.startsWith("ENG"));
 
@@ -112,8 +123,9 @@ ${crest}
 ${FACULTIES.map(([code, , vi]) => `<button type="button" data-khoa="${code}" aria-pressed="false">${vi}</button>`).join("\n")}
 </div>
 <p class="gioi-thieu" id="gioi-thieu" role="status"></p>
-${term(1, "Tiếng Anh không ai hỏi", english)}
-${term(2, "Bảy khoa còn lại", others)}
+${term(1, "Học kỳ 1", "Tiếng Anh không ai hỏi", english)}
+${term(2, "Học kỳ 2", "Bảy khoa còn lại", others)}
+${term(3, "Văn phòng trường", "Tuyển sinh, bình duyệt, nghiên cứu, tốt nghiệp", OFFICE)}
 </section>
 <section class="thu" aria-labelledby="thu-ngo">
 <h2 id="thu-ngo">Thư nhà trường</h2>
@@ -137,5 +149,5 @@ ${WELCOME.map(p => pair(p)).join("\n")}
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   writeFileSync(new URL("../../choi/yen-universilly/index.html", import.meta.url), page);
-  console.log(`choi/yen-universilly/index.html: ${LECTURES.length} lectures`);
+  console.log(`choi/yen-universilly/index.html: ${LECTURES.length} lectures, ${OFFICE.length} office pieces`);
 }
