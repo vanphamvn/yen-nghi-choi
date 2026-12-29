@@ -252,7 +252,7 @@ export const LECTURES = [
     end: 5,
   },
   {
-    code: "PHI101", ad: "Báo trước bất ngờ", title: "Expect the Unexpected", vi: "Hãy mong đợi điều không ngờ tới",
+    code: "PHI101", ad: "Báo trước bất ngờ", title: "Expect the Unexpected", vi: "Hãy mong đợi điều không ngờ tới", talk: 32,
     say: [
       ["People often say: expect the unexpected.", "Người ta hay nói: hãy mong đợi điều không ngờ tới."],
       ["But if you expect something unexpected to happen, an unexpected event is now part of your expectations.", "Nhưng nếu bạn chờ sẵn một chuyện bất ngờ, thì chuyện bất ngờ đó đã nằm trong dự kiến."],
@@ -298,7 +298,7 @@ export const LECTURES = [
     end: 0,
   },
   {
-    code: "PHI104", ad: "Đọc suy nghĩ", title: "Mind Readers", vi: "Hai người biết đọc suy nghĩ",
+    code: "PHI104", ad: "Đọc suy nghĩ", title: "Mind Readers", vi: "Hai người biết đọc suy nghĩ", talk: 30,
     say: [
       ["Imagine two people who can read minds. They meet at a café.", "Thử tưởng tượng có hai người biết đọc suy nghĩ. Họ gặp nhau ở quán cà phê."],
       ["The first one reads the second one's mind.", "Người thứ nhất đọc suy nghĩ của người thứ hai."],
@@ -358,7 +358,7 @@ export const LECTURES = [
     end: 1,
   },
   {
-    code: "ECO102", ad: "Còn một miếng", title: "The Opportunity Cost of Cake", vi: "Cái giá của miếng bánh không chọn",
+    code: "ECO102", ad: "Còn một miếng", title: "The Opportunity Cost of Cake", vi: "Cái giá của miếng bánh không chọn", talk: 29,
     say: [
       ["Here are two imaginary cakes. You may choose one.", "Đây là hai cái bánh tưởng tượng. Bạn được chọn một."],
       ["If you choose the chocolate cake, you pay for the chocolate cake.", "Chọn bánh sô-cô-la thì bạn trả tiền bánh sô-cô-la."],
@@ -389,7 +389,7 @@ export const LECTURES = [
     end: null,
   },
   {
-    code: "PSY102", ad: "Cho thuê đèn", title: "The Spotlight That Isn't There", vi: "Ánh đèn không ai bật",
+    code: "PSY102", ad: "Cho thuê đèn", title: "The Spotlight That Isn't There", vi: "Ánh đèn không ai bật", talk: 30,
     say: [
       ["You walk into a café and trip over nothing.", "Bạn bước vô quán cà phê và vấp, dù dưới chân không có gì."],
       ["You are certain that everybody saw. You plan to remember it for eleven years.", "Bạn chắc chắn ai cũng thấy. Bạn định nhớ chuyện này mười một năm."],
