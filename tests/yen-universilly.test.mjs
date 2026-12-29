@@ -13,7 +13,7 @@ test("the page is what the builder writes: node tools/yen-universilly/build.mjs"
 });
 
 test("the identity keeps its exact words, and the page says it is not a real school", () => {
-  for (const words of ["Yên Universilly", "Một ngu trường học đại.", "Higher education. Lower expectations.", "Học đại, hiểu gì hiểu.", "không dạy thật, không thu tiền, không cấp bằng", "không phải cơ sở giáo dục"]) assert.ok(html.includes(words), words);
+  for (const words of ["Yên Universilly", "Một ngu trường học đại.", "Higher education. Lower expectations.", "Học đại, hiểu gì hiểu.", "là trường tưởng tượng của Yên Coffee &amp; Tea", "không phải cơ sở giáo dục"]) assert.ok(html.includes(words), words);
   assert.doesNotMatch(html, /oxford|harvard|cambridge/i, "no real university");
 });
 
