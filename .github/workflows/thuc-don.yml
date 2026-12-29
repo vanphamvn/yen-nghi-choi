@@ -1,0 +1,41 @@
+name: Thực đơn
+# The menu page: it stays closed until the owner has confirmed every drink, price and answer.
+on:
+  pull_request:
+    paths: &paths
+      - thuc-don/**
+      - season/**
+      - index.html
+      - sitemap.xml
+      - robots.txt
+      - vercel.json
+      - tests/thuc-don.*
+      - tests/fixtures/thuc-don-mau.js
+      - playwright.thuc-don.config.mjs
+      - .github/workflows/thuc-don.yml
+  push:
+    branches: [main]
+    paths: *paths
+permissions:
+  contents: read
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test tests/thuc-don.test.mjs
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-audit --no-fund
+      - run: npx playwright install --with-deps chromium
+      - run: npx playwright test -c playwright.thuc-don.config.mjs --project=chromium
