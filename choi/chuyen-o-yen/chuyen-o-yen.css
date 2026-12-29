@@ -10,14 +10,43 @@
 @media (min-width:600px) and (max-width:999.98px){.videos>li:nth-child(4n+1):nth-last-child(3){grid-column-start:2}.videos>li:nth-child(4n+1):nth-last-child(2){grid-column-start:3}.videos>li:nth-child(4n+1):nth-last-child(1){grid-column-start:4}}
 @media (min-width:1000px){.videos{grid-template-columns:repeat(14,minmax(0,1fr))}.videos>li:nth-child(7n+1):nth-last-child(6){grid-column-start:2}.videos>li:nth-child(7n+1):nth-last-child(5){grid-column-start:3}.videos>li:nth-child(7n+1):nth-last-child(4){grid-column-start:4}.videos>li:nth-child(7n+1):nth-last-child(3){grid-column-start:5}.videos>li:nth-child(7n+1):nth-last-child(2){grid-column-start:6}.videos>li:nth-child(7n+1):nth-last-child(1){grid-column-start:7}}
 
-/* choosing a group: small tiles above the list. nhom.js shows them; without it the page is the plain list */
-.nhom{scroll-margin-top:8px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gap)}
-.nhom button{display:grid;grid-template-columns:58px minmax(0,1fr);grid-template-rows:1fr auto;column-gap:8px;min-height:66px;padding:0 6px 0 0;border:4px solid var(--ink);border-radius:0;background:#fff;color:var(--ink);text-align:left;cursor:pointer}
-.nhom img{grid-row:1/span 2;width:58px;height:100%;object-fit:cover;border-right:4px solid var(--ink)}
-.nhom b{align-self:center;padding-top:3px;font:800 16px/1.12 var(--font);text-wrap:balance}
-.nhom span{padding-bottom:4px;font-size:14px;line-height:1.2}
+[hidden],.hang .videos:not(.loc){display:none!important}
+/* choosing a group: one slim line that slides sideways; where there is room it wraps */
+.nhom{scroll-margin-top:8px;display:flex;gap:7px;padding:2px 10px 4px;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none}
+.page > .nhom{max-width:none;width:calc(100% + 20px);justify-self:center}
+.nhom::-webkit-scrollbar{display:none}
+.nhom button{flex:none;display:flex;align-items:center;gap:8px;min-height:48px;padding:0 12px 0 0;border:3px solid var(--ink);border-radius:0;background:#fff;color:var(--ink);text-align:left;cursor:pointer}
+.nhom img{width:42px;height:42px;object-fit:cover;border-right:3px solid var(--ink)}
+.nhom b{font:800 16px/1.15 var(--font);white-space:nowrap}
+.nhom span{display:none}
 .nhom button:hover{background:var(--caption)}
 .nhom button[aria-pressed=true]{background:var(--yellow)}
+.nhom button:focus-visible{outline-offset:-4px}
+
+/* one row for each group: three small cards and a bit of the fourth, so it is clear that it slides */
+.ke{display:grid;grid-template-columns:minmax(0,1fr);gap:20px;margin-top:6px}
+.ke section{min-width:0}
+.ke h2{margin:0 0 7px;font-size:inherit}
+.ke h2 button{display:flex;align-items:baseline;justify-content:space-between;gap:12px;width:100%;min-height:44px;padding:6px 0;border:0;background:none;color:inherit;text-align:left;cursor:pointer}
+.ke h2 b{font:800 22px/1.15 var(--font)}
+.ke h2 span{flex:none;font-size:15px;font-weight:700;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+.ke h2 button:hover{color:var(--plaque)}
+.ke ul{display:flex;gap:8px;margin:0 -10px;padding:0 10px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x proximity;scroll-padding-left:10px;scrollbar-width:none;list-style:none}
+.ke ul::-webkit-scrollbar{display:none}
+.ke li{flex:0 0 clamp(104px,29.5vw,168px);scroll-snap-align:start}
+.nho{display:grid;grid-template-rows:auto 1fr;height:100%;border:3px solid var(--ink);background:var(--caption);color:inherit;text-decoration:none}
+.nho img{display:block;grid-area:1/1;width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;object-position:50% var(--cat,22%)}
+.nho b{padding:5px 7px 7px;border-top:3px solid var(--ink);font:800 15px/1.18 var(--font);text-wrap:balance;overflow-wrap:break-word}
+.nho span{grid-area:1/1;align-self:end;justify-self:end;padding:1px 7px 2px;background:var(--ink);color:var(--yellow);font-size:14px;font-weight:700}
+.nho:hover,.nho:focus-visible{background:var(--yellow)}
+.nho:focus-visible{outline-offset:-4px}
+@media (min-width:1000px){
+  .nhom{flex-wrap:wrap;padding-inline:0}.page > .nhom{max-width:1160px;width:100%}
+  /* a mouse does not slide: one full row of seven, and the name of the group opens the rest */
+  .ke{gap:30px}.ke ul{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:var(--gap);margin:0;padding:0;overflow:visible}
+  .ke li:nth-child(n+8){display:none}
+  .ke h2 b{font-size:28px}.ke h2 span{font-size:18px}.nho b{padding:7px 9px 9px;font-size:18px}.nho span{font-size:15px}
+}
 .dang{margin:6px 0 0;scroll-margin-top:8px;font:800 24px/1.2 var(--font)}
 .dang:focus{outline:0}
 .wall .lien-he{border:3px solid var(--ink);background:#fff}
@@ -25,9 +54,7 @@
 .dai:hover{background:#fff}
 .page > .dai{background:var(--ink);color:var(--yellow)}
 .page > .dai:hover{color:#fff}
-@media (max-width:374px){.nhom button{grid-template-columns:42px minmax(0,1fr);column-gap:6px;padding-right:2px}.nhom img{width:42px}.nhom b{font-size:15px}}
-@media (min-width:600px){.nhom{grid-template-columns:repeat(4,minmax(0,1fr))}}
-@media (min-width:1000px){.nhom{grid-template-columns:repeat(6,minmax(0,1fr))}.nhom b{font-size:17px}.dang{font-size:30px}}
+@media (min-width:1000px){.dang{font-size:30px}}
 /* a group hides cards, so counting them for the middle of the last row no longer works: it starts at the left */
 .videos.loc > li:nth-child(n){grid-column-start:auto}
 

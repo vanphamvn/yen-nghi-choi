@@ -30,8 +30,8 @@
 ## Groups, watching on, sending
 
 - `nhom.js` adds all of this on top of the shared player. Without scripts the page is the plain list.
-- **Groups:** `data-nhom` on each `<li>`; the tiles above the list hide the others. The order of the list never changes, because the owner's own files are numbered by it. "Mới nhất" is always the last 15. `#nhom-cung` opens one group.
-- **Next:** "Coi tiếp" stays inside the chosen group. At the end the button turns yellow. The next story starts by itself only if the visitor ticks the box, and never after the last one of the group; the choice is not stored.
+- **Groups:** `data-nhom` on each `<li>`; the first view has one row of small cards for each group (`#ke`, built by `nhom.js`; owner, 29 December 2026: the plain list was 21 phone screens long). A row slides sideways on a phone; on a laptop it shows seven. The name of a group, there or in the slim line above, opens all its videos, and the phone's back button leads back to the same place. The order of the list never changes, because the owner's own files are numbered by it. "Mới nhất" is always the last 15. `#nhom-cung` opens one group.
+- **Next:** "Coi tiếp" stays inside the chosen group, or the row it was opened from. From a link to one video it goes through all of them. At the end the button turns yellow. The next story starts by itself only if the visitor ticks the box, and never after the last one of the group; the choice is not stored.
 - **Sending:** "Gửi bạn" opens the phone's share sheet, else copies the link. Every story has its own address, `/choi/chuyen-o-yen/<name>/`, only so that a sent link shows that story's title and picture (`gui/<name>.jpg`); it goes straight on to the player. `node tools/chuyen-o-yen-links.mjs` writes these pages; a test checks that they fit the list.
 - After a change to a title or cover: delete `gui/<name>.jpg` and run the tool again.
 
