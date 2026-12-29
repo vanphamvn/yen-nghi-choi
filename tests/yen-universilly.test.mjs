@@ -74,18 +74,22 @@ test("the made-up research says that it is made up", () => {
   assert.ok(note.startsWith("Nghiên cứu này bịa hoàn toàn") && fig.includes("bịa"));
 });
 
-// The owner said "Put all five online" on 29/12/2026 about exactly these. A new video joins this list only after its own yes.
-test("only the five videos with a yes, each with its cover and a size for mobile data", () => {
-  const five = ["eng102", "eng103", "eng105", "eng110", "phi102"], dir = d => readdirSync(new URL(`../choi/yen-universilly/${d}/`, import.meta.url)).sort();
-  assert.deepEqual(LECTURES.filter(l => l.video).map(l => l.code.toLowerCase()).sort(), five);
-  assert.deepEqual(dir("video"), five.map(x => x + ".mp4"));
-  assert.deepEqual(dir("hinh"), five.map(x => x + ".jpg"));
-  for (const x of five) {
+// The owner's yes on 29/12/2026: the first five ("Put all five online"), then these eleven talks ("publish finished video accordingly").
+// ENG102 has the talk in place of its first video. A new video joins a list only after its own yes.
+test("only the videos with a yes, each with its cover and a size for mobile data", () => {
+  const read = ["eng103", "eng105", "eng110", "phi102"], talks = ["eco101", "eng101", "eng102", "eng104", "eng106", "eng109", "eng111", "eng112", "eng113", "eng115", "phi103"], all = [...read, ...talks].sort();
+  const dir = d => readdirSync(new URL(`../choi/yen-universilly/${d}/`, import.meta.url)).sort(), having = key => LECTURES.filter(l => l[key]).map(l => l.code.toLowerCase()).sort();
+  assert.deepEqual(having("video"), read);
+  assert.deepEqual(having("talk"), talks);
+  assert.deepEqual(dir("video"), all.map(x => x + ".mp4"));
+  assert.deepEqual(dir("hinh"), all.map(x => x + ".jpg"));
+  for (const x of all) {
     assert.ok(statSync(new URL(`../choi/yen-universilly/video/${x}.mp4`, import.meta.url)).size < 7_000_000, x);
     assert.ok(statSync(new URL(`../choi/yen-universilly/hinh/${x}.jpg`, import.meta.url)).size < 90_000, x);
   }
-  assert.equal(html.match(/<video controls playsinline preload="none"/g).length, 5);
-  assert.equal(html.match(/<video /g).length, 7, "five lectures and the trailer in two shapes");
+  assert.equal(html.match(/<video controls playsinline preload="none"/g).length, 15);
+  assert.equal(html.match(/Hai người bạn nói về chuyện này/g).length, 11);
+  assert.equal(html.match(/<video /g).length, 17, "the lectures and the trailer in two shapes");
   assert.doesNotMatch(html, /autoplay/);
 });
 

@@ -1,5 +1,6 @@
 // Yên Universilly in real browsers: node_modules/.bin/playwright test -c playwright.yen-universilly.config.mjs
 import { test, expect } from "@playwright/test";
+import { LECTURES } from "../tools/yen-universilly/lectures.mjs";
 
 const PAGE = "/choi/yen-universilly/";
 const open = page => page.locator(".bai[open]");
@@ -113,14 +114,15 @@ test("a cover loads when its lecture opens, a video only when somebody presses p
   expect(asked).toEqual(["eng102.jpg"]);
 });
 
-test("every video plays, one at a time, and stops when its lecture closes", async ({ page }) => {
+const FILMS = LECTURES.filter(l => l.video || l.talk).map(l => [l.code.toLowerCase(), l.video || l.talk]);
+for (const part of [0, 1, 2]) test(`every video plays, one at a time, and stops when its lecture closes (${part + 1} of 3)`, async ({ page }) => {
   await page.goto(PAGE);
-  for (const id of ["eng102", "eng103", "eng105", "eng110", "phi102"]) {
+  for (const [id, seconds] of FILMS.filter((_, k) => k % 3 === part)) {
     await page.locator(`#${id} summary`).click();
     const film = page.locator(`#${id} video`);
     await film.evaluate(v => { v.muted = true; return v.play(); });
     await expect.poll(() => film.evaluate(v => v.currentTime)).toBeGreaterThan(.3);
-    expect(await film.evaluate(v => [v.videoWidth / v.videoHeight, v.duration > 40 && v.duration < 60])).toEqual([9 / 16, true]);
+    expect(await film.evaluate((v, s) => [v.videoWidth / v.videoHeight, Math.abs(v.duration - s) < 1.5], seconds)).toEqual([9 / 16, true]);
     await page.locator(`#${id} summary`).click();
     await expect.poll(() => film.evaluate(v => v.paused)).toBe(true);
   }

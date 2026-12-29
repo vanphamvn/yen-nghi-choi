@@ -57,9 +57,9 @@ const DRAW = {
 
 const pair = ([en, vi], cls = "") => `<p${cls}><span lang="en">${curl(en)}</span> <small>${vi}</small></p>`;
 
-// The words of the video are the words of the lecture next to it, and both languages are written in the picture.
-const lectureFilm = ({ code, title, video }) => `
-<figure class="phim-bai"><video controls playsinline preload="none" width="1080" height="1920" data-bia="/choi/yen-universilly/hinh/${id(code)}.jpg" src="/choi/yen-universilly/video/${id(code)}.mp4" aria-label="Video: ${curl(title)}, tiếng Anh, có chữ hai thứ tiếng"></video><figcaption>Hình 2. Bài giảng này bằng video, ${video} giây, có tiếng.</figcaption></figure>`;
+// Both languages are written in the picture. A lecture film reads out the lecture next to it; a talk has its own words.
+const lectureFilm = ({ code, title, video, talk }) => `
+<figure class="phim-bai"><video controls playsinline preload="none" width="1080" height="1920" data-bia="/choi/yen-universilly/hinh/${id(code)}.jpg" src="/choi/yen-universilly/video/${id(code)}.mp4" aria-label="Video: ${curl(title)}, tiếng Anh, có chữ hai thứ tiếng"></video><figcaption>Hình 2. ${talk ? `Hai người bạn nói về chuyện này, ${talk}` : `Bài giảng này bằng video, ${video}`} giây, có tiếng.</figcaption></figure>`;
 
 function row(lecture, at) {
   const next = ALL[(at + 1) % ALL.length], last = lecture.say.length - 1;
@@ -68,9 +68,9 @@ function row(lecture, at) {
   // colour, letters and tilt of the flyer: different from the ones beside and below it
   const look = `m${(at + 3 * Math.floor(at / 8)) % 8} c${(at + Math.floor(at / 4)) % 4} n${at * 5 % 7}`;
   return `<details class="bai ${look}" name="bai" id="${id(lecture.code)}" data-khoa="${faculty(lecture)?.[0] ?? ""}">
-<summary><span class="tua"><em>${lecture.ad}</em><b lang="en">${curl(lecture.title)}</b><span>${lecture.vi}</span>${lecture.video ? `<span class="co-phim">Có video</span>` : ""}</span><span class="xe"><span class="ma">${lecture.code}</span>${`<i aria-hidden="true">${lecture.code}</i>`.repeat(5)}</span></summary>
+<summary><span class="tua"><em>${lecture.ad}</em><b lang="en">${curl(lecture.title)}</b><span>${lecture.vi}</span>${lecture.video || lecture.talk ? `<span class="co-phim">Có video</span>` : ""}</span><span class="xe"><span class="ma">${lecture.code}</span>${`<i aria-hidden="true">${lecture.code}</i>`.repeat(5)}</span></summary>
 <div class="trong">
-<figure><div class="bang-den"><div class="bong">${lecture.draw ? `<div class="hai">${DRAW[lecture.draw]}</div>` : ""}${lecture.board.map(line => `<p lang="${lang}">${line}</p>`).join("")}</div></div><figcaption>Hình 1. ${lecture.fig}</figcaption></figure>${lecture.video ? lectureFilm(lecture) : ""}
+<figure><div class="bang-den"><div class="bong">${lecture.draw ? `<div class="hai">${DRAW[lecture.draw]}</div>` : ""}${lecture.board.map(line => `<p lang="${lang}">${line}</p>`).join("")}</div></div><figcaption>Hình 1. ${lecture.fig}</figcaption></figure>${lecture.video || lecture.talk ? lectureFilm(lecture) : ""}
 <div class="loi">
 ${lecture.say.slice(0, last).map(p => pair(p)).join("\n")}
 <p class="lang">(${lecture.stage})</p>
