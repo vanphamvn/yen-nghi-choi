@@ -57,7 +57,7 @@ export const LECTURES = [
     end: 4,
   },
   {
-    code: "ENG103", ad: "Cảnh báo", title: "Never Trust a Pineapple", vi: "Đừng tin một quả dứa", video: 45,
+    code: "ENG103", ad: "Cảnh báo", title: "Never Trust a Pineapple", vi: "Đừng tin một quả dứa", talk: 27,
     say: [
       ["Today, the English department investigates fruit fraud.", "Hôm nay, khoa Tiếng Anh điều tra một vụ gian lận trái cây."],
       ["A pineapple is not a pine tree. It is also not an apple.", "Quả dứa (pineapple) không phải cây thông (pine). Cũng không phải quả táo (apple)."],
@@ -87,7 +87,7 @@ export const LECTURES = [
     end: 0,
   },
   {
-    code: "ENG105", ad: "Bán cảm xúc", title: "Espressions of Emotion", vi: "Cảm xúc theo trường phái cà phê", video: 45,
+    code: "ENG105", ad: "Bán cảm xúc", title: "Espressions of Emotion", vi: "Cảm xúc theo trường phái cà phê", talk: 29,
     say: [
       ["English teachers tell us to express our emotions.", "Giáo viên tiếng Anh dặn chúng ta hãy bộc lộ (express) cảm xúc."],
       ["At Yên Universilly, we prefer to espresso them.", "Ở Yên Universilly, chúng tôi thích espresso cảm xúc hơn."],
@@ -117,7 +117,7 @@ export const LECTURES = [
     end: 3,
   },
   {
-    code: "ENG107", ad: "Rơi một dấu nháy", title: "Know Your Stuff", vi: "Một dấu nháy thay đổi sự nghiệp",
+    code: "ENG107", ad: "Rơi một dấu nháy", title: "Know Your Stuff", vi: "Một dấu nháy thay đổi sự nghiệp", talk: 30,
     say: [
       ["Today's lecture is about the small but powerful difference between your and you're.", "Bài hôm nay nói về khác biệt nhỏ mà mạnh giữa your và you’re."],
       ["Know your stuff. Know you're stuffed.", "Know your stuff: rành việc của mình. Know you’re stuffed: biết là mình no căng."],
@@ -162,7 +162,7 @@ export const LECTURES = [
     end: 2,
   },
   {
-    code: "ENG110", ad: "Luyện nói cấp tốc", title: "How to Say Nothing Fluently", vi: "Nói trôi chảy mà không nói gì", video: 49,
+    code: "ENG110", ad: "Luyện nói cấp tốc", title: "How to Say Nothing Fluently", vi: "Nói trôi chảy mà không nói gì", talk: 32,
     say: [
       ["Today's lesson: how to sound extremely professional without actually answering a question.", "Bài hôm nay: làm sao nghe thật chuyên nghiệp mà không trả lời câu hỏi nào."],
       ["When asked whether a project is finished, say: we are currently exploring opportunities to optimize the remaining deliverables.", "Khi được hỏi dự án xong chưa, hãy nói: chúng tôi đang tìm kiếm cơ hội tối ưu các hạng mục còn lại."],
@@ -267,7 +267,7 @@ export const LECTURES = [
     end: 4,
   },
   {
-    code: "PHI102", ad: "Không nhận làm gì", title: "The Nothing Department", vi: "Không làm gì cũng là làm gì đó", video: 50,
+    code: "PHI102", ad: "Không nhận làm gì", title: "The Nothing Department", vi: "Không làm gì cũng là làm gì đó", talk: 30,
     say: [
       ["Today, we investigate nothing.", "Hôm nay, chúng tôi nghiên cứu sự không-có-gì."],
       ["If you do nothing, you are spending time doing nothing. Which is something you have chosen to do.", "Nếu bạn không làm gì, tức là bạn đang dành thời gian để không làm gì. Mà đó là một việc bạn đã chọn làm."],
@@ -328,7 +328,7 @@ export const LECTURES = [
     end: 5,
   },
   {
-    code: "MAT102", ad: "Cho thuê một phút", title: "One More Minute", vi: "Thêm một phút nữa thôi",
+    code: "MAT102", ad: "Cho thuê một phút", title: "One More Minute", vi: "Thêm một phút nữa thôi", talk: 31,
     say: [
       ["Suppose you say: one more minute.", "Giả sử bạn nói: thêm một phút nữa thôi."],
       ["One minute is very short. No reasonable person would object.", "Một phút thì ngắn lắm. Người biết điều không ai phản đối."],
@@ -419,7 +419,7 @@ export const LECTURES = [
     end: null,
   },
   {
-    code: "ROM102", ad: "Tìm đúng kiểu", title: "Your Type", vi: "Gu của bạn là kiểu nào?",
+    code: "ROM102", ad: "Tìm đúng kiểu", title: "Your Type", vi: "Gu của bạn là kiểu nào?", talk: 30,
     say: [
       ["Sooner or later, somebody will ask: what is your type?", "Sớm muộn gì cũng có người hỏi: gu (type) của bạn là gì?"],
       ["Our romance department takes this question very seriously.", "Khoa chúng tôi xem câu hỏi này rất nghiêm túc."],
