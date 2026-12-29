@@ -74,7 +74,7 @@ ${HIDE}<meta name="description" content="@@ một câu: con làm gì, ba mẹ kh
 <title>${title} | Yên Coffee &amp; Tea</title>
 <link rel="canonical" href="https://yencafeday.com/nha-co-con/${name}/">
 <link rel="stylesheet" href="/season/season.css">
-<script src="/season/season.js"></script>
+<script src="/season/season.js" data-buttons="none"></script>
 </head>
 <body>
 <main class="page">
