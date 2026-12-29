@@ -92,7 +92,9 @@ test("without scripts every lecture still opens, and no button is dead", async (
 for (const theme of ["noel", "nam-moi"]) for (const width of [320, 390, 1440]) test(`${theme} at ${width}: the season stays in the header and covers nothing`, async ({ page }) => {
   await page.setViewportSize({ width, height: 800 });
   await page.goto(PAGE + "?theme=" + theme);
-  await expect(page.locator(".season-btn")).toBeVisible();
+  await expect(page.locator(".season-lights")).toBeVisible();
+  await expect(page.locator(".season-music")).toBeVisible();
+  await expect(page.locator(".season-btn")).toHaveCount(0); // owner, 29 December 2026
   await page.waitForLoadState("networkidle");
   const found = await page.evaluate(() => {
     const box = n => n.getBoundingClientRect(), parts = [...document.querySelectorAll(".top > *")].filter(n => n.offsetParent).map(box).sort((a, b) => a.left - b.left);

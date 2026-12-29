@@ -45,7 +45,7 @@
   window.YenMusic = { SONGS, score, room, sound };
   // opened on top of a page that is already playing? then that page keeps the music, and this one only has the button
   let below = null; try { below = window.parent && window.parent !== window && window.parent.YenMusic && window.parent.YenMusic.player || null; } catch { /* framed by another site */ }
-  const theme = window.YenSeason && window.YenSeason.theme, list = SONGS[theme], beside = document.querySelector('.season-btn');
+  const theme = window.YenSeason && window.YenSeason.theme, list = SONGS[theme], season = document.querySelector('.season-btn'), beside = season || document.querySelector('.page > .top > .home'); // a page can have the season without its button
   const Ctx = window.AudioContext || window.webkitAudioContext;
   if (!list || !beside || !Ctx) return;
 
@@ -68,7 +68,7 @@
   const breathe = () => { if (now) document.hidden || hush ? now.ctx.suspend() : now.ctx.resume(); };
   show(playing()); beside.after(btn); btn.addEventListener('click', () => set(!playing()));
   // no music without the decorations
-  beside.addEventListener('click', () => setTimeout(() => { btn.hidden = beside.getAttribute('aria-pressed') !== 'true'; if (btn.hidden) set(false); }, 60));
+  if (season) season.addEventListener('click', () => setTimeout(() => { btn.hidden = season.getAttribute('aria-pressed') !== 'true'; if (btn.hidden) set(false); }, 60));
 
   // From page to page: a browser ends a page's sound with the page, and a phone keeps the next one silent until it is touched.
   // So while the music plays, a link opens the next page in a full-screen frame on top of this one, which stays and plays on.

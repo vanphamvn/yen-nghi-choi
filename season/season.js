@@ -2,12 +2,13 @@
 // Noel from 1 to 25 December, New Year from 26 December to 6 January, nothing the rest of the year.
 // Load it in <head> without defer: <html data-season> is set before the first paint, so nothing jumps.
 // data-page="home": the homepage draws its own, bigger version. data-page="soon": only until the envelope opens.
+// data-switch="none": the page has the season without the button that turns it off.
 // Nothing is stored or sent. /…?theme=noel and /…?theme=nam-moi show a theme on any day.
 (() => {
   'use strict';
   const seasonOf = (d) => { const m = d.getMonth(), day = d.getDate(); return m === 11 ? (day < 26 ? 'noel' : 'nam-moi') : m === 0 && day <= 6 ? 'nam-moi' : ''; };
   const now = new Date(), asked = new URLSearchParams(location.search).get('theme');
-  const theme = ['noel', 'nam-moi'].includes(asked) ? asked : seasonOf(now), page = document.currentScript.dataset.page || '';
+  const theme = ['noel', 'nam-moi'].includes(asked) ? asked : seasonOf(now), page = document.currentScript.dataset.page || '', bare = document.currentScript.dataset.switch === 'none';
   window.YenSeason = { theme, year: now.getFullYear() + (now.getMonth() > 5 ? 1 : 0) };
   // music.js can show another page on top of this one; after a reload there, "back" must load the right page again
   const own = location.pathname;
@@ -42,8 +43,8 @@
     const set = (on) => { if (on) root.dataset.season = theme; else delete root.dataset.season; btn.setAttribute('aria-pressed', on); btn.lastChild.textContent = (on ? 'Tắt ' : 'Bật ') + name; };
     btn.addEventListener('click', () => set(!root.dataset.season)); set(true);
     const home = top && top.querySelector('.home');
-    if (home) { home.after(btn); if (noel) { const orn = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); orn.setAttribute('viewBox', '0 0 64 52'); orn.setAttribute('aria-hidden', 'true'); orn.setAttribute('class', 'season-orn'); orn.innerHTML = baubles; home.append(orn); } }
-    else document.body.append(btn);
+    if (home) { if (!bare) home.after(btn); if (noel) { const orn = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); orn.setAttribute('viewBox', '0 0 64 52'); orn.setAttribute('aria-hidden', 'true'); orn.setAttribute('class', 'season-orn'); orn.innerHTML = baubles; home.append(orn); } }
+    else if (!bare) document.body.append(btn);
 
     if (page !== 'soon') music();
     // the invitation is its own little film: the season is only on the envelope, and leaves when it opens

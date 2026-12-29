@@ -163,7 +163,9 @@ test("the print button prints", async ({ page }) => {
 for (const path of [THI, BANG]) for (const theme of ["noel", "nam-moi"]) test(`${path.split("/").at(-2)}, ${theme}: the season stays in the header`, async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 700 });
   await page.goto(path + "?theme=" + theme);
-  await expect(page.locator(".season-btn")).toBeVisible();
+  await expect(page.locator(".season-lights")).toBeVisible();
+  await expect(page.locator(".season-music")).toBeVisible();
+  await expect(page.locator(".season-btn")).toHaveCount(0); // owner, 29 December 2026
   await page.waitForLoadState("networkidle");
   const found = await page.evaluate(() => {
     const box = n => n.getBoundingClientRect(), parts = [...document.querySelectorAll(".top > *")].filter(n => n.offsetParent).map(box).sort((a, b) => a.left - b.left);
