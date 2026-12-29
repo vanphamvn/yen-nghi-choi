@@ -38,9 +38,11 @@ h1{text-wrap:balance;font:900 clamp(52px,17.4vw,118px)/.92 var(--serif);letter-s
 .phim::before,.phim::after{content:"";position:absolute;z-index:1;top:-11px;left:-20px;width:70px;height:24px;background:var(--dan);transform:rotate(-32deg)}
 .phim::after{left:auto;right:-20px;transform:rotate(32deg)}
 .phim video{display:block;width:100%;height:auto;background:var(--ink)}
-.phim .doc{width:228px;aspect-ratio:9/16}
-.phim .ngang{display:none;aspect-ratio:16/9}
-@media (min-width:700px) and (min-height:500px){.phim{justify-self:stretch}.phim .doc{display:none}.phim .ngang{display:block}}
+.phim .coi:has(> .doc){width:228px}
+.phim .doc{aspect-ratio:9/16}
+.phim .ngang,.phim .ngang + .nut-coi{display:none}
+.phim .ngang{aspect-ratio:16/9}
+@media (min-width:700px) and (min-height:500px){.phim{justify-self:stretch}.phim .coi:has(> .doc){display:none}.phim .doc,.phim .doc + .nut-coi{display:none}.phim .ngang{display:block}.phim .ngang + .nut-coi:not([hidden]){display:grid}}
 
 main{padding:46px var(--side) 60px}
 main > section + section{margin-top:64px}
@@ -180,5 +182,5 @@ footer :focus-visible{outline-color:#fff}
 }
 @media (min-width:1080px){.hoc-ky{grid-template-columns:repeat(4,minmax(0,1fr));gap:42px 26px}}
 /* a phone held sideways: the tall poster stands beside the title */
-@media (orientation:landscape) and (max-height:499px){.mat:has(.phim){grid-template-columns:minmax(0,1fr) auto;align-items:center}.phim .doc{width:180px}h1{font-size:84px}}
+@media (orientation:landscape) and (max-height:499px){.mat:has(.phim){grid-template-columns:minmax(0,1fr) auto;align-items:center}.phim .coi:has(> .doc){width:180px}h1{font-size:84px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}

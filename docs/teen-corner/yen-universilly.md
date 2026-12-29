@@ -18,6 +18,9 @@ Online since 29 December 2026, each new one only after its own yes:
 - Nothing loads before somebody presses play. One video at a time. Both languages are in the picture. Only the older kind says the words of the lecture next to it.
 - The list in `tests/yen-universilly.test.mjs` names the videos that may be online.
 
+## The play button
+`assets/nut-coi.js` puts a big play button in the middle of every `<video>` inside `<span class="coi">` while it waits (owner, 29 December 2026). It is used here for the trailer and the lectures, and in the player of "Chuyện ở Yên" and "Chưa ai chỉ hả?". Give a new video on any page the same wrapper. Keep the middle of a cover free of words.
+
 ## The trailer
 YU000, 55 seconds, online since 29 December 2026 (owner). `choi/yen-universilly/phim/` has it twice: `yu000-ngang` (wide, 1920 x 1080) and `yu000-doc` (tall, 720 x 1280), each with a cover. The css shows the one that fits; nothing loads before somebody presses play.
 
