@@ -31,7 +31,11 @@ YU000, 55 seconds, online since 29 December 2026 (owner). `choi/yen-universilly/
 The Vietnamese under each line and the faculty names, the board drawings, the professor's silences and the "Nói thật thì" notes. ENG101 joins the bible's clean sink pun to its original ending. ENG107 is called "Know Your Stuff". For lectures 19 to 30 and the four office pieces the bible gives only one line each: the scripts are written for the page.
 
 ## The look
-Blackboard green, parchment and brass, with an old textbook serif (Old Standard TT), as the bible asks. This differs from the comic look of the rest of `/choi/` in `DESIGN.md`.
+The comic look of Góc chơi, with Yên itself as the campus (owner, 29 December 2026: the first look, an old prospectus with a blackboard, was "too formal" for teenagers). It uses `choi/truyen-tranh/truyen-tranh.css`; guide: `TRUYEN-TRANH.md`.
+- Every faculty has a colour and a painted place of the café: `[data-khoa=…]` at the top of `yen-universilly.css`. What stood on the blackboard now stands in a speech bubble at that place.
+- The badge is the one from the card in Góc chơi. The engraved crest is only on the joke certificate, whose sheet looks official on purpose: that is its joke.
+- The exam and certificate pages share the stylesheet, so change all three together.
+- `node tools/yen-universilly/bia-phim.mjs` draws the two covers of the trailer. The trailer and the first five videos still have the old look inside.
 
 ## Not in this version
 The final exam and the joke certificate have their own pages: `yen-universilly-thi.md`. Not made: videos of the other lectures, questions from viewers (OFC001) and the adult editions.

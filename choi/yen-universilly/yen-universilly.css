@@ -1,143 +1,168 @@
-/* Yên Universilly: an old prospectus in front of a blackboard. Deep pine is the board, parchment the paper, brass the engraving. */
-:root{--pine:#14352b;--deep:#0e2820;--sheet:#f3ecdb;--card:#fbf7ec;--brass:#d9b766;--rule:#a98a45;--ink:#33241a;--soft:#6a5542;--chalk:#eef1e6;--dust:#a9beb2;
-  --serif:'Old Standard TT','Noto Serif',Georgia,serif;--sans:'Be Vietnam Pro',system-ui,-apple-system,'Segoe UI',sans-serif;
-  --side:max(clamp(16px,5vw,48px),env(safe-area-inset-left),env(safe-area-inset-right))}
+/* Yên Universilly in the comic look of Góc chơi (owner, 29 December 2026: the old prospectus look was too formal for teenagers).
+   The campus is Yên itself: every faculty meets at a painted place of the café. Colours, letters, bubbles and the header come from
+   /choi/truyen-tranh/truyen-tranh.css, which is loaded first. thi/ and bang/ use this file too. */
+:root{--mau:var(--sky);--side:max(10px,env(safe-area-inset-left),env(safe-area-inset-right))}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
-html{background:var(--deep);-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--sheet);color:var(--ink);font:400 16px/1.6 var(--sans);-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;-webkit-tap-highlight-color:transparent}
 h1,h2,h3,p,dl,dd,figure{margin:0}
-a,button{color:inherit;font:inherit}
-:focus-visible{outline:3px solid #a64b1d;outline-offset:3px}
-.cong :focus-visible,.bang-den :focus-visible{outline-color:var(--brass)}
+a,button,input{color:inherit;font:inherit}
+small{font-size:15px;line-height:1.45;font-weight:500;color:var(--soft)}
 
-/* the gate: a blackboard with the crest engraved on it. It is .page > .top because the season (/season/) hangs its lights and buttons there;
-   what falls stays on the board and never crosses the text below */
-.cong{position:relative;isolation:isolate;background:radial-gradient(90% 80% at 24% 40%,#1d4a3c,transparent),var(--pine);color:var(--chalk);padding:max(12px,env(safe-area-inset-top)) var(--side) 40px;border-bottom:6px double var(--rule)}
-.top{display:flex;align-items:center;justify-content:space-between;gap:10px;max-width:1120px;margin:0 auto}
-.home,.back{display:inline-flex;align-items:center;min-height:44px}
-.logo{display:block;width:88px;aspect-ratio:1450/585;background:var(--chalk);-webkit-mask:url(/yen-logo.svg) center/contain no-repeat;mask:url(/yen-logo.svg) center/contain no-repeat}
-.back{padding:0 4px;white-space:nowrap;text-underline-offset:5px;text-decoration-thickness:1px}
-.mat{display:grid;justify-items:center;gap:20px;max-width:1120px;margin:8px auto 0;text-align:center}
-.huy{width:min(62vw,250px);height:auto;fill:none;stroke:var(--brass);stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
-.huy text{fill:var(--brass);stroke:none;font-family:var(--serif)}
-.huy .ten{font-size:33px;letter-spacing:3.5px}
-.huy .phuong{font-size:13.4px;letter-spacing:.3px;fill:var(--deep)}
-.huy .nam{font-size:15px;letter-spacing:3px}
-.huy .khien{fill:var(--deep);stroke-width:3}
-.huy .to,.huy .hoi{stroke-width:2.6}
-.huy .hoi{stroke-width:3.4}
-.la{fill:var(--pine)}
-.hat,.dac{fill:var(--brass);stroke:none}
-.huy .bang{fill:var(--brass);stroke:var(--deep)}
-.huy .an{stroke:none}
-h1{font:400 clamp(40px,12.4vw,92px)/1 var(--serif);letter-spacing:-.01em}
-.chao .hieu{margin-top:14px;font:400 clamp(23px,6.4vw,38px)/1.25 var(--serif);color:var(--brass)}
-.motto{margin-top:6px;font:italic 400 clamp(18px,4.8vw,23px)/1.4 var(--serif);color:var(--chalk)}
-.bat-ky{display:inline-flex;align-items:center;justify-content:center;min-height:54px;margin-top:24px;padding:8px 30px;background:var(--brass);color:var(--deep);font-size:18px;font-weight:600;text-decoration:none;box-shadow:0 0 0 3px var(--pine),0 0 0 4px var(--brass);transition:background-color .16s ease-out}
-.bat-ky:hover{background:#ecd08a}
-.bat-ky:active{background:#c7a24d}
-.that-ra{max-width:36ch;margin:20px auto 0;font-size:15px;line-height:1.5;color:var(--dust)}
+/* the faculties: a colour and a place at Yên. Nothing here = the school office, at the front door */
+[data-khoa]{--mau:#e4dcf7;--nen:url(/choi/truyen-tranh/tranh/ngay.webp);--nen-at:50% 80%}
+[data-khoa=ENG]{--mau:#8fdcff;--nen:url(/choi/truyen-tranh/tranh/quay.webp);--nen-at:70% 60%}
+[data-khoa=PHI]{--mau:#ffc2de;--nen:url(/choi/truyen-tranh/tranh/vuon.webp);--nen-at:60% 80%}
+[data-khoa=MAT]{--mau:#cdbcff;--nen:url(/choi/truyen-tranh/tranh/san.webp);--nen-at:50% 60%}
+[data-khoa=ECO]{--mau:#ffcf8a;--nen:url(/choi/truyen-tranh/tranh/xay.webp);--nen-at:80% 60%}
+[data-khoa=PSY]{--mau:#ffec8a;--nen:url(/choi/truyen-tranh/tranh/ke.webp);--nen-at:50% 50%}
+[data-khoa=ROM]{--mau:#ffb3ab;--nen:url(/choi/truyen-tranh/tranh/hoa.webp);--nen-at:30% 60%}
+[data-khoa=SCI]{--mau:#a9ecc4;--nen:url(/choi/truyen-tranh/tranh/ban.webp);--nen-at:50% 60%}
+[data-khoa=PRO]{--mau:#ffd9b8;--nen:url(/choi/truyen-tranh/tranh/den.webp);--nen-at:50% 80%}
 
-main,footer{position:relative;z-index:1}
-main{background:var(--sheet);padding:40px var(--side) 56px}
-main > *{max-width:1000px;margin:0 auto}
-h2{font:400 clamp(32px,8vw,48px)/1.1 var(--serif)}
-/* the trailer: a screen in the wooden frame of the blackboard, tall on phones and wide where there is room */
-.phim{margin-bottom:64px}
-.phim video{display:block;box-sizing:content-box;height:auto;border:7px solid #6d4a2c;box-shadow:0 0 0 1px #3b2616;background:var(--pine)}
-.phim .doc{width:min(100% - 14px,346px);aspect-ratio:9/16;margin-inline:auto}
-.phim .ngang{display:none;width:calc(100% - 14px);aspect-ratio:16/9}
+/* the header. It is .page > .top because the season (/season/) hangs its lights and buttons there */
+.cong{position:relative;isolation:isolate;padding:max(10px,env(safe-area-inset-top)) var(--side) 0}
+.cong > *{max-width:1160px;margin-inline:auto}
+.top{display:flex;align-items:center;justify-content:space-between}
+.home,.back{display:inline-flex;align-items:center;min-height:44px;text-decoration:none}
+.logo{display:block;aspect-ratio:1450/585;-webkit-mask:url(/yen-logo.svg) center/contain no-repeat;mask:url(/yen-logo.svg) center/contain no-repeat}
+.mat{display:grid;gap:var(--gap);margin-top:var(--gap)}
+
+/* the first panel: the front of the café, the school's badge stuck on it */
+.chao,.dau{position:relative;overflow:hidden;--nen-at:50% 90%}
+.chao h1{max-width:min-content;font-size:clamp(40px,14vw,92px)}
+.chao .hieu,.dau .hieu{padding:5px 12px 8px;border:3px solid var(--ink);background:var(--yellow);font:800 clamp(19px,5.6vw,28px)/1.2 var(--font)}
+.motto,.ma-mon,.that-ra{padding:3px 10px 5px;border:2px solid var(--ink);background:#fff;font-size:16px;font-weight:700;line-height:1.35}
+.huy{position:absolute;right:14px;bottom:10px;width:70px;height:auto;transform:rotate(7deg)}
+.bat-ky,.cua,.ke,.nut{display:inline-flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:0 .4em;min-height:56px;padding:6px 20px 9px;border:4px solid var(--ink);border-radius:0;background:var(--ink);color:var(--yellow);font:800 20px/1.2 var(--font);text-align:center;text-decoration:none;cursor:pointer}
+.bat-ky:hover,.cua:hover,.ke:hover,.nut:hover{color:#fff}
+.chao .bat-ky{margin-top:auto;padding-inline:16px;font-size:22px}
+.chao .motto{margin-bottom:8px;font-size:15px}
+
+/* the trailer beside it: tall on phones, wide where there is room */
+.phim video{display:block;width:100%;height:auto;border:4px solid var(--ink);background:var(--ink)}
+.phim .doc{width:min(100%,250px);aspect-ratio:9/16;margin-inline:auto}
+.phim .ngang{display:none;aspect-ratio:16/9}
 @media (min-width:700px) and (min-height:500px){.phim .doc{display:none}.phim .ngang{display:block}}
-.khoa{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
-.khoa button{min-height:44px;padding:6px 14px;border:1px solid var(--rule);border-radius:0;background:transparent;font-size:15px;cursor:pointer;transition:background-color .16s ease-out}
-.khoa button:hover{background:var(--card)}
-.khoa button[aria-pressed=true]{background:var(--pine);border-color:var(--pine);color:var(--chalk)}
-.gioi-thieu:not(:empty){margin-top:14px;color:var(--soft)}
-.gioi-thieu i{font:italic 400 19px/1.4 var(--serif);color:var(--ink)}
-.hoc-ky{margin-top:32px}
-h3{padding-bottom:8px;border-bottom:3px double var(--rule);font:700 21px/1.3 var(--serif)}
-h3 small{margin-left:8px;font:400 15px/1.3 var(--sans);color:var(--soft)}
 
-/* one lecture: a line in the catalogue that unfolds */
-.bai{border-bottom:1px solid #d3c29a;scroll-margin-top:8px}
-summary{display:grid;grid-template-columns:76px minmax(0,1fr) 22px;align-items:center;gap:0 10px;min-height:44px;padding:14px 4px;list-style:none;cursor:pointer;transition:background-color .16s ease-out}
+main{position:relative;z-index:1;padding:26px var(--side) 40px;background:#fff}
+main > *{max-width:1160px;margin-inline:auto}
+main > section + section{margin-top:44px}
+main h2{font-size:clamp(32px,9vw,54px);line-height:1.05}
+
+/* choosing a faculty */
+.khoa{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-top:12px}
+.khoa button{min-height:44px;padding:4px 12px 6px;border:3px solid var(--ink);border-radius:0;background:var(--mau);font-size:15px;font-weight:700;line-height:1.2;cursor:pointer}
+.khoa button[data-khoa=""]{grid-column:1/-1;background:#fff}
+.khoa button:hover{background:var(--caption)}
+.khoa button[aria-pressed=true]{background:var(--ink);color:var(--yellow)}
+.gioi-thieu:not(:empty){margin-top:12px;padding:6px 12px 8px;border:3px solid var(--ink);background:var(--caption);font-weight:700}
+.gioi-thieu i{font-style:normal;font-weight:800}
+
+/* the lectures: a comic page of small panels. An open one takes the whole width; the next ones fill the gap it leaves */
+.hoc-ky{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-flow:row dense;gap:var(--gap);margin-top:30px}
+h3{grid-column:1/-1;font:800 clamp(22px,6vw,30px)/1.2 var(--font)}
+.hoc-ky h3 small{display:inline-block;margin-left:4px;font-size:16px}
+.bai{min-width:0;border:4px solid var(--ink);background:#fff;scroll-margin-top:8px}
+summary{list-style:none;cursor:pointer}
 summary::-webkit-details-marker{display:none}
-summary::after{content:"";width:16px;height:16px;justify-self:end;background:linear-gradient(currentColor,currentColor) center/16px 2px no-repeat,linear-gradient(currentColor,currentColor) center/2px 16px no-repeat;color:var(--soft)}
-.bai[open] summary::after{background-size:16px 2px,0 0}
-summary:hover{background:var(--card)}
-.ma{font:400 18px/1.3 var(--serif);color:var(--soft);font-variant-numeric:lining-nums}
-.tua b{display:block;font:400 clamp(22px,5.8vw,29px)/1.15 var(--serif);text-wrap:balance}
-.tua > span{display:block;margin-top:3px;font-size:15px;line-height:1.4;color:var(--soft)}
-.trong{padding:6px 0 44px}
-.bang-den{display:grid;align-content:center;gap:6px;min-height:190px;padding:24px 22px;border:7px solid #6d4a2c;box-shadow:inset 0 0 0 1px #3b2616,0 2px 0 #3b2616;background:radial-gradient(70% 60% at 30% 30%,rgba(255,255,255,.07),transparent),var(--pine);color:var(--chalk);font:400 clamp(21px,5.6vw,27px)/1.3 var(--serif);overflow-wrap:anywhere}
-.bang-den i{color:var(--brass);font-style:italic}
-.bang-den s{color:#f0a99a;text-decoration-thickness:2px}
-.bang-den u{color:#86a193;text-decoration:none}
-.bang-den b{font-weight:700}
-.bang-den em{color:var(--brass);font-style:normal}
-.hai{display:flex;gap:18px;margin-bottom:8px}
-.pizza{width:min(38%,110px);height:auto;fill:none;stroke:var(--chalk);stroke-width:1.8}
-.ve{width:min(60%,150px);height:auto;fill:none;stroke:var(--chalk);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.bai > summary{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:8px;height:100%;min-height:118px;padding:0 10px 11px;background:var(--mau)}
+.bai > summary:hover{background:var(--yellow)}
+.bai > summary:focus-visible{outline-offset:-4px}
+.ma{margin-left:-10px;padding:2px 9px 4px;background:var(--ink);color:#fff;font-size:14px;font-weight:700;line-height:1.3}
+.tua b{display:block;font:800 clamp(18px,5vw,23px)/1.12 var(--font);text-wrap:balance}
+.tua > span{display:block;margin-top:5px;font-size:15px;line-height:1.3}
+.co-phim{display:block;width:max-content;max-width:100%;margin-top:7px;padding:1px 8px 3px;background:var(--shout);color:#fff;font-size:14px;font-weight:700}
+.co-phim::before{content:"";display:inline-block;margin-right:6px;border:5px solid transparent;border-left:8px solid;border-right:0}
+.bai[open]{grid-column:1/-1}
+.bai[open] > summary{height:auto;min-height:0;padding-right:58px;border-bottom:4px solid var(--ink);background:var(--yellow)}
+.bai[open] > summary .tua b{font-size:clamp(25px,7.4vw,42px)}
+.bai[open] > summary::after{content:"×";position:absolute;right:10px;top:10px;display:grid;place-items:center;width:40px;height:40px;padding-bottom:4px;border:3px solid var(--ink);background:#fff;font:800 28px/1 var(--font)}
+
+/* inside: the words of the lecture in a bubble at a place in the café */
+.trong{padding:12px 12px 22px}
+.bang-den{display:grid;align-items:start;min-height:250px;padding:14px 14px 78px;border:4px solid var(--ink);background:#fff var(--nen) var(--nen-at)/cover no-repeat}
+.bong{position:relative;justify-self:center;display:grid;justify-items:center;align-content:center;gap:5px;min-width:min(100%,220px);min-height:96px;padding:18px 24px 20px;border:3px solid var(--ink);border-radius:36px;background:#fff;font:800 clamp(19px,5.2vw,25px)/1.25 var(--font);text-align:center;overflow-wrap:anywhere}
+.bong::after{content:"";position:absolute;left:16%;bottom:-21px;width:34px;height:32px;background:var(--tail) no-repeat}
+.bong :is(i,em){color:#0b5f8a;font-style:normal}
+.bong s{color:var(--shout);text-decoration-thickness:3px}
+.bong u{color:#6a6178;text-decoration:none}
+.hai{display:flex;justify-content:center;gap:16px;width:100%;margin-bottom:4px}
+.pizza,.ve{height:auto;fill:#fff;stroke:var(--ink);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.pizza{width:min(40%,110px);fill:var(--yellow)}
+.ve{width:min(64%,150px)}
 .ve.rong{width:min(100%,250px)}
-.ve .to-vang{stroke:var(--brass)}
-.ve .cham{fill:var(--chalk);stroke:none}
-figcaption{margin-top:8px;font-size:14px;color:var(--soft)}
-.co-phim{display:inline-block;margin-left:6px;padding:0 7px;border:1px solid var(--rule);font-size:14px;white-space:nowrap}
-.phim-bai{width:min(100%,300px);margin:26px auto 0}
-.phim-bai video{display:block;width:100%;height:auto;aspect-ratio:9/16;background:var(--deep)}
-.loi{margin-top:26px}
-.loi p + p{margin-top:20px}
-.loi p > span,.thu > p > span{display:block;font:400 clamp(20px,5.3vw,24px)/1.42 var(--serif);text-wrap:pretty}
-small{font-size:15px;line-height:1.5;color:var(--soft)}
-.loi small,.thu > p > small{display:block;margin-top:3px}
+.ve .to-vang{fill:#ff9d00}
+.ve .cham{fill:var(--ink);stroke:none}
+figcaption{margin-top:7px;font-size:15px;line-height:1.35}
+.trong figcaption{width:max-content;max-width:100%;padding:3px 10px 5px;border:2px solid var(--ink);background:var(--caption);font-weight:700}
+.phim-bai{width:min(100%,300px);margin:18px auto 0}
+.phim-bai video{display:block;width:100%;height:auto;aspect-ratio:9/16;border:4px solid var(--ink);background:var(--ink)}
+.loi{margin-top:22px}
+.loi p + p{margin-top:16px}
+.loi p > span,.thu > p > span{display:block;font-size:clamp(19px,5vw,23px);font-weight:700;line-height:1.35;text-wrap:pretty}
+.loi small,.thu > p > small{display:block;margin-top:2px;font-size:16px}
 /* the silence before the last line is part of the joke */
-.loi p.lang{margin:56px 0;font-size:15px;color:var(--soft);text-align:center}
-.loi .chot > span{font-size:clamp(26px,7.4vw,38px);line-height:1.22;text-wrap:balance}
-.loi .chot small{margin-top:8px;font-size:16px}
-.sau{margin-top:40px}
-.that{padding:16px 0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
-.that b{font-weight:600}
-.tan{margin-top:18px}
-.tan span{display:block;font:italic 400 19px/1.4 var(--serif)}
-.ke{display:inline-flex;align-items:center;flex-wrap:wrap;gap:0 .4em;min-height:48px;margin-top:18px;padding:8px 18px;border:1px solid var(--pine);background:var(--pine);color:var(--chalk);text-decoration:none;transition:background-color .16s ease-out}
-.ke:hover{background:#1f4d3e}
+.loi p.lang{margin:46px 0;text-align:center;color:var(--soft)}
+.loi .chot{padding:12px 16px 16px;border:4px solid var(--ink);background:var(--caption)}
+.loi .chot > span{font-size:clamp(25px,7.2vw,38px);font-weight:800;line-height:1.16;text-wrap:balance}
+.loi .chot small{margin-top:7px;color:var(--ink)}
+.sau{margin-top:22px}
+.that{padding:10px 14px 13px;border:3px solid var(--ink);background:#fff}
+.that strong{font-weight:800}
+.that b{font-weight:800}
+.tan{margin-top:16px}
+.tan span{display:block;font-weight:700}
+.ke{margin-top:16px}
 
 /* the doors to the exam and the certificate; not .ke, which page.js keeps on this page */
-.cuoi{margin-top:64px}
-.cuoi div{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
-.cua{display:inline-flex;align-items:center;justify-content:center;flex:1 1 230px;max-width:340px;min-height:54px;padding:10px 22px;background:var(--pine);color:var(--chalk);font-size:17px;font-weight:600;text-align:center;text-decoration:none;transition:background-color .16s ease-out}
-.cua:hover{background:#1f4d3e}
-.thu{margin-top:64px}
-.thu > p{max-width:40em;margin-top:18px}
-.thu dl{margin-top:32px;border-top:3px double var(--rule)}
-.thu dl div{display:grid;grid-template-columns:104px minmax(0,1fr);gap:10px;padding:12px 0;border-bottom:1px solid #d3c29a}
-.thu dt{color:var(--soft)}
-.thu dd span{display:block;font:400 19px/1.4 var(--serif)}
-footer{padding:36px var(--side) calc(44px + env(safe-area-inset-bottom));background:var(--deep);color:var(--dust);text-align:center;font-size:15px}
-footer .hieu{margin-bottom:10px;font:400 25px/1.3 var(--serif);color:var(--brass)}
-footer p{max-width:56ch;margin:0 auto;text-wrap:balance}
+.cuoi div{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:var(--gap);margin-top:12px}
+.cua{min-height:104px;background:var(--shout);color:#fff;font-size:clamp(23px,6.6vw,32px)}
+.cua + .cua{background:var(--green)}
+.cua:hover,.cua + .cua:hover{background:var(--yellow);color:var(--ink)}
+.thu{padding:16px 14px 20px;border:4px solid var(--ink);background:var(--sky)}
+.thu > p{max-width:46em;margin-top:14px}
+.thu > p small{color:var(--ink)}
+.thu dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:var(--gap);margin-top:20px}
+.thu dl div{padding:0 12px 10px;border:3px solid var(--ink);background:#fff}
+.thu dt{width:max-content;margin-left:-12px;padding:2px 10px 4px;background:var(--ink);color:var(--yellow);font-size:15px;font-weight:700}
+.thu dd{margin-top:7px}
+.thu dd span{display:block;font-weight:800;line-height:1.25}
+footer{padding:28px 16px calc(34px + env(safe-area-inset-bottom));background:var(--ink);color:#fff;text-align:center;font-size:15px}
+footer .hieu{margin-bottom:8px;font:800 26px/1.2 var(--font);color:var(--yellow)}
+footer p{max-width:60ch;margin:0 auto;text-wrap:balance}
+footer :focus-visible{outline-color:var(--yellow)}
 
-@media (min-width:820px){
-  .cong{padding-bottom:64px}
-  .mat{grid-template-columns:minmax(0,2fr) minmax(0,3fr);align-items:center;gap:64px;margin-top:16px;text-align:left}
-  .huy{width:100%}
-  h1{font-size:clamp(56px,7.2vw,92px)}
-  .that-ra{margin-left:0;max-width:44ch}
-  main{padding-top:64px;padding-bottom:88px}
-  summary{grid-template-columns:110px minmax(0,1fr) 22px;padding:16px 8px}
-  /* the board stays beside the lecture while it is read */
-  .trong{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,360px);gap:0 56px;padding:16px 8px 64px}
+@media (max-width:374px){.huy{width:48px;right:10px;bottom:14px}.chao .bat-ky{padding-inline:12px;font-size:19px}}
+@media (min-width:640px){.khoa{display:flex;flex-wrap:wrap}.khoa button{font-size:16px}.hoc-ky{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (min-width:900px){
+  /* a spread: the front of the café on the left, the trailer on the right */
+  .mat:has(.phim){grid-template-columns:minmax(0,1fr) minmax(0,1.55fr)}
+  .chao{min-height:0;padding:18px}
+  .chao h1{font-size:clamp(46px,5.2vw,69px)}
+  .chao .hieu{font-size:clamp(19px,2vw,26px)}
+  .huy{right:16px;bottom:14px;width:clamp(74px,8vw,104px)}
+  .phim .ngang{height:100%;object-fit:contain}
+  main{padding-top:32px}
+  .bai > summary{min-height:132px;padding-inline:13px}
+  .ma{margin-left:-13px;font-size:15px}
+  .tua b{font-size:24px}
+  .bai[open] > summary{padding-bottom:16px}
+  /* the picture stays beside the lecture while it is read */
+  .trong{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,420px);gap:0 44px;padding:24px 24px 32px}
   .loi{grid-column:1;grid-row:1;margin-top:0}
-  figure{grid-column:2;grid-row:1/3;position:sticky;top:24px;align-self:start}
+  .trong figure{grid-column:2;grid-row:1/3;position:sticky;top:20px;align-self:start}
   .sau{grid-column:1;grid-row:2}
   /* with a video the two pictures are taller than the screen, so they stand still, one under the other */
   .trong:has(.phim-bai){grid-template-rows:auto auto 1fr}
   .trong:has(.phim-bai) figure{position:static;grid-row:1}
-  .trong:has(.phim-bai) .phim-bai{grid-row:2/4;width:300px;margin-top:28px}
+  .trong:has(.phim-bai) .phim-bai{grid-row:2/4;width:300px;margin-top:20px}
   .trong:has(.phim-bai) .loi{grid-row:1/3}
   .trong:has(.phim-bai) .sau{grid-row:3}
-  .bang-den{min-height:230px;font-size:25px}
-  .loi p.lang{text-align:left;margin:72px 0}
+  .bang-den{min-height:330px}
+  .loi p.lang{text-align:left;margin:58px 0}
+  .thu{padding:24px 28px 30px}
 }
+@media (min-width:1080px){.hoc-ky{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}

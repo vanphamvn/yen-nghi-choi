@@ -22,7 +22,8 @@ function branch() {
   return out;
 }
 
-const crest = `<svg class="huy" viewBox="0 0 400 452" aria-hidden="true" focusable="false">
+// the engraved crest: only the joke certificate shows it (tools/yen-universilly-thi/build.mjs)
+export const crest = `<svg class="huy" viewBox="0 0 400 452" aria-hidden="true" focusable="false">
 <defs><path id="cung" d="M44 128A170 170 0 0 1 356 128"/><g id="canh">${branch()}</g></defs>
 <text class="ten"><textPath href="#cung" startOffset="50%" text-anchor="middle">YÊN UNIVERSILLY</textPath></text>
 <use href="#canh"/><use href="#canh" transform="matrix(-1 0 0 1 400 0)"/>
@@ -37,6 +38,9 @@ const crest = `<svg class="huy" viewBox="0 0 400 452" aria-hidden="true" focusab
 <path id="lung" class="an" d="M26 408Q200 428 374 408"/><text class="phuong"><textPath href="#lung" startOffset="50%" text-anchor="middle">HIGHER EDUCATION. LOWER EXPECTATIONS.</textPath></text>
 <text class="nam" x="200" y="450" text-anchor="middle">EST. MMXXVI</text>
 </svg>`;
+
+// the school's badge, the same drawing as on its card in Góc chơi
+const badge = `<svg class="huy" viewBox="0 0 200 220" aria-hidden="true" focusable="false"><g fill="none" stroke="#1a0e2c" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><path fill="#ffd21a" d="M14 26Q62 32 100 10Q138 32 186 26V116Q184 176 100 212Q16 176 14 116Z"/><path fill="#fff" d="M58 78H128V90Q126 118 104 118H82Q60 118 58 90ZM128 84Q148 82 145 97Q142 110 125 108"/><path fill="#fff" d="M100 146Q74 132 46 138V172Q76 168 100 184Q124 168 154 172V138Q126 132 100 146ZM100 146V184"/><path d="M82 50C80 32 108 30 108 46C108 56 95 55 95 64"/></g></svg>`;
 
 // The same circle twice, cut in four and in eight.
 const pizza = [4, 8].map(cuts => `<svg class="pizza" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><circle cx="50" cy="50" r="46"/><circle cx="50" cy="50" r="40"/>${Array.from({ length: cuts / 2 }, (_, k) => { const a = Math.PI * k * 2 / cuts, x = 46 * Math.cos(a), y = 46 * Math.sin(a); return `<path d="M${n(50 - x)} ${n(50 - y)}L${n(50 + x)} ${n(50 + y)}"/>`; }).join("")}</svg>`).join("");
@@ -64,7 +68,7 @@ function row(lecture, at) {
   return `<details class="bai" name="bai" id="${id(lecture.code)}" data-khoa="${faculty(lecture)?.[0] ?? ""}">
 <summary><span class="ma">${lecture.code}</span><span class="tua"><b lang="en">${curl(lecture.title)}</b><span>${lecture.vi}${lecture.video ? ` <span class="co-phim">Có video</span>` : ""}</span></span></summary>
 <div class="trong">
-<figure><div class="bang-den">${lecture.draw ? `<div class="hai">${DRAW[lecture.draw]}</div>` : ""}${lecture.board.map(line => `<p lang="${lang}">${line}</p>`).join("")}</div><figcaption>Hình 1. ${lecture.fig}</figcaption></figure>${lecture.video ? lectureFilm(lecture) : ""}
+<figure><div class="bang-den"><div class="bong">${lecture.draw ? `<div class="hai">${DRAW[lecture.draw]}</div>` : ""}${lecture.board.map(line => `<p lang="${lang}">${line}</p>`).join("")}</div></div><figcaption>Hình 1. ${lecture.fig}</figcaption></figure>${lecture.video ? lectureFilm(lecture) : ""}
 <div class="loi">
 ${lecture.say.slice(0, last).map(p => pair(p)).join("\n")}
 <p class="lang">(${lecture.stage})</p>
@@ -93,13 +97,14 @@ export const page = `<!doctype html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#14352b">
+<meta name="theme-color" content="#ffffff">
 <meta name="description" content="Yên Universilly: một ngu trường học đại. Trường bịa cho vui của Yên Coffee &amp; Tea, với ${LECTURES.length} bài giảng tiếng Anh không ai cần.">
 <meta name="referrer" content="no-referrer">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600&family=Old+Standard+TT:ital,wght@0,400;0,700;1,400&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shantell+Sans:wght@500;700;800&display=swap">
+<link rel="stylesheet" href="/choi/truyen-tranh/truyen-tranh.css">
 <link rel="stylesheet" href="/choi/yen-universilly/yen-universilly.css">
 <title>Yên Universilly | Một ngu trường học đại.</title>
 <link rel="canonical" href="https://yencafeday.com/choi/yen-universilly/">
@@ -112,20 +117,20 @@ export const page = `<!doctype html>
 <header class="cong page">
 <nav class="top" aria-label="Yên"><a class="home" href="/" aria-label="Yên Coffee &amp; Tea, về trang chủ"><span class="logo"></span></a><a class="back" href="/choi/">Góc chơi</a></nav>
 <div class="mat">
-${crest}
-<div class="chao">
+<div class="chao wall">
+${badge}
 <h1>Yên Universilly</h1>
 <p class="hieu">Một ngu trường học đại.</p>
 <p class="motto" lang="en">Higher education. Lower expectations.</p>
 <a class="bat-ky" id="bat-ky" href="#eng102">Học đại một bài</a>
 </div>
-</div>
-</header>
-<main>
 <section class="phim" aria-label="Phim giới thiệu Yên Universilly">
 ${film("ngang", 1920, 1080)}
 ${film("doc", 1080, 1920)}
 </section>
+</div>
+</header>
+<main>
 <section class="muc-luc" aria-labelledby="bai-giang">
 <h2 id="bai-giang">Bài giảng</h2>
 <div class="khoa" id="khoa" role="group" aria-label="Chọn khoa" hidden>
