@@ -18,7 +18,7 @@ test("the identity keeps its exact words, and the page says it is not a real sch
 });
 
 test("family edition: no swear words anywhere, in either language", () => {
-  assert.doesNotMatch(html + JSON.stringify(LECTURES), /shit|fuck|damn|bitch|\bass\b|cứt|địt|\bđéo\b|\blồn\b|\bcặc\b/i);
+  assert.doesNotMatch(html + JSON.stringify(LECTURES), /shit|fuck|damn|bitch|\bass\b|cứt|địt|đéo|\blồn\b|\bcặc\b/i);
 });
 
 test("eight faculties, and every one teaches something", () => {

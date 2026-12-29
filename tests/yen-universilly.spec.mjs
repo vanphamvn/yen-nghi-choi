@@ -30,6 +30,7 @@ for (const [width, height] of [[320, 640], [360, 800], [390, 844], [768, 1024], 
 }
 
 test("the button opens a lecture, never the one that is open, and Back returns", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" }); // six smooth scrolls in a row take too long on a busy computer
   await page.goto(PAGE);
   let before = "";
   for (let k = 0; k < 6; k++) {
@@ -98,6 +99,22 @@ for (const theme of ["noel", "nam-moi"]) for (const width of [320, 390, 1440]) t
     return { loose: document.querySelectorAll("body > :is(.season-btn,.season-music,.season-lights,.season-fall)").length, wide: document.documentElement.scrollWidth - innerWidth, touching: parts.slice(1).filter((b, k) => b.left < parts[k].right).length, over: box(document.querySelector(".top")).bottom > box(document.querySelector(".huy")).top + 1 };
   });
   expect(found).toEqual({ loose: 0, wide: 0, touching: 0, over: false });
+});
+
+test("with the music on, a lecture still opens on this page", async ({ page }) => {
+  await page.goto(PAGE + "?theme=nam-moi");
+  const music = page.locator(".season-music");
+  await music.click();
+  await expect(music).toHaveAttribute("aria-pressed", "true");
+  await page.locator("#bat-ky").click();
+  await expect(open(page)).toHaveCount(1);
+  const first = await open(page).getAttribute("id");
+  await open(page).locator(".ke").click();
+  await expect(open(page)).not.toHaveAttribute("id", first);
+  await page.goBack();
+  await expect(open(page)).toHaveAttribute("id", first);
+  await expect(page.locator(".season-page")).toHaveCount(0);
+  await expect(music).toHaveAttribute("aria-pressed", "true");
 });
 
 test("no error and no missing file", async ({ page }) => {
