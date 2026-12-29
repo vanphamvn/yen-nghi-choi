@@ -47,8 +47,8 @@ test("the button opens a lecture, never the one that is open, and Back returns",
 });
 
 test("a lecture has its own address, and the last one leads to the first", async ({ page }) => {
-  await page.goto(PAGE + "#pro101");
-  await expect(open(page)).toHaveAttribute("id", "pro101");
+  await page.goto(PAGE + "#grd001");
+  await expect(open(page)).toHaveAttribute("id", "grd001");
   await open(page).locator(".ke").click();
   await expect(open(page)).toHaveAttribute("id", "eng101");
   await expect(open(page).locator("summary")).toBeInViewport();
@@ -61,13 +61,13 @@ test("choosing a faculty shows only its lectures, and a link to another one brin
   await page.goto(PAGE);
   const chip = name => page.getByRole("button", { name, exact: true });
   await chip("Triết học không cần thiết").click();
-  await expect(page.locator(".bai:visible")).toHaveCount(2);
+  await expect(page.locator(".bai:visible")).toHaveCount(4);
   await expect(page.locator("#gioi-thieu")).toContainText("Unnecessary Philosophy.");
   await expect(page.locator(".hoc-ky:visible")).toHaveCount(1);
-  await page.locator("#phi102 summary").click();
-  await page.locator("#phi102 .ke").click();
+  await page.locator("#phi104 summary").click();
+  await page.locator("#phi104 .ke").click();
   await expect(open(page)).toHaveAttribute("id", "mat101");
-  await expect(page.locator(".bai:visible")).toHaveCount(18);
+  await expect(page.locator(".bai:visible")).toHaveCount(34);
   await expect(chip("Cả tám khoa")).toHaveAttribute("aria-pressed", "true");
 });
 

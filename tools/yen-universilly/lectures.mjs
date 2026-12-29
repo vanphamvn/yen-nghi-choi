@@ -1,7 +1,7 @@
 // Yên Universilly: every word of the lectures. After a change run: node tools/yen-universilly/build.mjs
 // say:   [English, Vietnamese] line by line. The last pair is the punchline, after a silence.
 // stage: what the professor does in that silence.
-// board: the lines on the blackboard, "Hình 1". fig: its caption.
+// board: the lines on the blackboard, "Hình 1". draw: a drawing above them (DRAW in build.mjs). fig: its caption.
 // note:  one true thing about the words, because some of the English in the jokes is wrong on purpose.
 // Everything here is the family edition: no swear words (tests/yen-universilly.test.mjs checks it).
 
@@ -174,6 +174,81 @@ export const LECTURES = [
     end: 1,
   },
   {
+    code: "ENG111", title: "Parkways and Driveways", vi: "Lái ở chỗ “park”, đậu ở chỗ “drive”",
+    say: [
+      ["In America, people drive on a parkway.", "Ở Mỹ, người ta lái xe (drive) trên parkway."],
+      ["Then they go home and park on a driveway.", "Rồi họ về nhà và đậu xe (park) trên driveway."],
+      ["Our department considered parking on the parkway, to be linguistically consistent.", "Khoa chúng tôi có tính đậu xe trên parkway, cho đúng với ngôn ngữ."],
+      ["Traffic law is not linguistically consistent. It is, however, the law.", "Luật giao thông không đi theo ngôn ngữ. Nhưng nó là luật."],
+      ["So we wrote to both roads and asked them to exchange names.", "Nên chúng tôi viết thư cho cả hai con đường, xin chúng đổi tên cho nhau."],
+      ["The parkway was too busy to answer. The driveway had a car on it.", "Parkway bận quá, không trả lời. Driveway thì đang bị một chiếc xe đè lên."],
+    ],
+    stage: "Giáo sư xoay tấm bản đồ một vòng. Rồi thêm một vòng.",
+    board: ["parkway → <i>drive</i>", "driveway → <i>park</i>", "anyway → <i>keep going</i>"], fig: "Bản đồ của khoa Tiếng Anh.",
+    note: "Chữ <b>park</b> trong <b>parkway</b> là công viên: con đường có cây xanh hai bên, không phải chỗ đậu xe. <b>driveway</b> là lối cho xe chạy từ đường vào nhà. Tên đặt theo nghĩa ngày xưa, không cần khớp với cách dùng bây giờ.",
+    end: 2,
+  },
+  {
+    code: "ENG112", title: "Shipping and Cargo", vi: "Gửi bằng xe thì gọi là “ship”",
+    say: [
+      ["When you send something by car, it is called a shipment.", "Gửi đồ bằng xe hơi (car) thì gọi là shipment."],
+      ["When you send something by ship, it is called cargo.", "Gửi đồ bằng tàu (ship) thì gọi là cargo."],
+      ["So the car carries the ship, and the ship carries the car.", "Vậy là car chở ship, còn ship chở car."],
+      ["We asked the logistics department to investigate which of them was confused.", "Chúng tôi nhờ khoa Hậu cần điều tra xem bên nào đang nhầm."],
+      ["They promised to ship us an answer. By ship.", "Họ hứa sẽ ship câu trả lời qua. Bằng tàu."],
+      ["It is now cargo, and expected after graduation.", "Giờ nó thành cargo rồi, dự kiến tới nơi sau lễ tốt nghiệp."],
+    ],
+    stage: "Giáo sư nhìn ra cửa. Chưa có tàu nào ghé.",
+    board: ["car → <i>ship</i>ment", "ship → <i>car</i>go"], fig: "Sơ đồ vận chuyển, đang được điều tra.",
+    note: "Bài này nói quá: <b>shipment</b> và <b>cargo</b> đều dùng được cho tàu, xe tải và máy bay. Động từ <b>ship</b> ngày xưa là gửi bằng tàu, giờ gửi bằng đường nào cũng được. Còn <b>cargo</b> đến từ tiếng Tây Ban Nha <b>cargar</b> (chất hàng), lần về tới Latin thì đúng là bà con xa với <b>car</b>.",
+    end: 3,
+  },
+  {
+    code: "ENG113", title: "The Piano and the Fish", vi: "Lên dây đàn, không lên dây cá",
+    say: [
+      ["You can tune a piano. But you can't tuna fish.", "Đàn piano thì lên dây được (tune a piano). Cá thì không “tuna” được, dù nghe y như “tune a fish”."],
+      ["Our department does not accept this without evidence, so we held an audition.", "Khoa chúng tôi không tin nếu chưa có bằng chứng, nên đã mở một buổi thử giọng."],
+      ["The piano performed one scale. The fish arrived with hundreds.", "Đàn piano trình bày một gam (scale). Con cá mang tới mấy trăm cái vảy (cũng là scale)."],
+      ["The fish did not play a single note. We admired its restraint.", "Con cá không đánh nốt nào. Chúng tôi nể sự tiết chế đó."],
+      ["In fairness, the piano did very badly in the swimming round.", "Nói cho công bằng, phần thi bơi thì đàn piano làm rất tệ."],
+      ["We told them both: don't call us. The fish agreed immediately.", "Chúng tôi dặn cả hai: đừng gọi cho chúng tôi. Con cá đồng ý liền."],
+    ],
+    stage: "Con cá há miệng. Rồi ngậm lại.",
+    board: ["tune a piano <i>✓</i>", "tuna fish <s>✗</s>"], fig: "Kết quả buổi thử giọng.",
+    note: "<b>tune</b>: lên dây, chỉnh cho đúng cao độ. <b>tuna</b>: cá ngừ. Đọc nhanh thì <b>tune a</b> nghe gần như <b>tuna</b>. Còn <b>scale</b> là gam nhạc và <b>scale</b> là vảy cá: hai chữ khác gốc, tình cờ viết giống nhau.",
+    end: 1,
+  },
+  {
+    code: "ENG114", title: "The Lisp Problem", vi: "Đơn khiếu nại một chữ S",
+    say: [
+      ["Today, we file a formal complaint against a word: lisp.", "Hôm nay, chúng tôi chính thức khiếu nại một chữ: lisp."],
+      ["A lisp is a way of speaking in which an S sounds more like a TH.", "Lisp là cách nói mà âm S nghe gần giống âm TH."],
+      ["And whoever chose the word for it put an S in the middle.", "Vậy mà ai đó chọn chữ này đã đặt một chữ S ngay chính giữa."],
+      ["There is nothing wrong with the speaker. There is something wrong with the spelling.", "Người nói không có gì sai. Cách đặt chữ mới có vấn đề."],
+      ["The same office approved a very long word for abbreviation, and five syllables for monosyllabic.", "Cũng văn phòng đó đã duyệt một chữ rất dài cho “viết tắt” (abbreviation), và năm âm tiết cho “đơn âm tiết” (monosyllabic)."],
+      ["In future, words should be tested on the people who have to say them.", "Từ nay, chữ nào cũng nên đưa cho người phải đọc nó thử trước."],
+    ],
+    stage: "Giáo sư đọc lại lá đơn. Chữ S không nhận lỗi.",
+    board: ["li<em>s</em>p", "abbreviation", "mon·o·syl·lab·ic"], fig: "Ba chữ bị khiếu nại.",
+    note: "Chữ S trong <b>lisp</b> có đọc, không phải chữ câm. Lisp chỉ là một cách phát âm, không nói lên ai giỏi hay dở. <b>monosyllabic</b>: chỉ có một âm tiết. Bản thân chữ này thì có năm.",
+    end: 4,
+  },
+  {
+    code: "ENG115", title: "Zero Ducks Given", vi: "Không quan tâm một con vịt",
+    say: [
+      ["The dean has asked us to remove all strong language from this lecture.", "Trưởng khoa yêu cầu bỏ hết những chữ nặng lời trong bài này."],
+      ["We have replaced it with a duck.", "Chúng tôi đã thay bằng một con vịt."],
+      ["If you care about something, you may give a duck.", "Nếu bạn quan tâm một chuyện, bạn có thể cho nó một con vịt."],
+      ["If you do not care at all, you give zero ducks.", "Nếu bạn không quan tâm chút nào, bạn cho không con vịt."],
+      ["The dean is now extremely upset about the duck.", "Giờ thì trưởng khoa rất bực vì con vịt."],
+      ["The duck gives zero ducks.", "Con vịt thì không quan tâm một con vịt nào."],
+    ],
+    stage: "Con vịt cao su trên bàn nhìn thẳng về phía trước.",
+    draw: "duck", board: ["ducks given: <em>0</em>"], fig: "Con vịt của khoa. Không cho ai mượn.",
+    note: "<b>give zero ducks</b> là câu chế, từ điển không có, đừng viết vào bài thi. Muốn nói “không quan tâm chút nào” thì dùng <b>I don’t care at all</b>, hoặc thân mật hơn: <b>I don’t give a hoot</b>. Hoot là tiếng cú kêu.",
+    end: 5,
+  },
+  {
     code: "PHI101", title: "Expect the Unexpected", vi: "Hãy mong đợi điều không ngờ tới",
     say: [
       ["People often say: expect the unexpected.", "Người ta hay nói: hãy mong đợi điều không ngờ tới."],
@@ -205,6 +280,36 @@ export const LECTURES = [
     end: null,
   },
   {
+    code: "PHI103", title: "Practice Makes Perfect?", vi: "Tập nhiều có thành hoàn hảo?",
+    say: [
+      ["People say that practice makes perfect. People also say that nobody is perfect.", "Người ta nói tập nhiều thì hoàn hảo. Người ta cũng nói không ai hoàn hảo cả."],
+      ["If both are true, then nobody has ever practiced.", "Nếu cả hai câu đều đúng, thì xưa giờ chưa có ai tập."],
+      ["This would explain the music department.", "Vậy là hiểu được khoa Âm nhạc rồi."],
+      ["Perhaps practice only makes you a little better. And then a little better again.", "Có lẽ tập chỉ làm mình khá hơn một chút. Rồi lại khá hơn một chút nữa."],
+      ["Our professor has practiced writing this certificate forty times. It is finally ready for the wall.", "Giáo sư đã tập viết tấm giấy khen này bốn mươi lần. Cuối cùng cũng treo lên tường được."],
+      ["Forty-one.", "Bốn mươi mốt."],
+    ],
+    stage: "Giáo sư treo lên, lùi lại ba bước, đọc.",
+    board: ["Certificate of", "<s>Perfetcion</s>"], fig: "Bản thứ bốn mươi.",
+    note: "Viết đúng là <b>perfection</b>. <b>Practice makes perfect</b> là tục ngữ, ý là tập nhiều thì giỏi lên, không hứa là sẽ hoàn hảo. Hiểu nó theo nghĩa đen thì mới ra cái kết luận “chưa có ai tập”.",
+    end: 0,
+  },
+  {
+    code: "PHI104", title: "Mind Readers", vi: "Hai người biết đọc suy nghĩ",
+    say: [
+      ["Imagine two people who can read minds. They meet at a café.", "Thử tưởng tượng có hai người biết đọc suy nghĩ. Họ gặp nhau ở quán cà phê."],
+      ["The first one reads the second one's mind.", "Người thứ nhất đọc suy nghĩ của người thứ hai."],
+      ["The second one is thinking about what the first one is thinking. Which is what the second one is thinking.", "Người thứ hai đang nghĩ xem người thứ nhất nghĩ gì. Mà người thứ nhất thì đang nghĩ xem người thứ hai nghĩ gì."],
+      ["An hour later, nobody has said a word, and nobody knows anything.", "Một tiếng sau, chưa ai nói câu nào, và chưa ai biết thêm gì."],
+      ["There is an older method. It is less impressive, but it works.", "Có một cách xưa hơn. Nó không oai bằng, nhưng dùng được."],
+      ["You ask.", "Hỏi."],
+    ],
+    stage: "Hai người nhìn nhau. Rất lâu.",
+    draw: "bubbles", board: [], fig: "Suy nghĩ của hai người. Chưa thấy đáy.",
+    note: "<b>You read my mind!</b> là câu nói vui khi ai đó đoán trúng ý mình. Còn muốn biết người ta nghĩ gì thì có câu <b>What’s on your mind?</b> Câu này không cần phép thuật.",
+    end: null,
+  },
+  {
     code: "MAT101", title: "Pizza Mathematics", vi: "Toán học giảm cân bằng pizza",
     say: [
       ["A student asked whether they should cut their pizza into four slices or eight.", "Một sinh viên hỏi nên cắt pizza làm bốn hay làm tám."],
@@ -215,9 +320,24 @@ export const LECTURES = [
       ["Today's lesson: the denominator matters. So does the pizza.", "Bài học hôm nay: mẫu số quan trọng. Pizza cũng vậy."],
     ],
     stage: "Giáo sư đo cái pizza bằng thước kẻ, hai lần.",
-    board: ["4 × ¼ = 1 pizza", "8 × ⅛ = 1 pizza"], pizza: true, fig: "Hai cái pizza bằng nhau.",
+    draw: "pizza", board: ["4 × ¼ = 1 pizza", "8 × ⅛ = 1 pizza"], fig: "Hai cái pizza bằng nhau.",
     note: "<b>denominator</b>: mẫu số, số nằm dưới trong phân số. <b>slice</b>: một miếng cắt ra. Bài này nói về phân số, không phải lời khuyên ăn uống.",
     end: 5,
+  },
+  {
+    code: "MAT102", title: "One More Minute", vi: "Thêm một phút nữa thôi",
+    say: [
+      ["Suppose you say: one more minute.", "Giả sử bạn nói: thêm một phút nữa thôi."],
+      ["One minute is very short. No reasonable person would object.", "Một phút thì ngắn lắm. Người biết điều không ai phản đối."],
+      ["So you say it again. You say it thirty times.", "Nên bạn nói lại lần nữa. Bạn nói ba mươi lần."],
+      ["One times thirty is thirty. We checked this twice, which took another minute.", "Một nhân ba mươi là ba mươi. Chúng tôi kiểm tra lại hai lần, tốn thêm một phút."],
+      ["And yet you never spent half an hour. You only ever spent a minute.", "Vậy mà bạn chưa hề tốn nửa tiếng. Lần nào bạn cũng chỉ tốn một phút."],
+      ["The clock would like a word with you. It will only take a minute.", "Cái đồng hồ muốn nói chuyện với bạn. Chỉ một phút thôi."],
+    ],
+    stage: "Đồng hồ trên tường nộp đơn khiếu nại.",
+    board: ["1 + 1 + 1 + 1 + …", "= 30 minutes", "+ <i>1 more</i>"], fig: "Phép cộng ai cũng biết, không ai cộng.",
+    note: "<b>one more minute</b>: thêm một phút nữa, ít khi đúng một phút. <b>have a word with you</b> là muốn nói riêng với bạn vài câu, thường là để nhắc nhở. Nói <b>have words with</b> thì thành cãi nhau.",
+    end: 2,
   },
   {
     code: "ECO101", title: "Coffee Inflation", vi: "Lạm phát cà phê",
@@ -233,6 +353,21 @@ export const LECTURES = [
     board: ["1 cup × same price", "2 cups × same price", "inflation: 0%", "enthusiasm: +100%"], fig: "Báo cáo kinh tế buổi sáng.",
     note: "<b>inflation</b> (lạm phát) là khi mức giá chung tăng theo thời gian. Mua nhiều hơn với giá cũ thì chỉ là chi nhiều hơn.",
     end: 1,
+  },
+  {
+    code: "ECO102", title: "The Opportunity Cost of Cake", vi: "Cái giá của miếng bánh không chọn",
+    say: [
+      ["Here are two imaginary cakes. You may choose one.", "Đây là hai cái bánh tưởng tượng. Bạn được chọn một."],
+      ["If you choose the chocolate cake, you pay for the chocolate cake.", "Chọn bánh sô-cô-la thì bạn trả tiền bánh sô-cô-la."],
+      ["But you also give up the lemon cake. Economists call this the opportunity cost.", "Nhưng bạn cũng mất cái bánh chanh. Nhà kinh tế gọi đó là chi phí cơ hội."],
+      ["So one cake costs its price, plus another cake, which you will think about all evening.", "Vậy một cái bánh tốn đúng giá của nó, cộng thêm một cái bánh khác mà bạn sẽ nghĩ tới cả buổi tối."],
+      ["The problem has no solution for one person.", "Bài toán này không có lời giải cho một người."],
+      ["This is why economists bring a friend and two forks.", "Vì vậy nhà kinh tế học rủ thêm một người bạn và xin hai cái nĩa."],
+    ],
+    stage: "Giáo sư nhìn miếng bánh ở bàn bên.",
+    board: ["chocolate cake: 1 price", "+ <i>1 lemon cake</i>", "+ all evening"], fig: "Hóa đơn đầy đủ, theo khoa Kinh tế.",
+    note: "<b>opportunity cost</b> (chi phí cơ hội) là giá trị của lựa chọn tốt nhất mà mình phải bỏ qua. Chỉ tính một lựa chọn tốt nhất đó thôi, không cộng hết mọi cái bánh trong tủ.",
+    end: 3,
   },
   {
     code: "PSY101", title: "The Menu Paradox", vi: "Mười phút chọn món",
@@ -251,6 +386,21 @@ export const LECTURES = [
     end: null,
   },
   {
+    code: "PSY102", title: "The Spotlight That Isn't There", vi: "Ánh đèn không ai bật",
+    say: [
+      ["You walk into a café and trip over nothing.", "Bạn bước vô quán cà phê và vấp, dù dưới chân không có gì."],
+      ["You are certain that everybody saw. You plan to remember it for eleven years.", "Bạn chắc chắn ai cũng thấy. Bạn định nhớ chuyện này mười một năm."],
+      ["We interviewed the witnesses. One was reading. One was looking for a charger.", "Chúng tôi đã phỏng vấn các nhân chứng. Một người đang đọc sách. Một người đang tìm đồ sạc."],
+      ["The third was remembering the day they tripped over nothing.", "Người thứ ba đang nhớ lại hôm chính họ vấp mà dưới chân không có gì."],
+      ["People do notice things. Just usually fewer things than we imagine.", "Người ta có để ý chứ. Chỉ là thường ít hơn mình tưởng."],
+      ["You may sit down. The show was never on.", "Bạn ngồi xuống được rồi. Có buổi diễn nào đâu."],
+    ],
+    stage: "Đèn sân khấu bật lên. Trên sân khấu không có ai.",
+    board: ["people here: 9", "people watching you: 1", "(it is <i>you</i>)"], fig: "Thống kê bịa, trừ dòng cuối.",
+    note: "<b>the spotlight effect</b> là tên có thật trong tâm lý học: mình hay đoán quá số người để ý tới mình. Trong một nghiên cứu năm 2000, người mặc chiếc áo in hình gây ngượng đoán số người nhớ cái áo cao hơn hẳn thực tế.",
+    end: null,
+  },
+  {
     code: "ROM101", title: "Not Your Cup of Tea", vi: "Không phải gu của nhau",
     say: [
       ["In English, if something is not your cup of tea, it means you do not particularly enjoy it.", "Trong tiếng Anh, cái gì “không phải tách trà của bạn” nghĩa là bạn không thích nó lắm."],
@@ -264,6 +414,21 @@ export const LECTURES = [
     board: ["you ≠ my cup of tea", "you = someone’s coffee"], fig: "Phương trình tình cảm.",
     note: "<b>not my cup of tea</b>: không hợp gu của tôi. Câu này lịch sự, dùng được cho phim, nhạc, món ăn. Nói về người thì nên nhẹ tay.",
     end: null,
+  },
+  {
+    code: "ROM102", title: "Your Type", vi: "Gu của bạn là kiểu nào?",
+    say: [
+      ["Sooner or later, somebody will ask: what is your type?", "Sớm muộn gì cũng có người hỏi: gu (type) của bạn là gì?"],
+      ["Our romance department takes this question very seriously.", "Khoa chúng tôi xem câu hỏi này rất nghiêm túc."],
+      ["Some people like them bold. Some prefer a gentle italic.", "Có người thích đậm (bold, cũng là bạo dạn). Có người thích hơi nghiêng (italic)."],
+      ["We advise caution with anyone who speaks only in capitals.", "Nên cẩn thận với ai lúc nào cũng nói bằng CHỮ IN HOA."],
+      ["Look for good spacing, and somebody you can still read when you are tired.", "Hãy tìm khoảng cách vừa phải, và một người mà lúc mệt mình vẫn đọc được."],
+      ["We were talking about fonts. What were you talking about?", "Chúng tôi đang nói về font chữ. Còn bạn đang nói về gì vậy?"],
+    ],
+    stage: "Giáo sư giơ lên một bảng mẫu chữ.",
+    board: ["<b>Bold</b>", "<i>Italic</i>", "ALL CAPITALS <s>✗</s>"], fig: "Các ứng viên.",
+    note: "<b>type</b> là kiểu người mình thích (<b>not my type</b>: không phải gu của tôi), và cũng là chữ in. Dân thiết kế xưa phân biệt <b>typeface</b> là cả bộ kiểu chữ, <b>font</b> là một cỡ, một độ đậm của bộ đó. Giờ người ta dùng lẫn.",
+    end: 4,
   },
   {
     code: "SCI101", title: "The Vacuum Cleaner Paradox", vi: "Ai hút bụi của máy hút bụi?",
@@ -281,6 +446,21 @@ export const LECTURES = [
     end: 3,
   },
   {
+    code: "SCI102", title: "Ice Has Left the Chat", vi: "Tìm đá lạc",
+    say: [
+      ["At two o'clock, an ice cube was placed in a glass.", "Lúc hai giờ, một viên đá được thả vô ly."],
+      ["By half past two, it was missing.", "Tới hai giờ rưỡi, nó mất tích."],
+      ["Witnesses describe it as small, cold and difficult to hold.", "Nhân chứng tả nó nhỏ, lạnh, và khó nắm giữ."],
+      ["We searched the glass. We found only water, which claimed to have been there the whole time.", "Chúng tôi đã lục cái ly. Chỉ thấy nước, và nước khai là nó ở đó từ đầu tới giờ."],
+      ["The water was telling the truth.", "Nước nói thật."],
+      ["The ice never left. It only changed its state.", "Viên đá chưa từng rời đi. Nó chỉ đổi trạng thái."],
+    ],
+    stage: "Giáo sư cúi xuống nhìn cái ly. Cái ly đổ mồ hôi.",
+    draw: "ice", board: ["<em>MISSING</em>", "last seen: 2:00"], fig: "Thông báo tìm đá lạc.",
+    note: "<b>state</b> là trạng thái, và cũng là thể: rắn, lỏng, khí. Đá tan là nước chuyển từ thể rắn sang thể lỏng, vẫn là nước. Lúc đang tan, đá giữ ở 0°C mà vẫn hút nhiệt của ly nước, nên nước mới lạnh. <b>… has left the chat</b>: … đã rời nhóm.",
+    end: 1,
+  },
+  {
     code: "PRO101", title: "Advanced Procrastination", vi: "Trì hoãn nâng cao",
     say: [
       ["Welcome to Advanced Procrastination.", "Chào mừng đến với môn Trì hoãn nâng cao."],
@@ -295,6 +475,70 @@ export const LECTURES = [
     board: ["1. list it", "2. start one", "3. <i>tomorrow</i>"], fig: "Đề cương môn học.",
     note: "<b>procrastination</b>: sự trì hoãn. Chữ này có gốc Latin <b>cras</b>, nghĩa là “ngày mai”. Nghỉ ngơi thật thì không tính là trì hoãn.",
     end: null,
+  },
+];
+
+// The administration: the same pieces as a lecture, but no faculty, so there are still eight. Shown after the lectures.
+export const OFFICE = [
+  {
+    code: "ADM001", title: "The Admissions Office", vi: "Phòng Tuyển sinh",
+    say: [
+      ["Welcome to the Admissions Office. There is only one question: are you curious?", "Chào mừng đến Phòng Tuyển sinh. Chỉ có một câu hỏi: bạn có tò mò không?"],
+      ["If your answer is yes, you are admitted.", "Nếu trả lời có, bạn được nhận."],
+      ["If your answer is no, you are also admitted. We are curious about that.", "Nếu trả lời không, bạn cũng được nhận. Chúng tôi tò mò về chuyện đó."],
+      ["If you answered with another question, you may skip the first year.", "Nếu bạn trả lời bằng một câu hỏi khác, bạn được miễn năm nhất."],
+      ["So far, nobody has been rejected. One applicant was a pigeon.", "Tới giờ chưa ai bị rớt. Có một thí sinh là chim bồ câu."],
+      ["Admission is free. So is leaving.", "Vào cửa miễn phí. Ra cũng vậy."],
+    ],
+    stage: "Giáo sư đóng dấu thật mạnh lên một tờ giấy trắng.",
+    board: ["Are you curious?", "yes → <i>admitted</i>", "no → <i>admitted</i>"], fig: "Đề thi đầu vào và đáp án.",
+    note: "<b>curious</b> là tò mò, và cũng là lạ: <b>a curious noise</b> là một tiếng động lạ. <b>admission</b> là việc được nhận vào, mà cũng là tiền vé vào cửa. Trường này bịa, nên không có đơn nào để nộp đâu.",
+    end: 4,
+  },
+  {
+    code: "PRR001", title: "Brew Review", vi: "Hội đồng ba cái ly",
+    say: [
+      ["Before a paper is published, it is reviewed by its peers.", "Trước khi được đăng, một bài nghiên cứu phải qua tay người cùng ngành (peers)."],
+      ["The author of today's paper is a cup. The committee is therefore three cups.", "Tác giả bài hôm nay là một cái ly. Vậy hội đồng là ba cái ly."],
+      ["The first cup found the argument warm. The second found it a little weak.", "Ly thứ nhất thấy lập luận ấm áp. Ly thứ hai thấy hơi nhạt (weak)."],
+      ["The third cup was empty, and had nothing to add.", "Ly thứ ba thì rỗng, nên không có gì để thêm."],
+      ["The paper reports no findings. The committee called this refreshingly honest.", "Bài nghiên cứu báo là không tìm ra gì. Hội đồng khen trung thực, nghe tỉnh cả người."],
+      ["Accepted, with minor stirring.", "Được duyệt, sau khi khuấy lại chút xíu."],
+    ],
+    stage: "Ba cái ly im lặng. Một cái bốc khói.",
+    board: ["cup 1: warm", "cup 2: a little weak", "cup 3: <i>(empty)</i>"], fig: "Biên bản họp hội đồng.",
+    note: "<b>peer review</b> (bình duyệt) có thật: người cùng ngành đọc và góp ý trước khi bài được đăng. Câu trả lời ai cũng mong là <b>accepted with minor revisions</b>: nhận, sửa chút ít. <b>weak</b> nói về lập luận là yếu, nói về trà là nhạt.",
+    end: 3,
+  },
+  {
+    code: "RES001", title: "Field Research", vi: "Nghiên cứu một vệt nắng",
+    say: [
+      ["Our professor has measured how long sunlight takes to cross a café table.", "Giáo sư đã đo xem vệt nắng mất bao lâu để đi hết một cái bàn cà phê."],
+      ["The result: one coffee, two chapters and a short sleep.", "Kết quả: một ly cà phê, hai chương sách và một giấc ngủ ngắn."],
+      ["We repeated the experiment the next day, to be sure. It was cloudy.", "Hôm sau chúng tôi làm lại cho chắc. Trời nhiều mây."],
+      ["We are nevertheless calling it a breakthrough.", "Dù vậy, chúng tôi vẫn gọi đây là một đột phá (breakthrough)."],
+      ["The sun did break through. Once. At about four.", "Nắng có ló ra (break through) thật. Một lần. Tầm bốn giờ."],
+      ["More research is needed. Preferably by the window.", "Cần nghiên cứu thêm. Tốt nhất là ngồi cạnh cửa sổ."],
+    ],
+    stage: "Vệt nắng nhích thêm một chút. Giáo sư ghi vô sổ.",
+    board: ["distance: 1 table", "time: 1 coffee + 2 chapters", "day 2: <s>sun</s>"], fig: "Số liệu bịa của một nghiên cứu bịa.",
+    note: "Nghiên cứu này bịa hoàn toàn, không ai đo gì hết. Chuyện có thật là vệt nắng di chuyển vì Trái Đất đang quay. Và <b>more research is needed</b> là câu gặp ở cuối rất nhiều bài nghiên cứu thật.",
+    end: 2,
+  },
+  {
+    code: "GRD001", title: "Graduation", vi: "Lễ tốt nghiệp của một cái ghế",
+    say: [
+      ["Today, we honor the only student who never missed a lecture.", "Hôm nay, chúng tôi vinh danh sinh viên duy nhất chưa từng vắng buổi nào."],
+      ["It arrived before the professor, and it was still here after everybody left.", "Tới trước giáo sư, và khi mọi người về hết thì vẫn còn ở đây."],
+      ["It never interrupted. It never looked at a phone.", "Chưa từng ngắt lời ai. Chưa từng nhìn điện thoại."],
+      ["It supported every single person who needed to sit down.", "Ai cần ngồi xuống, nó cũng đỡ (support)."],
+      ["For Advanced Attendance, we are proud to present this chair. Would the graduate please stand?", "Với môn Có mặt nâng cao, chúng tôi hân hạnh giới thiệu cái ghế này. Xin mời tân cử nhân đứng lên."],
+      ["It has been standing the whole time.", "Thật ra nó đứng nãy giờ."],
+    ],
+    stage: "Cái ghế không nhúc nhích. Cả hội trường chờ.",
+    draw: "chair", board: ["attendance: <em>100%</em>"], fig: "Tân cử nhân.",
+    note: "<b>attendance</b>: sự có mặt. <b>support</b> là đỡ cho khỏi ngã, và cũng là ủng hộ. Đồ vật đứng yên một chỗ, tiếng Anh cũng nói là <b>stand</b>: <b>the chair stands by the window</b>.",
+    end: 0,
   },
 ];
 

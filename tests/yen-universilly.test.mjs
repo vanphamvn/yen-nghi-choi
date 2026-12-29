@@ -2,7 +2,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { FACULTIES, LECTURES, ENDINGS } from "../tools/yen-universilly/lectures.mjs";
+import { FACULTIES, LECTURES, OFFICE, ENDINGS } from "../tools/yen-universilly/lectures.mjs";
 import { page } from "../tools/yen-universilly/build.mjs";
 
 const read = p => readFileSync(new URL("../" + p, import.meta.url), "utf8");
@@ -18,7 +18,7 @@ test("the identity keeps its exact words, and the page says it is not a real sch
 });
 
 test("family edition: no swear words anywhere, in either language", () => {
-  assert.doesNotMatch(html + JSON.stringify(LECTURES), /shit|fuck|damn|bitch|\bass\b|cứt|địt|đéo|\blồn\b|\bcặc\b/i);
+  assert.doesNotMatch(html + JSON.stringify([LECTURES, OFFICE]), /shit|fuck|damn|bitch|\bass\b|cứt|địt|đéo|\blồn\b|\bcặc\b/i);
 });
 
 test("eight faculties, and every one teaches something", () => {
@@ -26,10 +26,18 @@ test("eight faculties, and every one teaches something", () => {
   for (const [code] of FACULTIES) assert.ok(LECTURES.some(l => l.code.startsWith(code)), code);
 });
 
+test("the office is not a ninth faculty", () => {
+  assert.equal(OFFICE.length, 4);
+  for (const l of OFFICE) assert.ok(!FACULTIES.some(([code]) => l.code.startsWith(code)), l.code);
+  for (const l of LECTURES) assert.ok(FACULTIES.some(([code]) => l.code.startsWith(code)), l.code);
+});
+
 test("every lecture is complete, in both languages", () => {
-  assert.equal(LECTURES.length, 18);
-  assert.equal(new Set(LECTURES.map(l => l.code)).size, 18);
-  for (const l of LECTURES) {
+  const all = [...LECTURES, ...OFFICE];
+  assert.equal(LECTURES.length, 30);
+  assert.equal(new Set(all.map(l => l.code)).size, 34);
+  for (const l of all) {
+    assert.ok(l.board.length || l.draw || l.code === "PHI102", `${l.code}: empty board`);
     for (const key of ["title", "vi", "stage", "fig", "note"]) assert.ok(l[key], `${l.code} ${key}`);
     assert.ok(l.say.length >= 5, l.code);
     for (const pair of l.say) assert.ok(pair.length === 2 && pair.every(Boolean), `${l.code}: ${pair[0]}`);
@@ -39,8 +47,16 @@ test("every lecture is complete, in both languages", () => {
 });
 
 test("wrong English is put right in the same lecture", () => {
-  const { say, note } = LECTURES.find(l => l.code === "ENG106");
+  const of = code => LECTURES.find(l => l.code === code);
+  const { say, note } = of("ENG106");
   assert.ok(say.some(([en]) => en.includes("not standard English")) && note.includes("more important"));
+  assert.ok(of("PHI103").note.includes("perfection"));
+  assert.ok(of("ENG115").note.includes("từ điển không có"));
+});
+
+test("the made-up research says that it is made up", () => {
+  const { note, fig } = OFFICE.find(l => l.code === "RES001");
+  assert.ok(note.startsWith("Nghiên cứu này bịa hoàn toàn") && fig.includes("bịa"));
 });
 
 test("nothing is stored, sent or asked", () => {
