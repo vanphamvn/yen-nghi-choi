@@ -1,0 +1,127 @@
+// Yên Universilly in real browsers: node_modules/.bin/playwright test -c playwright.yen-universilly.config.mjs
+import { test, expect } from "@playwright/test";
+
+const PAGE = "/choi/yen-universilly/";
+const open = page => page.locator(".bai[open]");
+
+for (const [width, height] of [[320, 640], [360, 800], [390, 844], [768, 1024], [844, 390], [1440, 900]]) {
+  test(`${width}x${height}: the page and every open lecture fit, and can be read`, async ({ page }) => {
+    await page.setViewportSize({ width, height });
+    await page.goto(PAGE);
+    await page.evaluate(() => document.fonts.ready);
+    const found = await page.evaluate(() => {
+      for (const d of document.querySelectorAll("details")) { d.removeAttribute("name"); d.open = true; }
+      const shown = [...document.querySelectorAll("a,button,summary,h1,h2,h3,p,small,b,dt,dd,figcaption,.ma")].filter(n => n.offsetParent && n.textContent.trim());
+      const box = n => n.getBoundingClientRect(), name = n => n.tagName + " " + n.textContent.trim().slice(0, 30);
+      const light = c => { const [r, g, b] = c.map(v => (v /= 255) <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4); return .2126 * r + .7152 * g + .0722 * b; };
+      const rgb = s => s.match(/[\d.]+/g).map(Number);
+      const back = n => { for (; n; n = n.parentElement) { const c = rgb(getComputedStyle(n).backgroundColor); if (c.length < 4 || c[3] === 1) return c.slice(0, 3); } };
+      const contrast = n => { const [a, b] = [light(rgb(getComputedStyle(n).color).slice(0, 3)), light(back(n))].sort((x, y) => y - x); return (a + .05) / (b + .05); };
+      return {
+        wide: document.documentElement.scrollWidth - innerWidth,
+        outside: shown.filter(n => box(n).left < -1 || box(n).right > innerWidth + 1).map(name),
+        small: shown.filter(n => n.matches("a,button,summary") && (box(n).height < 43.5 || box(n).width < 43.5)).map(name),
+        tiny: shown.filter(n => parseFloat(getComputedStyle(n).fontSize) < 14).map(name),
+        pale: [...shown, ...document.querySelectorAll(".bang-den :is(i,s,u,em)")].filter(n => contrast(n) < 4.5).map(name)
+      };
+    });
+    expect(found).toEqual({ wide: 0, outside: [], small: [], tiny: [], pale: [] });
+  });
+}
+
+test("the button opens a lecture, never the one that is open, and Back returns", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" }); // six smooth scrolls in a row take too long on a busy computer
+  await page.goto(PAGE);
+  let before = "";
+  for (let k = 0; k < 6; k++) {
+    await page.locator("#bat-ky").click();
+    await expect(open(page)).toHaveCount(1);
+    const id = await open(page).getAttribute("id");
+    expect(id).not.toBe(before);
+    expect(new URL(page.url()).hash).toBe("#" + id);
+    await expect(open(page).locator("summary")).toBeInViewport();
+    await expect(open(page).locator("summary")).toBeFocused();
+    if (k === 5) { await page.goBack(); await expect(open(page)).toHaveAttribute("id", before); }
+    before = id;
+  }
+});
+
+test("a lecture has its own address, and the last one leads to the first", async ({ page }) => {
+  await page.goto(PAGE + "#pro101");
+  await expect(open(page)).toHaveAttribute("id", "pro101");
+  await open(page).locator(".ke").click();
+  await expect(open(page)).toHaveAttribute("id", "eng101");
+  await expect(open(page).locator("summary")).toBeInViewport();
+  await open(page).locator("summary").click();
+  await expect(open(page)).toHaveCount(0);
+  expect(new URL(page.url()).hash).toBe("");
+});
+
+test("choosing a faculty shows only its lectures, and a link to another one brings all back", async ({ page }) => {
+  await page.goto(PAGE);
+  const chip = name => page.getByRole("button", { name, exact: true });
+  await chip("Triết học không cần thiết").click();
+  await expect(page.locator(".bai:visible")).toHaveCount(2);
+  await expect(page.locator("#gioi-thieu")).toContainText("Unnecessary Philosophy.");
+  await expect(page.locator(".hoc-ky:visible")).toHaveCount(1);
+  await page.locator("#phi102 summary").click();
+  await page.locator("#phi102 .ke").click();
+  await expect(open(page)).toHaveAttribute("id", "mat101");
+  await expect(page.locator(".bai:visible")).toHaveCount(18);
+  await expect(chip("Cả tám khoa")).toHaveAttribute("aria-pressed", "true");
+});
+
+test("the keyboard opens a lecture", async ({ page }) => {
+  await page.goto(PAGE);
+  await page.locator("#eng102 summary").focus();
+  await page.keyboard.press("Enter");
+  await expect(open(page)).toHaveAttribute("id", "eng102");
+  await expect(page).toHaveURL(/#eng102$/);
+});
+
+test("without scripts every lecture still opens, and no button is dead", async ({ browser, baseURL }) => {
+  const context = await browser.newContext({ javaScriptEnabled: false });
+  const page = await context.newPage();
+  await page.goto(baseURL + PAGE);
+  await expect(page.locator("button:visible")).toHaveCount(0);
+  await page.locator("#eng105 summary").click();
+  await expect(page.locator("#eng105 .chot")).toBeVisible();
+  await context.close();
+});
+
+for (const theme of ["noel", "nam-moi"]) for (const width of [320, 390, 1440]) test(`${theme} at ${width}: the season stays in the header and covers nothing`, async ({ page }) => {
+  await page.setViewportSize({ width, height: 800 });
+  await page.goto(PAGE + "?theme=" + theme);
+  await expect(page.locator(".season-btn")).toBeVisible();
+  await page.waitForLoadState("networkidle");
+  const found = await page.evaluate(() => {
+    const box = n => n.getBoundingClientRect(), parts = [...document.querySelectorAll(".top > *")].filter(n => n.offsetParent).map(box).sort((a, b) => a.left - b.left);
+    return { loose: document.querySelectorAll("body > :is(.season-btn,.season-music,.season-lights,.season-fall)").length, wide: document.documentElement.scrollWidth - innerWidth, touching: parts.slice(1).filter((b, k) => b.left < parts[k].right).length, over: box(document.querySelector(".top")).bottom > box(document.querySelector(".huy")).top + 1 };
+  });
+  expect(found).toEqual({ loose: 0, wide: 0, touching: 0, over: false });
+});
+
+test("with the music on, a lecture still opens on this page", async ({ page }) => {
+  await page.goto(PAGE + "?theme=nam-moi");
+  const music = page.locator(".season-music");
+  await music.click();
+  await expect(music).toHaveAttribute("aria-pressed", "true");
+  await page.locator("#bat-ky").click();
+  await expect(open(page)).toHaveCount(1);
+  const first = await open(page).getAttribute("id");
+  await open(page).locator(".ke").click();
+  await expect(open(page)).not.toHaveAttribute("id", first);
+  await page.goBack();
+  await expect(open(page)).toHaveAttribute("id", first);
+  await expect(page.locator(".season-page")).toHaveCount(0);
+  await expect(music).toHaveAttribute("aria-pressed", "true");
+});
+
+test("no error and no missing file", async ({ page }) => {
+  const wrong = [];
+  page.on("console", m => m.type() === "error" && wrong.push(m.text()));
+  page.on("pageerror", e => wrong.push(e.message));
+  page.on("response", r => r.status() >= 400 && wrong.push(r.url()));
+  await page.goto(PAGE, { waitUntil: "networkidle" });
+  expect(wrong).toEqual([]);
+});

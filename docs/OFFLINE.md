@@ -12,6 +12,7 @@ Offline: a page the visitor plays. Online: a page they only watch or read, and o
 | `/`, `/soon/` | the front door and the invitation |
 | `/choi/` with `/choi/chuyen-o-yen/` and `/choi/chua-ai-chi/` | videos |
 | `/choi/nhan-thay-co/` | writes a message to a teacher; not linked. It needs four files inside `/choi/xin/` and `/choi/hieu-nhau/`, so those stay online |
+| `/choi/yen-universilly/` | short texts to read; not linked. See `docs/teen-corner/yen-universilly.md` |
 | `/nha-co-con/` with `/nha-co-con/doc-cho-nghe/` | short stories to read aloud |
 
 ## Bring one game back
