@@ -1,0 +1,142 @@
+// Writes choi/yen-universilly/index.html from lectures.mjs: node tools/yen-universilly/build.mjs
+import { writeFileSync } from "node:fs";
+import { fileURLToPath } from "node:url";
+import { FACULTIES, WELCOME, LECTURES, ENDINGS } from "./lectures.mjs";
+
+const curl = s => s.replace(/(\w)'(\w)/g, "$1’$2");
+const id = code => code.toLowerCase();
+const faculty = lecture => FACULTIES.find(([code]) => lecture.code.startsWith(code));
+const n = x => Math.round(x * 10) / 10;
+
+// One coffee branch, drawn leaf by leaf along a curve; the other side is its mirror.
+function branch() {
+  const at = t => [0, 1].map(i => (1 - t) ** 2 * [186, 372][i] + 2 * t * (1 - t) * [44, 352][i] + t * t * [48, 142][i]);
+  let out = '<path d="M186 372Q44 352 48 142"/>';
+  for (let k = 0; k < 8; k++) {
+    const t = .16 + k * .112, [x, y] = at(t), [x2, y2] = at(t + .02);
+    const along = Math.atan2(y2 - y, x2 - x) * 180 / Math.PI, long = 37 - k * 1.6;
+    for (const side of [-1, 1]) out += `<g transform="translate(${n(x)} ${n(y)}) rotate(${n(along + side * 48)})"><path class="la" d="M0 0Q${n(long * .4)} -13 ${n(long)} 0Q${n(long * .4)} 13 0 0Z"/><path d="M3 0H${n(long - 6)}"/></g>`;
+    if (k % 3 === 1) out += `<circle class="hat" cx="${n(x + 5)}" cy="${n(y - 5)}" r="4.6"/><circle class="hat" cx="${n(x - 5)}" cy="${n(y + 4)}" r="4.6"/>`;
+  }
+  return out;
+}
+
+const crest = `<svg class="huy" viewBox="0 0 400 452" aria-hidden="true" focusable="false">
+<defs><path id="cung" d="M44 128A170 170 0 0 1 356 128"/><g id="canh">${branch()}</g></defs>
+<text class="ten"><textPath href="#cung" startOffset="50%" text-anchor="middle">YÊN UNIVERSILLY</textPath></text>
+<use href="#canh"/><use href="#canh" transform="matrix(-1 0 0 1 400 0)"/>
+<path class="khien" d="M92 112Q150 118 200 98Q250 118 308 112V226Q306 312 200 364Q94 312 92 226Z"/>
+<path d="M101 121Q152 126 200 108Q248 126 299 121V225Q297 304 200 353Q103 304 101 225Z"/>
+<path d="M101 243H299M101 247H299"/>
+<path class="hoi" d="M186 142C184 122 216 120 216 140C216 153 200 152 200 166"/><circle class="dac" cx="200" cy="175" r="3.2"/>
+<path class="to" d="M160 186H240V196Q240 226 213 226H187Q160 226 160 196Z"/><path class="to" d="M240 191Q259 189 257 203Q254 216 236 215"/><path class="to" d="M148 233H252"/>
+<path class="to" d="M200 270Q170 254 138 262V306Q172 300 200 318Q228 300 262 306V262Q230 254 200 270ZM200 270V318"/>
+<path d="M148 273Q172 268 190 278M148 283Q172 278 190 288M148 293Q172 288 190 298M252 273Q228 268 210 278M252 283Q228 278 210 288M252 293Q228 288 210 298"/>
+<path class="bang" d="M30 388L8 378V412L30 420ZM370 388L392 378V412L370 420Z"/><path class="bang" d="M22 386Q200 406 378 386V420Q200 440 22 420Z"/>
+<path id="lung" class="an" d="M26 408Q200 428 374 408"/><text class="phuong"><textPath href="#lung" startOffset="50%" text-anchor="middle">HIGHER EDUCATION. LOWER EXPECTATIONS.</textPath></text>
+<text class="nam" x="200" y="450" text-anchor="middle">EST. MMXXVI</text>
+</svg>`;
+
+// The same circle twice, cut in four and in eight.
+const pizza = [4, 8].map(cuts => `<svg class="pizza" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><circle cx="50" cy="50" r="46"/><circle cx="50" cy="50" r="40"/>${Array.from({ length: cuts / 2 }, (_, k) => { const a = Math.PI * k * 2 / cuts, x = 46 * Math.cos(a), y = 46 * Math.sin(a); return `<path d="M${n(50 - x)} ${n(50 - y)}L${n(50 + x)} ${n(50 + y)}"/>`; }).join("")}</svg>`).join("");
+
+const pair = ([en, vi], cls = "") => `<p${cls}><span lang="en">${curl(en)}</span> <small>${vi}</small></p>`;
+
+function row(lecture, at) {
+  const next = LECTURES[(at + 1) % LECTURES.length], last = lecture.say.length - 1;
+  const [end, endVi] = lecture.end === null ? ENDINGS.at(-1) : ENDINGS[lecture.end];
+  const lang = lecture.boardLang || "en";
+  return `<details class="bai" name="bai" id="${id(lecture.code)}" data-khoa="${faculty(lecture)[0]}">
+<summary><span class="ma">${lecture.code}</span><span class="tua"><b lang="en">${curl(lecture.title)}</b><span>${lecture.vi}</span></span></summary>
+<div class="trong">
+<figure><div class="bang-den">${lecture.pizza ? `<div class="hai">${pizza}</div>` : ""}${lecture.board.map(line => `<p lang="${lang}">${line}</p>`).join("")}</div><figcaption>Hình 1. ${lecture.fig}</figcaption></figure>
+<div class="loi">
+${lecture.say.slice(0, last).map(p => pair(p)).join("\n")}
+<p class="lang">(${lecture.stage})</p>
+${pair(lecture.say[last], ' class="chot"')}
+</div>
+<div class="sau">
+<p class="that"><strong>Nói thật thì:</strong> ${lecture.note}</p>
+<p class="tan"><span lang="en">${curl(end)}</span> <small>${endVi}</small></p>
+<a class="ke" href="#${id(next.code)}">Bài kế: <span lang="en">${curl(next.title)}</span></a>
+</div>
+</div>
+</details>`;
+}
+
+const term = (no, name, list) => `<section class="hoc-ky" aria-labelledby="ky-${no}">
+<h3 id="ky-${no}">Học kỳ ${no} <small>${name}</small></h3>
+${list.map(l => row(l, LECTURES.indexOf(l))).join("\n")}
+</section>`;
+const english = LECTURES.filter(l => l.code.startsWith("ENG")), others = LECTURES.filter(l => !l.code.startsWith("ENG"));
+
+export const page = `<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#14352b">
+<meta name="description" content="Yên Universilly: một ngu trường học đại. Trường bịa cho vui của Yên Coffee &amp; Tea, với ${LECTURES.length} bài giảng tiếng Anh không ai cần.">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600&family=Old+Standard+TT:ital,wght@0,400;0,700;1,400&display=swap">
+<link rel="stylesheet" href="/choi/yen-universilly/yen-universilly.css">
+<title>Yên Universilly | Một ngu trường học đại.</title>
+<link rel="canonical" href="https://yencafeday.com/choi/yen-universilly/">
+<link rel="stylesheet" href="/season/season.css">
+<script src="/season/season.js"></script>
+<script src="/choi/yen-universilly/page.js" defer></script>
+</head>
+<body>
+<!-- Written by tools/yen-universilly/build.mjs. Change the words in tools/yen-universilly/lectures.mjs, not here. -->
+<header class="cong page">
+<nav class="top" aria-label="Yên"><a class="home" href="/" aria-label="Yên Coffee &amp; Tea, về trang chủ"><span class="logo"></span></a><a class="back" href="/choi/">Góc chơi</a></nav>
+<div class="mat">
+${crest}
+<div class="chao">
+<h1>Yên Universilly</h1>
+<p class="hieu">Một ngu trường học đại.</p>
+<p class="motto" lang="en">Higher education. Lower expectations.</p>
+<a class="bat-ky" id="bat-ky" href="#eng102">Học đại một bài</a>
+<p class="that-ra">Trường này bịa cho vui: không dạy thật, không thu tiền, không cấp bằng.</p>
+</div>
+</div>
+</header>
+<main>
+<section class="muc-luc" aria-labelledby="bai-giang">
+<h2 id="bai-giang">Bài giảng</h2>
+<div class="khoa" id="khoa" role="group" aria-label="Chọn khoa" hidden>
+<button type="button" data-khoa="" aria-pressed="true">Cả tám khoa</button>
+${FACULTIES.map(([code, , vi]) => `<button type="button" data-khoa="${code}" aria-pressed="false">${vi}</button>`).join("\n")}
+</div>
+<p class="gioi-thieu" id="gioi-thieu" role="status"></p>
+${term(1, "Tiếng Anh không ai hỏi", english)}
+${term(2, "Bảy khoa còn lại", others)}
+</section>
+<section class="thu" aria-labelledby="thu-ngo">
+<h2 id="thu-ngo">Thư nhà trường</h2>
+${WELCOME.map(p => pair(p)).join("\n")}
+<dl>
+<div><dt>Thành lập</dt><dd>MMXXVI</dd></div>
+<div><dt>Kiểm định</dt><dd><span lang="en">Accredited by absolutely nobody.</span> <small>Tuyệt đối không ai kiểm định.</small></dd></div>
+<div><dt>Đầu vào</dt><dd><span lang="en">No prior knowledge required.</span> <small>Không cần biết gì trước.</small></dd></div>
+<div><dt>Đầu ra</dt><dd><span lang="en">No knowledge guaranteed.</span> <small>Không bảo đảm biết thêm gì.</small></dd></div>
+</dl>
+</section>
+</main>
+<footer>
+<p class="hieu">Học đại, hiểu gì hiểu.</p>
+<p>Yên Universilly là trường tưởng tượng của Yên Coffee &amp; Tea, không phải cơ sở giáo dục và không liên quan tới trường nào có thật. Trang này không lưu gì hết.</p>
+</footer>
+<script type="application/json" id="ten-khoa">${JSON.stringify(Object.fromEntries(FACULTIES.map(([code, en, , words]) => [code, [en, words]])))}</script>
+</body>
+</html>
+`;
+
+if (process.argv[1] === fileURLToPath(import.meta.url)) {
+  writeFileSync(new URL("../../choi/yen-universilly/index.html", import.meta.url), page);
+  console.log(`choi/yen-universilly/index.html: ${LECTURES.length} lectures`);
+}
