@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<title>Yên: chân để bàn "Kèo tuần này là gì?"</title>
+<link rel="stylesheet" href="chung.css">
+<style>
+/* Một tờ A4 dọc ra hai chân. Mỗi chân: mép keo 12, mặt sau 110, mặt trước 110, đáy 45 (mm). */
+@page { size: A4 portrait; margin: 0; }
+body { width: 210mm; height: 297mm; position: relative; overflow: hidden; }
+.chan { position: absolute; top: 10mm; width: 95mm; height: 277mm; border: .3mm solid #000; }
+.chan.a { left: 10mm; } .chan.b { left: 105mm; border-left: 0; }
+.chan > * { position: absolute; left: 0; width: 100%; }
+.keo { top: 0; height: 12mm; display: grid; place-items: center; }
+.mat { height: 110mm; display: flex; flex-direction: column; align-items: center; justify-content: space-between; padding: 6mm 5mm 5mm; text-align: center; }
+.sau { top: 12mm; transform: rotate(180deg); }
+.truoc { top: 122mm; }
+.day { top: 232mm; height: 44.4mm; padding: 4mm 6mm; font-size: 9pt; }
+.day li { margin-left: 4.5mm; }
+.gap { height: 0; border-top: .3mm dashed #000; }
+.mat .logo { width: 24mm; }
+.mat h1 { font-size: 24pt; white-space: nowrap; }
+.mat h1 span { display: block; }
+.mat h1 b { font-weight: 700; background: #dbe78d; padding: 0 2mm .8mm; }
+.mat .qr { width: 52mm; height: 52mm; margin: -2mm 0; }
+.mat .moi { font-weight: 700; font-size: 13pt; }
+.mat .dc { font-size: 9pt; font-weight: 600; white-space: nowrap; }
+</style>
+</head>
+<body>
+<template id="mau">
+  <p class="keo">Bôi keo lên mặt này</p>
+  <section class="mat sau"></section>
+  <section class="mat truoc"></section>
+  <div class="day">
+    <b>Cách dán (phần này nằm dưới đáy)</b>
+    <ol>
+      <li>In khổ A4, đúng 100%. Lấy điện thoại quét thử mã.</li>
+      <li>Cắt theo nét liền.</li>
+      <li>Gấp ba nét đứt, chữ quay ra ngoài.</li>
+      <li>Bôi keo lên mép trên cùng, luồn vào trong đáy rồi ép chặt.</li>
+    </ol>
+  </div>
+  <i class="gap" style="top:12mm"></i><i class="gap" style="top:122mm"></i><i class="gap" style="top:232mm"></i>
+</template>
+<template id="mat">
+  <img class="logo" src="../../../yen-logo.svg" alt="Yên">
+  <h1><span><b>Kèo tuần này</b></span><span>là gì?</span></h1>
+  <img class="qr" src="ma-qr.svg" alt="Mã QR mở trang Kèo của tuần">
+  <p class="moi">Chơi trong lúc chờ nước</p>
+  <p class="dc">https://yencafeday.com/choi/keo-tuan/</p>
+</template>
+<div class="chan a"></div>
+<div class="chan b"></div>
+<script>
+for (const c of document.querySelectorAll('.chan')) {
+  c.append(document.getElementById('mau').content.cloneNode(true));
+  for (const m of c.querySelectorAll('.mat')) m.append(document.getElementById('mat').content.cloneNode(true));
+}
+</script>
+</body>
+</html>

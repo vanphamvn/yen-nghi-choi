@@ -1,0 +1,15 @@
+/* Dùng chung cho ba tờ in A4. Chữ và nét đều đen để in trắng đen vẫn rõ. */
+@import url("https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700&family=Fraunces:wght@700&display=swap");
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { font-family: "Be Vietnam Pro"; font-size: 10.5pt; line-height: 1.4; color: #000; background: #fff; }
+h1 { font-family: "Fraunces"; font-weight: 700; font-size: 22pt; line-height: 1.15; color: #243c35; }
+.dau { display: flex; align-items: center; gap: 6mm; }
+.dau img { width: 26mm; flex: none; }
+.dau p { margin-top: 1mm; }
+table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+th, td { border: .3mm solid #000; padding: 1.2mm 2mm; text-align: left; vertical-align: top; }
+thead th { background: #eef3c8; border-bottom-width: .6mm; }
+.o { display: block; white-space: nowrap; }
+.o::before { content: ""; display: inline-block; width: 3.6mm; height: 3.6mm; border: .35mm solid #000; margin-right: 1.8mm; vertical-align: -.5mm; }
+.nho { font-weight: 400; font-size: 9pt; }

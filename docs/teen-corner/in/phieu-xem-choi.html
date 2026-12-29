@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<title>Yên: phiếu ngồi xem năm nhóm chơi</title>
+<link rel="stylesheet" href="chung.css">
+<style>
+@page { size: A4 landscape; margin: 0; }
+body { width: 297mm; height: 210mm; padding: 10mm; overflow: hidden; }
+.nhac { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 5mm; margin: 3mm 0; border: .6mm solid #000; padding: 2mm 4mm; }
+col.hoi { width: 57mm; }
+tbody th { font-weight: 600; }
+tr.ngay { height: 9mm; } tr.game { height: 15mm; } tr.tick { height: 13mm; } tr.dap { height: 24mm; }
+tr.chia th { background: #eef3c8; padding: .8mm 2mm; }
+</style>
+</head>
+<body>
+<header class="dau">
+  <img src="../../../yen-logo.svg" alt="Yên">
+  <div><h1>Ngồi xem năm nhóm chơi</h1><p>Mỗi nhóm một cột. Viết vài chữ thôi, nghe sao ghi vậy.</p></div>
+</header>
+<div class="nhac">
+  <p><b>Đừng nói gì.</b> Ngồi gần, để tụi nhỏ tự mò. Đừng chỉ, đừng nhắc.</p>
+  <p><b>Mấy em còn nhỏ:</b> hỏi ba mẹ trước. Ba mẹ chịu rồi mới ngồi xem.</p>
+  <p><b>Không ghi</b> tên, không ghi tuổi từng bạn. Không chụp hình, không quay.</p>
+</div>
+<table>
+  <colgroup><col class="hoi"><col><col><col><col><col></colgroup>
+  <thead><tr><th>Lúc đang chơi</th><th>Nhóm 1</th><th>Nhóm 2</th><th>Nhóm 3</th><th>Nhóm 4</th><th>Nhóm 5</th></tr></thead>
+  <tbody>
+    <tr class="ngay"><th>Ngày</th><td></td><td></td><td></td><td></td><td></td></tr>
+    <tr class="game"><th>Mở game nào đầu tiên?</th><td></td><td></td><td></td><td></td><td></td></tr>
+    <tr class="tick" data-o="Tự chơi được|Phải có người chỉ"><th>Có cần ai chỉ không?</th></tr>
+    <tr class="tick" data-o="Có cười|Có cãi nhau"><th>Cười hay cãi nhau?<br><span class="nho">Có cả hai thì đánh dấu cả hai</span></th></tr>
+    <tr class="tick" data-o="Có|Không"><th>Có đòi chơi thêm ván nữa không?</th></tr>
+    <tr class="chia"><th colspan="6">Chơi xong rồi mới hỏi</th></tr>
+    <tr class="dap"><th>“Tuần này coi cái gì mắc cười nhất?”</th><td></td><td></td><td></td><td></td><td></td></tr>
+    <tr class="dap"><th>“Hay rủ bạn đi đâu, vì sao?”</th><td></td><td></td><td></td><td></td><td></td></tr>
+    <tr class="dap"><th>“Ở quán có gì đáng quay không?”</th><td></td><td></td><td></td><td></td><td></td></tr>
+  </tbody>
+</table>
+<script>
+for (const r of document.querySelectorAll('[data-o]'))
+  for (let i = 0; i < 5; i++) {
+    const td = r.insertCell();
+    for (const t of r.dataset.o.split('|')) td.append(Object.assign(document.createElement('span'), { className: 'o', textContent: t }));
+  }
+</script>
+</body>
+</html>
