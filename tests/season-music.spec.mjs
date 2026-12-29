@@ -72,7 +72,9 @@ test("reloading a page on top shows that page, and back still works", async ({ p
 test("the music rests during the invitation, and links work as before without music", async ({ page }) => {
   await page.goto("/choi/?theme=noel");
   await page.locator(".season-music").click();
-  await page.locator('a[href="/soon/"]').first().click();
+  // no page links to the invitation since 2026-12-29, but its address still works: the test brings its own link
+  await page.evaluate(() => { const a = document.createElement("a"); a.href = "/soon/"; a.textContent = "soon"; document.querySelector(".page > .top").append(a); });
+  await page.locator('a[href="/soon/"]').click();
   await expect.poll(async () => (await player(page))[0][0], { timeout: 30_000 /* a 3 MB page */ }).toBe("suspended");
   await back(page);
   await expect.poll(async () => (await player(page))[0][0]).toBe("running");

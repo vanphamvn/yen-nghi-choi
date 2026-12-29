@@ -175,10 +175,6 @@ h1{margin:0;font-family:var(--serif);font-weight:900;font-variation-settings:'op
 .leaves i{position:absolute;top:-6vh;left:var(--x);width:var(--w);aspect-ratio:2.2/1;border-radius:60% 0 60% 0/100% 0 100% 0;background:var(--c);opacity:.9;animation:fall var(--d) linear var(--dl) infinite,flutter calc(var(--d) / 5) ease-in-out var(--dl) infinite alternate;box-shadow:0 3px 4px rgba(40,22,18,.2)}
 @keyframes fall{from{top:-6vh}to{top:106vh}}
 @keyframes flutter{from{transform:translateX(-5vw) rotate(-50deg)}to{transform:translateX(6vw) rotate(140deg)}}
-.slats{position:fixed;inset:0;z-index:50;display:none;pointer-events:none}
-.slats.go{display:flex}
-.slats i{flex:1;transform:scaleY(0);transform-origin:50% 100%;background:linear-gradient(90deg,#7a3f18,#b3682d 38%,#cf8a48 62%,#8a4a1e);animation:rise .52s cubic-bezier(.6,0,.2,1) forwards;animation-delay:calc(var(--i) * 34ms)}
-@keyframes rise{to{transform:scaleY(1)}}
 
 /* ── the real place: prints in white paper borders. Turning off the sun turns the front of the café to night */
 .photos{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(18px,2.6vw,30px);width:min(100%,992px);margin:0 auto;padding:24px max(16px,env(safe-area-inset-right)) calc(48px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
@@ -208,7 +204,7 @@ h1{margin:0;font-family:var(--serif);font-weight:900;font-variation-settings:'op
 
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
-  .leaves,.slats,.snow{display:none!important}
+  .leaves,.snow{display:none!important}
 }
 </style>
 <link rel="stylesheet" href="/season/season.css">
@@ -262,7 +258,7 @@ h1{margin:0;font-family:var(--serif);font-weight:900;font-variation-settings:'op
         </a>
         <div class="more">
           <a class="letter" href="tel:+84775722586" aria-label="Gọi quán: 0775 722 586">0775 722 586</a>
-          <a class="letter" id="letter" href="/soon/">Mở thư mời</a>
+          <a class="letter" href="/choi/yen-universilly/">Tới Yên Universilly</a>
         </div>
       </div>
     </div>
@@ -285,7 +281,6 @@ h1{margin:0;font-family:var(--serif);font-weight:900;font-variation-settings:'op
   <figure class="shot"><img src="/assets/quan/quay-ke-sach.webp" width="640" height="480" loading="lazy" alt="Quầy pha chế ốp gỗ, phía sau có kệ sách trên tường"><figcaption>Quầy và kệ sách</figcaption></figure>
 </section>
 </main>
-<div class="slats" id="slats" aria-hidden="true"></div>
 
 <script>
 (() => {
@@ -366,11 +361,6 @@ h1{margin:0;font-family:var(--serif);font-weight:900;font-variation-settings:'op
       root.classList.add('now'); set(true); void body.offsetWidth; requestAnimationFrame(() => requestAnimationFrame(() => root.classList.remove('now')));
       btn.addEventListener('click', () => { const on = !body.classList.contains('fest'); reveal(btn, () => set(on)); }); } }
 
-  // the invitation: wooden slats rise like the counter front, then /soon opens
-  { const cta = $('#letter'), sl = $('#slats');
-    cta.addEventListener('click', (e) => { if (still || e.metaKey || e.ctrlKey || e.shiftKey || e.button) return; e.preventDefault(); if (sl.classList.contains('go')) return;
-      const n = innerWidth < 600 ? 7 : 13; sl.innerHTML = Array.from({ length: n }, (_, k) => `<i style="--i:${k}"></i>`).join(''); sl.classList.add('go'); setTimeout(() => { location.href = cta.href; }, 520 + n * 34 + 60); });
-    addEventListener('pageshow', () => { sl.classList.remove('go'); sl.innerHTML = ''; }); }
 })();
 </script>
 <noscript><style>.ch{animation:none}</style></noscript>

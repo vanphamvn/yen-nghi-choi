@@ -6,7 +6,7 @@ Two pages beside the campus page (`yen-universilly.md`), from sections 7 and 8 o
 - `/choi/yen-universilly/bang/`: "Bachelor of Nonsense / Cử nhân Vô tri", to save as a picture or print.
 
 ## Status
-Online since 29 December 2026, by the owner's yes. Linked from the campus page ("Cuối khoá") only. Both pages keep `noindex` and are not in `sitemap.xml`; the owner has not asked for Google.
+Online since 29 December 2026, by the owner's yes, linked from the campus page ("Cuối khoá"). The same day the owner asked for Google to show both pages, so they are in `sitemap.xml`.
 
 ## Change something
 1. Words of the exam: `tools/yen-universilly-thi/questions.mjs`. Page frames: `build.mjs` beside it. The certificate is drawn in `choi/yen-universilly/bang/bang.js`.
