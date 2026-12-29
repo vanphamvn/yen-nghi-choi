@@ -66,8 +66,8 @@ a,button{font:inherit;color:inherit}
   background-image:radial-gradient(1.2px 1.2px at 12% 18%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 28% 62%,#fff 50%,transparent 51%),radial-gradient(1.4px 1.4px at 44% 9%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 63% 33%,#fff 50%,transparent 51%),radial-gradient(1.3px 1.3px at 81% 14%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 91% 54%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 7% 78%,#fff 50%,transparent 51%),radial-gradient(1.2px 1.2px at 72% 81%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 37% 88%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 55% 71%,#fff 50%,transparent 51%)}
 .dusk .stars{opacity:.75}
 
-/* ── top: the sign between its two cone lamps, and the way to the café */
-.top{display:grid;justify-content:center;justify-items:center;gap:clamp(6px,1.4vh,14px)}
+/* ── top: the sign between its two cone lamps */
+.top{display:grid;justify-content:center}
 .front{display:flex;align-items:flex-start;gap:clamp(10px,3vw,30px)}
 .sign{display:block;width:clamp(120px,min(34vw,20vh),250px);aspect-ratio:1450/585;background:var(--burg);
   -webkit-mask:url(/yen-logo.svg) center/contain no-repeat;mask:url(/yen-logo.svg) center/contain no-repeat;transition:background-color 1.4s}
@@ -80,10 +80,6 @@ a,button{font:inherit;color:inherit}
   background:radial-gradient(50% 50% at 50% 0,rgba(255,215,154,.62),rgba(255,198,120,.2) 42%,rgba(255,198,120,0) 72%);clip-path:polygon(46% 0,54% 0,100% 100%,0 100%);mix-blend-mode:screen}
 .dusk .lamp::after{opacity:1}
 .dusk .lamp:nth-of-type(2)::after{transition-delay:.25s}
-.map{position:relative;z-index:1;display:inline-flex;align-items:center;gap:.6em;flex:none;min-height:48px;padding:.4em 1.2em .4em .9em;border-radius:999px;background:var(--burg);color:#f6ecd9;font-size:16px;font-weight:700;line-height:1.2;text-decoration:none;box-shadow:0 6px 14px rgba(40,18,20,.22);transition:background-color .2s}
-.map:hover{background:var(--red)}
-.map svg{width:17px;height:22px;flex:none}
-.dusk .map{background:#f6e7c8;color:#201316}.dusk .map:hover{background:#fff}
 
 /* ── the season, by date: Noel from 1 to 25 December, New Year from 26 December to 6 January, nothing the rest of the year.
    .fest is shared: string lights like the ones in the yard. Noel is an evening, New Year is a morning (owner, 29 December 2026) */
@@ -157,6 +153,10 @@ h1{margin:0;font-family:var(--serif);font-weight:900;font-variation-settings:'op
 .play svg{width:22px;height:22px;flex:none}
 .play:hover{background:var(--ink);color:var(--wall)}
 .letter{display:inline-flex;align-items:center;min-height:44px;padding:0 .4em;font-size:16px;font-weight:600;text-underline-offset:.3em}
+.map{display:inline-flex;align-items:center;gap:.6em;flex:none;min-height:48px;padding:.4em 1.2em .4em .9em;border-radius:999px;background:var(--burg);color:#f6ecd9;font-size:16px;font-weight:700;line-height:1.2;text-decoration:none;box-shadow:0 6px 14px rgba(40,18,20,.22);transition:background-color .2s}
+.map:hover{background:var(--red)}
+.map svg{width:17px;height:22px;flex:none}
+.dusk .map{background:#f6e7c8;color:#201316}.dusk .map:hover{background:#fff}
 .cta i{font-style:normal;transition:transform .2s}.cta:hover i{transform:translateX(4px)}
 .soft{margin:0;font:italic 400 clamp(15px,2vh,18px)/1.35 var(--serif);text-wrap:balance}
 
@@ -210,16 +210,12 @@ h1{margin:0;font-family:var(--serif);font-weight:900;font-variation-settings:'op
   <div class="snow" id="snow" aria-hidden="true"></div>
   <div class="sky-fire" id="fire" aria-hidden="true"></div>
 
-  <header class="top" id="yen-ngoai-doi">
+  <header class="top">
     <div class="front">
       <span class="lamp" aria-hidden="true"><i></i></span>
       <span class="signw"><span class="sign" role="img" aria-label="Yên Coffee &amp; Tea"></span><svg class="orn" viewBox="0 0 64 52" aria-hidden="true"><g fill="none" stroke-width="5" stroke-linecap="round"><path d="M14 47 25 24c3-7-6-11-9-4" stroke="#fff"/><path d="M14 47 25 24c3-7-6-11-9-4" stroke="#d3232d" stroke-dasharray="4 8" stroke-linecap="butt"/><path d="M50 47 39 24c-3-7 6-11 9-4" stroke="#fff"/><path d="M50 47 39 24c-3-7 6-11 9-4" stroke="#d3232d" stroke-dasharray="4 8" stroke-linecap="butt"/></g><circle cx="32" cy="13" r="10" fill="#d3232d"/><circle cx="23" cy="26" r="9" fill="#fff"/><circle cx="41" cy="26" r="9" fill="#d3232d"/><g fill="#fff"><circle cx="28.5" cy="9.5" r="2.4" opacity=".7"/><circle cx="38" cy="23" r="2.2" opacity=".7"/></g><path d="M15 24q8 5 16 0M15.5 29q7.5 5 15 0" stroke="#d3232d" stroke-width="1.8" fill="none"/></svg></span>
       <span class="lamp" aria-hidden="true"><i></i></span>
     </div>
-    <a class="map" href="https://maps.app.goo.gl/ikdsGnpXakZt47of8" target="_blank" rel="noopener noreferrer">
-      <svg viewBox="0 0 22 28" aria-hidden="true"><path d="M11 1C5.5 1 1 5.4 1 10.9 1 18 11 27 11 27s10-9 10-16.1C21 5.4 16.5 1 11 1Z" fill="#e9b44c"/><circle cx="11" cy="10.8" r="3.8" fill="#6a2028"/></svg>
-      Đường tới quán
-    </a>
   </header>
 
   <div class="mid">
@@ -229,7 +225,7 @@ h1{margin:0;font-family:var(--serif);font-weight:900;font-variation-settings:'op
       <span class="ln" aria-hidden="true"><span class="ch" style="--i:5;--r:.8deg">R</span><span class="ch" style="--i:6;--r:-1.8deg">Ồ</span><span class="ch" style="--i:7;--r:1deg">I</span></span>
     </h1>
 
-    <div class="info">
+    <div class="info" id="yen-ngoai-doi">
       <p class="when"><b>Láng Dài, Đất Đỏ</b><br><b>6:00 – 22:00 mỗi ngày</b></p>
       <p class="soft" id="soft">Ghé uống cà phê, trà<br>và ngồi nghỉ một chút.</p>
       <div class="ways">
@@ -242,6 +238,10 @@ h1{margin:0;font-family:var(--serif);font-weight:900;font-variation-settings:'op
           Chuyện ở Yên
         </a>
         <a class="letter" href="tel:+84775722586" aria-label="Gọi quán: 0775 722 586">0775 722 586</a>
+        <a class="map" href="https://maps.app.goo.gl/ikdsGnpXakZt47of8" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 22 28" aria-hidden="true"><path d="M11 1C5.5 1 1 5.4 1 10.9 1 18 11 27 11 27s10-9 10-16.1C21 5.4 16.5 1 11 1Z" fill="#e9b44c"/><circle cx="11" cy="10.8" r="3.8" fill="#6a2028"/></svg>
+          Đường tới quán
+        </a>
       </div>
     </div>
   </div>
