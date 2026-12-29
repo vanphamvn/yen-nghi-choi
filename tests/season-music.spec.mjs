@@ -100,7 +100,7 @@ test("the way to the café stands under the phone number, clear of the ribbon, f
     await page.setViewportSize({ width, height });
     await page.goto("/?theme=nam-moi");
     const seen = await page.evaluate(() => { const box = q => document.querySelector(q).getBoundingClientRect(), map = box(".map");
-      return { under: map.top - box('.letter').bottom, above: box(".tape").top - map.bottom, tall: map.height, wide: document.documentElement.scrollWidth - innerWidth }; });
+      return { under: map.top - box('.tel').bottom, above: box(".tape").top - map.bottom, tall: map.height, wide: document.documentElement.scrollWidth - innerWidth }; });
     expect(seen.under, width + "").toBeGreaterThanOrEqual(4); expect(seen.above, width + "").toBeGreaterThanOrEqual(8);
     expect(seen.tall).toBeGreaterThanOrEqual(44); expect(seen.wide).toBeLessThanOrEqual(0);
   }
