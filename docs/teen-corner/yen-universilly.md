@@ -10,6 +10,12 @@ Online since 29 December 2026. The same day the owner asked for the card in Góc
 2. `node tools/yen-universilly/build.mjs` writes `choi/yen-universilly/index.html`. Do not edit that file by hand.
 3. `node --test tests/yen-universilly.test.mjs` and `playwright test -c playwright.yen-universilly.config.mjs`.
 
+## Videos
+Five lectures have a video since 29 December 2026: ENG102, ENG103, ENG105, ENG110, PHI102 (the owner: "They are good", then "Put all five online"). Each new video needs its own yes.
+- `video: 45` (seconds) in `lectures.mjs` shows it; the files are `choi/yen-universilly/video/<code>.mp4` and the cover `hinh/<code>.jpg`, with the code in small letters.
+- Nothing loads before somebody presses play. One video at a time; the season music waits. The words in both languages are in the picture and next to it.
+- The list in `tests/yen-universilly.test.mjs` names the videos that may be online.
+
 ## Rules
 - Keep "Một ngu trường học đại." exactly as it is.
 - The page is the family edition. No swear words; ENG101 and ENG107 use the clean versions.
@@ -25,4 +31,4 @@ The Vietnamese under each line and the faculty names, the board drawings, the pr
 Blackboard green, parchment and brass, with an old textbook serif (Old Standard TT), as the bible asks. This differs from the comic look of the rest of `/choi/` in `DESIGN.md`.
 
 ## Not in this version
-The final exam and the joke certificate have their own pages: `yen-universilly-thi.md`. Not made: videos, sound, questions from viewers (OFC001) and the adult editions.
+The final exam and the joke certificate have their own pages: `yen-universilly-thi.md`. Not made: videos of the other lectures, questions from viewers (OFC001) and the adult editions.

@@ -1,7 +1,7 @@
 // Yên Universilly (/choi/yen-universilly/): node --test tests/yen-universilly.test.mjs
 import test from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { readFileSync, readdirSync, statSync } from "node:fs";
 import { FACULTIES, LECTURES, OFFICE, ENDINGS } from "../tools/yen-universilly/lectures.mjs";
 import { page } from "../tools/yen-universilly/build.mjs";
 
@@ -57,6 +57,20 @@ test("wrong English is put right in the same lecture", () => {
 test("the made-up research says that it is made up", () => {
   const { note, fig } = OFFICE.find(l => l.code === "RES001");
   assert.ok(note.startsWith("Nghiên cứu này bịa hoàn toàn") && fig.includes("bịa"));
+});
+
+// The owner said "Put all five online" on 29/12/2026 about exactly these. A new video joins this list only after its own yes.
+test("only the five videos with a yes, each with its cover and a size for mobile data", () => {
+  const five = ["eng102", "eng103", "eng105", "eng110", "phi102"], dir = d => readdirSync(new URL(`../choi/yen-universilly/${d}/`, import.meta.url)).sort();
+  assert.deepEqual(LECTURES.filter(l => l.video).map(l => l.code.toLowerCase()).sort(), five);
+  assert.deepEqual(dir("video"), five.map(x => x + ".mp4"));
+  assert.deepEqual(dir("hinh"), five.map(x => x + ".jpg"));
+  for (const x of five) {
+    assert.ok(statSync(new URL(`../choi/yen-universilly/video/${x}.mp4`, import.meta.url)).size < 7_000_000, x);
+    assert.ok(statSync(new URL(`../choi/yen-universilly/hinh/${x}.jpg`, import.meta.url)).size < 90_000, x);
+  }
+  assert.equal(html.match(/<video controls playsinline preload="none"/g).length, 5);
+  assert.doesNotMatch(html, /autoplay/);
 });
 
 test("nothing is stored, sent or asked", () => {

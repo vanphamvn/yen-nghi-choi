@@ -117,6 +117,42 @@ test("with the music on, a lecture still opens on this page", async ({ page }) =
   await expect(music).toHaveAttribute("aria-pressed", "true");
 });
 
+test("a cover loads when its lecture opens, a video only when somebody presses play", async ({ page }) => {
+  const asked = [];
+  page.on("request", q => /\/(video|hinh)\//.test(q.url()) && asked.push(q.url().split("/").pop()));
+  await page.goto(PAGE, { waitUntil: "networkidle" });
+  expect(asked).toEqual([]);
+  await page.locator("#eng102 summary").click();
+  await expect.poll(() => asked).toEqual(["eng102.jpg"]);
+  await page.waitForLoadState("networkidle");
+  expect(asked).toEqual(["eng102.jpg"]);
+});
+
+test("every video plays, one at a time, and stops when its lecture closes", async ({ page }) => {
+  await page.goto(PAGE);
+  for (const id of ["eng102", "eng103", "eng105", "eng110", "phi102"]) {
+    await page.locator(`#${id} summary`).click();
+    const film = page.locator(`#${id} video`);
+    await film.evaluate(v => { v.muted = true; return v.play(); });
+    await expect.poll(() => film.evaluate(v => v.currentTime)).toBeGreaterThan(.3);
+    expect(await film.evaluate(v => [v.videoWidth / v.videoHeight, v.duration > 40 && v.duration < 60])).toEqual([9 / 16, true]);
+    await page.locator(`#${id} summary`).click();
+    await expect.poll(() => film.evaluate(v => v.paused)).toBe(true);
+  }
+});
+
+test("the music of the season is quiet while a video plays", async ({ page }) => {
+  await page.goto(PAGE + "?theme=nam-moi");
+  await page.locator(".season-music").click();
+  await page.evaluate(() => { const p = window.YenMusic.player, was = p.quiet; window.told = []; p.quiet = is => { window.told.push(is); was(is); }; });
+  await page.locator("#eng102 summary").click();
+  const film = page.locator("#eng102 video");
+  await film.evaluate(v => { v.muted = true; return v.play(); });
+  await expect.poll(() => page.evaluate(() => window.told.at(-1))).toBe(true);
+  await film.evaluate(v => v.pause());
+  await expect.poll(() => page.evaluate(() => window.told.at(-1))).toBe(false);
+});
+
 test("no error and no missing file", async ({ page }) => {
   const wrong = [];
   page.on("console", m => m.type() === "error" && wrong.push(m.text()));

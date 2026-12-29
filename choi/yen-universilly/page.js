@@ -1,5 +1,6 @@
 // Yên Universilly: opens a lecture by its address, picks one at random, and shows one faculty at a time.
-// Without this file every lecture still opens. Nothing is stored and nothing is sent.
+// One video at a time; it stops when its lecture closes, and the music of the season waits for it.
+// Without this file every lecture still opens and every video still plays. Nothing is stored and nothing is sent.
 const lectures = [...document.querySelectorAll(".bai")];
 const chips = [...document.querySelectorAll("#khoa button")];
 const about = document.getElementById("gioi-thieu");
@@ -53,6 +54,17 @@ for (const lecture of lectures) lecture.addEventListener("toggle", () => {
   else if (!lecture.open && asked() === lecture) history.replaceState(null, "", location.pathname);
   if (lecture.open && lecture.getBoundingClientRect().top < 0) lecture.scrollIntoView({ block: "start" });
 });
+const films = [...document.querySelectorAll("video")];
+// the music can also come from the page that this one was opened on top of (/season/music.js)
+const hush = is => { for (const page of [window, parent]) try { page.YenMusic?.player?.quiet(is); } catch { /* framed by another site */ } };
+for (const film of films) {
+  film.addEventListener("play", () => { for (const other of films) if (other !== film) other.pause(); hush(true); });
+  for (const event of ["pause", "ended"]) film.addEventListener(event, () => { if (films.every(other => other.paused || other.ended)) hush(false); });
+  film.closest(".bai").addEventListener("toggle", event => {
+    if (event.target.open) film.poster = film.dataset.bia; // the cover loads only for a lecture that somebody opens
+    else film.pause();
+  });
+}
 for (const chip of chips) chip.addEventListener("click", () => show(chip.dataset.khoa));
 document.getElementById("khoa").hidden = false;
 addEventListener("popstate", follow);

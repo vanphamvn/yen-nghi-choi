@@ -2,6 +2,7 @@
 // say:   [English, Vietnamese] line by line. The last pair is the punchline, after a silence.
 // stage: what the professor does in that silence.
 // board: the lines on the blackboard, "Hình 1". draw: a drawing above them (DRAW in build.mjs). fig: its caption.
+// video: length in seconds, when a video of the lecture is in choi/yen-universilly/video/ (cover in hinh/).
 // note:  one true thing about the words, because some of the English in the jokes is wrong on purpose.
 // Everything here is the family edition: no swear words (tests/yen-universilly.test.mjs checks it).
 
@@ -39,7 +40,7 @@ export const LECTURES = [
     end: 2,
   },
   {
-    code: "ENG102", title: "The Waiter Paradox", vi: "Ai mới là người phục vụ?",
+    code: "ENG102", title: "The Waiter Paradox", vi: "Ai mới là người phục vụ?", video: 45,
     say: [
       ["Suppose you are at a café, waiting for the waiter.", "Giả sử bạn đang ở quán cà phê, ngồi chờ người phục vụ."],
       ["The waiter is a person who serves you. But you are a person who waits.", "Người phục vụ (waiter) là người phục vụ bạn. Nhưng bạn mới là người đang chờ (wait)."],
@@ -54,7 +55,7 @@ export const LECTURES = [
     end: 4,
   },
   {
-    code: "ENG103", title: "Never Trust a Pineapple", vi: "Đừng tin một quả dứa",
+    code: "ENG103", title: "Never Trust a Pineapple", vi: "Đừng tin một quả dứa", video: 45,
     say: [
       ["Today, the English department investigates fruit fraud.", "Hôm nay, khoa Tiếng Anh điều tra một vụ gian lận trái cây."],
       ["A pineapple is not a pine tree. It is also not an apple.", "Quả dứa (pineapple) không phải cây thông (pine). Cũng không phải quả táo (apple)."],
@@ -84,7 +85,7 @@ export const LECTURES = [
     end: 0,
   },
   {
-    code: "ENG105", title: "Espressions of Emotion", vi: "Cảm xúc theo trường phái cà phê",
+    code: "ENG105", title: "Espressions of Emotion", vi: "Cảm xúc theo trường phái cà phê", video: 45,
     say: [
       ["English teachers tell us to express our emotions.", "Giáo viên tiếng Anh dặn chúng ta hãy bộc lộ (express) cảm xúc."],
       ["At Yên Universilly, we prefer to espresso them.", "Ở Yên Universilly, chúng tôi thích espresso cảm xúc hơn."],
@@ -159,7 +160,7 @@ export const LECTURES = [
     end: 2,
   },
   {
-    code: "ENG110", title: "How to Say Nothing Fluently", vi: "Nói trôi chảy mà không nói gì",
+    code: "ENG110", title: "How to Say Nothing Fluently", vi: "Nói trôi chảy mà không nói gì", video: 49,
     say: [
       ["Today's lesson: how to sound extremely professional without actually answering a question.", "Bài hôm nay: làm sao nghe thật chuyên nghiệp mà không trả lời câu hỏi nào."],
       ["When asked whether a project is finished, say: we are currently exploring opportunities to optimize the remaining deliverables.", "Khi được hỏi dự án xong chưa, hãy nói: chúng tôi đang tìm kiếm cơ hội tối ưu các hạng mục còn lại."],
@@ -264,7 +265,7 @@ export const LECTURES = [
     end: 4,
   },
   {
-    code: "PHI102", title: "The Nothing Department", vi: "Không làm gì cũng là làm gì đó",
+    code: "PHI102", title: "The Nothing Department", vi: "Không làm gì cũng là làm gì đó", video: 50,
     say: [
       ["Today, we investigate nothing.", "Hôm nay, chúng tôi nghiên cứu sự không-có-gì."],
       ["If you do nothing, you are spending time doing nothing. Which is something you have chosen to do.", "Nếu bạn không làm gì, tức là bạn đang dành thời gian để không làm gì. Mà đó là một việc bạn đã chọn làm."],
