@@ -26,10 +26,10 @@ test("every question is complete, comes from a real lecture, and has one right a
   assert.equal(RESULTS.at(-1)[0], 0, "there are words for every mark");
 });
 
-test("both pages say they are not real, and are not listed by Google", () => {
+test("both pages say they are not real, and Google may list them", () => {
   for (const html of Object.values(pages)) {
     assert.ok(html.includes("không phải cơ sở giáo dục") && html.includes("Một ngu trường học đại."));
-    assert.ok(html.includes('<meta name="robots" content="noindex">'));
+    assert.doesNotMatch(html, /noindex/); // tests/search-pages.test.mjs checks the sitemap and the address
     assert.doesNotMatch(html, /oxford|harvard|cambridge|cộng hoà|cộng hòa|bộ giáo dục/i);
   }
 });

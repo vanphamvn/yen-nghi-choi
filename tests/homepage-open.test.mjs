@@ -17,8 +17,11 @@ test("the map sits in the block that other pages link to as /#yen-ngoai-doi", ()
   assert.ok(block.includes('href="https://maps.app.goo.gl/ikdsGnpXakZt47of8"'));
 });
 
-test("the videos and the invitation are one tap away and exist", () => {
-  for (const path of ["choi/chuyen-o-yen/", "soon/"]) {
+// the invitation left the homepage and the play corner on 2026-12-29 (owner); /soon/ itself is still online
+test("the videos and Yên Universilly are one tap away and exist, and the invitation is no longer offered", () => {
+  assert.ok(html.includes("Tới Yên Universilly</a>"));
+  for (const page of [html, readFileSync(new URL("choi/index.html", root), "utf8")]) assert.doesNotMatch(page, /thư mời|href="\/soon\//i);
+  for (const path of ["choi/chuyen-o-yen/", "choi/yen-universilly/"]) {
     assert.ok(html.includes('href="/' + path + '"'), path);
     assert.ok(existsSync(new URL(path + "index.html", root)), path);
   }

@@ -15,7 +15,6 @@ const head = (dir, title, about) => `<!doctype html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#14352b">
-<meta name="robots" content="noindex">
 <meta name="description" content="${about}">
 <meta name="referrer" content="no-referrer">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
@@ -25,6 +24,7 @@ const head = (dir, title, about) => `<!doctype html>
 <link rel="stylesheet" href="${HOME}yen-universilly.css">
 <link rel="stylesheet" href="${HOME}${dir}/${dir}.css">
 <title>${title} | Yên Universilly</title>
+<link rel="canonical" href="https://yencafeday.com${HOME}${dir}/">
 <link rel="stylesheet" href="/season/season.css">
 <script src="/season/season.js"></script>
 <script src="${HOME}${dir}/${dir}.js" defer></script>
