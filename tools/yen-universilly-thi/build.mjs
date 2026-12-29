@@ -2,6 +2,7 @@
 import { writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { QUESTIONS, IMPOSSIBLE, RESULTS } from "./questions.mjs";
+import { contact, SHEET } from "../lien-he.mjs";
 import { crest } from "../yen-universilly/build.mjs";
 
 const HOME = "/choi/yen-universilly/";
@@ -23,6 +24,7 @@ ${dir === "bang" ? `<!-- the letters of the certificate itself -->
 ` : ""}<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Fraunces:opsz,wght@144,900&family=Lobster&display=swap">
 <link rel="stylesheet" href="${HOME}yen-universilly.css">
 <link rel="stylesheet" href="${HOME}${dir}/${dir}.css">
+${SHEET}
 <title>${title} | Yên Universilly</title>
 <link rel="canonical" href="https://yencafeday.com${HOME}${dir}/">
 <link rel="stylesheet" href="/season/season.css">
@@ -35,6 +37,7 @@ ${dir === "bang" ? `<!-- the letters of the certificate itself -->
 <nav class="top" aria-label="Yên"><a class="home" href="/" aria-label="Yên Coffee &amp; Tea, về trang chủ"><span class="logo"></span></a><a class="back" href="${HOME}">Về trường</a></nav>`;
 
 const foot = words => `<footer>
+${contact()}
 <p class="hieu">Một ngu trường học đại.</p>
 <p>Yên Universilly là trường tưởng tượng của Yên Coffee &amp; Tea, không phải cơ sở giáo dục và không liên quan tới trường nào có thật. ${words}</p>
 </footer>

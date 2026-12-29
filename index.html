@@ -137,7 +137,8 @@ h1{margin:0;font-family:var(--serif);font-weight:900;font-variation-settings:'op
 .map span{text-decoration:underline;text-underline-offset:.25em}
 .map svg{width:.8em;height:1em;flex:none}.map path{fill:var(--burg)}.map circle{fill:var(--wall)}.dusk .map path{fill:#e9b44c}
 @media (max-width:519px){.place{gap:0 .6em;font-size:min(1em,4.5vw)}}
-.tel{display:inline-flex;align-items:center;min-height:44px;margin-bottom:-10px;text-underline-offset:.25em}
+.when .lien-he{vertical-align:middle;margin:0 0 -10px 8px}
+.tel{vertical-align:middle;display:inline-flex;align-items:center;min-height:44px;margin-bottom:-10px;text-underline-offset:.25em}
 .cta{display:inline-flex;align-items:center;gap:.7em;min-height:58px;padding:.7em 1.5em .7em 1.1em;border-radius:999px;background:var(--black);color:#f6f0e0;text-decoration:none;font-weight:700;font-size:clamp(17px,2.3vh,21px);box-shadow:0 10px 22px rgba(30,20,18,.3);transition:transform .2s ease-out,box-shadow .2s ease-out,background-color 1.4s,color 1.4s}
 .cta:hover{box-shadow:0 16px 28px rgba(30,20,18,.34)}
 .cta:active{transform:translateY(1px)}
@@ -183,6 +184,7 @@ h1{margin:0;font-family:var(--serif);font-weight:900;font-variation-settings:'op
 </style>
 <link rel="stylesheet" href="/season/season.css">
 <script src="/season/season.js" data-page="home"></script>
+<link rel="stylesheet" href="/assets/lien-he.css">
 </head>
 <body>
 <main>
@@ -208,7 +210,7 @@ h1{margin:0;font-family:var(--serif);font-weight:900;font-variation-settings:'op
     </h1>
 
     <div class="info" id="yen-ngoai-doi">
-      <p class="when"><span class="place"><b>Láng Dài, Đất Đỏ</b> <a class="map" href="https://maps.app.goo.gl/ikdsGnpXakZt47of8" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 22 28" aria-hidden="true"><path d="M11 1C5.5 1 1 5.4 1 10.9 1 18 11 27 11 27s10-9 10-16.1C21 5.4 16.5 1 11 1Z"/><circle cx="11" cy="10.8" r="3.8"/></svg><span>Đường tới quán</span></a></span><b>6:00 – 22:00 mỗi ngày</b><br><a class="tel" href="tel:+84775722586" aria-label="Gọi quán: 0775 722 586">0775 722 586</a></p>
+      <p class="when"><span class="place"><b>Láng Dài, Đất Đỏ</b> <a class="map" href="https://maps.app.goo.gl/ikdsGnpXakZt47of8" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 22 28" aria-hidden="true"><path d="M11 1C5.5 1 1 5.4 1 10.9 1 18 11 27 11 27s10-9 10-16.1C21 5.4 16.5 1 11 1Z"/><circle cx="11" cy="10.8" r="3.8"/></svg><span>Đường tới quán</span></a></span><b>6:00 – 22:00 mỗi ngày</b><br><a class="tel" href="tel:+84775722586" aria-label="Gọi quán: 0775 722 586">0775 722 586</a><!-- lien-he --><span role="group" class="lien-he gon" aria-label="Nhắn cho quán"><a href="https://www.facebook.com/DoanPTC" target="_blank" rel="noopener noreferrer" aria-label="Facebook của quán"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M14 8.5V6.6c0-.9.5-1.4 1.6-1.4H17V2h-2.6C11.4 2 10 3.7 10 6.2v2.3H7.5V12H10v10h4V12h2.7l.5-3.5Z"/></svg></a><a href="https://zalo.me/0775722586" target="_blank" rel="noopener noreferrer" aria-label="Zalo của quán"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M12 3C6.5 3 2 6.7 2 11.3c0 2.6 1.4 4.9 3.7 6.4L5 21.5l4.2-2c.9.2 1.8.3 2.8.3 5.5 0 10-3.8 10-8.4S17.5 3 12 3Zm-3.6 4.8h7.2v1.5l-4.7 4.9h4.8v1.7H8.2v-1.5l4.7-4.9H8.4Z"/></svg></a><a href="https://www.tiktok.com/@yencafeday" target="_blank" rel="noopener noreferrer" aria-label="TikTok của quán"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M16.5 2h-3.4v13.3a2.7 2.7 0 1 1-2-2.6V9.2a6.2 6.2 0 1 0 5.4 6.1V8.6a7.6 7.6 0 0 0 4.3 1.3V6.5a4.3 4.3 0 0 1-4.3-4.5Z"/></svg></a></span><!-- /lien-he --></p>
       <p class="soft" id="soft">Ghé uống cà phê, trà<br>và ngồi nghỉ một chút.</p>
       <div class="ways">
         <a class="cta" href="/choi/yen-universilly/">
@@ -239,6 +241,7 @@ h1{margin:0;font-family:var(--serif);font-weight:900;font-variation-settings:'op
   <figure class="shot"><img src="/assets/quan/cong-quan.webp" width="900" height="675" loading="lazy" alt="Bảng tên yên màu đỏ và chậu hoa giấy ở lối vào"><figcaption>Lối vào</figcaption></figure>
   <figure class="shot"><img src="/assets/quan/quay-ke-sach.webp" width="640" height="480" loading="lazy" alt="Quầy pha chế ốp gỗ, phía sau có kệ sách trên tường"><figcaption>Quầy và kệ sách</figcaption></figure>
 </section>
+<!-- lien-he --><nav class="lien-he" aria-label="Nhắn cho quán"><a href="https://www.facebook.com/DoanPTC" target="_blank" rel="noopener noreferrer" aria-label="Facebook của quán"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M14 8.5V6.6c0-.9.5-1.4 1.6-1.4H17V2h-2.6C11.4 2 10 3.7 10 6.2v2.3H7.5V12H10v10h4V12h2.7l.5-3.5Z"/></svg></a><a href="https://zalo.me/0775722586" target="_blank" rel="noopener noreferrer" aria-label="Zalo của quán"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M12 3C6.5 3 2 6.7 2 11.3c0 2.6 1.4 4.9 3.7 6.4L5 21.5l4.2-2c.9.2 1.8.3 2.8.3 5.5 0 10-3.8 10-8.4S17.5 3 12 3Zm-3.6 4.8h7.2v1.5l-4.7 4.9h4.8v1.7H8.2v-1.5l4.7-4.9H8.4Z"/></svg></a><a href="https://www.tiktok.com/@yencafeday" target="_blank" rel="noopener noreferrer" aria-label="TikTok của quán"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M16.5 2h-3.4v13.3a2.7 2.7 0 1 1-2-2.6V9.2a6.2 6.2 0 1 0 5.4 6.1V8.6a7.6 7.6 0 0 0 4.3 1.3V6.5a4.3 4.3 0 0 1-4.3-4.5Z"/></svg></a></nav><!-- /lien-he -->
 </main>
 
 <script>
