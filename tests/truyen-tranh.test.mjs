@@ -21,7 +21,8 @@ test("a page that opts in loads the kit after the shared sheets and before its o
     const sheets = [...read(path).matchAll(/<link rel="stylesheet" href="(\/choi\/[^"]+)"/g)].map(match => match[1]), at = sheets.indexOf(KIT);
     for (const shared of ["/choi/choi.css", "/choi/ky-niem.css", "/choi/hieu-nhau/hieu-nhau.css"]) assert.ok(sheets.indexOf(shared) < at, path + " " + shared);
     assert.match(read(path), /family=Shantell\+Sans/, path);
-    assert.doesNotMatch(read(path), /Fraunces|Be\+Vietnam/, path + " loads only the comic font");
+    // the play corner itself has a card style, and letters, for every kind of content (owner, 2026-12-29)
+    if (path !== "choi/index.html") assert.doesNotMatch(read(path), /Fraunces|Be\+Vietnam/, path + " loads only the comic font");
   }
 });
 
