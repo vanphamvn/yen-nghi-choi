@@ -92,7 +92,7 @@ a,button{font:inherit;color:inherit}
 @keyframes warm{from{opacity:.35}to{opacity:1}}
 /* flakes, confetti and fireworks pass behind the words, and small text keeps a clear patch of wall: a white dot next to it reads as a stray Vietnamese accent mark */
 .fest.dusk .wall{background:var(--wall)}
-.fest.dusk :is(.when,.soft,.letter,.play:not(:hover)){background:var(--wall);box-shadow:0 0 8px 6px var(--wall)}
+.fest.dusk :is(.when,.soft,.play:not(:hover)){background:var(--wall);box-shadow:0 0 8px 6px var(--wall)}
 .snow{position:absolute;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
 .snow i{position:absolute;top:-6vh;left:var(--x);width:var(--w);aspect-ratio:1;border-radius:50%;background:#fff;opacity:.85;animation:fall var(--d) linear var(--dl) infinite,drift calc(var(--d) / 3) ease-in-out var(--dl) infinite alternate}
 .snow i.f{border-radius:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' width='24' height='24'%3E%3Cg stroke='%23fff' stroke-width='1.8' stroke-linecap='round' fill='none'%3E%3Cpath transform='rotate(0 12 12)' d='M12 12V2M12 5l-2.6-2M12 5l2.6-2'/%3E%3Cpath transform='rotate(60 12 12)' d='M12 12V2M12 5l-2.6-2M12 5l2.6-2'/%3E%3Cpath transform='rotate(120 12 12)' d='M12 12V2M12 5l-2.6-2M12 5l2.6-2'/%3E%3Cpath transform='rotate(180 12 12)' d='M12 12V2M12 5l-2.6-2M12 5l2.6-2'/%3E%3Cpath transform='rotate(240 12 12)' d='M12 12V2M12 5l-2.6-2M12 5l2.6-2'/%3E%3Cpath transform='rotate(300 12 12)' d='M12 12V2M12 5l-2.6-2M12 5l2.6-2'/%3E%3C/g%3E%3C/svg%3E") center/contain no-repeat}
@@ -112,7 +112,7 @@ body.noel .tape{background:var(--red);color:#fff}
 .ny .snow i{width:var(--w);aspect-ratio:1/1.7;border-radius:1px;background:var(--c)}
 .ny .ch{padding-top:.24em;margin-top:-.24em;color:transparent;background:linear-gradient(#a3141d 30%,#6a2028);-webkit-background-clip:text;background-clip:text}
 /* the same clear patch by day, soft enough to leave the leaf shadows whole */
-.ny :is(.when,.soft,.letter){text-shadow:0 0 3px var(--wall),0 0 5px var(--wall),0 0 8px var(--wall),0 0 8px var(--wall)}
+.ny :is(.when,.soft){text-shadow:0 0 3px var(--wall),0 0 5px var(--wall),0 0 8px var(--wall),0 0 8px var(--wall)}
 .ny .play:not(:hover){background:var(--wall)}
 body.ny .tape{background:#e9b44c;color:#3a1216}
 .sky-fire{position:absolute;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
@@ -142,19 +142,23 @@ h1{margin:0;font-family:var(--serif);font-weight:900;font-variation-settings:'op
 /* ── where the café is, and the ways in */
 .info{padding-bottom:10px;display:grid;justify-items:center;gap:clamp(10px,2vh,20px);text-align:center}
 .when{margin:0;font:italic 400 clamp(16px,2.2vh,22px)/1.3 var(--serif)}
-.when b,.tel{font-style:normal;font-weight:600}
+.when b,.when a{font-style:normal;font-weight:600}
+.place{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:0 .8em}
+/* a tall tap area that does not push the lines apart */
+.map{display:inline-flex;align-items:center;gap:.35em;min-height:44px;margin:-11px 0;text-decoration:none}
+.map span{text-decoration:underline;text-underline-offset:.25em}
+.map svg{width:.8em;height:1em;flex:none}.map path{fill:var(--burg)}.map circle{fill:var(--wall)}.dusk .map path{fill:#e9b44c}
+@media (max-width:519px){.place{gap:0 .6em;font-size:min(1em,4.5vw)}}
 .tel{display:inline-flex;align-items:center;min-height:44px;margin-bottom:-10px;text-underline-offset:.25em}
 .cta{display:inline-flex;align-items:center;gap:.7em;min-height:58px;padding:.7em 1.5em .7em 1.1em;border-radius:999px;background:var(--black);color:#f6f0e0;text-decoration:none;font-weight:700;font-size:clamp(17px,2.3vh,21px);box-shadow:0 10px 22px rgba(30,20,18,.3);transition:transform .2s ease-out,box-shadow .2s ease-out,background-color 1.4s,color 1.4s}
 .cta:hover{box-shadow:0 16px 28px rgba(30,20,18,.34)}
 .cta:active{transform:translateY(1px)}
 .dusk .cta{background:#f6e7c8;color:#201316}
 .cta svg{width:28px;height:28px;flex:none}
-.ways{display:grid;gap:12px}.ways > *{justify-content:center}.ways .letter{justify-self:center}
+.ways{display:grid;gap:12px}.ways > *{justify-content:center}
 .play{display:inline-flex;align-items:center;gap:.7em;min-height:52px;padding:.55em 1.4em;border:1.5px solid currentColor;border-radius:999px;text-decoration:none;font-weight:700;font-size:17px;transition:background-color .2s,color .2s}
 .play svg{width:22px;height:22px;flex:none}
 .play:hover{background:var(--ink);color:var(--wall)}
-.letter{display:inline-flex;align-items:center;min-height:44px;padding:0 .4em;font-size:16px;font-weight:600;text-underline-offset:.3em}
-.map{gap:.5em}.map svg{width:17px;height:22px;flex:none}.map path{fill:var(--burg)}.map circle{fill:var(--wall)}.dusk .map path{fill:#e9b44c}
 .cta i{font-style:normal;transition:transform .2s}.cta:hover i{transform:translateX(4px)}
 .soft{margin:0;font:italic 400 clamp(15px,2vh,18px)/1.35 var(--serif);text-wrap:balance}
 
@@ -176,12 +180,12 @@ h1{margin:0;font-family:var(--serif);font-weight:900;font-variation-settings:'op
 
 /* ── wide screens: the words on the left, the door on the right */
 @media (min-width:700px) and (min-aspect-ratio:11/10){
-  .wall{grid-template-columns:minmax(0,1.25fr) minmax(270px,.75fr);grid-template-rows:auto 1fr;column-gap:clamp(24px,5vw,90px);padding-bottom:calc(112px + env(safe-area-inset-bottom))}
+  .wall{grid-template-columns:minmax(0,1.25fr) minmax(320px,.75fr);grid-template-rows:auto 1fr;column-gap:clamp(24px,5vw,90px);padding-bottom:calc(112px + env(safe-area-inset-bottom))}
   .top{grid-area:1/1;justify-content:start}.mid{display:contents}
   h1{font-size:clamp(60px,min(12.8vw,21vh),280px);text-align:left;grid-area:2/1;align-self:center}
   h1{white-space:nowrap}.ln:nth-child(-n+2){display:inline-block}.ln:first-child{margin-right:.2em}
   .sign{width:clamp(160px,26vh,300px)}
-  .info{min-width:0;padding-bottom:0}.soft{max-width:30ch}.ways > *{justify-content:flex-start}.ways .letter{justify-self:start;padding-left:0}
+  .info{min-width:0;padding-bottom:0}.place{justify-content:flex-start}.soft{max-width:30ch}.ways > *{justify-content:flex-start}
   .info{grid-area:1/2/3/3;align-self:center;justify-items:start;text-align:left}
   .tape{position:absolute;left:0;bottom:calc(74px + env(safe-area-inset-bottom));margin:0 0 0 -9vw;z-index:-1}
 }
@@ -226,7 +230,7 @@ h1{margin:0;font-family:var(--serif);font-weight:900;font-variation-settings:'op
     </h1>
 
     <div class="info" id="yen-ngoai-doi">
-      <p class="when"><b>Láng Dài, Đất Đỏ</b><br><b>6:00 – 22:00 mỗi ngày</b><br><a class="tel" href="tel:+84775722586" aria-label="Gọi quán: 0775 722 586">0775 722 586</a></p>
+      <p class="when"><span class="place"><b>Láng Dài, Đất Đỏ</b> <a class="map" href="https://maps.app.goo.gl/ikdsGnpXakZt47of8" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 22 28" aria-hidden="true"><path d="M11 1C5.5 1 1 5.4 1 10.9 1 18 11 27 11 27s10-9 10-16.1C21 5.4 16.5 1 11 1Z"/><circle cx="11" cy="10.8" r="3.8"/></svg><span>Đường tới quán</span></a></span><b>6:00 – 22:00 mỗi ngày</b><br><a class="tel" href="tel:+84775722586" aria-label="Gọi quán: 0775 722 586">0775 722 586</a></p>
       <p class="soft" id="soft">Ghé uống cà phê, trà<br>và ngồi nghỉ một chút.</p>
       <div class="ways">
         <a class="cta" href="/choi/yen-universilly/">
@@ -236,10 +240,6 @@ h1{margin:0;font-family:var(--serif);font-weight:900;font-variation-settings:'op
         <a class="play" href="/choi/chuyen-o-yen/">
           <svg viewBox="0 0 24 24" aria-hidden="true"><g transform="rotate(-8 12 12)"><rect x="3" y="3" width="18" height="18" rx="4.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M9.8 8.2v7.6l6.2-3.8Z" fill="currentColor" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></g></svg>
           Chuyện ở Yên
-        </a>
-        <a class="letter map" href="https://maps.app.goo.gl/ikdsGnpXakZt47of8" target="_blank" rel="noopener noreferrer">
-          <svg viewBox="0 0 22 28" aria-hidden="true"><path d="M11 1C5.5 1 1 5.4 1 10.9 1 18 11 27 11 27s10-9 10-16.1C21 5.4 16.5 1 11 1Z"/><circle cx="11" cy="10.8" r="3.8"/></svg>
-          Đường tới quán
         </a>
       </div>
     </div>

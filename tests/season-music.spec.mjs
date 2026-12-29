@@ -95,13 +95,13 @@ test("the homepage has no switches: New Year is a morning, Noel an evening, and 
   }
 });
 
-test("the way to the café stands under the phone number, clear of the ribbon, from the smallest phone up", async ({ page }) => {
-  for (const [width, height] of [[320, 640], [360, 800], [390, 844], [520, 900], [768, 1024], [844, 390], [1024, 640], [1280, 585], [1366, 650], [1440, 765], [1536, 730], [1440, 900]]) {
+test("the way to the café stands next to the address, and the last button is clear of the ribbon, from the smallest phone up", async ({ page }) => {
+  for (const [width, height] of [[320, 640], [360, 640], [360, 800], [390, 844], [412, 915], [430, 932], [520, 900], [768, 1024], [844, 390], [1024, 640], [1280, 585], [1366, 650], [1440, 765], [1536, 730], [1440, 900]]) {
     await page.setViewportSize({ width, height });
     await page.goto("/?theme=nam-moi");
     const seen = await page.evaluate(() => { const box = q => document.querySelector(q).getBoundingClientRect(), map = box(".map");
-      return { under: map.top - box('.tel').bottom, above: box(".tape").top - map.bottom, tall: map.height, wide: document.documentElement.scrollWidth - innerWidth }; });
-    expect(seen.under, width + "").toBeGreaterThanOrEqual(4); expect(seen.above, width + "").toBeGreaterThanOrEqual(8);
+      return { beside: map.left - box('.place b').right, level: Math.abs(map.top + map.bottom - box('.place b').top - box('.place b').bottom) / 2, above: box('.tape').top - box('.play').bottom, tall: map.height, wide: document.documentElement.scrollWidth - innerWidth }; });
+    expect(seen.beside, width + "").toBeGreaterThanOrEqual(8); expect(seen.level, width + "").toBeLessThan(4); expect(seen.above, width + "").toBeGreaterThanOrEqual(8);
     expect(seen.tall).toBeGreaterThanOrEqual(44); expect(seen.wide).toBeLessThanOrEqual(0);
   }
 });
