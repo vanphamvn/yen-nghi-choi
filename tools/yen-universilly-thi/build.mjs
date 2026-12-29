@@ -26,7 +26,7 @@ ${dir === "bang" ? `<!-- the letters of the certificate itself -->
 <title>${title} | Yên Universilly</title>
 <link rel="canonical" href="https://yencafeday.com${HOME}${dir}/">
 <link rel="stylesheet" href="/season/season.css">
-<script src="/season/season.js"></script>
+<script src="/season/season.js" data-switch="none"></script>
 <script src="${HOME}${dir}/${dir}.js" defer></script>
 </head>
 <body>

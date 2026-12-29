@@ -43,7 +43,7 @@ async function turn(page, got) {
 }
 async function fits(page, width, name) {
   const report = await page.evaluate(limit => {
-    const shown = [...document.querySelectorAll("a,button,textarea,h1,h2,p,li,label")].filter(node => node.offsetParent && !node.closest(".season-fall"));
+    const shown = [...document.querySelectorAll("a,button,textarea,h1,h2,p,li,label")].filter(node => node.offsetParent);
     const label = node => node.tagName + "#" + node.id + " " + node.textContent.slice(0, 20);
     return {
       page: document.documentElement.scrollWidth,
