@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<meta name="description" content="Ai làm gì? Ba tới sáu người chung một điện thoại, bốc thăm chia việc bài nhóm.">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shantell+Sans:wght@500;700;800&display=swap">
+<link rel="stylesheet" href="/choi/choi.css">
+<link rel="stylesheet" href="/choi/hieu-nhau/hieu-nhau.css">
+<link rel="stylesheet" href="/choi/truyen-tranh/truyen-tranh.css">
+<link rel="stylesheet" href="/choi/ai-lam-gi/ai-lam-gi.css">
+<title>Ai làm gì? | Góc chơi</title>
+<link rel="canonical" href="https://yencafeday.com/choi/ai-lam-gi/">
+<link rel="stylesheet" href="/season/season.css">
+<script src="/season/season.js"></script>
+</head>
+<body>
+<main class="page" id="page">
+  <header class="top"><a class="home" href="/" aria-label="Yên Coffee &amp; Tea, về trang chủ"><span class="logo"></span></a><a class="back" href="/choi/">Góc chơi</a></header>
+
+  <section id="start">
+    <div class="wall"><h1 tabindex="-1">Ai làm gì?</h1><p class="lede">Bài nhóm, bốc thăm cho lẹ.</p><span class="row-of-cups" id="row" aria-hidden="true"></span></div>
+    <p class="choose" id="how-many">Nhóm mấy người?</p>
+    <div class="numbers" id="numbers" role="group" aria-labelledby="how-many"></div>
+    <p class="fine">Không lưu, không gửi gì hết.</p>
+    <noscript><p class="slip">Trang này cần JavaScript để chạy. Không có thì xé giấy bốc thăm, cũng vui.</p></noscript>
+  </section>
+
+  <section id="jobs" hidden>
+    <div class="wall"><h2 tabindex="-1">Có việc gì?</h2><p class="lede">Bấm vô việc nhóm mình có. Việc nặng thì tách ra làm hai.</p></div>
+    <div class="ticks" id="ticks" role="group" aria-label="Việc của nhóm"></div>
+    <div class="own"><label for="own">Việc khác</label><input id="own" type="text" maxlength="30" autocomplete="off" autocapitalize="sentences" enterkeyhint="done"><button class="back" id="add" type="button">Thêm</button></div>
+    <p class="slip" id="note" role="status"></p>
+    <div class="actions"><button class="go" id="to-cups" type="button">Tiếp</button><button class="back" id="to-start" type="button">Đổi số người</button></div>
+  </section>
+
+  <section id="cups" hidden>
+    <div class="wall"><h2 tabindex="-1">Mỗi người nhận một ly</h2><p class="lede">Nhớ ly của mình nha.</p></div>
+    <ul class="cups" id="cup-list"></ul>
+    <p class="slip" id="rule"></p>
+    <div class="actions"><button class="go" id="to-draw" type="button">Bốc thăm</button><button class="back" id="to-jobs" type="button">Sửa việc</button></div>
+  </section>
+
+  <section id="draw" hidden>
+    <div class="card"><h2 tabindex="-1" id="turn"></h2><div class="slips" id="slips"></div></div>
+    <p class="slip" id="got" role="status"></p>
+    <div class="actions" id="draw-steps"></div>
+  </section>
+
+  <section id="plan" hidden>
+    <div class="wall"><h2 tabindex="-1">Chia xong rồi!</h2><p class="lede">Ngán việc nào thì bấm vô việc đó: đổi, hoặc rủ người làm chung.</p></div>
+    <ul class="plan" id="rows"></ul>
+    <p class="slip" id="changed" role="status"></p>
+    <div class="actions"><button class="go" id="to-end" type="button">Chốt</button><button class="back" id="undo" type="button" hidden>Hoàn lại</button></div>
+  </section>
+
+  <section id="end" hidden>
+    <div class="wall"><h2 tabindex="-1">Gửi vô nhóm đi!</h2><p class="lede">Dán vô nhóm chat rồi điền tên vô chỗ ___.</p></div>
+    <div class="bill" id="words"></div>
+    <div class="actions" id="send"></div>
+    <p class="slip" id="sent" role="status"></p>
+    <div class="actions"><button class="back" id="to-plan" type="button">Đổi tiếp</button><button class="back" id="again" type="button">Chia lại từ đầu</button></div>
+    <p class="fine">Trang này không lưu danh sách. Đóng trang là mất.</p>
+  </section>
+</main>
+<dialog id="ask" aria-labelledby="ask-title"><h2 id="ask-title" tabindex="-1"></h2><div id="ask-body"></div></dialog>
+<script type="module" src="/choi/ai-lam-gi/page.js"></script>
+</body>
+</html>
