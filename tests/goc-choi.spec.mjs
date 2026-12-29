@@ -2,7 +2,7 @@
 // Only the videos are online since 2026-12-27. The tests for the four groups of games are in Git: docs/OFFLINE.md
 import { test, expect } from "@playwright/test";
 
-const HUB = "/choi/", NAME = "Lười, coi thôi", CARDS = ["/choi/chuyen-o-yen/", "/choi/chua-ai-chi/"];
+const HUB = "/choi/", NAME = "Lười, coi thôi", CARDS = ["/choi/chuyen-o-yen/", "/choi/chua-ai-chi/", "/choi/yen-universilly/"];
 // the letters are wider without the web font: the harder case
 test.beforeEach(({ page }) => page.route(/fonts\.(googleapis|gstatic)\.com/, route => route.abort()));
 

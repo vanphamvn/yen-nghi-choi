@@ -78,7 +78,6 @@ export const page = `<!doctype html>
 <meta name="theme-color" content="#14352b">
 <meta name="description" content="Yên Universilly: một ngu trường học đại. Trường bịa cho vui của Yên Coffee &amp; Tea, với ${LECTURES.length} bài giảng tiếng Anh không ai cần.">
 <meta name="referrer" content="no-referrer">
-<meta name="robots" content="noindex">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>

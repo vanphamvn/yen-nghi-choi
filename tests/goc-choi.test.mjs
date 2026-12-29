@@ -88,7 +88,8 @@ test("the cards do not move on hover: they would slip away from a pointer on the
 const GROUPS = {
   "coi-thoi": ["Lười, coi thôi", [
     ["/choi/chuyen-o-yen/", "Chuyện ở Yên", "Video ngắn: tới sớm, né nắng, gọi nước, đẩy nhầm cửa."],
-    ["/choi/chua-ai-chi/", "Chưa ai chỉ hả?", "Video ngắn: nấu cơm, đơm nút áo, gọi điện cho người lạ."]]],
+    ["/choi/chua-ai-chi/", "Chưa ai chỉ hả?", "Video ngắn: nấu cơm, đơm nút áo, gọi điện cho người lạ."],
+    ["/choi/yen-universilly/", "Yên Universilly", "Trường bịa, bài đọc ngắn: ai phục vụ ai, cắt pizza, không làm gì."]]],
 };
 const text = html => html.replace(/<[^>]+>/g, "").trim();
 const cardsIn = html => [...html.matchAll(/<a class="card[^"]*" href="([^"]+)">(.*?)<\/a>/gs)].map(([, href, inside]) => { const [, title, words] = inside.match(/<b[^>]*>(.*?)<\/b><span>(.*?)<\/span>$/s); return [href, text(title), text(words)]; });
@@ -102,8 +103,8 @@ test("every card is in exactly one group, with its link and words, and none is l
     assert.deepEqual(cardsIn(inside), cards, name);
   }
   const all = cardsIn(hub).map(([href]) => href);
-  assert.equal(all.length, 2, "no card outside a group");
-  assert.equal(new Set(all).size, 2, "no card twice");
+  assert.equal(all.length, 3, "no card outside a group");
+  assert.equal(new Set(all).size, 3, "no card twice");
   for (const href of all) assert.ok(existsSync(new URL(".." + href + "index.html", import.meta.url)), href);
 });
 
