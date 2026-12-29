@@ -68,9 +68,14 @@ summary:hover{background:var(--card)}
 .bang-den i{color:var(--brass);font-style:italic}
 .bang-den s{color:#f0a99a;text-decoration-thickness:2px}
 .bang-den u{color:#86a193;text-decoration:none}
+.bang-den b{font-weight:700}
 .bang-den em{color:var(--brass);font-style:normal}
 .hai{display:flex;gap:18px;margin-bottom:8px}
 .pizza{width:min(38%,110px);height:auto;fill:none;stroke:var(--chalk);stroke-width:1.8}
+.ve{width:min(60%,150px);height:auto;fill:none;stroke:var(--chalk);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ve.rong{width:min(100%,250px)}
+.ve .to-vang{stroke:var(--brass)}
+.ve .cham{fill:var(--chalk);stroke:none}
 figcaption{margin-top:8px;font-size:14px;color:var(--soft)}
 .loi{margin-top:26px}
 .loi p + p{margin-top:20px}
