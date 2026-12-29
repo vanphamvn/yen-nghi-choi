@@ -4,6 +4,7 @@
 // board: the lines on the blackboard, "Hình 1". draw: a drawing above them (DRAW in build.mjs). fig: its caption.
 // ad:    the line of a street flyer over the title. Never a job at Yên or a thing that it sells: somebody could believe it.
 // video: length in seconds, when a video of the lecture is in choi/yen-universilly/video/ (cover in hinh/).
+// talk:  the same for the newer videos: two friends talk about the words, and the lecture is not read out.
 // note:  one true thing about the words, because some of the English in the jokes is wrong on purpose.
 // Everything here is the family edition: no swear words (tests/yen-universilly.test.mjs checks it).
 
@@ -27,7 +28,7 @@ export const WELCOME = [
 
 export const LECTURES = [
   {
-    code: "ENG101", ad: "Thông bồn rửa", title: "Let That Sink In", vi: "Câu chuyện cái bồn rửa",
+    code: "ENG101", ad: "Thông bồn rửa", title: "Let That Sink In", vi: "Câu chuyện cái bồn rửa", talk: 29,
     say: [
       ["Today's lecture concerns a single word: sink.", "Bài hôm nay chỉ nói về một chữ: sink."],
       ["A sink can sink. A tap can tap.", "Cái bồn rửa (sink) có thể chìm (sink). Cái vòi nước (tap) có thể gõ nhẹ (tap)."],
@@ -41,7 +42,7 @@ export const LECTURES = [
     end: 2,
   },
   {
-    code: "ENG102", ad: "Cần tìm người chờ", title: "The Waiter Paradox", vi: "Ai mới là người phục vụ?", video: 45,
+    code: "ENG102", ad: "Cần tìm người chờ", title: "The Waiter Paradox", vi: "Ai mới là người phục vụ?", talk: 29,
     say: [
       ["Suppose you are at a café, waiting for the waiter.", "Giả sử bạn đang ở quán cà phê, ngồi chờ người phục vụ."],
       ["The waiter is a person who serves you. But you are a person who waits.", "Người phục vụ (waiter) là người phục vụ bạn. Nhưng bạn mới là người đang chờ (wait)."],
@@ -71,7 +72,7 @@ export const LECTURES = [
     end: 3,
   },
   {
-    code: "ENG104", ad: "Ăn kiêng cấp tốc", title: "The Humanitarian Diet", vi: "Chuyện ăn uống của nhà nhân đạo",
+    code: "ENG104", ad: "Ăn kiêng cấp tốc", title: "The Humanitarian Diet", vi: "Chuyện ăn uống của nhà nhân đạo", talk: 31,
     say: [
       ["A vegetarian eats a diet based on vegetables and other plant foods.", "Người ăn chay (vegetarian) ăn rau củ và các món từ thực vật."],
       ["A pescatarian eats fish as part of their diet.", "Người ăn chay có cá (pescatarian) thì ăn thêm cá."],
@@ -101,7 +102,7 @@ export const LECTURES = [
     end: 4,
   },
   {
-    code: "ENG106", ad: "Sửa ngữ pháp", title: "Grammar Is Importanter", vi: "Ngữ pháp quan trọng hơn-er",
+    code: "ENG106", ad: "Sửa ngữ pháp", title: "Grammar Is Importanter", vi: "Ngữ pháp quan trọng hơn-er", talk: 32,
     say: [
       ["Grammar is important. Vocabulary is importanter.", "Ngữ pháp thì quan trọng. Từ vựng thì quan trọng hơn-er."],
       ["Unfortunately, the word importanter is not standard English. We have failed our own lecture in the first sentence.", "Tiếc là tiếng Anh chuẩn không có chữ importanter. Chúng tôi rớt bài giảng của chính mình ngay từ câu đầu."],
@@ -146,7 +147,7 @@ export const LECTURES = [
     end: 1,
   },
   {
-    code: "ENG109", ad: "Tìm chữ lạc", title: "Silent Letters, Loud Problems", vi: "Những chữ cái trầm lặng",
+    code: "ENG109", ad: "Tìm chữ lạc", title: "Silent Letters, Loud Problems", vi: "Những chữ cái trầm lặng", talk: 27,
     say: [
       ["In English, some letters turn up to work and say absolutely nothing.", "Trong tiếng Anh, có những chữ cái đi làm đều mà không nói một tiếng nào."],
       ["The K in knife. The W in write. The B in debt.", "Chữ K trong knife. Chữ W trong write. Chữ B trong debt."],
@@ -176,7 +177,7 @@ export const LECTURES = [
     end: 1,
   },
   {
-    code: "ENG111", ad: "Dạy đậu xe", title: "Parkways and Driveways", vi: "Lái ở chỗ “park”, đậu ở chỗ “drive”",
+    code: "ENG111", ad: "Dạy đậu xe", title: "Parkways and Driveways", vi: "Lái ở chỗ “park”, đậu ở chỗ “drive”", talk: 29,
     say: [
       ["In America, people drive on a parkway.", "Ở Mỹ, người ta lái xe (drive) trên parkway."],
       ["Then they go home and park on a driveway.", "Rồi họ về nhà và đậu xe (park) trên driveway."],
@@ -191,7 +192,7 @@ export const LECTURES = [
     end: 2,
   },
   {
-    code: "ENG112", ad: "Chuyển nhà trọn gói", title: "Shipping and Cargo", vi: "Gửi bằng xe thì gọi là “ship”",
+    code: "ENG112", ad: "Chuyển nhà trọn gói", title: "Shipping and Cargo", vi: "Gửi bằng xe thì gọi là “ship”", talk: 31,
     say: [
       ["When you send something by car, it is called a shipment.", "Gửi đồ bằng xe hơi (car) thì gọi là shipment."],
       ["When you send something by ship, it is called cargo.", "Gửi đồ bằng tàu (ship) thì gọi là cargo."],
@@ -206,7 +207,7 @@ export const LECTURES = [
     end: 3,
   },
   {
-    code: "ENG113", ad: "Lên dây tận nhà", title: "The Piano and the Fish", vi: "Lên dây đàn, không lên dây cá",
+    code: "ENG113", ad: "Lên dây tận nhà", title: "The Piano and the Fish", vi: "Lên dây đàn, không lên dây cá", talk: 29,
     say: [
       ["You can tune a piano. But you can't tuna fish.", "Đàn piano thì lên dây được (tune a piano). Cá thì không “tuna” được, dù nghe y như “tune a fish”."],
       ["Our department does not accept this without evidence, so we held an audition.", "Khoa chúng tôi không tin nếu chưa có bằng chứng, nên đã mở một buổi thử giọng."],
@@ -236,7 +237,7 @@ export const LECTURES = [
     end: 4,
   },
   {
-    code: "ENG115", ad: "Tìm vịt lạc", title: "Zero Ducks Given", vi: "Không quan tâm một con vịt",
+    code: "ENG115", ad: "Tìm vịt lạc", title: "Zero Ducks Given", vi: "Không quan tâm một con vịt", talk: 31,
     say: [
       ["The dean has asked us to remove all strong language from this lecture.", "Trưởng khoa yêu cầu bỏ hết những chữ nặng lời trong bài này."],
       ["We have replaced it with a duck.", "Chúng tôi đã thay bằng một con vịt."],
@@ -282,7 +283,7 @@ export const LECTURES = [
     end: null,
   },
   {
-    code: "PHI103", ad: "Luyện tới hoàn hảo", title: "Practice Makes Perfect?", vi: "Tập nhiều có thành hoàn hảo?",
+    code: "PHI103", ad: "Luyện tới hoàn hảo", title: "Practice Makes Perfect?", vi: "Tập nhiều có thành hoàn hảo?", talk: 32,
     say: [
       ["People say that practice makes perfect. People also say that nobody is perfect.", "Người ta nói tập nhiều thì hoàn hảo. Người ta cũng nói không ai hoàn hảo cả."],
       ["If both are true, then nobody has ever practiced.", "Nếu cả hai câu đều đúng, thì xưa giờ chưa có ai tập."],
@@ -342,7 +343,7 @@ export const LECTURES = [
     end: 2,
   },
   {
-    code: "ECO101", ad: "Lên giá mỗi ngày", title: "Coffee Inflation", vi: "Lạm phát cà phê",
+    code: "ECO101", ad: "Lên giá mỗi ngày", title: "Coffee Inflation", vi: "Lạm phát cà phê", talk: 32,
     say: [
       ["Imagine that you buy one cup of coffee every morning.", "Thử tưởng tượng sáng nào bạn cũng mua một ly cà phê."],
       ["One day, you decide to buy two cups. The price per cup has not changed. Your coffee consumption has.", "Một ngày nọ, bạn mua hai ly. Giá mỗi ly không đổi. Lượng cà phê bạn uống thì có."],
