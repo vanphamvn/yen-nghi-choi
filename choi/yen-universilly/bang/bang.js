@@ -90,10 +90,9 @@ function draw(picture) {
   ring(1330, 1900, 150);
 
   // the plain words, as large as the rest, inside the picture: they travel with every copy
-  c.fillStyle = PINE; c.fillRect(104, 2126, W - 208, 250);
-  line("Bằng đùa cho vui của Yên Coffee & Tea", 2212, sans(58, 600), CHALK);
-  line("Không phải văn bằng. Không có giá trị học thuật.", 2280, sans(48), CHALK);
-  line("A joke by Yên Coffee & Tea. No academic credit.", 2344, serif(48, "italic"), CHALK);
+  c.fillStyle = PINE; c.fillRect(104, 2186, W - 208, 190);
+  line("Không phải văn bằng. Không có giá trị học thuật.", 2270, sans(48), CHALK);
+  line("A joke by Yên Coffee & Tea. No academic credit.", 2336, serif(48, "italic"), CHALK);
   canvas.setAttribute("aria-label", `Tấm bằng đùa: Yên Universilly trao cho ${name} bằng Bachelor of Nonsense, Cử nhân Vô tri. Không phải văn bằng, không có giá trị học thuật.`);
 }
 

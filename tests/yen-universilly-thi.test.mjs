@@ -36,7 +36,7 @@ test("both pages say they are not real, and Google may list them", () => {
 
 test("the certificate says inside its own picture that it is a joke without credit", () => {
   const drawn = read("bang/bang.js");
-  for (const words of ["Bằng đùa cho vui của Yên Coffee & Tea", "Không phải văn bằng. Không có giá trị học thuật.", "A joke by Yên Coffee & Tea. No academic credit."]) assert.ok(drawn.includes(`line("${words}"`), words);
+  for (const words of ["Không phải văn bằng. Không có giá trị học thuật.", "A joke by Yên Coffee & Tea. No academic credit."]) assert.ok(drawn.includes(`line("${words}"`), words);
 });
 
 test("family edition: no swear words", () => {
