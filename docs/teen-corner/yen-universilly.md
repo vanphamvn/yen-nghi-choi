@@ -13,11 +13,11 @@ Online since 29 December 2026. The same day the owner asked for the card in Góc
 ## Videos
 Five lectures have a video since 29 December 2026: ENG102, ENG103, ENG105, ENG110, PHI102 (the owner: "They are good", then "Put all five online"). Each new video needs its own yes.
 - `video: 45` (seconds) in `lectures.mjs` shows it; the files are `choi/yen-universilly/video/<code>.mp4` and the cover `hinh/<code>.jpg`, with the code in small letters.
-- Nothing loads before somebody presses play. One video at a time; the season music waits. The words in both languages are in the picture and next to it.
+- Nothing loads before somebody presses play. One video at a time. The words in both languages are in the picture and next to it.
 - The list in `tests/yen-universilly.test.mjs` names the videos that may be online.
 
 ## The trailer
-YU000, 55 seconds, online since 29 December 2026 (owner). `choi/yen-universilly/phim/` has it twice: `yu000-ngang` (wide, 1920 x 1080) and `yu000-doc` (tall, 720 x 1280), each with a cover. The css shows the one that fits; nothing loads before somebody presses play. The season's music waits while it plays.
+YU000, 55 seconds, online since 29 December 2026 (owner). `choi/yen-universilly/phim/` has it twice: `yu000-ngang` (wide, 1920 x 1080) and `yu000-doc` (tall, 720 x 1280), each with a cover. The css shows the one that fits; nothing loads before somebody presses play.
 
 ## Rules
 - Keep "Một ngu trường học đại." exactly as it is.

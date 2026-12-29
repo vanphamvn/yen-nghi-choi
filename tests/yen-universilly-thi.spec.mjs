@@ -164,8 +164,7 @@ for (const path of [THI, BANG]) for (const theme of ["noel", "nam-moi"]) test(`$
   await page.setViewportSize({ width: 320, height: 700 });
   await page.goto(path + "?theme=" + theme);
   await expect(page.locator(".season-lights")).toBeVisible();
-  await expect(page.locator(".season-music")).toBeVisible();
-  await expect(page.locator(".season-btn")).toHaveCount(0); // owner, 29 December 2026
+  await expect(page.locator(".season-btn,.season-music")).toHaveCount(0); // owner, 29 December 2026
   await page.waitForLoadState("networkidle");
   const found = await page.evaluate(() => {
     const box = n => n.getBoundingClientRect(), parts = [...document.querySelectorAll(".top > *")].filter(n => n.offsetParent).map(box).sort((a, b) => a.left - b.left);
