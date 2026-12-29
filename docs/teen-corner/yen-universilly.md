@@ -3,7 +3,7 @@
 `/choi/yen-universilly/`: a made-up university, "Một ngu trường học đại." 18 short lectures to read, in English with Vietnamese under each line. From the owner's creative bible, version 1.0, 29 December 2026.
 
 ## Status
-Nothing links to the page and it is hidden from Google. The owner has not yet approved the look, the Vietnamese lines or linking it.
+Online since 29 December 2026. The same day the owner asked for the card in Góc chơi (`/choi/`) and for Google to show the page.
 
 ## Change or add a lecture
 1. Edit `tools/yen-universilly/lectures.mjs`. The comment at its top explains each field.
@@ -25,8 +25,3 @@ Blackboard green, parchment and brass, with an old textbook serif (Old Standard 
 
 ## Not in this version
 Videos, sound, the final exam, the certificate, questions from viewers, the adult editions, and episodes 19 to 30, which are only ideas so far.
-
-## To link it, once the owner says so
-1. Take the `robots` line out of `build.mjs` and build.
-2. Add the address to `sitemap.xml`.
-3. Add a card in `choi/index.html` and its line in `tests/goc-choi.test.mjs`. That test wants each desktop row to add up to 100%.
