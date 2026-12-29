@@ -101,6 +101,17 @@ for (const theme of ["noel", "nam-moi"]) for (const width of [320, 390, 1440]) t
   expect(found).toEqual({ loose: 0, wide: 0, touching: 0, over: false });
 });
 
+test("what falls in the season passes behind the words", async ({ page }) => {
+  await page.goto(PAGE + "?theme=nam-moi");
+  await expect(page.locator(".season-fall")).toBeAttached();
+  const over = await page.evaluate(() => {
+    const fall = document.querySelector(".season-fall");
+    fall.style.cssText = "pointer-events:auto;background:red";
+    return ["#khoa button", "#bai-giang", ".bai summary", "h1", ".bat-ky"].filter(q => { const n = document.querySelector(q); n.scrollIntoView({ block: "center" }); const b = n.getBoundingClientRect(); return fall.contains(document.elementFromPoint(b.left + b.width / 2, b.top + b.height / 2)); });
+  });
+  expect(over).toEqual([]);
+});
+
 test("with the music on, a lecture still opens on this page", async ({ page }) => {
   await page.goto(PAGE + "?theme=nam-moi");
   const music = page.locator(".season-music");
