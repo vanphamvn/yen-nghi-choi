@@ -118,14 +118,11 @@ ${crest}
 <p class="hieu">Một ngu trường học đại.</p>
 <p class="motto" lang="en">Higher education. Lower expectations.</p>
 <a class="bat-ky" id="bat-ky" href="#eng102">Học đại một bài</a>
-<p class="that-ra">Trường này bịa cho vui: không dạy thật, không thu tiền, không cấp bằng.</p>
 </div>
 </div>
 </header>
 <main>
-<section class="phim" aria-labelledby="phim">
-<h2 id="phim">Phim giới thiệu trường</h2>
-<p>55 giây, nói tiếng Anh, có phụ đề tiếng Việt.</p>
+<section class="phim" aria-label="Phim giới thiệu Yên Universilly">
 ${film("ngang", 1920, 1080)}
 ${film("doc", 1080, 1920)}
 </section>
@@ -142,8 +139,7 @@ ${term(3, "Văn phòng trường", "Tuyển sinh, bình duyệt, nghiên cứu, 
 </section>
 <section class="cuoi" aria-labelledby="cuoi-khoa">
 <h2 id="cuoi-khoa">Cuối khoá</h2>
-<p>Thi xong thì nhận bằng. Không thi cũng nhận được, vì bằng này là bằng đùa.</p>
-<div><a class="cua" href="/choi/yen-universilly/thi/">Thi cuối kỳ</a><a class="cua" href="/choi/yen-universilly/bang/">Bằng đùa Cử nhân Vô tri</a></div>
+<div><a class="cua" href="/choi/yen-universilly/thi/">Thi cuối kỳ</a><a class="cua" href="/choi/yen-universilly/bang/">Bằng Cử nhân Vô tri</a></div>
 </section>
 <section class="thu" aria-labelledby="thu-ngo">
 <h2 id="thu-ngo">Thư nhà trường</h2>
