@@ -57,6 +57,8 @@
     <button type="button" data-chon="quay" aria-pressed="false"><img src="/choi/chuyen-o-yen/nhom/quay.jpg" alt="" width="152" height="152"><b>Mấy bạn sau quầy</b><span></span></button>
   </div>
   <h2 class="dang" id="dang" tabindex="-1" hidden></h2>
+  <div class="ke" id="ke" hidden></div>
+  <script>document.documentElement.classList.add("hang")</script><!-- the rows come: do not show the long list first -->
 
   <ul class="videos">
     <li data-nhom="do" id="v-doan-coi"><a class="card" href="/choi/chuyen-o-yen/video/doan-coi.mp4" data-video="doan-coi"><img src="/choi/chuyen-o-yen/hinh/doan-coi.jpg" alt="" width="432" height="768" loading="lazy"><b>Đoán coi cái gì</b><span>29 giây</span></a>
@@ -301,7 +303,7 @@
       <div class="chu" hidden><p>Trong chậu cây còn một khúc viết chì vàng. “Lâu rồi hông đủ ba đứa.” Tờ giấy cũ được thêm một chữ: “Thứ bảy này. Chỗ cũ.” Gửi đi: “3 giờ nha.” Đã xem. “Đọc rồi… mà hông ai trả lời.”</p><p>3 giờ. “Lần này ba ly.” 3 giờ 30. 4 giờ. Đá tan hết. “Tụi nó kìa!” “…Hông phải.” “Chắc tụi nó bận.”</p><p>Vừa cầm tờ giấy lên thì gió tới. “Ê! Tờ giấy!” Một bàn tay với hụt. Bàn tay thứ hai cũng hụt. Bàn tay thứ ba chụp được. “Chụp được rồi!” “Trễ có một tiếng hà.”</p><p>“Ly tao tan hết đá rồi.” “Vẫn là ly mày mà.” Ba cái ly cụng nhau: keng, keng, keng.</p><p>Trên tờ giấy có thêm một dòng: “Thứ bảy sau nữa.” “Ba đứa luôn nha.” “Ừ. Ba ly.”</p></div></li>
   </template>
   <script>for (const hen of document.querySelectorAll("template[data-tu]")) if (Date.now() >= Date.parse(hen.dataset.tu)) document.querySelector(hen.dataset.vao).append(hen.content);</script>
-  <button class="dai" id="len" type="button" hidden>Chọn nhóm khác</button>
+  <button class="dai" id="len" type="button" hidden>Về mấy nhóm khác</button>
 
 <!-- lien-he --><nav class="lien-he" aria-label="Nhắn cho quán"><a href="https://www.facebook.com/DoanPTC" target="_blank" rel="noopener noreferrer" aria-label="Facebook của quán"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M14 8.5V6.6c0-.9.5-1.4 1.6-1.4H17V2h-2.6C11.4 2 10 3.7 10 6.2v2.3H7.5V12H10v10h4V12h2.7l.5-3.5Z"/></svg></a><a href="https://zalo.me/0775722586" target="_blank" rel="noopener noreferrer" aria-label="Zalo của quán"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M12 3C6.5 3 2 6.7 2 11.3c0 2.6 1.4 4.9 3.7 6.4L5 21.5l4.2-2c.9.2 1.8.3 2.8.3 5.5 0 10-3.8 10-8.4S17.5 3 12 3Zm-3.6 4.8h7.2v1.5l-4.7 4.9h4.8v1.7H8.2v-1.5l4.7-4.9H8.4Z"/></svg></a><a href="https://www.tiktok.com/@yencafeday" target="_blank" rel="noopener noreferrer" aria-label="TikTok của quán"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M16.5 2h-3.4v13.3a2.7 2.7 0 1 1-2-2.6V9.2a6.2 6.2 0 1 0 5.4 6.1V8.6a7.6 7.6 0 0 0 4.3 1.3V6.5a4.3 4.3 0 0 1-4.3-4.5Z"/></svg></a></nav><!-- /lien-he -->
 </main>
@@ -318,6 +320,6 @@
   </div>
 </dialog>
 <script type="module" src="/choi/chua-ai-chi/page.js"></script>
-<script type="module" src="/choi/chuyen-o-yen/nhom.js"></script>
+<script type="module" src="/choi/chuyen-o-yen/nhom.js" onerror="document.documentElement.classList.remove('hang')"></script>
 </body>
 </html>

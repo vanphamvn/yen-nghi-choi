@@ -12,7 +12,8 @@ const test = base.extend({
 const film = page => page.locator("#film");
 const time = page => film(page).evaluate(v => v.currentTime);
 const plays = page => expect.poll(() => film(page).evaluate(v => !v.paused && v.currentTime > .3 && v.videoWidth === 720 && v.videoHeight === 1280), { timeout: 15_000 }).toBe(true);
-const card = (page, id) => page.locator(`[data-video="${id}"]`);
+// the card on screen: a small one in the rows of the first view, or a large one in a group
+const card = (page, id) => page.locator(`:is([data-video="${id}"], [data-goi="${id}"]):visible`).first();
 
 for (const [width, height] of [[320, 640], [360, 800], [390, 844], [768, 1024], [844, 390], [1440, 900]]) {
   test(`${width}x${height}: list and player fit`, async ({ page }) => {
@@ -23,7 +24,8 @@ for (const [width, height] of [[320, 640], [360, 800], [390, 844], [768, 1024], 
       const box = n => n.getBoundingClientRect(), name = n => n.tagName + " " + n.textContent.slice(0, 30);
       return {
         wide: document.documentElement.scrollWidth - innerWidth,
-        outside: shown.filter(n => box(n).left < -1 || box(n).right > innerWidth + 1).map(name),
+        // the line of groups and the rows slide sideways, on purpose
+        outside: shown.filter(n => !n.closest("#nhom, #ke ul")).filter(n => box(n).left < -1 || box(n).right > innerWidth + 1).map(name),
         small: shown.filter(n => n.matches("a,button,summary") && (box(n).height < 43.5 || box(n).width < 43.5)).map(name),
         tiny: shown.filter(n => parseFloat(getComputedStyle(n).fontSize) < 14).map(name)
       };
@@ -46,13 +48,14 @@ for (const [width, height] of [[320, 640], [360, 800], [390, 844], [768, 1024], 
 test("every video plays, in order, and the last one leads back to the first", async ({ page }) => {
   await page.goto(PAGE);
   const ids = await page.locator("[data-video]").evaluateAll(all => all.map(a => a.dataset.video));
+  await page.goto(PAGE + "?all#" + ids[0]); // from a link to a story, "Coi tiếp" goes through all of them
+  await film(page).evaluate(v => v.play());
   test.setTimeout(30_000 + ids.length * 3_000); // one test plays them all; plays() still gives each video 15 seconds
-  await card(page, ids[0]).click();
   for (const [n, id] of ids.entries()) {
     await plays(page);
     expect(new URL(page.url()).hash).toBe("#" + id);
     expect(await film(page).evaluate(v => v.src)).toContain(id + ".mp4");
-    const [title, secs] = await card(page, id).evaluate(a => [a.querySelector("b").textContent, parseInt(a.querySelector("span").textContent)]);
+    const [title, secs] = await page.locator(`[data-video="${id}"]`).evaluate(a => [a.querySelector("b").textContent, parseInt(a.querySelector("span").textContent)]);
     await expect(page.locator("#ten")).toHaveText(title);
     expect(Math.abs(await film(page).evaluate(v => v.duration) - secs)).toBeLessThan(1);
     await page.locator("#next").click();
@@ -124,6 +127,7 @@ test("a group shows only its stories, the next one stays in it, and a reload kee
   await expect(shown).toHaveCount(12);
   await expect(page.locator("#dang")).toHaveText("12 cung: 12 chuyện");
   await expect(page.locator('[data-chon="cung"]')).toHaveAttribute("aria-pressed", "true");
+  await expect(page.locator('[data-chon="cung"]')).toBeInViewport({ ratio: .95 });
   await card(page, "song-ngu-tuong-tuong").click(); await plays(page);
   await page.locator("#next").click(); // the last one leads to the first of the group
   await expect(page.locator("#ten")).toHaveText("Thiên Bình chọn chỗ");
@@ -133,8 +137,40 @@ test("a group shows only its stories, the next one stays in it, and a reload kee
   await page.reload();
   await expect(shown).toHaveCount(12);
   await page.locator('[data-chon=""]').click();
-  await expect(shown).toHaveCount(await page.locator("[data-video]").count());
+  await expect(shown).toHaveCount(0);
+  await expect(page.locator("#ke")).toBeVisible();
   expect(new URL(page.url()).hash).toBe("");
+});
+
+for (const [width, height, most] of [[320, 640, 7], [390, 844, 6], [768, 1024, 6], [1440, 900, 7]]) test(`${width}x${height}: the first view has a row for every group and is ${most} screens at most`, async ({ page }) => {
+  await page.setViewportSize({ width, height });
+  await page.goto(PAGE);
+  const rows = page.locator("#ke section");
+  await expect(rows).toHaveCount(await page.locator("[data-chon]").count() - 1);
+  expect(await page.evaluate(() => document.documentElement.scrollHeight / innerHeight)).toBeLessThan(most);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBe(0);
+  // on a phone a part of the next card shows that the row slides; on a laptop the row is full
+  const cut = await rows.nth(1).evaluate(row => [...row.querySelectorAll("li")].filter(li => li.offsetParent && li.getBoundingClientRect().left < innerWidth - 4 && li.getBoundingClientRect().right > innerWidth + 1).length);
+  expect(cut).toBe(width < 1000 ? 1 : 0);
+});
+
+test("a row opens its story, stays in its group, and gives the focus back; Back leads from a group to the same place", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto(PAGE);
+  const row = page.locator("#ke section", { has: page.locator('[data-het="do"]') });
+  await row.scrollIntoViewIfNeeded();
+  await row.locator("[data-goi]").last().click(); await plays(page);
+  await page.locator("#next").click(); // the last one of the group leads to its first
+  await expect(page.locator("#ten")).toHaveText(await row.locator("[data-goi] b").first().textContent());
+  await page.locator("#close").click(); await expect(page.locator("#player")).toBeHidden();
+  await expect(row.locator("[data-goi]").last()).toBeFocused();
+  const before = await page.evaluate(() => scrollY);
+  await page.locator('[data-het="do"]').click();
+  await expect(page.locator(".videos > li:visible")).toHaveCount(5);
+  await page.goBack();
+  await expect(page.locator("#ke")).toBeVisible();
+  await expect.poll(() => page.evaluate(() => scrollY)).toBeGreaterThan(before - 60);
+  expect(await page.evaluate(() => scrollY)).toBeLessThan(before + 60);
 });
 
 test("every group fits, at every size", async ({ page }) => {
@@ -146,7 +182,7 @@ test("every group fits, at every size", async ({ page }) => {
       expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBe(0);
       expect(await tile.evaluate(n => n.scrollWidth <= n.clientWidth && n.scrollHeight <= n.clientHeight + 1)).toBe(true);
       const [n, told] = await page.evaluate(() => [[...document.querySelectorAll(".videos > li")].filter(li => li.offsetParent).length, document.querySelector('[data-chon][aria-pressed="true"] span').textContent]);
-      expect(told).toBe(n + " chuyện");
+      if (await tile.getAttribute("data-chon")) expect(told).toBe(n + " chuyện"); else expect(n).toBe(0);
     }
   }
 });
@@ -174,7 +210,7 @@ test("the end marks the next story; it goes on by itself only when the box is ti
   await expect(page.locator("#ten")).toHaveText("Né nắng");
   await page.locator("#lien-tuc").check();
   await film(page).evaluate(v => v.play()); await expect(page.locator("#next")).not.toHaveClass(/het/); await toEnd(page);
-  await expect(page.locator("#ten")).toHaveText("Gọi nước", { timeout: 10_000 });
+  await expect(page.locator("#ten")).toHaveText("Chụp giùm tao tấm", { timeout: 10_000 }); // the next one of the row it was opened from
   await plays(page);
   // closing in the pause between two stories ends it
   await toEnd(page); await expect(page.locator("#next")).toHaveClass(/het/);
@@ -230,6 +266,13 @@ test("without scripts a story's own address still plays it, and the group button
   await context.close();
 });
 
+test("when the script of the rows cannot load, the plain list is there", async ({ page }) => {
+  await page.route("**/nhom.js", route => route.abort());
+  await page.goto(PAGE);
+  await expect(page.locator(".videos > li:visible").first()).toBeVisible();
+  await page.locator('[data-video="goi-nuoc"]').click(); await plays(page);
+});
+
 test("without scripts a card is a plain link to its video", async ({ browser, baseURL }) => {
   const context = await browser.newContext({ baseURL, javaScriptEnabled: false }), page = await context.newPage();
   await page.goto(PAGE);
@@ -244,7 +287,7 @@ for (const [when, shown] of [["2027-01-03T23:59:00+07:00", false], ["2027-01-04T
   await page.clock.setFixedTime(new Date(when));
   await page.goto(PAGE + "#giay-lot-ly"); // a link to a story that is not shown yet leads to the list
   if (!shown) {
-    await expect(page.locator("#dang")).toHaveText(/^Tất cả/);
+    await expect(page.locator("#ke")).toBeVisible();
     await expect(page.locator("#player")).toBeHidden();
     await expect(page.locator('[data-chon="gio"], [data-chon="viet"], [data-chon="bay"], [data-video="giay-lot-ly"], [data-video="thu-bay-nay"]')).toHaveCount(0);
     return;
