@@ -140,7 +140,7 @@ h1{margin:0;font-family:var(--serif);font-weight:900;font-variation-settings:'op
 @keyframes roll{to{transform:translateX(-50%)}}
 
 /* ── where the café is, and the ways in */
-.info{display:grid;justify-items:center;gap:clamp(10px,2vh,20px);text-align:center}
+.info{padding-bottom:10px;display:grid;justify-items:center;gap:clamp(10px,2vh,20px);text-align:center}
 .when{margin:0;font:italic 400 clamp(16px,2.2vh,22px)/1.3 var(--serif)}
 .when b{font-style:normal;font-weight:600}
 .cta{display:inline-flex;align-items:center;gap:.7em;min-height:58px;padding:.7em 1.5em .7em 1.1em;border-radius:999px;background:var(--black);color:#f6f0e0;text-decoration:none;font-weight:700;font-size:clamp(17px,2.3vh,21px);box-shadow:0 10px 22px rgba(30,20,18,.3);transition:transform .2s ease-out,box-shadow .2s ease-out,background-color 1.4s,color 1.4s}
@@ -148,15 +148,12 @@ h1{margin:0;font-family:var(--serif);font-weight:900;font-variation-settings:'op
 .cta:active{transform:translateY(1px)}
 .dusk .cta{background:#f6e7c8;color:#201316}
 .cta svg{width:28px;height:28px;flex:none}
-.ways{display:grid;justify-items:center;gap:12px}
+.ways{display:grid;gap:12px}.ways > *{justify-content:center}.ways .letter{justify-self:center;margin-top:4px}
 .play{display:inline-flex;align-items:center;gap:.7em;min-height:52px;padding:.55em 1.4em;border:1.5px solid currentColor;border-radius:999px;text-decoration:none;font-weight:700;font-size:17px;transition:background-color .2s,color .2s}
 .play svg{width:22px;height:22px;flex:none}
 .play:hover{background:var(--ink);color:var(--wall)}
 .letter{display:inline-flex;align-items:center;min-height:44px;padding:0 .4em;font-size:16px;font-weight:600;text-underline-offset:.3em}
-.map{display:inline-flex;align-items:center;gap:.6em;flex:none;min-height:48px;padding:.4em 1.2em .4em .9em;border-radius:999px;background:var(--burg);color:#f6ecd9;font-size:16px;font-weight:700;line-height:1.2;text-decoration:none;box-shadow:0 6px 14px rgba(40,18,20,.22);transition:background-color .2s}
-.map:hover{background:var(--red)}
-.map svg{width:17px;height:22px;flex:none}
-.dusk .map{background:#f6e7c8;color:#201316}.dusk .map:hover{background:#fff}
+.map svg{height:24px}.map path{fill:var(--burg)}.map circle{fill:var(--wall)}:is(.dusk .map,.map:hover) path{fill:#e9b44c}
 .cta i{font-style:normal;transition:transform .2s}.cta:hover i{transform:translateX(4px)}
 .soft{margin:0;font:italic 400 clamp(15px,2vh,18px)/1.35 var(--serif);text-wrap:balance}
 
@@ -178,17 +175,19 @@ h1{margin:0;font-family:var(--serif);font-weight:900;font-variation-settings:'op
 
 /* ── wide screens: the words on the left, the door on the right */
 @media (min-width:700px) and (min-aspect-ratio:11/10){
-  .wall{grid-template-rows:auto 1fr;padding-bottom:calc(84px + env(safe-area-inset-bottom))}
-  .mid{grid-template-columns:minmax(0,1.25fr) minmax(270px,.75fr);align-items:center;justify-items:start;column-gap:clamp(24px,5vw,90px)}
-  h1{font-size:clamp(60px,min(12.8vw,21vh),280px);text-align:left;grid-row:1;margin-bottom:4vh}
+  .wall{grid-template-columns:minmax(0,1.25fr) minmax(270px,.75fr);grid-template-rows:auto 1fr;column-gap:clamp(24px,5vw,90px);padding-bottom:calc(112px + env(safe-area-inset-bottom))}
+  .top{grid-area:1/1;justify-content:start}.mid{display:contents}
+  h1{font-size:clamp(60px,min(12.8vw,21vh),280px);text-align:left;grid-area:2/1;align-self:center}
   h1{white-space:nowrap}.ln:nth-child(-n+2){display:inline-block}.ln:first-child{margin-right:.2em}
-  .sign{width:clamp(160px,26vh,300px)}.top{justify-content:start}
-  .info{min-width:0}.soft{max-width:30ch}.ways{justify-items:start}.letter{padding-left:0}
-  .info{grid-row:1;grid-column:2;justify-items:start;text-align:left}
+  .sign{width:clamp(160px,26vh,300px)}
+  .info{min-width:0;padding-bottom:0}.soft{max-width:30ch}.ways > *{justify-content:flex-start}.ways .letter{justify-self:start;padding-left:0}
+  .info{grid-area:1/2/3/3;align-self:center;justify-items:start;text-align:left}
   .tape{position:absolute;left:0;bottom:calc(74px + env(safe-area-inset-bottom));margin:0 0 0 -9vw;z-index:-1}
 }
+/* a short laptop window: the tape lies lower, clear of the last button */
+@media (min-width:700px) and (min-aspect-ratio:11/10) and (max-height:700px){.tape{bottom:calc(30px + env(safe-area-inset-bottom))}}
 /* a phone held sideways: no room for the tape to float over the bottom, so it follows the content */
-@media (min-width:700px) and (min-aspect-ratio:11/10) and (max-height:520px){.tape{position:relative;left:auto;bottom:auto;margin:30px 0 0;z-index:auto}}
+@media (min-width:700px) and (min-aspect-ratio:11/10) and (max-height:520px){.wall{padding-bottom:48px}.tape{grid-area:3/1/4/3;position:relative;left:auto;bottom:auto;margin:30px 0 0;z-index:auto}}
 @media (max-height:620px) and (max-width:699px){h1{font-size:clamp(46px,min(19vw,11.5vh),120px)}.cta{min-height:50px}}
 
 @media (prefers-reduced-motion:reduce){
@@ -238,8 +237,8 @@ h1{margin:0;font-family:var(--serif);font-weight:900;font-variation-settings:'op
           Chuyện ở Yên
         </a>
         <a class="letter" href="tel:+84775722586" aria-label="Gọi quán: 0775 722 586">0775 722 586</a>
-        <a class="map" href="https://maps.app.goo.gl/ikdsGnpXakZt47of8" target="_blank" rel="noopener noreferrer">
-          <svg viewBox="0 0 22 28" aria-hidden="true"><path d="M11 1C5.5 1 1 5.4 1 10.9 1 18 11 27 11 27s10-9 10-16.1C21 5.4 16.5 1 11 1Z" fill="#e9b44c"/><circle cx="11" cy="10.8" r="3.8" fill="#6a2028"/></svg>
+        <a class="play map" href="https://maps.app.goo.gl/ikdsGnpXakZt47of8" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 22 28" aria-hidden="true"><path d="M11 1C5.5 1 1 5.4 1 10.9 1 18 11 27 11 27s10-9 10-16.1C21 5.4 16.5 1 11 1Z"/><circle cx="11" cy="10.8" r="3.8"/></svg>
           Đường tới quán
         </a>
       </div>
