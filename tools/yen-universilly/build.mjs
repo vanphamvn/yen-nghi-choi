@@ -75,6 +75,9 @@ ${pair(lecture.say[last], ' class="chot"')}
 </details>`;
 }
 
+// The trailer twice, wide and tall. The css shows the one that fits the screen; nothing loads before somebody presses play.
+const film = (name, width, height) => `<video class="${name}" controls playsinline preload="none" width="${width}" height="${height}" poster="/choi/yen-universilly/phim/yu000-${name}.jpg" src="/choi/yen-universilly/phim/yu000-${name}.mp4" aria-label="Phim giới thiệu Yên Universilly"></video>`;
+
 const term = (no, title, name, list) => `<section class="hoc-ky" aria-labelledby="ky-${no}">
 <h3 id="ky-${no}">${title} <small>${name}</small></h3>
 ${list.map(l => row(l, ALL.indexOf(l))).join("\n")}
@@ -116,6 +119,12 @@ ${crest}
 </div>
 </header>
 <main>
+<section class="phim" aria-labelledby="phim">
+<h2 id="phim">Phim giới thiệu trường</h2>
+<p>55 giây, nói tiếng Anh, có phụ đề tiếng Việt.</p>
+${film("ngang", 1920, 1080)}
+${film("doc", 1080, 1920)}
+</section>
 <section class="muc-luc" aria-labelledby="bai-giang">
 <h2 id="bai-giang">Bài giảng</h2>
 <div class="khoa" id="khoa" role="group" aria-label="Chọn khoa" hidden>

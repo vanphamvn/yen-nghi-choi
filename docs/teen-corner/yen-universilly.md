@@ -10,6 +10,9 @@ Online since 29 December 2026. The same day the owner asked for the card in Góc
 2. `node tools/yen-universilly/build.mjs` writes `choi/yen-universilly/index.html`. Do not edit that file by hand.
 3. `node --test tests/yen-universilly.test.mjs` and `playwright test -c playwright.yen-universilly.config.mjs`.
 
+## The trailer
+YU000, 55 seconds, online since 29 December 2026 (owner). `choi/yen-universilly/phim/` has it twice: `yu000-ngang` (wide, 1920 x 1080) and `yu000-doc` (tall, 720 x 1280), each with a cover. The css shows the one that fits; nothing loads before somebody presses play. The season's music waits while it plays.
+
 ## Rules
 - Keep "Một ngu trường học đại." exactly as it is.
 - The page is the family edition. No swear words; ENG101 and ENG107 use the clean versions.
@@ -25,4 +28,4 @@ The Vietnamese under each line and the faculty names, the board drawings, the pr
 Blackboard green, parchment and brass, with an old textbook serif (Old Standard TT), as the bible asks. This differs from the comic look of the rest of `/choi/` in `DESIGN.md`.
 
 ## Not in this version
-The final exam and the joke certificate have their own pages: `yen-universilly-thi.md`. Not made: videos, sound, questions from viewers (OFC001) and the adult editions.
+The final exam and the joke certificate have their own pages: `yen-universilly-thi.md`. Not made: videos of the lectures, questions from viewers (OFC001) and the adult editions.
