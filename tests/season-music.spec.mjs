@@ -16,22 +16,25 @@ test.beforeEach(async ({ page }) => {
 });
 test.afterEach(({ page }) => { expect(page.problems).toEqual([]); });
 
+const SCHOOL = "/choi/yen-universilly/", EXAM = SCHOOL + "thi/", PAPER = SCHOOL + "bang/";
+const link = href => `main a[href="${href}"]`;
+
 test("the same music plays on over three pages, and back again", async ({ page }) => {
-  await page.goto("/choi/?theme=noel");
+  await page.goto(SCHOOL + "?theme=noel");
   await page.locator(".season-music").click();
-  await page.locator('a[href="/choi/chuyen-o-yen/"]').first().click();
+  await page.locator(link(EXAM)).click();
   await expect(top(page).locator(".season-music")).toHaveText("Tắt nhạc");
-  await expect.poll(() => path(page)).toBe("/choi/chuyen-o-yen/");
-  await expect(page).toHaveTitle(/Chuyện ở Yên/);
+  await expect.poll(() => path(page)).toBe(EXAM);
+  await expect(page).toHaveTitle(/Thi cuối kỳ/);
   await top(page).locator(".top .back").click();
-  await expect.poll(() => path(page)).toBe("/choi/");
-  await top(page).locator('a[href="/choi/chua-ai-chi/"]').first().click();
-  await expect.poll(() => path(page)).toBe("/choi/chua-ai-chi/");
+  await expect.poll(() => path(page)).toBe(SCHOOL);
+  await top(page).locator(link(PAPER)).click();
+  await expect.poll(() => path(page)).toBe(PAPER);
   const [[state, time], ...more] = await player(page);
   expect([state, more]).toEqual(["running", []]);
   await page.waitForTimeout(300);
   expect((await player(page))[0][1]).toBeGreaterThan(time);
-  for (const at of ["/choi/", "/choi/chuyen-o-yen/"]) { await back(page); await expect.poll(() => path(page)).toBe(at); await expect(top(page).locator(".season-music")).toHaveText("Tắt nhạc"); }
+  for (const at of [SCHOOL, EXAM]) { await back(page); await expect.poll(() => path(page)).toBe(at); await expect(top(page).locator(".season-music")).toHaveText("Tắt nhạc"); }
   await back(page);
   await expect(page.locator("iframe.season-page")).toHaveCount(0);
   await expect(page.locator(".season-music")).toHaveText("Tắt nhạc");
@@ -43,34 +46,34 @@ test("the same music plays on over three pages, and back again", async ({ page }
 });
 
 test("turned off on a later page, it stops, and links go back to normal", async ({ page }) => {
-  await page.goto("/choi/?theme=nam-moi");
+  await page.goto(SCHOOL + "?theme=nam-moi");
   await page.locator(".season-music").click();
-  await page.locator('a[href="/choi/chuyen-o-yen/"]').first().click();
+  await page.locator(link(EXAM)).click();
   await top(page).locator(".season-music").click();
   await expect(top(page).locator(".season-music")).toHaveText("Bật nhạc");
   await expect.poll(async () => (await player(page))[0][0]).toBe("closed");
   await top(page).locator(".top .back").click();
-  await expect(page).toHaveURL(/\/choi\/$/);
+  await expect(page).toHaveURL(/yen-universilly\/$/);
   await expect(page.locator("iframe.season-page")).toHaveCount(0);
   await expect(page.locator("h1")).toBeVisible();
 });
 
 test("reloading a page on top shows that page, and back still works", async ({ page }) => {
-  await page.goto("/choi/?theme=noel");
+  await page.goto(SCHOOL + "?theme=noel");
   await page.locator(".season-music").click();
-  await page.locator('a[href="/choi/chuyen-o-yen/"]').first().click();
-  await expect.poll(() => path(page)).toBe("/choi/chuyen-o-yen/");
-  await expect(page).toHaveTitle(/Chuyện ở Yên/);
+  await page.locator(link(EXAM)).click();
+  await expect.poll(() => path(page)).toBe(EXAM);
+  await expect(page).toHaveTitle(/Thi cuối kỳ/);
   await page.reload();
   await expect(page.locator("iframe.season-page")).toHaveCount(0);
-  await expect(page.locator("h1")).toHaveText("Chuyện ở Yên");
+  await expect(page.locator("h1")).toHaveText("Thi cuối kỳ");
   await back(page);
-  await expect.poll(() => path(page)).toBe("/choi/");
-  await expect(page.locator("h1")).toHaveAttribute("aria-label", "Góc chơi");
+  await expect.poll(() => path(page)).toBe(SCHOOL);
+  await expect(page.locator("h1")).toHaveText("Yên Universilly");
 });
 
 test("the music rests during the invitation, and links work as before without music", async ({ page }) => {
-  await page.goto("/choi/?theme=noel");
+  await page.goto(SCHOOL + "?theme=noel");
   await page.locator(".season-music").click();
   // no page links to the invitation since 2026-12-29, but its address still works: the test brings its own link
   await page.evaluate(() => { const a = document.createElement("a"); a.href = "/soon/"; a.textContent = "soon"; document.querySelector(".page > .top").append(a); });
@@ -79,8 +82,8 @@ test("the music rests during the invitation, and links work as before without mu
   await back(page);
   await expect.poll(async () => (await player(page))[0][0]).toBe("running");
   await page.locator(".season-music").click();
-  await page.locator('a[href="/choi/chua-ai-chi/"]').first().click();
-  await expect(page).toHaveURL(/chua-ai-chi/);
+  await page.locator(link(EXAM)).click();
+  await expect(page).toHaveURL(/\/thi\/$/);
   await expect(page.locator("iframe.season-page")).toHaveCount(0);
 });
 
@@ -109,14 +112,27 @@ test("the way to the café stands next to the address, and the last button is cl
   }
 });
 
-test("a link to the homepage stops the music, because nothing there could", async ({ page }) => {
-  await page.goto("/choi/?theme=nam-moi");
+// owner, 2026-12-29: these four pages have the lights, but no button for the season or the music
+const BARE = ["/", "/choi/", "/choi/chuyen-o-yen/", "/choi/chua-ai-chi/"];
+
+for (const theme of ["noel", "nam-moi"]) test(`${theme}: Góc chơi and its video pages have the lights and no season or music button`, async ({ page }) => {
+  for (const [width, height] of [[320, 640], [390, 844], [1366, 650]]) for (const at of BARE.slice(1)) {
+    await page.setViewportSize({ width, height });
+    await page.goto(at + "?theme=" + theme);
+    await expect(page.locator(".season-lights")).toBeVisible();
+    await expect(page.locator(".season-btn,.season-music")).toHaveCount(0);
+    expect(await page.evaluate(() => [document.documentElement.scrollWidth - innerWidth, typeof window.YenMusic])).toEqual([0, "undefined"]);
+  }
+});
+
+for (const target of BARE) test(`a link to ${target} stops the music, because nothing there could`, async ({ page }) => {
+  await page.goto(SCHOOL + "?theme=nam-moi");
   await page.locator(".season-music").click();
-  await page.locator('a[href="/choi/chuyen-o-yen/"]').first().click();
+  await page.locator(link(EXAM)).click();
   await expect(top(page).locator(".season-music")).toHaveText("Tắt nhạc");
-  await top(page).locator("body").evaluate(body => { const a = document.createElement("a"); a.href = "/"; a.id = "home-link"; a.textContent = "home"; a.style.cssText = "position:fixed;z-index:99;top:0;left:0"; body.append(a); });
-  await top(page).locator("#home-link").click();
-  await expect.poll(() => path(page)).toBe("/");
+  await top(page).locator("body").evaluate((body, href) => { const a = document.createElement("a"); a.href = href; a.id = "way-out"; a.textContent = "out"; a.style.cssText = "position:fixed;z-index:99;top:0;left:0"; body.append(a); }, target);
+  await top(page).locator("#way-out").click();
+  await expect.poll(() => path(page)).toBe(target);
   await expect(page.locator("iframe.season-page")).toHaveCount(0);
-  await expect(page.locator("#words")).toBeVisible();
+  await expect(page.locator("h1").first()).toBeVisible();
 });

@@ -6,13 +6,6 @@ const cardOf = id => cards.find(card => card.dataset.video === id);
 let opener = null;
 const asked = () => cardOf(location.hash.slice(1));
 
-// the season's music box stops while a video is open (this page may itself lie in the music's frame, see /season/music.js)
-const hush = is => {
-  let music = window.YenMusic && window.YenMusic.player;
-  try { music = music || window.parent.YenMusic.player; } catch { /* no music on this page */ }
-  if (music) music.quiet(is);
-};
-
 function show(card, play) {
   const name = card.querySelector("b").textContent;
   // the next one of those the list shows: /choi/chuyen-o-yen/ can show one group only
@@ -28,7 +21,6 @@ function show(card, play) {
   film.src = card.href;
   if (!player.open) player.showModal();
   player.scrollTop = 0;
-  hush(true);
   if (play) film.play().catch(() => { /* the browser wants a tap on its own play button */ });
 }
 function hide() {
@@ -36,7 +28,6 @@ function hide() {
   film.removeAttribute("src"); // also stops the download
   film.load();
   if (player.open) player.close();
-  hush(false);
   if (opener) opener.focus({ preventScroll: true }); // Safari does not give the focus back to a link by itself
   opener = null;
 }

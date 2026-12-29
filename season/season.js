@@ -2,13 +2,13 @@
 // Noel from 1 to 25 December, New Year from 26 December to 6 January, nothing the rest of the year.
 // Load it in <head> without defer: <html data-season> is set before the first paint, so nothing jumps.
 // data-page="home": the homepage draws its own, bigger version. data-page="soon": only until the envelope opens.
-// data-switch="none": the page has the season without the button that turns it off.
+// data-switch="none": the page has the season without the button that turns it off. data-music="none": no music button either; then name the page in music.js, at "ours".
 // Nothing is stored or sent. /…?theme=noel and /…?theme=nam-moi show a theme on any day.
 (() => {
   'use strict';
   const seasonOf = (d) => { const m = d.getMonth(), day = d.getDate(); return m === 11 ? (day < 26 ? 'noel' : 'nam-moi') : m === 0 && day <= 6 ? 'nam-moi' : ''; };
   const now = new Date(), asked = new URLSearchParams(location.search).get('theme');
-  const theme = ['noel', 'nam-moi'].includes(asked) ? asked : seasonOf(now), page = document.currentScript.dataset.page || '', bare = document.currentScript.dataset.switch === 'none';
+  const theme = ['noel', 'nam-moi'].includes(asked) ? asked : seasonOf(now), page = document.currentScript.dataset.page || '', { dataset } = document.currentScript, bare = dataset.switch === 'none', silent = page === 'soon' || dataset.music === 'none';
   window.YenSeason = { theme, year: now.getFullYear() + (now.getMonth() > 5 ? 1 : 0) };
   // music.js can show another page on top of this one; after a reload there, "back" must load the right page again
   const own = location.pathname;
@@ -41,7 +41,7 @@
     if (home) { if (!bare) home.after(btn); if (noel) { const orn = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); orn.setAttribute('viewBox', '0 0 64 52'); orn.setAttribute('aria-hidden', 'true'); orn.setAttribute('class', 'season-orn'); orn.innerHTML = baubles; home.append(orn); } }
     else if (!bare) document.body.append(btn);
 
-    if (page !== 'soon') music();
+    if (!silent) music();
     // the invitation is its own little film: the season is only on the envelope, and leaves when it opens
     if (env) { const seen = new MutationObserver(() => { if (env.classList.contains('closed')) return; seen.disconnect(); [lights, btn].forEach((el) => el.remove()); delete root.dataset.season; }); seen.observe(env, { attributes: true, attributeFilter: ['class'] }); }
   };

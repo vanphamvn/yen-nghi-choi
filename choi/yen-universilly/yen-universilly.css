@@ -160,6 +160,7 @@ footer :focus-visible{outline-color:#fff}
 @media (min-width:900px){
   .mat:has(.phim){grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);align-items:center;gap:56px}
   .chao h1{font-size:clamp(76px,9.2vw,128px)}
+  .huy{width:clamp(62px,7vw,104px)}
   main{padding-top:58px}
   .tua{padding:24px 14px 18px}
   /* the photo stays beside the lecture while it is read */

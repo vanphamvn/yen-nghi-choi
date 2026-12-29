@@ -115,28 +115,6 @@ test("a video that cannot load says so and shows its words", async ({ page }) =>
   await expect(page.locator("#words")).toContainText("Ê, cho mượn");
 });
 
-test("the season's music stops while a video is open", async ({ page }) => {
-  await page.goto(PAGE + "?theme=noel");
-  await page.locator(".season-music").click();
-  await page.evaluate(() => { const p = window.YenMusic.player, q = p.quiet; window.said = []; p.quiet = is => { window.said.push(is); q(is); }; });
-  await card(page, "noi-com").click(); await plays(page);
-  expect(await page.evaluate(() => window.said)).toEqual([true]);
-  await page.locator("#close").click();
-  await expect.poll(() => page.evaluate(() => window.said.at(-1))).toBe(false);
-});
-
-test("the music of the page before stops too, when this page lies in its frame", async ({ page }) => {
-  await page.goto("/choi/?theme=noel");
-  await page.locator(".season-music").click();
-  await page.evaluate(() => { const p = window.YenMusic.player, q = p.quiet; window.said = []; p.quiet = is => { window.said.push(is); q(is); }; });
-  await page.locator('a[href="/choi/chua-ai-chi/"]').click();
-  const inner = page.frameLocator("iframe.season-page");
-  await inner.locator('[data-video="dut-nut"]').click();
-  await expect.poll(() => page.evaluate(() => window.said.at(-1))).toBe(true);
-  await inner.locator("#close").click();
-  await expect.poll(() => page.evaluate(() => window.said.at(-1))).toBe(false);
-});
-
 test("without scripts a card is a plain link to its video", async ({ browser, baseURL }) => {
   const context = await browser.newContext({ baseURL, javaScriptEnabled: false }), page = await context.newPage();
   await page.goto(PAGE);
