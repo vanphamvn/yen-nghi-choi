@@ -25,4 +25,4 @@ The Vietnamese under each line and the faculty names, the board drawings, the pr
 Blackboard green, parchment and brass, with an old textbook serif (Old Standard TT), as the bible asks. This differs from the comic look of the rest of `/choi/` in `DESIGN.md`.
 
 ## Not in this version
-Videos, sound, the final exam, the certificate, questions from viewers (OFC001) and the adult editions.
+The final exam and the joke certificate have their own pages: `yen-universilly-thi.md`. Not made: videos, sound, questions from viewers (OFC001) and the adult editions.
