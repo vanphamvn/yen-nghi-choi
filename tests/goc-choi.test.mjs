@@ -86,7 +86,7 @@ test("the cards do not move on hover: they would slip away from a pointer on the
 // ── the groups. The list is written out, so a card that is lost, moved or reworded shows up.
 // Until 2026-12-27 there were four groups with all the games: docs/OFFLINE.md
 const GROUPS = {
-  "coi-thoi": ["Lười, coi thôi", [
+  "Coi gì đây": ["", [
     ["/choi/chuyen-o-yen/", "Chuyện ở Yên", "Đẩy nhầm cửa, né nắng, máy còn 4% pin. Chuyện nhỏ xíu mà ai cũng dính."],
     ["/choi/chua-ai-chi/", "Chưa ai chỉ hả?", "Nấu cơm, đơm nút áo, đi chợ lần đầu. Ai cũng tưởng mình biết rồi, nên không ai chỉ."],
     ["/choi/yen-universilly/", "Yên Universilly", "Vô học đại đi. Không học cũng đậu."]]],
@@ -95,12 +95,11 @@ const text = html => html.replace(/<[^>]+>/g, "").trim();
 const cardsIn = html => [...html.matchAll(/<a class="card[^"]*" href="([^"]+)">(.*?)<\/a>/gs)].map(([, href, inside]) => { const [, title, words] = inside.match(/<b[^>]*>(.*?)<\/b><span>(.*?)<\/span>$/s); return [href, text(title), text(words)]; });
 
 test("every card is in exactly one group, with its link and words, and none is lost", () => {
-  const sections = [...hub.matchAll(/<section class="nhom" aria-labelledby="([^"]+)">(.*?)<\/section>/gs)];
+  const sections = [...hub.matchAll(/<section class="nhom" aria-label="([^"]+)">(.*?)<\/section>/gs)];
   assert.deepEqual(sections.map(([, id]) => id), Object.keys(GROUPS));
   for (const [, id, inside] of sections) {
-    const [name, cards] = GROUPS[id];
-    assert.ok(inside.includes(`<h2 id="${id}" tabindex="-1">${name}</h2>`), id);
-    assert.deepEqual(cardsIn(inside), cards, name);
+    const [, cards] = GROUPS[id];
+    assert.deepEqual(cardsIn(inside), cards, id);
   }
   const all = cardsIn(hub).map(([href]) => href);
   assert.equal(all.length, 3, "no card outside a group");
@@ -121,4 +120,10 @@ test("no two cards look alike, and the two kinds of videos say which kind they a
   assert.deepEqual(cards.map(([, , kind]) => kind), ["Video ngắn", "Video chỉ cách làm", undefined]); // the flyer needs none (owner)
   for (const [, look] of cards) assert.ok(hub.includes(`\n.${look}{`), look);
   for (const [, file] of hub.matchAll(/src="(\/choi\/hinh\/[^"]+)"/g)) assert.ok(statSync(new URL(".." + file, import.meta.url)).size < 40_000, file);
+});
+
+test("the title is Góc, the café's sign, chơi; the sign leads home and there is no second logo", () => {
+  assert.match(hub, /<h1 aria-label="Góc Yên chơi"><span[^>]*>Góc<\/span><a class="home" href="\/"[^>]*><span class="logo"><\/span><\/a><span[^>]*>chơi<\/span><\/h1>/);
+  assert.equal(hub.match(/class="logo"/g).length, 1);
+  assert.doesNotMatch(hub, /Lười, coi thôi/);
 });

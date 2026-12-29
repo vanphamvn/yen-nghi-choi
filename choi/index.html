@@ -17,14 +17,21 @@
 <style>
 /* Only the videos and the made-up school are online since 2026-12-27. The games, their groups and their cards: docs/OFFLINE.md
    Every kind of content has a card of its own (owner, 2026-12-29): .phim is a phone that plays clips, .bay a sheet that shows how, .to a street flyer. */
-.nhom{margin-top:12px}
-.nhom h2{margin:0;font-size:clamp(25px,7.4vw,38px);scroll-margin-top:12px}
 .page{padding-bottom:calc(34px + env(safe-area-inset-bottom));padding-left:max(12px,env(safe-area-inset-left));padding-right:max(12px,env(safe-area-inset-right))}
 .page > *{max-width:1160px}
 .sky{position:absolute;z-index:-1;inset:0 0 auto;height:300px;max-width:none;pointer-events:none;background:linear-gradient(#2aa3ff,#8fd0ff 45%,#fff)}
 .sky::after{content:"";position:absolute;inset:0;background:radial-gradient(#fff 30%,transparent 33%) 0 0/12px 12px,radial-gradient(#fff 30%,transparent 33%) 6px 6px/12px 12px;-webkit-mask:linear-gradient(#000 20%,transparent);mask:linear-gradient(#000 20%,transparent)}
-h1{font-size:min(20vw,150px);line-height:.98}
-.games{display:grid;gap:26px;margin:16px 0 0;padding:0;list-style:""}
+/* the title: the café's red sign hangs between the two words, and leads home (owner, 2026-12-29). Everything is measured in letters */
+.page > .top{display:block;margin-bottom:6px}
+h1{display:flex;align-items:center;gap:.2em;width:max-content;max-width:100%;padding:.12em .06em .16em;font-size:min(13.7vw,136px);line-height:1;white-space:nowrap}
+h1 .home{position:relative;flex:none;min-height:44px;margin-top:.1em;padding:.05em .08em;border:max(3px,.045em) solid var(--ink);background:var(--plaque);box-shadow:.075em .075em 0 var(--shout);transform:rotate(-3deg)}
+h1 .home .logo{width:1.86em;background:#fff}
+/* the two cords it hangs on */
+h1 .home::before,h1 .home::after{content:"";position:absolute;bottom:100%;width:max(3px,.04em);height:.52em;background:var(--ink)}
+h1 .home::before{left:20%}h1 .home::after{right:20%}
+h1 .home:hover{background:var(--shout)}
+h1 .home:focus-visible{outline:4px solid var(--ink);outline-offset:4px}
+.games{display:grid;gap:26px;margin:14px 0 0;padding:0;list-style:""}
 .games li{display:grid;min-width:0}
 .card{position:relative;display:flex;flex-direction:column;min-width:0;padding:0;border:0;background:none;overflow:visible;color:inherit;text-decoration:none}
 .card:focus-visible{outline:4px solid var(--shout);outline-offset:5px}
@@ -74,7 +81,6 @@ h1{font-size:min(20vw,150px);line-height:.98}
   .phim .loai,.bay .loai{grid-area:1/2;align-self:end;justify-self:start}.phim b,.bay b{grid-area:2/2}.phim b + span,.bay b + span{grid-area:3/2}
 }
 @media (min-width:980px){
-  .nhom{margin-top:20px}
   .games{grid-template-columns:repeat(3,minmax(0,1fr));gap:30px;margin-top:22px}
   .phim{padding:16px 16px 24px}.phim .clip{flex:1}.phim img{aspect-ratio:9/16}.phim b{font-size:30px}
   .bay{padding:22px 22px 26px}.bay .hang{flex:1;margin-bottom:24px}.bay .buoc{display:grid;align-items:center}.bay b{font-size:34px}.bay b + span{font-size:19px}
@@ -89,14 +95,10 @@ h1{font-size:min(20vw,150px);line-height:.98}
 <main class="page">
   <i class="sky" aria-hidden="true"></i>
   <header class="top">
-    <a class="home" href="/" aria-label="Yên Coffee &amp; Tea, về trang chủ"><span class="logo"></span></a>
+    <h1 aria-label="Góc Yên chơi"><span aria-hidden="true">Góc</span><a class="home" href="/" aria-label="Yên Coffee &amp; Tea, về trang chủ"><span class="logo"></span></a><span aria-hidden="true">chơi</span></h1>
   </header>
-  <div class="title">
-    <h1 aria-label="Góc chơi"><span class="w" aria-hidden="true">Góc</span><span class="w" aria-hidden="true">chơi</span></h1>
-  </div>
 
-  <section class="nhom" aria-labelledby="coi-thoi">
-    <h2 id="coi-thoi" tabindex="-1">Lười, coi thôi</h2>
+  <section class="nhom" aria-label="Coi gì đây">
     <ul class="games">
       <li><a class="card phim" href="/choi/chuyen-o-yen/"><i class="clip" aria-hidden="true"><img src="/choi/hinh/day-hay-keo.webp" width="270" height="480" alt="" decoding="async"><img src="/choi/hinh/ne-nang.webp" width="270" height="480" alt="" decoding="async"><img src="/choi/hinh/pin-4.webp" width="270" height="480" alt="" decoding="async"></i><i class="thanh" aria-hidden="true"></i><i class="loai">Video ngắn</i><b>Chuyện ở Yên</b><span>Đẩy nhầm cửa, né nắng, máy còn 4% pin. Chuyện nhỏ xíu mà ai cũng dính.</span></a></li>
       <li><a class="card bay" href="/choi/chua-ai-chi/"><i class="hang" aria-hidden="true"><i class="buoc" data-so="1"><svg viewBox="0 0 80 70"><path class="to-mau" d="M14 30H66V50Q66 62 54 62H26Q14 62 14 50Z"/><path d="M8 30H72M14 38H6M66 38H74M32 24Q32 20 40 20T48 24M30 13Q26 8 30 3M42 13Q38 8 42 3M54 13Q50 8 54 3"/></svg></i><i class="buoc" data-so="2"><svg viewBox="0 0 80 70"><circle class="to-mau" cx="34" cy="38" r="24"/><circle cx="34" cy="38" r="17"/><path d="M28 32L40 44M40 32L28 44M40 32L70 6M70 6Q78 18 66 24"/></svg></i><i class="buoc" data-so="3"><svg viewBox="0 0 80 70"><path class="to-mau" d="M10 32H70L62 62H18Z"/><path d="M6 32H74M22 32Q24 8 40 8T58 32M28 40L31 54M40 40V54M52 40L49 54"/></svg></i></i><i class="loai">Video chỉ cách làm</i><b>Chưa ai chỉ hả?</b><span>Nấu cơm, đơm nút áo, đi chợ lần đầu. Ai cũng tưởng mình biết rồi, nên không ai chỉ.</span></a></li>
