@@ -1,5 +1,6 @@
 // Yên Universilly: opens a lecture by its address, picks one at random, and shows one faculty at a time.
-// Without this file every lecture still opens. Nothing is stored and nothing is sent.
+// One video at a time; it stops when its lecture closes, and the music of the season waits for it.
+// Without this file every lecture still opens and every video still plays. Nothing is stored and nothing is sent.
 const lectures = [...document.querySelectorAll(".bai")];
 const chips = [...document.querySelectorAll("#khoa button")];
 const about = document.getElementById("gioi-thieu");
@@ -53,20 +54,21 @@ for (const lecture of lectures) lecture.addEventListener("toggle", () => {
   else if (!lecture.open && asked() === lecture) history.replaceState(null, "", location.pathname);
   if (lecture.open && lecture.getBoundingClientRect().top < 0) lecture.scrollIntoView({ block: "start" });
 });
-for (const chip of chips) chip.addEventListener("click", () => show(chip.dataset.khoa));
-// The trailer: the season's music waits while it plays, and turning a tablet carries on in the other shape.
-const films = [...document.querySelectorAll(".phim video")];
-const quiet = is => {
-  let music = window.YenMusic && window.YenMusic.player;
-  try { music = music || window.parent.YenMusic.player; } catch { /* no music on this page */ }
-  if (music) music.quiet(is);
-};
+const films = [...document.querySelectorAll("video")], trailer = [...document.querySelectorAll(".phim video")];
+// the music can also come from the page that this one was opened on top of (/season/music.js)
+const hush = is => { for (const page of [window, parent]) try { page.YenMusic?.player?.quiet(is); } catch { /* framed by another site */ } };
 for (const film of films) {
-  film.addEventListener("play", () => quiet(true));
-  for (const stop of ["pause", "ended"]) film.addEventListener(stop, () => quiet(films.some(other => !other.paused && !other.ended)));
+  film.addEventListener("play", () => { for (const other of films) if (other !== film) other.pause(); hush(true); });
+  for (const stop of ["pause", "ended"]) film.addEventListener(stop, () => hush(films.some(other => !other.paused && !other.ended)));
+  film.closest(".bai")?.addEventListener("toggle", event => {
+    if (event.target.open) film.poster = film.dataset.bia; // the cover loads only for a lecture that somebody opens
+    else film.pause();
+  });
 }
+for (const chip of chips) chip.addEventListener("click", () => show(chip.dataset.khoa));
+// Turning a tablet carries the trailer on in its other shape.
 addEventListener("resize", () => {
-  const from = films.find(film => !film.paused && !film.offsetParent), to = films.find(film => film.offsetParent);
+  const from = trailer.find(film => !film.paused && !film.offsetParent), to = trailer.find(film => film.offsetParent);
   if (!from || !to) return;
   to.currentTime = from.currentTime;
   to.play().catch(() => {});
