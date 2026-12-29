@@ -313,7 +313,7 @@ export const LECTURES = [
     end: null,
   },
   {
-    code: "MAT101", ad: "Cắt pizza tận nơi", title: "Pizza Mathematics", vi: "Toán học giảm cân bằng pizza",
+    code: "MAT101", ad: "Cắt pizza tận nơi", title: "Pizza Mathematics", vi: "Toán học giảm cân bằng pizza", talk: 30,
     say: [
       ["A student asked whether they should cut their pizza into four slices or eight.", "Một sinh viên hỏi nên cắt pizza làm bốn hay làm tám."],
       ["Our mathematics department recommends four.", "Khoa Toán khuyên cắt làm bốn."],
@@ -434,7 +434,7 @@ export const LECTURES = [
     end: 4,
   },
   {
-    code: "SCI101", ad: "Hút bụi máy hút bụi", title: "The Vacuum Cleaner Paradox", vi: "Ai hút bụi của máy hút bụi?",
+    code: "SCI101", ad: "Hút bụi máy hút bụi", title: "The Vacuum Cleaner Paradox", vi: "Ai hút bụi của máy hút bụi?", talk: 28,
     say: [
       ["A vacuum cleaner cleans things using suction.", "Máy hút bụi làm sạch mọi thứ bằng lực hút."],
       ["But a vacuum cleaner itself eventually needs cleaning.", "Nhưng rồi chính máy hút bụi cũng cần được làm sạch."],
