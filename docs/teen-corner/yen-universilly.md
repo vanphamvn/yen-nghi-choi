@@ -31,10 +31,12 @@ YU000, 55 seconds, online since 29 December 2026 (owner). `choi/yen-universilly/
 The Vietnamese under each line and the faculty names, the board drawings, the professor's silences and the "Nói thật thì" notes. ENG101 joins the bible's clean sink pun to its original ending. ENG107 is called "Know Your Stuff". For lectures 19 to 30 and the four office pieces the bible gives only one line each: the scripts are written for the page.
 
 ## The look
-The comic look of Góc chơi, with Yên itself as the campus (owner, 29 December 2026: the first look, an old prospectus with a blackboard, was "too formal" for teenagers). It uses `choi/truyen-tranh/truyen-tranh.css`; guide: `TRUYEN-TRANH.md`.
-- Every faculty has a colour and a painted place of the café: `[data-khoa=…]` at the top of `yen-universilly.css`. What stood on the blackboard now stands in a speech bubble at that place.
-- The badge is the one from the card in Góc chơi. The engraved crest is only on the joke certificate, whose sheet looks official on purpose: that is its joke.
-- The exam and certificate pages share the stylesheet, so change all three together.
+Street flyers taped to Yên's white wall (owner's choice from three sketches, 29 December 2026). The first look, a green prospectus, was "too formal"; the comic look of Góc chơi was tried next and was "all over the places" already. So this page does **not** use `choi/truyen-tranh/`.
+- The wall, burgundy letters, tape and leaf shadows are those of the homepage.
+- Every lecture is a flyer with its own ad line: `ad` in `lectures.mjs`. Never word it like a job at Yên or a thing that Yên sells: somebody could believe it. A test checks that every line is different.
+- `build.mjs` deals out colour, letters, tilt and missing strips, so neighbours differ by themselves. A new lecture needs nothing extra.
+- What stood on the blackboard is now a note taped to a real photo of Yên (`assets/quan/`); the photo loads when the lecture opens.
+- The exam and certificate pages share the stylesheet, so change all three together. The certificate sheet itself looks official on purpose: that is its joke.
 - `node tools/yen-universilly/bia-phim.mjs` draws the two covers of the trailer. The trailer and the first five videos still have the old look inside.
 
 ## Not in this version

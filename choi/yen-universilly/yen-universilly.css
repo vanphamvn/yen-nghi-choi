@@ -1,168 +1,182 @@
-/* Yên Universilly in the comic look of Góc chơi (owner, 29 December 2026: the old prospectus look was too formal for teenagers).
-   The campus is Yên itself: every faculty meets at a painted place of the café. Colours, letters, bubbles and the header come from
-   /choi/truyen-tranh/truyen-tranh.css, which is loaded first. thi/ and bang/ use this file too. */
-:root{--mau:var(--sky);--side:max(10px,env(safe-area-inset-left),env(safe-area-inset-right))}
+/* Yên Universilly: street flyers taped to the white wall of Yên (owner's choice, 29 December 2026, after a green prospectus and a comic).
+   The wall, the burgundy letters, the tape and the leaf shadows are those of the homepage. Every lecture is a flyer with strips to tear off;
+   its colour is m0 to m7, its letters c0 to c3, its missing strips and tilt n0 to n6 (build.mjs deals them out). thi/ and bang/ use this file too. */
+:root{--stucco:#f2f1ea;--burg:#6a2028;--ink:#171a1c;--soft:#4b4f50;--tape:#e9b44c;
+  --serif:'Fraunces',Georgia,'Times New Roman',serif;--sans:'Be Vietnam Pro',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --side:max(clamp(14px,4vw,40px),env(safe-area-inset-left),env(safe-area-inset-right));
+  --dan:linear-gradient(#e6dcb6d9,#e6dcb6d9)}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
-html{-webkit-text-size-adjust:100%}
-body{margin:0;-webkit-tap-highlight-color:transparent}
+html{background:var(--stucco);-webkit-text-size-adjust:100%}
+body{position:relative;isolation:isolate;margin:0;background:var(--stucco);color:var(--ink);font:400 16px/1.5 var(--sans);-webkit-tap-highlight-color:transparent;overflow-x:clip}
+body::before{content:"";position:absolute;z-index:-1;inset:0;background:url(/choi/yen-universilly/bong-la.webp) 50% 0/max(100%,900px) auto repeat-y;pointer-events:none}
 h1,h2,h3,p,dl,dd,figure{margin:0}
 a,button,input{color:inherit;font:inherit}
-small{font-size:15px;line-height:1.45;font-weight:500;color:var(--soft)}
+small{font-size:15px;line-height:1.45;color:inherit}
+:focus-visible{outline:3px solid #a64b1d;outline-offset:3px}
 
-/* the faculties: a colour and a place at Yên. Nothing here = the school office, at the front door */
-[data-khoa]{--mau:#e4dcf7;--nen:url(/choi/truyen-tranh/tranh/ngay.webp);--nen-at:50% 80%}
-[data-khoa=ENG]{--mau:#8fdcff;--nen:url(/choi/truyen-tranh/tranh/quay.webp);--nen-at:70% 60%}
-[data-khoa=PHI]{--mau:#ffc2de;--nen:url(/choi/truyen-tranh/tranh/vuon.webp);--nen-at:60% 80%}
-[data-khoa=MAT]{--mau:#cdbcff;--nen:url(/choi/truyen-tranh/tranh/san.webp);--nen-at:50% 60%}
-[data-khoa=ECO]{--mau:#ffcf8a;--nen:url(/choi/truyen-tranh/tranh/xay.webp);--nen-at:80% 60%}
-[data-khoa=PSY]{--mau:#ffec8a;--nen:url(/choi/truyen-tranh/tranh/ke.webp);--nen-at:50% 50%}
-[data-khoa=ROM]{--mau:#ffb3ab;--nen:url(/choi/truyen-tranh/tranh/hoa.webp);--nen-at:30% 60%}
-[data-khoa=SCI]{--mau:#a9ecc4;--nen:url(/choi/truyen-tranh/tranh/ban.webp);--nen-at:50% 60%}
-[data-khoa=PRO]{--mau:#ffd9b8;--nen:url(/choi/truyen-tranh/tranh/den.webp);--nen-at:50% 80%}
+/* the top. It is .page > .top because the season (/season/) hangs its lights and buttons there */
+.cong{position:relative;isolation:isolate;padding:max(12px,env(safe-area-inset-top)) var(--side) 0}
+.cong > *,main > *{max-width:1160px;margin-inline:auto}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.home,.back{display:inline-flex;align-items:center;min-height:44px}
+.logo{display:block;width:92px;aspect-ratio:1450/585;background:var(--burg);-webkit-mask:url(/yen-logo.svg) center/contain no-repeat;mask:url(/yen-logo.svg) center/contain no-repeat}
+.back{padding:0 4px;font-weight:600;white-space:nowrap;text-underline-offset:.3em}
+.mat{display:grid;gap:34px;margin-top:20px}
+.chao{position:relative;display:grid;justify-items:start;align-content:center}
+h1{text-wrap:balance;font:900 clamp(52px,17.4vw,118px)/.92 var(--serif);letter-spacing:-.03em;word-spacing:.13em;color:var(--burg);filter:drop-shadow(-4px 6px 5px rgba(45,16,20,.22))}
+.chao h1{max-width:min-content}
+.chao .hieu,.dau .hieu{margin-top:18px;padding:6px 16px 8px;background:var(--tape);font-size:clamp(19px,5.4vw,25px);font-weight:800;line-height:1.25;transform:rotate(-1.6deg);box-shadow:0 2px 4px rgba(40,18,20,.16)}
+.motto{margin-top:12px;font-weight:600}
+.huy{position:absolute;right:2px;top:-6px;width:clamp(56px,17vw,104px);height:auto;color:var(--burg);opacity:.86;transform:rotate(11deg)}
+.bat-ky,.ke,.cua,.nut{display:inline-flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:0 .4em;min-height:54px;padding:8px 24px 10px;border:2px solid var(--ink);border-radius:999px;background:var(--ink);color:#fff;font-size:18px;font-weight:700;line-height:1.25;text-align:center;text-decoration:none;cursor:pointer;transition:background-color .16s ease-out,color .16s ease-out}
+.bat-ky{margin-top:20px;border-color:var(--burg);background:var(--burg);font-size:19px}
+.bat-ky:hover,.ke:hover,.nut:hover{background:var(--tape);color:var(--ink)}
 
-/* the header. It is .page > .top because the season (/season/) hangs its lights and buttons there */
-.cong{position:relative;isolation:isolate;padding:max(10px,env(safe-area-inset-top)) var(--side) 0}
-.cong > *{max-width:1160px;margin-inline:auto}
-.top{display:flex;align-items:center;justify-content:space-between}
-.home,.back{display:inline-flex;align-items:center;min-height:44px;text-decoration:none}
-.logo{display:block;aspect-ratio:1450/585;-webkit-mask:url(/yen-logo.svg) center/contain no-repeat;mask:url(/yen-logo.svg) center/contain no-repeat}
-.mat{display:grid;gap:var(--gap);margin-top:var(--gap)}
-
-/* the first panel: the front of the café, the school's badge stuck on it */
-.chao,.dau{position:relative;overflow:hidden;--nen-at:50% 90%}
-.chao h1{max-width:min-content;font-size:clamp(40px,14vw,92px)}
-.chao .hieu,.dau .hieu{padding:5px 12px 8px;border:3px solid var(--ink);background:var(--yellow);font:800 clamp(19px,5.6vw,28px)/1.2 var(--font)}
-.motto,.ma-mon,.that-ra{padding:3px 10px 5px;border:2px solid var(--ink);background:#fff;font-size:16px;font-weight:700;line-height:1.35}
-.huy{position:absolute;right:14px;bottom:10px;width:70px;height:auto;transform:rotate(7deg)}
-.bat-ky,.cua,.ke,.nut{display:inline-flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:0 .4em;min-height:56px;padding:6px 20px 9px;border:4px solid var(--ink);border-radius:0;background:var(--ink);color:var(--yellow);font:800 20px/1.2 var(--font);text-align:center;text-decoration:none;cursor:pointer}
-.bat-ky:hover,.cua:hover,.ke:hover,.nut:hover{color:#fff}
-.chao .bat-ky{margin-top:auto;padding-inline:16px;font-size:22px}
-.chao .motto{margin-bottom:8px;font-size:15px}
-
-/* the trailer beside it: tall on phones, wide where there is room */
-.phim video{display:block;width:100%;height:auto;border:4px solid var(--ink);background:var(--ink)}
-.phim .doc{width:min(100%,250px);aspect-ratio:9/16;margin-inline:auto}
+/* the trailer: a poster on the wall, tall on phones and wide where there is room */
+.phim{position:relative;justify-self:center;padding:9px;background:#fff;box-shadow:0 7px 16px rgba(26,18,16,.2);transform:rotate(1.2deg)}
+.phim::before,.phim::after{content:"";position:absolute;z-index:1;top:-11px;left:-20px;width:70px;height:24px;background:var(--dan);transform:rotate(-32deg)}
+.phim::after{left:auto;right:-20px;transform:rotate(32deg)}
+.phim video{display:block;width:100%;height:auto;background:var(--ink)}
+.phim .doc{width:228px;aspect-ratio:9/16}
 .phim .ngang{display:none;aspect-ratio:16/9}
-@media (min-width:700px) and (min-height:500px){.phim .doc{display:none}.phim .ngang{display:block}}
+@media (min-width:700px) and (min-height:500px){.phim{justify-self:stretch}.phim .doc{display:none}.phim .ngang{display:block}}
 
-main{position:relative;z-index:1;padding:26px var(--side) 40px;background:#fff}
-main > *{max-width:1160px;margin-inline:auto}
-main > section + section{margin-top:44px}
-main h2{font-size:clamp(32px,9vw,54px);line-height:1.05}
+main{padding:46px var(--side) 60px}
+main > section + section{margin-top:64px}
+h2{font:900 clamp(36px,10.6vw,60px)/1 var(--serif);letter-spacing:-.02em;word-spacing:.13em;color:var(--burg)}
+.khoa{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.khoa button{min-height:44px;padding:5px 14px 7px;border:0;background:#fff;box-shadow:0 2px 4px rgba(26,18,16,.16);font-size:15px;font-weight:600;cursor:pointer;transition:background-color .16s ease-out}
+.khoa button:hover{background:#ffeeb0}
+.khoa button[aria-pressed=true]{background:var(--burg);color:#fff}
+.gioi-thieu:not(:empty){margin-top:14px;font-size:17px;font-weight:600}
+.gioi-thieu i{font-style:normal;font-weight:800;color:var(--burg)}
 
-/* choosing a faculty */
-.khoa{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-top:12px}
-.khoa button{min-height:44px;padding:4px 12px 6px;border:3px solid var(--ink);border-radius:0;background:var(--mau);font-size:15px;font-weight:700;line-height:1.2;cursor:pointer}
-.khoa button[data-khoa=""]{grid-column:1/-1;background:#fff}
-.khoa button:hover{background:var(--caption)}
-.khoa button[aria-pressed=true]{background:var(--ink);color:var(--yellow)}
-.gioi-thieu:not(:empty){margin-top:12px;padding:6px 12px 8px;border:3px solid var(--ink);background:var(--caption);font-weight:700}
-.gioi-thieu i{font-style:normal;font-weight:800}
-
-/* the lectures: a comic page of small panels. An open one takes the whole width; the next ones fill the gap it leaves */
-.hoc-ky{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-flow:row dense;gap:var(--gap);margin-top:30px}
-h3{grid-column:1/-1;font:800 clamp(22px,6vw,30px)/1.2 var(--font)}
-.hoc-ky h3 small{display:inline-block;margin-left:4px;font-size:16px}
-.bai{min-width:0;border:4px solid var(--ink);background:#fff;scroll-margin-top:8px}
+/* ── the flyers. A closed one is paper above and six strips below; an open one is as wide as the wall, the next ones fill the gap */
+.hoc-ky{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-flow:row dense;align-items:start;gap:30px 14px;margin-top:40px}
+h3{grid-column:1/-1;font-size:21px;font-weight:800;line-height:1.3}
+h3 small{margin-left:6px;font-weight:500;color:var(--soft)}
+.m0{--giay:#fff;--muc:#141414}.m1{--giay:#ffe14d;--muc:#1b1b1b}.m2{--giay:#ff9dc0;--muc:#3b0a1e}.m3{--giay:#b2e78b;--muc:#12330d}
+.m4{--giay:#fff;--muc:#123c9c}.m5{--giay:#ffae63;--muc:#331500}.m6{--giay:#a6daff;--muc:#062a4a}.m7{--giay:#fff;--muc:#b3101c}
+.n0{--r:-2deg}.n1{--r:1.5deg}.n2{--r:-.8deg}.n3{--r:2.2deg}.n4{--r:-1.5deg}.n5{--r:.9deg}.n6{--r:-2.4deg}
+.bai{position:relative;min-width:0;color:var(--muc);scroll-margin-top:22px}
+.bai:not([open]){transform:rotate(var(--r))}
+.bai::before{content:"";position:absolute;z-index:1;left:calc(50% - 34px);top:-11px;width:68px;height:23px;background:var(--dan);box-shadow:0 1px 2px rgba(0,0,0,.1);transform:rotate(calc(var(--r)*-2));pointer-events:none}
 summary{list-style:none;cursor:pointer}
 summary::-webkit-details-marker{display:none}
-.bai > summary{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:8px;height:100%;min-height:118px;padding:0 10px 11px;background:var(--mau)}
-.bai > summary:hover{background:var(--yellow)}
-.bai > summary:focus-visible{outline-offset:-4px}
-.ma{margin-left:-10px;padding:2px 9px 4px;background:var(--ink);color:#fff;font-size:14px;font-weight:700;line-height:1.3}
-.tua b{display:block;font:800 clamp(18px,5vw,23px)/1.12 var(--font);text-wrap:balance}
-.tua > span{display:block;margin-top:5px;font-size:15px;line-height:1.3}
-.co-phim{display:block;width:max-content;max-width:100%;margin-top:7px;padding:1px 8px 3px;background:var(--shout);color:#fff;font-size:14px;font-weight:700}
+.bai > summary{display:block;filter:drop-shadow(0 4px 5px rgba(26,18,16,.17))}
+.bai > summary:focus-visible{outline-offset:5px}
+.tua{display:block;padding:20px 10px 15px;background:var(--giay);text-align:center}
+.tua em{display:block;font-style:normal;font-size:14px;font-weight:800;line-height:1.2;text-transform:uppercase}
+.tua b{display:block;margin:9px 0 8px;font-weight:400;overflow-wrap:break-word;text-wrap:balance}
+.c0 .tua b{font-family:Anton,Impact,sans-serif;font-size:clamp(24px,6.9vw,34px);line-height:1.12}
+.c1 .tua b{font-family:Lobster,cursive;font-size:clamp(23px,6.9vw,35px);line-height:1.08}
+.c2 .tua b{font-size:clamp(19px,5.5vw,27px);font-weight:800;line-height:1.12;letter-spacing:-.02em}
+.c3 .tua b{font-family:var(--serif);font-size:clamp(21px,6.1vw,32px);font-weight:900;line-height:1.04;letter-spacing:-.02em;word-spacing:.12em}
+.tua > span{display:block;font-size:15px;font-weight:500;line-height:1.35}
+.tua > .co-phim{width:max-content;max-width:100%;margin:10px auto 0;padding:2px 11px 4px;border-radius:99px;background:var(--muc);color:var(--giay);font-size:14px;font-weight:700}
 .co-phim::before{content:"";display:inline-block;margin-right:6px;border:5px solid transparent;border-left:8px solid;border-right:0}
-.bai[open]{grid-column:1/-1}
-.bai[open] > summary{height:auto;min-height:0;padding-right:58px;border-bottom:4px solid var(--ink);background:var(--yellow)}
-.bai[open] > summary .tua b{font-size:clamp(25px,7.4vw,42px)}
-.bai[open] > summary::after{content:"×";position:absolute;right:10px;top:10px;display:grid;place-items:center;width:40px;height:40px;padding-bottom:4px;border:3px solid var(--ink);background:#fff;font:800 28px/1 var(--font)}
+.xe{display:flex;color:var(--muc)}
+.xe > *{display:grid;place-items:center;flex:1;height:80px;border-top:1.5px dashed;border-left:1.5px dashed;background:var(--giay);font-size:14px;font-style:normal;font-weight:700;line-height:1;writing-mode:vertical-rl}
+.xe > :first-child{border-left:0}
+/* somebody was here before you */
+:is(.n0 i:nth-child(3),.n1 i:nth-child(5),.n2 i:nth-child(2),.n2 i:nth-child(4),.n3 i:nth-child(6),.n4 i:nth-child(4),.n4 i:nth-child(5),.n6 i:nth-child(2)){visibility:hidden}
+.bai:not([open]) > summary:hover .xe > i:nth-child(4){transform:translateY(5px) rotate(-7deg)}
+.xe > i{transform-origin:50% 0;transition:transform .16s ease-out}
 
-/* inside: the words of the lecture in a bubble at a place in the café */
-.trong{padding:12px 12px 22px}
-.bang-den{display:grid;align-items:start;min-height:250px;padding:14px 14px 78px;border:4px solid var(--ink);background:#fff var(--nen) var(--nen-at)/cover no-repeat}
-.bong{position:relative;justify-self:center;display:grid;justify-items:center;align-content:center;gap:5px;min-width:min(100%,220px);min-height:96px;padding:18px 24px 20px;border:3px solid var(--ink);border-radius:36px;background:#fff;font:800 clamp(19px,5.2vw,25px)/1.25 var(--font);text-align:center;overflow-wrap:anywhere}
-.bong::after{content:"";position:absolute;left:16%;bottom:-21px;width:34px;height:32px;background:var(--tail) no-repeat}
-.bong :is(i,em){color:#0b5f8a;font-style:normal}
-.bong s{color:var(--shout);text-decoration-thickness:3px}
-.bong u{color:#6a6178;text-decoration:none}
+.bai[open]{grid-column:1/-1;background:var(--giay);box-shadow:0 10px 24px rgba(26,18,16,.2)}
+.bai[open] > summary{filter:none}
+.bai[open] .tua{position:relative;padding:30px 52px 8px}
+.bai[open] .tua b{font-size:clamp(38px,11vw,76px);line-height:1.04}
+.bai[open] .tua > span:not(.co-phim){font-size:17px}
+.bai[open] .tua::after{content:"";position:absolute;right:16px;top:20px;width:28px;height:28px;background:linear-gradient(currentColor,currentColor) center/28px 3px no-repeat,linear-gradient(currentColor,currentColor) center/3px 28px no-repeat;transform:rotate(45deg)}
+.bai[open] .xe{display:none}
+
+/* inside: a photo of Yên taped to the flyer, with a note on it */
+.trong{padding:18px clamp(16px,5vw,44px) 34px}
+[data-khoa=ENG] .bang-den,[data-khoa=PSY] .bang-den{--noi:url(/assets/quan/quay-ke-sach.webp)}
+[data-khoa=PHI] .bang-den,[data-khoa=SCI] .bang-den,[data-khoa=MAT] .bang-den{--noi:url(/assets/quan/san-vuon.webp)}
+[data-khoa=ROM] .bang-den{--noi:url(/assets/quan/cong-quan.webp)}
+[data-khoa=PRO] .bang-den{--noi:url(/assets/quan/truoc-quan-dem.webp)}
+.trong figure{position:relative;padding:9px 9px 0;background:#fff;color:var(--ink);box-shadow:0 5px 12px rgba(26,18,16,.22);transform:rotate(-1deg)}
+.bang-den{display:grid;place-items:center;min-height:270px;padding:26px 16px;background:#8b8f86 var(--noi,url(/assets/quan/truoc-quan-ngay.webp)) center/cover no-repeat}
+.bong{position:relative;display:grid;justify-items:center;align-content:center;gap:5px;min-width:min(100%,200px);min-height:96px;padding:24px 20px 18px;background:#fffdf2;box-shadow:0 5px 12px rgba(0,0,0,.35);font-size:clamp(18px,5vw,23px);font-weight:700;line-height:1.3;text-align:center;overflow-wrap:anywhere;transform:rotate(2deg)}
+.bong::before{content:"";position:absolute;left:calc(50% - 30px);top:-10px;width:60px;height:21px;background:var(--dan);transform:rotate(-4deg)}
+.bong :is(i,em){color:#0b5794;font-style:normal}
+.bong s{color:#b3101c;text-decoration-thickness:3px}
+.bong u{color:#666a6b;text-decoration:none}
 .hai{display:flex;justify-content:center;gap:16px;width:100%;margin-bottom:4px}
-.pizza,.ve{height:auto;fill:#fff;stroke:var(--ink);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
-.pizza{width:min(40%,110px);fill:var(--yellow)}
-.ve{width:min(64%,150px)}
-.ve.rong{width:min(100%,250px)}
-.ve .to-vang{fill:#ff9d00}
+.pizza,.ve{height:auto;fill:none;stroke:var(--ink);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.pizza{width:min(42%,104px)}
+.ve{width:min(66%,140px)}
+.ve.rong{width:min(100%,240px)}
+.ve .to-vang{fill:var(--tape)}
 .ve .cham{fill:var(--ink);stroke:none}
-figcaption{margin-top:7px;font-size:15px;line-height:1.35}
-.trong figcaption{width:max-content;max-width:100%;padding:3px 10px 5px;border:2px solid var(--ink);background:var(--caption);font-weight:700}
-.phim-bai{width:min(100%,300px);margin:18px auto 0}
-.phim-bai video{display:block;width:100%;height:auto;aspect-ratio:9/16;border:4px solid var(--ink);background:var(--ink)}
-.loi{margin-top:22px}
-.loi p + p{margin-top:16px}
-.loi p > span,.thu > p > span{display:block;font-size:clamp(19px,5vw,23px);font-weight:700;line-height:1.35;text-wrap:pretty}
-.loi small,.thu > p > small{display:block;margin-top:2px;font-size:16px}
+figcaption{font-size:15px;line-height:1.4}
+.trong figcaption{padding:9px 4px 12px;font-weight:600}
+.trong .phim-bai{width:min(100%,290px);margin:26px auto 0;transform:rotate(1.2deg)}
+.phim-bai video{display:block;width:100%;height:auto;aspect-ratio:9/16;background:var(--ink)}
+.loi{margin-top:30px}
+.loi p + p{margin-top:19px}
+.loi p > span{display:block;font-size:clamp(19px,5.1vw,23px);font-weight:700;line-height:1.36;text-wrap:pretty}
+.loi small{display:block;margin-top:3px;font-size:16px}
 /* the silence before the last line is part of the joke */
-.loi p.lang{margin:46px 0;text-align:center;color:var(--soft)}
-.loi .chot{padding:12px 16px 16px;border:4px solid var(--ink);background:var(--caption)}
-.loi .chot > span{font-size:clamp(25px,7.2vw,38px);font-weight:800;line-height:1.16;text-wrap:balance}
-.loi .chot small{margin-top:7px;color:var(--ink)}
-.sau{margin-top:22px}
-.that{padding:10px 14px 13px;border:3px solid var(--ink);background:#fff}
-.that strong{font-weight:800}
-.that b{font-weight:800}
+.loi p.lang{margin:54px 0;text-align:center}
+.loi .chot{padding:18px 18px 22px;background:var(--muc);color:var(--giay)}
+.loi .chot > span{font-size:clamp(28px,8.2vw,46px);font-weight:800;line-height:1.12;letter-spacing:-.02em;text-wrap:balance}
+.c0 .loi .chot > span{font-family:Anton,Impact,sans-serif;font-weight:400;letter-spacing:0;line-height:1.18}
+.c1 .loi .chot > span{font-family:Lobster,cursive;font-weight:400;letter-spacing:0}
+.c3 .loi .chot > span{font-family:var(--serif);font-weight:900;word-spacing:.12em}
+.loi .chot small{margin-top:9px}
+.sau{margin-top:26px}
+.that{padding-top:14px;border-top:1.5px dashed}
+.that strong,.that b{font-weight:800}
 .tan{margin-top:16px}
 .tan span{display:block;font-weight:700}
-.ke{margin-top:16px}
+.ke{margin-top:20px;border-color:var(--muc);background:var(--muc);color:var(--giay)}
 
 /* the doors to the exam and the certificate; not .ke, which page.js keeps on this page */
-.cuoi div{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:var(--gap);margin-top:12px}
-.cua{min-height:104px;background:var(--shout);color:#fff;font-size:clamp(23px,6.6vw,32px)}
-.cua + .cua{background:var(--green)}
-.cua:hover,.cua + .cua:hover{background:var(--yellow);color:var(--ink)}
-.thu{padding:16px 14px 20px;border:4px solid var(--ink);background:var(--sky)}
-.thu > p{max-width:46em;margin-top:14px}
-.thu > p small{color:var(--ink)}
-.thu dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:var(--gap);margin-top:20px}
-.thu dl div{padding:0 12px 10px;border:3px solid var(--ink);background:#fff}
-.thu dt{width:max-content;margin-left:-12px;padding:2px 10px 4px;background:var(--ink);color:var(--yellow);font-size:15px;font-weight:700}
-.thu dd{margin-top:7px}
-.thu dd span{display:block;font-weight:800;line-height:1.25}
-footer{padding:28px 16px calc(34px + env(safe-area-inset-bottom));background:var(--ink);color:#fff;text-align:center;font-size:15px}
-footer .hieu{margin-bottom:8px;font:800 26px/1.2 var(--font);color:var(--yellow)}
+.cuoi div{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:26px 22px;margin-top:26px}
+.cua{position:relative;min-height:128px;border:0;border-radius:0;background:#ffe14d;color:var(--ink);box-shadow:0 5px 12px rgba(26,18,16,.18);font:400 clamp(30px,8.6vw,42px)/1.15 Anton,Impact,sans-serif;transform:rotate(-1.2deg)}
+.cua + .cua{background:#fff;color:#b3101c;font-family:Lobster,cursive;transform:rotate(1deg)}
+.cua::before{content:"";position:absolute;left:calc(50% - 40px);top:-12px;width:80px;height:24px;background:var(--dan)}
+.cua:hover,.cua + .cua:hover{background:var(--burg);color:#fff}
+.thu{position:relative;padding:30px clamp(18px,5vw,52px) 34px;background:#fff;box-shadow:0 7px 18px rgba(26,18,16,.15)}
+.thu > p{max-width:46em;margin-top:18px}
+.thu > p > span{display:block;font-size:18px;font-weight:600;text-wrap:pretty}
+.thu > p > small{display:block;margin-top:3px;color:var(--soft)}
+.thu dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:0 30px;margin-top:26px}
+.thu dl div{padding:12px 0;border-top:1.5px dashed #8b8f90}
+.thu dt{font-size:15px;font-weight:800;color:var(--burg)}
+.thu dd span{display:block;font-weight:600}
+.thu dd small{color:var(--soft)}
+footer{padding:34px 18px calc(40px + env(safe-area-inset-bottom));background:var(--burg);color:#f6ecd9;text-align:center;font-size:15px}
+footer .hieu{margin-bottom:10px;font:900 27px/1.2 var(--serif)}
 footer p{max-width:60ch;margin:0 auto;text-wrap:balance}
-footer :focus-visible{outline-color:var(--yellow)}
+footer :focus-visible{outline-color:#fff}
 
-@media (max-width:374px){.huy{width:48px;right:10px;bottom:14px}.chao .bat-ky{padding-inline:12px;font-size:19px}}
-@media (min-width:640px){.khoa{display:flex;flex-wrap:wrap}.khoa button{font-size:16px}.hoc-ky{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:374px){.khoa button{padding-inline:9px;font-size:14px}.hoc-ky{gap:28px 10px}.tua{padding-inline:6px}.xe > *{height:72px}}
+@media (min-width:640px){.hoc-ky{grid-template-columns:repeat(3,minmax(0,1fr));gap:38px 24px}}
 @media (min-width:900px){
-  /* a spread: the front of the café on the left, the trailer on the right */
-  .mat:has(.phim){grid-template-columns:minmax(0,1fr) minmax(0,1.55fr)}
-  .chao{min-height:0;padding:18px}
-  .chao h1{font-size:clamp(46px,5.2vw,69px)}
-  .chao .hieu{font-size:clamp(19px,2vw,26px)}
-  .huy{right:16px;bottom:14px;width:clamp(74px,8vw,104px)}
-  .phim .ngang{height:100%;object-fit:contain}
-  main{padding-top:32px}
-  .bai > summary{min-height:132px;padding-inline:13px}
-  .ma{margin-left:-13px;font-size:15px}
-  .tua b{font-size:24px}
-  .bai[open] > summary{padding-bottom:16px}
-  /* the picture stays beside the lecture while it is read */
-  .trong{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,420px);gap:0 44px;padding:24px 24px 32px}
+  .mat:has(.phim){grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);align-items:center;gap:56px}
+  .chao h1{font-size:clamp(76px,9.2vw,128px)}
+  main{padding-top:58px}
+  .tua{padding:24px 14px 18px}
+  /* the photo stays beside the lecture while it is read */
+  .trong{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,410px);gap:0 56px;padding:22px 48px 48px}
   .loi{grid-column:1;grid-row:1;margin-top:0}
-  .trong figure{grid-column:2;grid-row:1/3;position:sticky;top:20px;align-self:start}
+  .trong figure{grid-column:2;grid-row:1/3;position:sticky;top:24px;align-self:start}
   .sau{grid-column:1;grid-row:2}
   /* with a video the two pictures are taller than the screen, so they stand still, one under the other */
   .trong:has(.phim-bai){grid-template-rows:auto auto 1fr}
-  .trong:has(.phim-bai) figure{position:static;grid-row:1}
-  .trong:has(.phim-bai) .phim-bai{grid-row:2/4;width:300px;margin-top:20px}
+  .trong:has(.phim-bai) figure{position:relative;top:auto;grid-row:1}
+  .trong:has(.phim-bai) .phim-bai{grid-row:2/4;margin-top:30px}
   .trong:has(.phim-bai) .loi{grid-row:1/3}
   .trong:has(.phim-bai) .sau{grid-row:3}
-  .bang-den{min-height:330px}
-  .loi p.lang{text-align:left;margin:58px 0}
-  .thu{padding:24px 28px 30px}
+  .bang-den{min-height:310px}
+  .loi p.lang{text-align:left;margin:66px 0}
 }
-@media (min-width:1080px){.hoc-ky{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (min-width:1080px){.hoc-ky{grid-template-columns:repeat(4,minmax(0,1fr));gap:42px 26px}}
+/* a phone held sideways: the tall poster stands beside the title */
+@media (orientation:landscape) and (max-height:499px){.mat:has(.phim){grid-template-columns:minmax(0,1fr) auto;align-items:center}.phim .doc{width:180px}h1{font-size:84px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}

@@ -16,8 +16,7 @@ for (const [width, height] of [[320, 640], [360, 800], [390, 844], [768, 1024], 
       const light = c => { const [r, g, b] = c.map(v => (v /= 255) <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4); return .2126 * r + .7152 * g + .0722 * b; };
       const rgb = s => s.match(/[\d.]+/g).map(Number);
       const back = n => { for (; n; n = n.parentElement) { const c = rgb(getComputedStyle(n).backgroundColor); if (c.length < 4 || c[3] === 1) return c.slice(0, 3); } };
-      // the big yellow title stands on a picture and carries its own ink edge
-      const contrast = n => { if (n.matches("h1")) return getComputedStyle(n).textShadow === "none" ? 1 : 21; const [a, b] = [light(rgb(getComputedStyle(n).color).slice(0, 3)), light(back(n))].sort((x, y) => y - x); return (a + .05) / (b + .05); };
+      const contrast = n => { const [a, b] = [light(rgb(getComputedStyle(n).color).slice(0, 3)), light(back(n))].sort((x, y) => y - x); return (a + .05) / (b + .05); };
       return {
         wide: document.documentElement.scrollWidth - innerWidth,
         outside: shown.filter(n => box(n).left < -1 || box(n).right > innerWidth + 1).map(name),

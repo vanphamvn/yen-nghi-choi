@@ -2,6 +2,7 @@
 // say:   [English, Vietnamese] line by line. The last pair is the punchline, after a silence.
 // stage: what the professor does in that silence.
 // board: the lines on the blackboard, "Hình 1". draw: a drawing above them (DRAW in build.mjs). fig: its caption.
+// ad:    the line of a street flyer over the title. Never a job at Yên or a thing that it sells: somebody could believe it.
 // video: length in seconds, when a video of the lecture is in choi/yen-universilly/video/ (cover in hinh/).
 // note:  one true thing about the words, because some of the English in the jokes is wrong on purpose.
 // Everything here is the family edition: no swear words (tests/yen-universilly.test.mjs checks it).
@@ -26,7 +27,7 @@ export const WELCOME = [
 
 export const LECTURES = [
   {
-    code: "ENG101", title: "Let That Sink In", vi: "Câu chuyện cái bồn rửa",
+    code: "ENG101", ad: "Thông bồn rửa", title: "Let That Sink In", vi: "Câu chuyện cái bồn rửa",
     say: [
       ["Today's lecture concerns a single word: sink.", "Bài hôm nay chỉ nói về một chữ: sink."],
       ["A sink can sink. A tap can tap.", "Cái bồn rửa (sink) có thể chìm (sink). Cái vòi nước (tap) có thể gõ nhẹ (tap)."],
@@ -40,7 +41,7 @@ export const LECTURES = [
     end: 2,
   },
   {
-    code: "ENG102", title: "The Waiter Paradox", vi: "Ai mới là người phục vụ?", video: 45,
+    code: "ENG102", ad: "Cần tìm người chờ", title: "The Waiter Paradox", vi: "Ai mới là người phục vụ?", video: 45,
     say: [
       ["Suppose you are at a café, waiting for the waiter.", "Giả sử bạn đang ở quán cà phê, ngồi chờ người phục vụ."],
       ["The waiter is a person who serves you. But you are a person who waits.", "Người phục vụ (waiter) là người phục vụ bạn. Nhưng bạn mới là người đang chờ (wait)."],
@@ -55,7 +56,7 @@ export const LECTURES = [
     end: 4,
   },
   {
-    code: "ENG103", title: "Never Trust a Pineapple", vi: "Đừng tin một quả dứa", video: 45,
+    code: "ENG103", ad: "Cảnh báo", title: "Never Trust a Pineapple", vi: "Đừng tin một quả dứa", video: 45,
     say: [
       ["Today, the English department investigates fruit fraud.", "Hôm nay, khoa Tiếng Anh điều tra một vụ gian lận trái cây."],
       ["A pineapple is not a pine tree. It is also not an apple.", "Quả dứa (pineapple) không phải cây thông (pine). Cũng không phải quả táo (apple)."],
@@ -70,7 +71,7 @@ export const LECTURES = [
     end: 3,
   },
   {
-    code: "ENG104", title: "The Humanitarian Diet", vi: "Chuyện ăn uống của nhà nhân đạo",
+    code: "ENG104", ad: "Ăn kiêng cấp tốc", title: "The Humanitarian Diet", vi: "Chuyện ăn uống của nhà nhân đạo",
     say: [
       ["A vegetarian eats a diet based on vegetables and other plant foods.", "Người ăn chay (vegetarian) ăn rau củ và các món từ thực vật."],
       ["A pescatarian eats fish as part of their diet.", "Người ăn chay có cá (pescatarian) thì ăn thêm cá."],
@@ -85,7 +86,7 @@ export const LECTURES = [
     end: 0,
   },
   {
-    code: "ENG105", title: "Espressions of Emotion", vi: "Cảm xúc theo trường phái cà phê", video: 45,
+    code: "ENG105", ad: "Bán cảm xúc", title: "Espressions of Emotion", vi: "Cảm xúc theo trường phái cà phê", video: 45,
     say: [
       ["English teachers tell us to express our emotions.", "Giáo viên tiếng Anh dặn chúng ta hãy bộc lộ (express) cảm xúc."],
       ["At Yên Universilly, we prefer to espresso them.", "Ở Yên Universilly, chúng tôi thích espresso cảm xúc hơn."],
@@ -100,7 +101,7 @@ export const LECTURES = [
     end: 4,
   },
   {
-    code: "ENG106", title: "Grammar Is Importanter", vi: "Ngữ pháp quan trọng hơn-er",
+    code: "ENG106", ad: "Sửa ngữ pháp", title: "Grammar Is Importanter", vi: "Ngữ pháp quan trọng hơn-er",
     say: [
       ["Grammar is important. Vocabulary is importanter.", "Ngữ pháp thì quan trọng. Từ vựng thì quan trọng hơn-er."],
       ["Unfortunately, the word importanter is not standard English. We have failed our own lecture in the first sentence.", "Tiếc là tiếng Anh chuẩn không có chữ importanter. Chúng tôi rớt bài giảng của chính mình ngay từ câu đầu."],
@@ -115,7 +116,7 @@ export const LECTURES = [
     end: 3,
   },
   {
-    code: "ENG107", title: "Know Your Stuff", vi: "Một dấu nháy thay đổi sự nghiệp",
+    code: "ENG107", ad: "Rơi một dấu nháy", title: "Know Your Stuff", vi: "Một dấu nháy thay đổi sự nghiệp",
     say: [
       ["Today's lecture is about the small but powerful difference between your and you're.", "Bài hôm nay nói về khác biệt nhỏ mà mạnh giữa your và you’re."],
       ["Know your stuff. Know you're stuffed.", "Know your stuff: rành việc của mình. Know you’re stuffed: biết là mình no căng."],
@@ -130,7 +131,7 @@ export const LECTURES = [
     end: 5,
   },
   {
-    code: "ENG108", title: "Overlook vs. Oversee", vi: "Giám sát hay bỏ sót?",
+    code: "ENG108", ad: "Giám sát tận nơi", title: "Overlook vs. Oversee", vi: "Giám sát hay bỏ sót?",
     say: [
       ["To oversee something is to supervise it.", "Oversee một việc là giám sát việc đó."],
       ["To overlook something can mean to fail to notice it.", "Overlook một việc có thể nghĩa là bỏ sót nó."],
@@ -145,7 +146,7 @@ export const LECTURES = [
     end: 1,
   },
   {
-    code: "ENG109", title: "Silent Letters, Loud Problems", vi: "Những chữ cái trầm lặng",
+    code: "ENG109", ad: "Tìm chữ lạc", title: "Silent Letters, Loud Problems", vi: "Những chữ cái trầm lặng",
     say: [
       ["In English, some letters turn up to work and say absolutely nothing.", "Trong tiếng Anh, có những chữ cái đi làm đều mà không nói một tiếng nào."],
       ["The K in knife. The W in write. The B in debt.", "Chữ K trong knife. Chữ W trong write. Chữ B trong debt."],
@@ -160,7 +161,7 @@ export const LECTURES = [
     end: 2,
   },
   {
-    code: "ENG110", title: "How to Say Nothing Fluently", vi: "Nói trôi chảy mà không nói gì", video: 49,
+    code: "ENG110", ad: "Luyện nói cấp tốc", title: "How to Say Nothing Fluently", vi: "Nói trôi chảy mà không nói gì", video: 49,
     say: [
       ["Today's lesson: how to sound extremely professional without actually answering a question.", "Bài hôm nay: làm sao nghe thật chuyên nghiệp mà không trả lời câu hỏi nào."],
       ["When asked whether a project is finished, say: we are currently exploring opportunities to optimize the remaining deliverables.", "Khi được hỏi dự án xong chưa, hãy nói: chúng tôi đang tìm kiếm cơ hội tối ưu các hạng mục còn lại."],
@@ -175,7 +176,7 @@ export const LECTURES = [
     end: 1,
   },
   {
-    code: "ENG111", title: "Parkways and Driveways", vi: "Lái ở chỗ “park”, đậu ở chỗ “drive”",
+    code: "ENG111", ad: "Dạy đậu xe", title: "Parkways and Driveways", vi: "Lái ở chỗ “park”, đậu ở chỗ “drive”",
     say: [
       ["In America, people drive on a parkway.", "Ở Mỹ, người ta lái xe (drive) trên parkway."],
       ["Then they go home and park on a driveway.", "Rồi họ về nhà và đậu xe (park) trên driveway."],
@@ -190,7 +191,7 @@ export const LECTURES = [
     end: 2,
   },
   {
-    code: "ENG112", title: "Shipping and Cargo", vi: "Gửi bằng xe thì gọi là “ship”",
+    code: "ENG112", ad: "Chuyển nhà trọn gói", title: "Shipping and Cargo", vi: "Gửi bằng xe thì gọi là “ship”",
     say: [
       ["When you send something by car, it is called a shipment.", "Gửi đồ bằng xe hơi (car) thì gọi là shipment."],
       ["When you send something by ship, it is called cargo.", "Gửi đồ bằng tàu (ship) thì gọi là cargo."],
@@ -205,7 +206,7 @@ export const LECTURES = [
     end: 3,
   },
   {
-    code: "ENG113", title: "The Piano and the Fish", vi: "Lên dây đàn, không lên dây cá",
+    code: "ENG113", ad: "Lên dây tận nhà", title: "The Piano and the Fish", vi: "Lên dây đàn, không lên dây cá",
     say: [
       ["You can tune a piano. But you can't tuna fish.", "Đàn piano thì lên dây được (tune a piano). Cá thì không “tuna” được, dù nghe y như “tune a fish”."],
       ["Our department does not accept this without evidence, so we held an audition.", "Khoa chúng tôi không tin nếu chưa có bằng chứng, nên đã mở một buổi thử giọng."],
@@ -220,7 +221,7 @@ export const LECTURES = [
     end: 1,
   },
   {
-    code: "ENG114", title: "The Lisp Problem", vi: "Đơn khiếu nại một chữ S",
+    code: "ENG114", ad: "Nhận khiếu nại", title: "The Lisp Problem", vi: "Đơn khiếu nại một chữ S",
     say: [
       ["Today, we file a formal complaint against a word: lisp.", "Hôm nay, chúng tôi chính thức khiếu nại một chữ: lisp."],
       ["A lisp is a way of speaking in which an S sounds more like a TH.", "Lisp là cách nói mà âm S nghe gần giống âm TH."],
@@ -235,7 +236,7 @@ export const LECTURES = [
     end: 4,
   },
   {
-    code: "ENG115", title: "Zero Ducks Given", vi: "Không quan tâm một con vịt",
+    code: "ENG115", ad: "Tìm vịt lạc", title: "Zero Ducks Given", vi: "Không quan tâm một con vịt",
     say: [
       ["The dean has asked us to remove all strong language from this lecture.", "Trưởng khoa yêu cầu bỏ hết những chữ nặng lời trong bài này."],
       ["We have replaced it with a duck.", "Chúng tôi đã thay bằng một con vịt."],
@@ -250,7 +251,7 @@ export const LECTURES = [
     end: 5,
   },
   {
-    code: "PHI101", title: "Expect the Unexpected", vi: "Hãy mong đợi điều không ngờ tới",
+    code: "PHI101", ad: "Báo trước bất ngờ", title: "Expect the Unexpected", vi: "Hãy mong đợi điều không ngờ tới",
     say: [
       ["People often say: expect the unexpected.", "Người ta hay nói: hãy mong đợi điều không ngờ tới."],
       ["But if you expect something unexpected to happen, an unexpected event is now part of your expectations.", "Nhưng nếu bạn chờ sẵn một chuyện bất ngờ, thì chuyện bất ngờ đó đã nằm trong dự kiến."],
@@ -265,7 +266,7 @@ export const LECTURES = [
     end: 4,
   },
   {
-    code: "PHI102", title: "The Nothing Department", vi: "Không làm gì cũng là làm gì đó", video: 50,
+    code: "PHI102", ad: "Không nhận làm gì", title: "The Nothing Department", vi: "Không làm gì cũng là làm gì đó", video: 50,
     say: [
       ["Today, we investigate nothing.", "Hôm nay, chúng tôi nghiên cứu sự không-có-gì."],
       ["If you do nothing, you are spending time doing nothing. Which is something you have chosen to do.", "Nếu bạn không làm gì, tức là bạn đang dành thời gian để không làm gì. Mà đó là một việc bạn đã chọn làm."],
@@ -281,7 +282,7 @@ export const LECTURES = [
     end: null,
   },
   {
-    code: "PHI103", title: "Practice Makes Perfect?", vi: "Tập nhiều có thành hoàn hảo?",
+    code: "PHI103", ad: "Luyện tới hoàn hảo", title: "Practice Makes Perfect?", vi: "Tập nhiều có thành hoàn hảo?",
     say: [
       ["People say that practice makes perfect. People also say that nobody is perfect.", "Người ta nói tập nhiều thì hoàn hảo. Người ta cũng nói không ai hoàn hảo cả."],
       ["If both are true, then nobody has ever practiced.", "Nếu cả hai câu đều đúng, thì xưa giờ chưa có ai tập."],
@@ -296,7 +297,7 @@ export const LECTURES = [
     end: 0,
   },
   {
-    code: "PHI104", title: "Mind Readers", vi: "Hai người biết đọc suy nghĩ",
+    code: "PHI104", ad: "Đọc suy nghĩ", title: "Mind Readers", vi: "Hai người biết đọc suy nghĩ",
     say: [
       ["Imagine two people who can read minds. They meet at a café.", "Thử tưởng tượng có hai người biết đọc suy nghĩ. Họ gặp nhau ở quán cà phê."],
       ["The first one reads the second one's mind.", "Người thứ nhất đọc suy nghĩ của người thứ hai."],
@@ -311,7 +312,7 @@ export const LECTURES = [
     end: null,
   },
   {
-    code: "MAT101", title: "Pizza Mathematics", vi: "Toán học giảm cân bằng pizza",
+    code: "MAT101", ad: "Cắt pizza tận nơi", title: "Pizza Mathematics", vi: "Toán học giảm cân bằng pizza",
     say: [
       ["A student asked whether they should cut their pizza into four slices or eight.", "Một sinh viên hỏi nên cắt pizza làm bốn hay làm tám."],
       ["Our mathematics department recommends four.", "Khoa Toán khuyên cắt làm bốn."],
@@ -326,7 +327,7 @@ export const LECTURES = [
     end: 5,
   },
   {
-    code: "MAT102", title: "One More Minute", vi: "Thêm một phút nữa thôi",
+    code: "MAT102", ad: "Cho thuê một phút", title: "One More Minute", vi: "Thêm một phút nữa thôi",
     say: [
       ["Suppose you say: one more minute.", "Giả sử bạn nói: thêm một phút nữa thôi."],
       ["One minute is very short. No reasonable person would object.", "Một phút thì ngắn lắm. Người biết điều không ai phản đối."],
@@ -341,7 +342,7 @@ export const LECTURES = [
     end: 2,
   },
   {
-    code: "ECO101", title: "Coffee Inflation", vi: "Lạm phát cà phê",
+    code: "ECO101", ad: "Lên giá mỗi ngày", title: "Coffee Inflation", vi: "Lạm phát cà phê",
     say: [
       ["Imagine that you buy one cup of coffee every morning.", "Thử tưởng tượng sáng nào bạn cũng mua một ly cà phê."],
       ["One day, you decide to buy two cups. The price per cup has not changed. Your coffee consumption has.", "Một ngày nọ, bạn mua hai ly. Giá mỗi ly không đổi. Lượng cà phê bạn uống thì có."],
@@ -356,7 +357,7 @@ export const LECTURES = [
     end: 1,
   },
   {
-    code: "ECO102", title: "The Opportunity Cost of Cake", vi: "Cái giá của miếng bánh không chọn",
+    code: "ECO102", ad: "Còn một miếng", title: "The Opportunity Cost of Cake", vi: "Cái giá của miếng bánh không chọn",
     say: [
       ["Here are two imaginary cakes. You may choose one.", "Đây là hai cái bánh tưởng tượng. Bạn được chọn một."],
       ["If you choose the chocolate cake, you pay for the chocolate cake.", "Chọn bánh sô-cô-la thì bạn trả tiền bánh sô-cô-la."],
@@ -371,7 +372,7 @@ export const LECTURES = [
     end: 3,
   },
   {
-    code: "PSY101", title: "The Menu Paradox", vi: "Mười phút chọn món",
+    code: "PSY101", ad: "Chọn món giùm", title: "The Menu Paradox", vi: "Mười phút chọn món",
     say: [
       ["Consider a person who spends ten minutes choosing a drink.", "Hãy xét một người mất mười phút để chọn nước."],
       ["They compare coffee, tea, matcha and several possibilities that did not concern them before entering the café.", "Họ so cà phê với trà, với matcha, với vài khả năng mà trước khi vô quán họ chưa hề bận tâm."],
@@ -387,7 +388,7 @@ export const LECTURES = [
     end: null,
   },
   {
-    code: "PSY102", title: "The Spotlight That Isn't There", vi: "Ánh đèn không ai bật",
+    code: "PSY102", ad: "Cho thuê đèn", title: "The Spotlight That Isn't There", vi: "Ánh đèn không ai bật",
     say: [
       ["You walk into a café and trip over nothing.", "Bạn bước vô quán cà phê và vấp, dù dưới chân không có gì."],
       ["You are certain that everybody saw. You plan to remember it for eleven years.", "Bạn chắc chắn ai cũng thấy. Bạn định nhớ chuyện này mười một năm."],
@@ -402,7 +403,7 @@ export const LECTURES = [
     end: null,
   },
   {
-    code: "ROM101", title: "Not Your Cup of Tea", vi: "Không phải gu của nhau",
+    code: "ROM101", ad: "Tìm người yêu trà", title: "Not Your Cup of Tea", vi: "Không phải gu của nhau",
     say: [
       ["In English, if something is not your cup of tea, it means you do not particularly enjoy it.", "Trong tiếng Anh, cái gì “không phải tách trà của bạn” nghĩa là bạn không thích nó lắm."],
       ["If someone is not your cup of tea, they might still be a very nice person.", "Một người không phải tách trà của bạn vẫn có thể là người rất dễ thương."],
@@ -417,7 +418,7 @@ export const LECTURES = [
     end: null,
   },
   {
-    code: "ROM102", title: "Your Type", vi: "Gu của bạn là kiểu nào?",
+    code: "ROM102", ad: "Tìm đúng kiểu", title: "Your Type", vi: "Gu của bạn là kiểu nào?",
     say: [
       ["Sooner or later, somebody will ask: what is your type?", "Sớm muộn gì cũng có người hỏi: gu (type) của bạn là gì?"],
       ["Our romance department takes this question very seriously.", "Khoa chúng tôi xem câu hỏi này rất nghiêm túc."],
@@ -432,7 +433,7 @@ export const LECTURES = [
     end: 4,
   },
   {
-    code: "SCI101", title: "The Vacuum Cleaner Paradox", vi: "Ai hút bụi của máy hút bụi?",
+    code: "SCI101", ad: "Hút bụi máy hút bụi", title: "The Vacuum Cleaner Paradox", vi: "Ai hút bụi của máy hút bụi?",
     say: [
       ["A vacuum cleaner cleans things using suction.", "Máy hút bụi làm sạch mọi thứ bằng lực hút."],
       ["But a vacuum cleaner itself eventually needs cleaning.", "Nhưng rồi chính máy hút bụi cũng cần được làm sạch."],
@@ -447,7 +448,7 @@ export const LECTURES = [
     end: 3,
   },
   {
-    code: "SCI102", title: "Ice Has Left the Chat", vi: "Tìm đá lạc",
+    code: "SCI102", ad: "Tìm đá lạc", title: "Ice Has Left the Chat", vi: "Tìm đá lạc",
     say: [
       ["At two o'clock, an ice cube was placed in a glass.", "Lúc hai giờ, một viên đá được thả vô ly."],
       ["By half past two, it was missing.", "Tới hai giờ rưỡi, nó mất tích."],
@@ -462,7 +463,7 @@ export const LECTURES = [
     end: 1,
   },
   {
-    code: "PRO101", title: "Advanced Procrastination", vi: "Trì hoãn nâng cao",
+    code: "PRO101", ad: "Để mai dán", title: "Advanced Procrastination", vi: "Trì hoãn nâng cao",
     say: [
       ["Welcome to Advanced Procrastination.", "Chào mừng đến với môn Trì hoãn nâng cao."],
       ["Today's lecture was originally scheduled for yesterday.", "Bài hôm nay vốn xếp lịch cho hôm qua."],
@@ -482,7 +483,7 @@ export const LECTURES = [
 // The administration: the same pieces as a lecture, but no faculty, so there are still eight. Shown after the lectures.
 export const OFFICE = [
   {
-    code: "ADM001", title: "The Admissions Office", vi: "Phòng Tuyển sinh",
+    code: "ADM001", ad: "Chiêu sinh", title: "The Admissions Office", vi: "Phòng Tuyển sinh",
     say: [
       ["Welcome to the Admissions Office. There is only one question: are you curious?", "Chào mừng đến Phòng Tuyển sinh. Chỉ có một câu hỏi: bạn có tò mò không?"],
       ["If your answer is yes, you are admitted.", "Nếu trả lời có, bạn được nhận."],
@@ -497,7 +498,7 @@ export const OFFICE = [
     end: 4,
   },
   {
-    code: "PRR001", title: "Brew Review", vi: "Hội đồng ba cái ly",
+    code: "PRR001", ad: "Nếm giùm", title: "Brew Review", vi: "Hội đồng ba cái ly",
     say: [
       ["Before a paper is published, it is reviewed by its peers.", "Trước khi được đăng, một bài nghiên cứu phải qua tay người cùng ngành (peers)."],
       ["The author of today's paper is a cup. The committee is therefore three cups.", "Tác giả bài hôm nay là một cái ly. Vậy hội đồng là ba cái ly."],
@@ -512,7 +513,7 @@ export const OFFICE = [
     end: 3,
   },
   {
-    code: "RES001", title: "Field Research", vi: "Nghiên cứu một vệt nắng",
+    code: "RES001", ad: "Tìm vệt nắng", title: "Field Research", vi: "Nghiên cứu một vệt nắng",
     say: [
       ["Our professor has measured how long sunlight takes to cross a café table.", "Giáo sư đã đo xem vệt nắng mất bao lâu để đi hết một cái bàn cà phê."],
       ["The result: one coffee, two chapters and a short sleep.", "Kết quả: một ly cà phê, hai chương sách và một giấc ngủ ngắn."],
@@ -527,7 +528,7 @@ export const OFFICE = [
     end: 2,
   },
   {
-    code: "GRD001", title: "Graduation", vi: "Lễ tốt nghiệp của một cái ghế",
+    code: "GRD001", ad: "Cho thuê áo cử nhân", title: "Graduation", vi: "Lễ tốt nghiệp của một cái ghế",
     say: [
       ["Today, we honor the only student who never missed a lecture.", "Hôm nay, chúng tôi vinh danh sinh viên duy nhất chưa từng vắng buổi nào."],
       ["It arrived before the professor, and it was still here after everybody left.", "Tới trước giáo sư, và khi mọi người về hết thì vẫn còn ở đây."],

@@ -12,16 +12,15 @@ const head = (dir, title, about) => `<!doctype html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#f2f1ea">
 <meta name="description" content="${about}">
 <meta name="referrer" content="no-referrer">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 ${dir === "bang" ? `<!-- the letters of the certificate itself -->
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600&family=Old+Standard+TT:ital,wght@0,400;0,700;1,400&display=swap">
-` : ""}<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shantell+Sans:wght@500;700;800&display=swap">
-<link rel="stylesheet" href="/choi/truyen-tranh/truyen-tranh.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Old+Standard+TT:ital,wght@0,400;0,700;1,400&display=swap">
+` : ""}<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Fraunces:opsz,wght@144,900&family=Lobster&display=swap">
 <link rel="stylesheet" href="${HOME}yen-universilly.css">
 <link rel="stylesheet" href="${HOME}${dir}/${dir}.css">
 <title>${title} | Yên Universilly</title>
@@ -54,7 +53,7 @@ ${q.say.map(([text, reply, lang]) => `<li data-loi="${reply}"><span class="chu"$
 
 export const thi = `${head("thi", "Thi cuối kỳ", "Bài thi cuối kỳ của Yên Universilly: mười câu tiếng Anh có đáp án và ba câu không ai trả lời được.")}
 <div class="mat">
-<div class="dau wall">
+<div class="dau">
 <p class="ma-mon">EXM001 · <span lang="en">Final Exam</span></p>
 <h1>Thi cuối kỳ</h1>
 <p class="hieu">Ai cũng đậu. Cứ bình tĩnh.</p>
@@ -92,7 +91,7 @@ ${foot("Bài thi này để vui và để nhớ vài chữ tiếng Anh. Trang n�
 
 export const bang = `${head("bang", "Cử nhân Vô tri", "Tấm bằng đùa của Yên Universilly: Cử nhân Vô tri, vì đã hoang mang một cách xuất sắc bình thường. Không có giá trị học thuật.")}
 <div class="mat">
-<div class="dau wall">
+<div class="dau">
 <p class="ma-mon">Lễ tốt nghiệp · <span lang="en">Graduation</span></p>
 <h1>Cử nhân Vô tri</h1>
 <p class="hieu">Một tấm bằng không giúp được gì.</p>

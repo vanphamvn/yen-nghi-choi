@@ -39,8 +39,8 @@ export const crest = `<svg class="huy" viewBox="0 0 400 452" aria-hidden="true" 
 <text class="nam" x="200" y="450" text-anchor="middle">EST. MMXXVI</text>
 </svg>`;
 
-// the school's badge, the same drawing as on its card in Góc chơi
-const badge = `<svg class="huy" viewBox="0 0 200 220" aria-hidden="true" focusable="false"><g fill="none" stroke="#1a0e2c" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><path fill="#ffd21a" d="M14 26Q62 32 100 10Q138 32 186 26V116Q184 176 100 212Q16 176 14 116Z"/><path fill="#fff" d="M58 78H128V90Q126 118 104 118H82Q60 118 58 90ZM128 84Q148 82 145 97Q142 110 125 108"/><path fill="#fff" d="M100 146Q74 132 46 138V172Q76 168 100 184Q124 168 154 172V138Q126 132 100 146ZM100 146V184"/><path d="M82 50C80 32 108 30 108 46C108 56 95 55 95 64"/></g></svg>`;
+// the school's badge as a rubber stamp; the same drawing is on its card in Góc chơi
+const badge = `<svg class="huy" viewBox="0 0 200 220" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><path d="M14 26Q62 32 100 10Q138 32 186 26V116Q184 176 100 212Q16 176 14 116Z"/><path d="M58 78H128V90Q126 118 104 118H82Q60 118 58 90ZM128 84Q148 82 145 97Q142 110 125 108"/><path d="M100 146Q74 132 46 138V172Q76 168 100 184Q124 168 154 172V138Q126 132 100 146ZM100 146V184"/><path d="M82 50C80 32 108 30 108 46C108 56 95 55 95 64"/></g></svg>`;
 
 // The same circle twice, cut in four and in eight.
 const pizza = [4, 8].map(cuts => `<svg class="pizza" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><circle cx="50" cy="50" r="46"/><circle cx="50" cy="50" r="40"/>${Array.from({ length: cuts / 2 }, (_, k) => { const a = Math.PI * k * 2 / cuts, x = 46 * Math.cos(a), y = 46 * Math.sin(a); return `<path d="M${n(50 - x)} ${n(50 - y)}L${n(50 + x)} ${n(50 + y)}"/>`; }).join("")}</svg>`).join("");
@@ -65,8 +65,10 @@ function row(lecture, at) {
   const next = ALL[(at + 1) % ALL.length], last = lecture.say.length - 1;
   const [end, endVi] = lecture.end === null ? ENDINGS.at(-1) : ENDINGS[lecture.end];
   const lang = lecture.boardLang || "en";
-  return `<details class="bai" name="bai" id="${id(lecture.code)}" data-khoa="${faculty(lecture)?.[0] ?? ""}">
-<summary><span class="ma">${lecture.code}</span><span class="tua"><b lang="en">${curl(lecture.title)}</b><span>${lecture.vi}${lecture.video ? ` <span class="co-phim">Có video</span>` : ""}</span></span></summary>
+  // colour, letters and tilt of the flyer: different from the ones beside and below it
+  const look = `m${(at + 3 * Math.floor(at / 8)) % 8} c${(at + Math.floor(at / 4)) % 4} n${at * 5 % 7}`;
+  return `<details class="bai ${look}" name="bai" id="${id(lecture.code)}" data-khoa="${faculty(lecture)?.[0] ?? ""}">
+<summary><span class="tua"><em>${lecture.ad}</em><b lang="en">${curl(lecture.title)}</b><span>${lecture.vi}</span>${lecture.video ? `<span class="co-phim">Có video</span>` : ""}</span><span class="xe"><span class="ma">${lecture.code}</span>${`<i aria-hidden="true">${lecture.code}</i>`.repeat(5)}</span></summary>
 <div class="trong">
 <figure><div class="bang-den"><div class="bong">${lecture.draw ? `<div class="hai">${DRAW[lecture.draw]}</div>` : ""}${lecture.board.map(line => `<p lang="${lang}">${line}</p>`).join("")}</div></div><figcaption>Hình 1. ${lecture.fig}</figcaption></figure>${lecture.video ? lectureFilm(lecture) : ""}
 <div class="loi">
@@ -97,14 +99,13 @@ export const page = `<!doctype html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#f2f1ea">
 <meta name="description" content="Yên Universilly: một ngu trường học đại. Trường bịa cho vui của Yên Coffee &amp; Tea, với ${LECTURES.length} bài giảng tiếng Anh không ai cần.">
 <meta name="referrer" content="no-referrer">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shantell+Sans:wght@500;700;800&display=swap">
-<link rel="stylesheet" href="/choi/truyen-tranh/truyen-tranh.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Fraunces:opsz,wght@144,900&family=Lobster&display=swap">
 <link rel="stylesheet" href="/choi/yen-universilly/yen-universilly.css">
 <title>Yên Universilly | Một ngu trường học đại.</title>
 <link rel="canonical" href="https://yencafeday.com/choi/yen-universilly/">
@@ -117,7 +118,7 @@ export const page = `<!doctype html>
 <header class="cong page">
 <nav class="top" aria-label="Yên"><a class="home" href="/" aria-label="Yên Coffee &amp; Tea, về trang chủ"><span class="logo"></span></a><a class="back" href="/choi/">Góc chơi</a></nav>
 <div class="mat">
-<div class="chao wall">
+<div class="chao">
 ${badge}
 <h1>Yên Universilly</h1>
 <p class="hieu">Một ngu trường học đại.</p>

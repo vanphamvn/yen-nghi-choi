@@ -84,7 +84,7 @@ Primary Yên Lab journey: **arrive → choose what you need → play one 1–5 m
 The owner chose a **colour comic** for all games and videos in `/choi/`: panels painted from the café's own photos, thick ink lines, speech bubbles and caption boxes. Build with the kit in `choi/truyen-tranh/`; the guide is `docs/teen-corner/TRUYEN-TRANH.md`. The hub, "Tin hay xạo?" and "Kèo của tuần" use it. The other games keep their paper look until they move.
 
 - In `/choi/` only, the kit replaces the colours, fonts and rounded shapes below: `Shantell Sans`, ink `#1a0e2c`, yellow `#ffd21a`, square panels with an ink edge.
-- `/choi/yen-universilly/` uses it too, since 29 December 2026 (owner). Only the sheet of the joke certificate keeps an old, official look.
+- **Not `/choi/yen-universilly/`** (owner, 29 December 2026): it is a wall of street flyers in the homepage's look. The owner finds the comic look overused, so ask before giving it to a new page.
 - **Still applies there:** the voice and Vietnamese copy, no mascot, money never as a banknote, privacy, visible focus, contrast, touch targets of at least 44 px, reduced motion, and checks in real browsers.
 - The homepage, menu and every other page keep the system in this file, except `/nha-co-con/` (next section).
 
