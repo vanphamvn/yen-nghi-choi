@@ -89,7 +89,7 @@ const GROUPS = {
   "coi-thoi": ["Lười, coi thôi", [
     ["/choi/chuyen-o-yen/", "Chuyện ở Yên", "Đẩy nhầm cửa, né nắng, máy còn 4% pin. Chuyện nhỏ xíu mà ai cũng dính."],
     ["/choi/chua-ai-chi/", "Chưa ai chỉ hả?", "Nấu cơm, đơm nút áo, đi chợ lần đầu. Ai cũng tưởng mình biết rồi, nên không ai chỉ."],
-    ["/choi/yen-universilly/", "Yên Universilly", "Pizza cắt làm bốn hay làm tám thì no hơn? Trường này có hẳn một bài giảng, bằng tiếng Anh."]]],
+    ["/choi/yen-universilly/", "Yên Universilly", "Vô học đại đi. Không học cũng đậu."]]],
 };
 const text = html => html.replace(/<[^>]+>/g, "").trim();
 const cardsIn = html => [...html.matchAll(/<a class="card[^"]*" href="([^"]+)">(.*?)<\/a>/gs)].map(([, href, inside]) => { const [, title, words] = inside.match(/<b[^>]*>(.*?)<\/b><span>(.*?)<\/span>$/s); return [href, text(title), text(words)]; });
