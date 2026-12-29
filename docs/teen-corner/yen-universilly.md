@@ -12,8 +12,8 @@ Online since 29 December 2026. The same day the owner asked for the card in Góc
 
 ## Videos
 Online since 29 December 2026, each new one only after its own yes:
-- Talks: two friends, drawn as two iced teas, at real places of Yên. ECO101, ECO102, ENG101, ENG102, ENG104, ENG106, ENG108, ENG109, ENG111, ENG112, ENG113, ENG115, MAT101, PHI101, PHI103, PHI104, PRO101, PSY101, PSY102, ROM101, SCI101, SCI102. All new videos are talks (owner, 29 December 2026). `talk: 29` (seconds) in `lectures.mjs` shows one.
-- Lectures read out, the older kind: ENG103, ENG105, ENG110, PHI102. ENG102 had one too; the talk took its place.
+- Talks: two friends, drawn as two iced teas, at real places of Yên. ECO101, ECO102, ENG101, ENG102, ENG103, ENG104, ENG105, ENG106, ENG107, ENG108, ENG109, ENG110, ENG111, ENG112, ENG113, ENG115, MAT101, MAT102, PHI101, PHI102, PHI103, PHI104, PRO101, PSY101, PSY102, ROM101, ROM102, SCI101, SCI102. All new videos are talks (owner, 29 December 2026). `talk: 29` (seconds) in `lectures.mjs` shows one.
+- Lectures read out, the older kind: none are left. ENG102, ENG103, ENG105, ENG110 and PHI102 had one; the talks took their places. ENG114 has no video.
 - `video: 45` (seconds) shows the older kind. For both the files are `choi/yen-universilly/video/<code>.mp4` and the cover `hinh/<code>.jpg`, with the code in small letters.
 - Nothing loads before somebody presses play. One video at a time. Both languages are in the picture. Only the older kind says the words of the lecture next to it.
 - The list in `tests/yen-universilly.test.mjs` names the videos that may be online.
@@ -39,7 +39,7 @@ Street flyers taped to Yên's white wall (owner's choice from three sketches, 29
 - `build.mjs` deals out colour, letters, tilt and missing strips, so neighbours differ by themselves. A new lecture needs nothing extra.
 - What stood on the blackboard is now a note taped to a real photo of Yên (`assets/quan/`); the photo loads when the lecture opens.
 - The exam and certificate pages share the stylesheet, so change all three together. The certificate sheet itself looks official on purpose: that is its joke.
-- `node tools/yen-universilly/bia-phim.mjs` draws the two covers of the trailer. The trailer and the four lectures that are read out still have the old look inside.
+- `node tools/yen-universilly/bia-phim.mjs` draws the two covers of the trailer. The trailer still has the old look inside.
 
 ## Not in this version
-The final exam and the joke certificate have their own pages: `yen-universilly-thi.md`. Not made: videos of the other lectures, questions from viewers (OFC001) and the adult editions.
+The final exam and the joke certificate have their own pages: `yen-universilly-thi.md`. Not made: questions from viewers (OFC001) and the adult editions.
