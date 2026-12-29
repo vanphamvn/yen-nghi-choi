@@ -44,25 +44,16 @@ export function pick(svg, name, act, price) {
   return node;
 }
 
-// the season's music box is quiet while the voice speaks (this page may itself lie in the music's frame, see /season/music.js)
-function hush(is) {
-  let music = window.YenMusic && window.YenMusic.player;
-  try { music = music || window.parent.YenMusic.player; } catch { /* no music on this page */ }
-  if (music) music.quiet(is);
-}
 // a sound file loads only after a tap
 export function voice(folder) {
   const audio = new Audio();
   audio.preload = "none";
-  const silence = () => { audio.pause(); hush(false); };
-  audio.addEventListener("ended", () => hush(false));
+  const silence = () => audio.pause();
   addEventListener("pagehide", silence);
   const listen = (file, button) => {
     audio.src = `${folder}${file}.m4a`;
     button.textContent = "Nghe";
-    hush(true);
     audio.play().catch(error => {
-      hush(false);
       if (error.name !== "AbortError") button.textContent = "Chưa có tiếng, bấm lại nha";
     });
   };
