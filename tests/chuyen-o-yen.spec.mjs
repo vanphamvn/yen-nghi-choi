@@ -266,6 +266,18 @@ test("without scripts a story's own address still plays it, and the group button
   await context.close();
 });
 
+test("from a link the play button waits in the middle; from a card the story starts without it", async ({ page }) => {
+  await page.goto(PAGE + "#ne-nang");
+  const button = page.locator("#player .nut-coi");
+  await expect(button).toBeVisible();
+  await button.click(); await plays(page);
+  await expect(button).toBeHidden();
+  await page.locator("#close").click(); await expect(page.locator("#player")).toBeHidden();
+  await page.evaluate(() => { window.seen = 0; const b = document.querySelector("#player .nut-coi"); new MutationObserver(() => { if (!b.hidden) window.seen++; }).observe(b, { attributes: true, attributeFilter: ["hidden"] }); });
+  await card(page, "goi-nuoc").click(); await plays(page);
+  await expect(button).toBeHidden();
+});
+
 test("when the script of the rows cannot load, the plain list is there", async ({ page }) => {
   await page.route("**/nhom.js", route => route.abort());
   await page.goto(PAGE);

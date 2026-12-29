@@ -175,3 +175,30 @@ test("no error and no missing file", async ({ page }) => {
   await page.goto(PAGE, { waitUntil: "networkidle" });
   expect(wrong).toEqual([]);
 });
+
+for (const [width, height] of [[390, 844], [844, 390], [1440, 900]]) test(`${width}x${height}: a play button in the middle starts the trailer, then the browser's controls take over`, async ({ page }) => {
+  await page.setViewportSize({ width, height });
+  await page.goto(PAGE);
+  const film = page.locator(".phim video:visible"), button = page.locator(".phim .nut-coi:visible");
+  await expect(button).toHaveCount(1);
+  expect(await film.evaluate(v => v.controls), "never two play buttons").toBe(false);
+  const [f, b] = [await film.boundingBox(), await button.boundingBox()];
+  expect(Math.abs(f.x + f.width / 2 - b.x - b.width / 2)).toBeLessThan(3); expect(Math.abs(f.y + f.height / 2 - b.y - b.height / 2)).toBeLessThan(3);
+  expect(b.width).toBeGreaterThan(65);
+  await button.click();
+  await expect.poll(() => film.evaluate(v => v.currentTime)).toBeGreaterThan(.2);
+  await expect(button).toHaveCount(0);
+  expect(await film.evaluate(v => v.controls)).toBe(true);
+  await film.evaluate(v => { v.pause(); v.currentTime = 5; });
+  await page.waitForTimeout(600);
+  await expect(button, "in the middle of a film the controls are enough").toHaveCount(0);
+});
+
+test("a lecture has the play button too, and the keyboard can press it", async ({ page }) => {
+  await page.goto(PAGE + "#eng102");
+  const button = page.locator("#eng102 .nut-coi");
+  await expect(button).toHaveAccessibleName(/^Coi Video: The Waiter Paradox/);
+  await button.focus(); await page.keyboard.press("Enter");
+  await expect.poll(() => page.locator("#eng102 video").evaluate(v => v.currentTime)).toBeGreaterThan(.2);
+  await expect(button).toBeHidden();
+});

@@ -60,7 +60,7 @@ const pair = ([en, vi], cls = "") => `<p${cls}><span lang="en">${curl(en)}</span
 
 // Both languages are written in the picture. A lecture film reads out the lecture next to it; a talk has its own words.
 const lectureFilm = ({ code, title, video, talk }) => `
-<figure class="phim-bai"><video controls playsinline preload="none" width="1080" height="1920" data-bia="/choi/yen-universilly/hinh/${id(code)}.jpg" src="/choi/yen-universilly/video/${id(code)}.mp4" aria-label="Video: ${curl(title)}, tiếng Anh, có chữ hai thứ tiếng"></video><figcaption>Hình 2. ${talk ? `Hai người bạn nói về chuyện này, ${talk}` : `Bài giảng này bằng video, ${video}`} giây, có tiếng.</figcaption></figure>`;
+<figure class="phim-bai"><span class="coi"><video controls playsinline preload="none" width="1080" height="1920" data-bia="/choi/yen-universilly/hinh/${id(code)}.jpg" src="/choi/yen-universilly/video/${id(code)}.mp4" aria-label="Video: ${curl(title)}, tiếng Anh, có chữ hai thứ tiếng"></video></span><figcaption>Hình 2. ${talk ? `Hai người bạn nói về chuyện này, ${talk}` : `Bài giảng này bằng video, ${video}`} giây, có tiếng.</figcaption></figure>`;
 
 function row(lecture, at) {
   const next = ALL[(at + 1) % ALL.length], last = lecture.say.length - 1;
@@ -87,7 +87,7 @@ ${pair(lecture.say[last], ' class="chot"')}
 }
 
 // The trailer twice, wide and tall. The css shows the one that fits the screen; nothing loads before somebody presses play.
-const film = (name, width, height) => `<video class="${name}" controls playsinline preload="none" width="${width}" height="${height}" poster="/choi/yen-universilly/phim/yu000-${name}.jpg" src="/choi/yen-universilly/phim/yu000-${name}.mp4" aria-label="Phim giới thiệu Yên Universilly"></video>`;
+const film = (name, width, height) => `<span class="coi"><video class="${name}" controls playsinline preload="none" width="${width}" height="${height}" poster="/choi/yen-universilly/phim/yu000-${name}.jpg" src="/choi/yen-universilly/phim/yu000-${name}.mp4" aria-label="Phim giới thiệu Yên Universilly"></video></span>`;
 
 const term = (no, title, name, list) => `<section class="hoc-ky" aria-labelledby="ky-${no}">
 <h3 id="ky-${no}">${title} <small>${name}</small></h3>
@@ -107,6 +107,7 @@ export const page = `<!doctype html>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Fraunces:opsz,wght@144,900&family=Lobster&display=swap">
+<link rel="stylesheet" href="/assets/nut-coi.css">
 <link rel="stylesheet" href="/choi/yen-universilly/yen-universilly.css">
 ${SHEET}
 <title>Yên Universilly | Một ngu trường học đại.</title>
@@ -114,6 +115,7 @@ ${SHEET}
 <link rel="stylesheet" href="/season/season.css">
 <script src="/season/season.js" data-buttons="none"></script>
 <script src="/choi/yen-universilly/page.js" defer></script>
+<script src="/assets/nut-coi.js" defer></script>
 </head>
 <body>
 <!-- Written by tools/yen-universilly/build.mjs. Change the words in tools/yen-universilly/lectures.mjs, not here. -->
