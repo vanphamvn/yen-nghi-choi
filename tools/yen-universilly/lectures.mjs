@@ -132,7 +132,7 @@ export const LECTURES = [
     end: 5,
   },
   {
-    code: "ENG108", ad: "Giám sát tận nơi", title: "Overlook vs. Oversee", vi: "Giám sát hay bỏ sót?",
+    code: "ENG108", ad: "Giám sát tận nơi", title: "Overlook vs. Oversee", vi: "Giám sát hay bỏ sót?", talk: 32,
     say: [
       ["To oversee something is to supervise it.", "Oversee một việc là giám sát việc đó."],
       ["To overlook something can mean to fail to notice it.", "Overlook một việc có thể nghĩa là bỏ sót nó."],
@@ -373,7 +373,7 @@ export const LECTURES = [
     end: 3,
   },
   {
-    code: "PSY101", ad: "Chọn món giùm", title: "The Menu Paradox", vi: "Mười phút chọn món",
+    code: "PSY101", ad: "Chọn món giùm", title: "The Menu Paradox", vi: "Mười phút chọn món", talk: 26,
     say: [
       ["Consider a person who spends ten minutes choosing a drink.", "Hãy xét một người mất mười phút để chọn nước."],
       ["They compare coffee, tea, matcha and several possibilities that did not concern them before entering the café.", "Họ so cà phê với trà, với matcha, với vài khả năng mà trước khi vô quán họ chưa hề bận tâm."],
@@ -404,7 +404,7 @@ export const LECTURES = [
     end: null,
   },
   {
-    code: "ROM101", ad: "Tìm người yêu trà", title: "Not Your Cup of Tea", vi: "Không phải gu của nhau",
+    code: "ROM101", ad: "Tìm người yêu trà", title: "Not Your Cup of Tea", vi: "Không phải gu của nhau", talk: 30,
     say: [
       ["In English, if something is not your cup of tea, it means you do not particularly enjoy it.", "Trong tiếng Anh, cái gì “không phải tách trà của bạn” nghĩa là bạn không thích nó lắm."],
       ["If someone is not your cup of tea, they might still be a very nice person.", "Một người không phải tách trà của bạn vẫn có thể là người rất dễ thương."],
@@ -449,7 +449,7 @@ export const LECTURES = [
     end: 3,
   },
   {
-    code: "SCI102", ad: "Tìm đá lạc", title: "Ice Has Left the Chat", vi: "Tìm đá lạc",
+    code: "SCI102", ad: "Tìm đá lạc", title: "Ice Has Left the Chat", vi: "Tìm đá lạc", talk: 32,
     say: [
       ["At two o'clock, an ice cube was placed in a glass.", "Lúc hai giờ, một viên đá được thả vô ly."],
       ["By half past two, it was missing.", "Tới hai giờ rưỡi, nó mất tích."],
@@ -464,7 +464,7 @@ export const LECTURES = [
     end: 1,
   },
   {
-    code: "PRO101", ad: "Để mai dán", title: "Advanced Procrastination", vi: "Trì hoãn nâng cao",
+    code: "PRO101", ad: "Để mai dán", title: "Advanced Procrastination", vi: "Trì hoãn nâng cao", talk: 28,
     say: [
       ["Welcome to Advanced Procrastination.", "Chào mừng đến với môn Trì hoãn nâng cao."],
       ["Today's lecture was originally scheduled for yesterday.", "Bài hôm nay vốn xếp lịch cho hôm qua."],
