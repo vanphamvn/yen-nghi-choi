@@ -35,6 +35,14 @@
 - **Sending:** "Gửi bạn" opens the phone's share sheet, else copies the link. Every story has its own address, `/choi/chuyen-o-yen/<name>/`, only so that a sent link shows that story's title and picture (`gui/<name>.jpg`); it goes straight on to the player. `node tools/chuyen-o-yen-links.mjs` writes these pages; a test checks that they fit the list.
 - After a change to a title or cover: delete `gui/<name>.jpg` and run the tool again.
 
+## In English
+
+- `/choi/chuyen-o-yen-english/`, "Yên Stories": 80 of the stories spoken in English, with small Vietnamese captions. Online by the owner's request of 29/12/2026 ("publish finished videos"). Their lines were not approved one by one, and nobody has told us yet that they checked the sound by ear.
+- Player, groups, group pictures and styles are those of this page; `data-link` on its `<body>` is the address that "Gửi bạn" sends. Its stories have no pages of their own.
+- The voices are made by a computer, and the page says so.
+- The eleven films of the 60-second series wait for 4 January 2027 here too, in the same way.
+- Tests: `tests/chuyen-o-yen-english.test.mjs`, and `tests/chuyen-o-yen-english.spec.mjs` in the same browser config.
+
 ## Cards that wait for a day
 
 - Cards and group buttons inside `<template data-tu="…" data-vao="…">` are not in the page until that moment; then a small script moves them to the end of the list. It uses the visitor's own clock, so nothing has to be published on the day.

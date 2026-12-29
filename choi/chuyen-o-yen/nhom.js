@@ -2,7 +2,7 @@
 // The cards and the player work without this file (/choi/chua-ai-chi/page.js). Nothing is stored or sent from here.
 const $ = id => document.getElementById(id);
 const film = $("film"), items = [...document.querySelectorAll(".videos > li")], tiles = [...document.querySelectorAll("[data-chon]")];
-const NEW = 15, SITE = "https://yencafeday.com/choi/chuyen-o-yen/"; // always the real address, also from a preview or the season's frame
+const NEW = 15, SITE = "https://yencafeday.com/choi/chuyen-o-yen/", LINK = document.body.dataset.link; // LINK: the English page, whose stories have no address of their own. Always the real address, also from a preview or the season's frame
 const cardOf = item => item.querySelector("[data-video]"), inGroup = (item, group) => !group || (group === "moi" ? items.indexOf(item) >= items.length - NEW : item.dataset.nhom === group);
 
 /* The first view is one row of small cards for each group; a group's name opens all of it (owner, 29 December 2026: the plain list was
@@ -90,7 +90,7 @@ $("player").addEventListener("close", stay);
 
 /* sending: the phone's own share sheet; else the link is copied; else it stands there to be copied by hand */
 $("gui").addEventListener("click", async () => {
-  const url = SITE + location.hash.slice(1) + "/", title = $("ten").textContent + " | Chuyện ở Yên";
+  const id = location.hash.slice(1), url = LINK ? LINK + id : SITE + id + "/", title = $("ten").textContent + " | Chuyện ở Yên";
   film.pause();
   if (navigator.share) {
     try { return await navigator.share({ title, url }); }

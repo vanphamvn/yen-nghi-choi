@@ -50,6 +50,7 @@
 .dang{margin:6px 0 0;scroll-margin-top:8px;font:800 24px/1.2 var(--font)}
 .dang:focus{outline:0}
 .wall .lien-he{border:3px solid var(--ink);background:#fff}
+.wall .back{min-height:48px;padding:0 14px;border:3px solid var(--ink);border-radius:0;background:#fff;font-size:18px;font-weight:800}
 .dai{min-height:48px;padding:5px 16px 7px;border:3px solid var(--ink);border-radius:0;background:var(--yellow);color:var(--ink);font:800 18px/1.2 var(--font);cursor:pointer}
 .dai:hover{background:#fff}
 .page > .dai{background:var(--ink);color:var(--yellow)}
@@ -68,5 +69,6 @@
 .chep:empty{display:none}
 .chep{margin:0;padding:6px 10px 8px;border:3px solid var(--ink);background:var(--caption);font-weight:700;overflow-wrap:anywhere}
 .lien{display:flex;align-items:center;gap:10px;min-height:48px;padding:4px 12px;border:3px solid var(--ink);background:#fff;font-weight:700;cursor:pointer}
+.giong{margin:0;font-size:16px;font-weight:700;text-align:center}
 .lien input{flex:none;width:22px;height:22px;margin:0;accent-color:var(--plaque)}
 @media (max-width:430px){#next{padding:4px 10px 6px;font-size:16px;line-height:1.12}#gui{font-size:16px;padding-inline:10px}}
