@@ -116,6 +116,7 @@ test("a cover loads when its lecture opens, a video only when somebody presses p
 
 const FILMS = LECTURES.filter(l => l.video || l.talk).map(l => [l.code.toLowerCase(), l.video || l.talk]);
 for (const part of [0, 1, 2]) test(`every video plays, one at a time, and stops when its lecture closes (${part + 1} of 3)`, async ({ page }) => {
+  test.setTimeout(90_000); // up to nine films, each starting over the network
   await page.goto(PAGE);
   for (const [id, seconds] of FILMS.filter((_, k) => k % 3 === part)) {
     await page.locator(`#${id} summary`).click();
