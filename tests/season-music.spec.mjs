@@ -34,8 +34,8 @@ test("the same music plays on over three pages, and back again", async ({ page }
   await expect.poll(() => path(page)).toBe(GIFT);
   const [[state, time], ...more] = await player(page);
   expect([state, more]).toEqual(["running", []]);
-  await page.waitForTimeout(300);
-  expect((await player(page))[0][1]).toBeGreaterThan(time);
+  // a busy computer can take a while to start the sound
+  await expect.poll(async () => (await player(page))[0][1], { timeout: 15_000 }).toBeGreaterThan(time);
   for (const at of [HOME, READ]) { await back(page); await expect.poll(() => path(page)).toBe(at); await expect(top(page).locator(".season-music")).toHaveText("Tắt nhạc"); }
   await back(page);
   await expect(page.locator("iframe.season-page")).toHaveCount(0);
@@ -115,6 +115,15 @@ test("the way to the café stands next to the address, and the last button is cl
 
 // owner, 2026-12-29: these pages have the lights, but no button for the season or the music
 const BARE = ["/", "/choi/", "/choi/chuyen-o-yen/", "/choi/chua-ai-chi/", "/choi/yen-universilly/", "/choi/yen-universilly/thi/", "/choi/yen-universilly/bang/", "/nha-co-con/", "/nha-co-con/doc-cho-nghe/"];
+
+test("the invitation has the lights on its envelope, no season button, and still opens", async ({ page }) => {
+  await page.goto("/soon/?theme=nam-moi");
+  await expect(page.locator(".season-lights")).toBeVisible();
+  await expect(page.locator(".season-btn,.season-music")).toHaveCount(0);
+  await page.locator("#e-start").click();
+  await expect(page.locator("#env")).not.toHaveClass(/closed/);
+  await expect(page.locator(".season-lights")).toHaveCount(0);
+});
 
 for (const theme of ["noel", "nam-moi"]) test(`${theme}: Góc chơi, its video pages, Yên Universilly and Nhà có con have the lights and no season or music button`, async ({ page }) => {
   for (const [width, height] of [[320, 640], [390, 844], [1366, 650]]) for (const at of BARE.slice(1)) {
