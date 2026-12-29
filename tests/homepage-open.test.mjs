@@ -13,13 +13,14 @@ test("no text or script from before opening day is left", () => {
 });
 
 test("the map sits in the block that other pages link to as /#yen-ngoai-doi", () => {
-  const block = html.slice(html.indexOf('id="yen-ngoai-doi"'), html.indexOf('class="tape"'));
-  assert.ok(block.includes('href="https://maps.app.goo.gl/ikdsGnpXakZt47of8"'));
+  const block = html.slice(html.indexOf('id="yen-ngoai-doi"'), html.indexOf("</header>"));
+  assert.match(block, /class="map" href="https:\/\/maps\.app\.goo\.gl\/ikdsGnpXakZt47of8"/);
+  assert.match(block, /Chỉ đường<\/span> <span>tới quán/);
 });
 
 // the invitation left the homepage and the play corner on 2026-12-29 (owner); /soon/ itself is still online
 test("the videos and Yên Universilly are one tap away and exist, and the invitation is no longer offered", () => {
-  assert.ok(html.includes("Tới Yên Universilly</a>"));
+  assert.match(html, /<a class="cta" href="\/choi\/yen-universilly\/">\s*<svg[^]*?<\/svg>\s*Tới Yên Universilly /);
   for (const page of [html, readFileSync(new URL("choi/index.html", root), "utf8")]) assert.doesNotMatch(page, /thư mời|href="\/soon\//i);
   for (const path of ["choi/chuyen-o-yen/", "choi/yen-universilly/"]) {
     assert.ok(html.includes('href="/' + path + '"'), path);
@@ -54,8 +55,10 @@ test("the season follows the date: Noel to 25 December, New Year from 26 Decembe
   for (const [day, theme] of Object.entries(days)) assert.equal(seasonOf(new Date(day)), theme, day);
 });
 
-test("the seasonal button is hidden without script, and falling paper stops with reduced motion", () => {
-  assert.match(html, /<button class="noel-btn" id="season" type="button" aria-pressed="false" hidden>/);
+// owner, 2026-12-29: New Year is a morning, and the homepage has no switches
+test("the homepage has no buttons for music, season or light, and falling paper stops with reduced motion", () => {
+  assert.doesNotMatch(html, /<button|season-music|Bật nhạc|mặt trời/);
+  assert.doesNotMatch(readFileSync(new URL("season/season.js", root), "utf8"), /page === 'home'\) document/);
   assert.match(html, /prefers-reduced-motion:reduce\)\{[^@]*\.snow\{display:none!important\}/);
 });
 

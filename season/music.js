@@ -45,7 +45,7 @@
   window.YenMusic = { SONGS, score, room, sound };
   // opened on top of a page that is already playing? then that page keeps the music, and this one only has the button
   let below = null; try { below = window.parent && window.parent !== window && window.parent.YenMusic && window.parent.YenMusic.player || null; } catch { /* framed by another site */ }
-  const theme = window.YenSeason && window.YenSeason.theme, list = SONGS[theme], beside = document.querySelector('.season-btn, #season');
+  const theme = window.YenSeason && window.YenSeason.theme, list = SONGS[theme], beside = document.querySelector('.season-btn');
   const Ctx = window.AudioContext || window.webkitAudioContext;
   if (!list || !beside || !Ctx) return;
 
@@ -73,7 +73,8 @@
   // From page to page: a browser ends a page's sound with the page, and a phone keeps the next one silent until it is touched.
   // So while the music plays, a link opens the next page in a full-screen frame on top of this one, which stays and plays on.
   // The address bar, the title, back and forward follow the frame. With the music off, links work as they always did.
-  const ours = (url) => url.origin === location.origin && !/^\/(sop|admin|lab|tinh-huong)(\/|$)/.test(url.pathname) && /(\/|\.html)$/.test(url.pathname);
+  // The homepage has no music button, so it is never opened that way: the music would play with nothing to stop it.
+  const ours = (url) => url.origin === location.origin && !/^\/((sop|admin|lab|tinh-huong)(\/|$)|(index\.html)?$)/.test(url.pathname) && /(\/|\.html)$/.test(url.pathname);
   document.addEventListener('click', (e) => { const a = e.target.closest && e.target.closest('a[href]');
     if (!a || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || a.hasAttribute('download') || (a.target && a.target !== '_self' && a.target !== '_top')) return;
     const url = new URL(a.href);

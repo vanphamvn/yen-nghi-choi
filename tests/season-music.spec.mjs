@@ -43,7 +43,7 @@ test("the same music plays on over three pages, and back again", async ({ page }
 });
 
 test("turned off on a later page, it stops, and links go back to normal", async ({ page }) => {
-  await page.goto("/?theme=nam-moi");
+  await page.goto("/choi/?theme=nam-moi");
   await page.locator(".season-music").click();
   await page.locator('a[href="/choi/chuyen-o-yen/"]').first().click();
   await top(page).locator(".season-music").click();
@@ -82,4 +82,38 @@ test("the music rests during the invitation, and links work as before without mu
   await page.locator('a[href="/choi/chua-ai-chi/"]').first().click();
   await expect(page).toHaveURL(/chua-ai-chi/);
   await expect(page.locator("iframe.season-page")).toHaveCount(0);
+});
+
+test("the homepage has no switches: New Year is a morning, Noel an evening, and other days are plain", async ({ page }) => {
+  for (const [at, day, look] of [["/?theme=nam-moi", "2026-12-29", "fest ny"], ["/", "2026-12-29", "fest ny"], ["/", "2026-12-20", "fest noel dusk"], ["/", "2027-01-10", ""]]) {
+    await page.clock.setFixedTime(new Date(day + "T10:00:00"));
+    await page.goto(at);
+    expect(await page.evaluate(() => document.body.className)).toBe(look);
+    await expect(page.locator("button")).toHaveCount(0);
+    await expect(page.getByRole("link", { name: "Chỉ đường tới quán" })).toBeInViewport();
+    await expect(page.getByRole("link", { name: "Tới Yên Universilly" })).toBeInViewport();
+  }
+});
+
+test("nothing in the header touches or leaves the screen, from the smallest phone up", async ({ page }) => {
+  for (const [width, height] of [[320, 640], [360, 800], [390, 844], [520, 900], [639, 1100], [640, 1100], [768, 1024], [844, 390], [1440, 900]]) {
+    await page.setViewportSize({ width, height });
+    await page.goto("/?theme=nam-moi");
+    const seen = await page.evaluate(() => { const box = q => document.querySelector(q).getBoundingClientRect(), map = box(".map");
+      return { apart: map.left - box(".front").right, right: innerWidth - map.right, tall: map.height, wide: document.documentElement.scrollWidth - innerWidth }; });
+    expect(seen.apart, width + "").toBeGreaterThanOrEqual(6); expect(seen.right, width + "").toBeGreaterThanOrEqual(12);
+    expect(seen.tall).toBeGreaterThanOrEqual(44); expect(seen.wide).toBeLessThanOrEqual(0);
+  }
+});
+
+test("a link to the homepage stops the music, because nothing there could", async ({ page }) => {
+  await page.goto("/choi/?theme=nam-moi");
+  await page.locator(".season-music").click();
+  await page.locator('a[href="/choi/chuyen-o-yen/"]').first().click();
+  await expect(top(page).locator(".season-music")).toHaveText("Tắt nhạc");
+  await top(page).locator("body").evaluate(body => { const a = document.createElement("a"); a.href = "/"; a.id = "home-link"; a.textContent = "home"; a.style.cssText = "position:fixed;z-index:99;top:0;left:0"; body.append(a); });
+  await top(page).locator("#home-link").click();
+  await expect.poll(() => path(page)).toBe("/");
+  await expect(page.locator("iframe.season-page")).toHaveCount(0);
+  await expect(page.locator("#words")).toBeVisible();
 });
