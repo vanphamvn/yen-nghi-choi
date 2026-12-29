@@ -15,7 +15,7 @@ test("no text or script from before opening day is left", () => {
 test("the map sits in the block that other pages link to as /#yen-ngoai-doi", () => {
   const block = html.slice(html.indexOf('id="yen-ngoai-doi"'), html.indexOf("</header>"));
   assert.match(block, /class="map" href="https:\/\/maps\.app\.goo\.gl\/ikdsGnpXakZt47of8"/);
-  assert.match(block, /Chỉ đường<\/span> <span>tới quán/);
+  assert.match(block, /<\/svg>\s*Đường tới quán\s*<\/a>/);
 });
 
 // the invitation left the homepage and the play corner on 2026-12-29 (owner); /soon/ itself is still online

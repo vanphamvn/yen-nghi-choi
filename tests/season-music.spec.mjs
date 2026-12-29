@@ -90,18 +90,18 @@ test("the homepage has no switches: New Year is a morning, Noel an evening, and 
     await page.goto(at);
     expect(await page.evaluate(() => document.body.className)).toBe(look);
     await expect(page.locator("button")).toHaveCount(0);
-    await expect(page.getByRole("link", { name: "Chỉ đường tới quán" })).toBeInViewport();
+    await expect(page.getByRole("link", { name: "Đường tới quán" })).toBeInViewport();
     await expect(page.getByRole("link", { name: "Tới Yên Universilly" })).toBeInViewport();
   }
 });
 
-test("nothing in the header touches or leaves the screen, from the smallest phone up", async ({ page }) => {
-  for (const [width, height] of [[320, 640], [360, 800], [390, 844], [520, 900], [639, 1100], [640, 1100], [768, 1024], [844, 390], [1440, 900]]) {
+test("the way to the café stands under the sign, clear of it and of the big words, from the smallest phone up", async ({ page }) => {
+  for (const [width, height] of [[320, 640], [360, 800], [390, 844], [520, 900], [768, 1024], [844, 390], [1440, 900]]) {
     await page.setViewportSize({ width, height });
     await page.goto("/?theme=nam-moi");
     const seen = await page.evaluate(() => { const box = q => document.querySelector(q).getBoundingClientRect(), map = box(".map");
-      return { apart: map.left - box(".front").right, right: innerWidth - map.right, tall: map.height, wide: document.documentElement.scrollWidth - innerWidth }; });
-    expect(seen.apart, width + "").toBeGreaterThanOrEqual(6); expect(seen.right, width + "").toBeGreaterThanOrEqual(12);
+      return { under: map.top - box(".front").bottom, clear: box("#words").top - map.bottom, middle: Math.abs((map.left + map.right) - (box(".front").left + box(".front").right)) / 2, tall: map.height, wide: document.documentElement.scrollWidth - innerWidth }; });
+    expect(seen.under, width + "").toBeGreaterThanOrEqual(4); expect(seen.clear, width + "").toBeGreaterThanOrEqual(4); expect(seen.middle, width + "").toBeLessThan(2);
     expect(seen.tall).toBeGreaterThanOrEqual(44); expect(seen.wide).toBeLessThanOrEqual(0);
   }
 });

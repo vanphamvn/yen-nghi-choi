@@ -67,7 +67,7 @@ a,button{font:inherit;color:inherit}
 .dusk .stars{opacity:.75}
 
 /* ── top: the sign between its two cone lamps, and the way to the café */
-.top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.top{display:grid;justify-content:center;justify-items:center;gap:clamp(6px,1.4vh,14px)}
 .front{display:flex;align-items:flex-start;gap:clamp(10px,3vw,30px)}
 .sign{display:block;width:clamp(120px,min(34vw,20vh),250px);aspect-ratio:1450/585;background:var(--burg);
   -webkit-mask:url(/yen-logo.svg) center/contain no-repeat;mask:url(/yen-logo.svg) center/contain no-repeat;transition:background-color 1.4s}
@@ -80,13 +80,10 @@ a,button{font:inherit;color:inherit}
   background:radial-gradient(50% 50% at 50% 0,rgba(255,215,154,.62),rgba(255,198,120,.2) 42%,rgba(255,198,120,0) 72%);clip-path:polygon(46% 0,54% 0,100% 100%,0 100%);mix-blend-mode:screen}
 .dusk .lamp::after{opacity:1}
 .dusk .lamp:nth-of-type(2)::after{transition-delay:.25s}
-.map{display:inline-flex;align-items:center;gap:.6em;flex:none;min-height:48px;padding:.4em 1.2em .4em .9em;border-radius:999px;background:var(--burg);color:#f6ecd9;font-size:16px;font-weight:700;line-height:1.2;text-decoration:none;box-shadow:0 6px 14px rgba(40,18,20,.22);transition:background-color .2s}
+.map{position:relative;z-index:1;display:inline-flex;align-items:center;gap:.6em;flex:none;min-height:48px;padding:.4em 1.2em .4em .9em;border-radius:999px;background:var(--burg);color:#f6ecd9;font-size:16px;font-weight:700;line-height:1.2;text-decoration:none;box-shadow:0 6px 14px rgba(40,18,20,.22);transition:background-color .2s}
 .map:hover{background:var(--red)}
 .map svg{width:17px;height:22px;flex:none}
 .dusk .map{background:#f6e7c8;color:#201316}.dusk .map:hover{background:#fff}
-/* on a phone the words stand on two lines, so they stay readable next to the sign */
-@media (max-width:639px){.map{padding:.3em 1em .3em .8em;font-size:14px}.map span span{display:block}}
-@media (max-width:374px){.front{gap:6px}.sign{width:106px}.map{gap:.45em;padding:.3em .8em .3em .65em}}
 
 /* ── the season, by date: Noel from 1 to 25 December, New Year from 26 December to 6 January, nothing the rest of the year.
    .fest is shared: string lights like the ones in the yard. Noel is an evening, New Year is a morning (owner, 29 December 2026) */
@@ -185,7 +182,7 @@ h1{margin:0;font-family:var(--serif);font-weight:900;font-variation-settings:'op
   .mid{grid-template-columns:minmax(0,1.25fr) minmax(270px,.75fr);align-items:center;justify-items:start;column-gap:clamp(24px,5vw,90px)}
   h1{font-size:clamp(60px,min(12.8vw,21vh),280px);text-align:left;grid-row:1;margin-bottom:4vh}
   h1{white-space:nowrap}.ln:nth-child(-n+2){display:inline-block}.ln:first-child{margin-right:.2em}
-  .sign{width:clamp(160px,26vh,300px)}
+  .sign{width:clamp(160px,26vh,300px)}.top{justify-content:start}
   .info{min-width:0}.soft{max-width:30ch}.ways{justify-items:start}.letter{padding-left:0}
   .info{grid-row:1;grid-column:2;justify-items:start;text-align:left}
   .tape{position:absolute;left:0;bottom:calc(74px + env(safe-area-inset-bottom));margin:0 0 0 -9vw;z-index:-1}
@@ -221,7 +218,7 @@ h1{margin:0;font-family:var(--serif);font-weight:900;font-variation-settings:'op
     </div>
     <a class="map" href="https://maps.app.goo.gl/ikdsGnpXakZt47of8" target="_blank" rel="noopener noreferrer">
       <svg viewBox="0 0 22 28" aria-hidden="true"><path d="M11 1C5.5 1 1 5.4 1 10.9 1 18 11 27 11 27s10-9 10-16.1C21 5.4 16.5 1 11 1Z" fill="#e9b44c"/><circle cx="11" cy="10.8" r="3.8" fill="#6a2028"/></svg>
-      <span><span>Chỉ đường</span> <span>tới quán</span></span>
+      Đường tới quán
     </a>
   </header>
 
