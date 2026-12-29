@@ -16,10 +16,10 @@ test.beforeEach(async ({ page }) => {
 });
 test.afterEach(({ page }) => { expect(page.problems).toEqual([]); });
 
-// the family pages: the pages online that still have the music button
-const HOME = "/nha-co-con/", READ = HOME + "doc-cho-nghe/", GIFT = HOME + "li-xi/";
+// pages that still have the music button: one that is online without a link, and two games that wait (docs/OFFLINE.md)
+const HOME = "/choi/nhan-thay-co/", READ = "/choi/nho-may/", GIFT = "/choi/lam-thu/";
 // follows a link; the test brings it, because few of these pages link to each other. in: the page, or the frame on top of it
-const follow = async (where, href) => { await where.locator("body").evaluate((body, to) => { const a = document.createElement("a"); a.href = to; a.className = "test-link"; a.textContent = "go"; a.style.cssText = "position:fixed;z-index:99;left:0;bottom:0;padding:9px;background:#fff"; body.append(a); }, href); await where.locator(".test-link").last().click(); };
+const follow = async (where, href) => { await where.locator("body").evaluate(() => document.readyState === "complete" || new Promise(done => addEventListener("load", done))); await where.locator("body").evaluate((body, to) => { const a = document.createElement("a"); a.href = to; a.className = "test-link"; a.textContent = "go"; a.style.cssText = "position:fixed;z-index:99;left:0;bottom:0;padding:9px;background:#fff"; body.append(a); }, href); await where.locator(".test-link").last().click(); };
 
 test("the same music plays on over three pages, and back again", async ({ page }) => {
   await page.goto(HOME + "?theme=noel");
@@ -27,7 +27,7 @@ test("the same music plays on over three pages, and back again", async ({ page }
   await follow(page, READ);
   await expect(top(page).locator(".season-music")).toHaveText("Tắt nhạc");
   await expect.poll(() => path(page)).toBe(READ);
-  await expect(page).toHaveTitle(/Để con đọc cho nghe/);
+  await expect(page).toHaveTitle(/Nhờ máy làm giùm/);
   await follow(top(page), HOME);
   await expect.poll(() => path(page)).toBe(HOME);
   await follow(top(page), GIFT);
@@ -40,7 +40,7 @@ test("the same music plays on over three pages, and back again", async ({ page }
   await back(page);
   await expect(page.locator("iframe.season-page")).toHaveCount(0);
   await expect(page.locator(".season-music")).toHaveText("Tắt nhạc");
-  await expect(page.locator("h1")).toBeVisible();
+  await expect(page.locator("h1").first()).toBeVisible();
   await page.evaluate(() => history.forward());
   await expect(top(page).locator(".season-music")).toHaveText("Tắt nhạc");
   expect((await player(page)).map(([is]) => is)).toEqual(["running"]);
@@ -55,9 +55,9 @@ test("turned off on a later page, it stops, and links go back to normal", async 
   await expect(top(page).locator(".season-music")).toHaveText("Bật nhạc");
   await expect.poll(async () => (await player(page))[0][0]).toBe("closed");
   await follow(top(page), HOME);
-  await expect(page).toHaveURL(/nha-co-con\/$/);
+  await expect(page).toHaveURL(/nhan-thay-co\/$/);
   await expect(page.locator("iframe.season-page")).toHaveCount(0);
-  await expect(page.locator("h1")).toBeVisible();
+  await expect(page.locator("h1").first()).toBeVisible();
 });
 
 test("reloading a page on top shows that page, and back still works", async ({ page }) => {
@@ -65,13 +65,13 @@ test("reloading a page on top shows that page, and back still works", async ({ p
   await page.locator(".season-music").click();
   await follow(page, READ);
   await expect.poll(() => path(page)).toBe(READ);
-  await expect(page).toHaveTitle(/Để con đọc cho nghe/);
+  await expect(page).toHaveTitle(/Nhờ máy làm giùm/);
   await page.reload();
   await expect(page.locator("iframe.season-page")).toHaveCount(0);
-  await expect(page.locator("h1")).toHaveText("Để con đọc cho nghe");
+  await expect(page.locator("h1").first()).toHaveText("Nhờ máy làm giùm");
   await back(page);
   await expect.poll(() => path(page)).toBe(HOME);
-  await expect(page.locator("h1")).toHaveText("Nhà có con");
+  await expect(page.locator("h1").first()).toHaveText("Nhắn thầy cô");
 });
 
 test("the music rests during the invitation, and links work as before without music", async ({ page }) => {
@@ -84,7 +84,7 @@ test("the music rests during the invitation, and links work as before without mu
   await expect.poll(async () => (await player(page))[0][0]).toBe("running");
   await page.locator(".season-music").click();
   await follow(page, READ);
-  await expect(page).toHaveURL(/doc-cho-nghe\/$/);
+  await expect(page).toHaveURL(/nho-may\/$/);
   await expect(page.locator("iframe.season-page")).toHaveCount(0);
 });
 
@@ -114,9 +114,9 @@ test("the way to the café stands next to the address, and the last button is cl
 });
 
 // owner, 2026-12-29: these pages have the lights, but no button for the season or the music
-const BARE = ["/", "/choi/", "/choi/chuyen-o-yen/", "/choi/chua-ai-chi/", "/choi/yen-universilly/", "/choi/yen-universilly/thi/", "/choi/yen-universilly/bang/"];
+const BARE = ["/", "/choi/", "/choi/chuyen-o-yen/", "/choi/chua-ai-chi/", "/choi/yen-universilly/", "/choi/yen-universilly/thi/", "/choi/yen-universilly/bang/", "/nha-co-con/", "/nha-co-con/doc-cho-nghe/"];
 
-for (const theme of ["noel", "nam-moi"]) test(`${theme}: Góc chơi, its video pages and Yên Universilly have the lights and no season or music button`, async ({ page }) => {
+for (const theme of ["noel", "nam-moi"]) test(`${theme}: Góc chơi, its video pages, Yên Universilly and Nhà có con have the lights and no season or music button`, async ({ page }) => {
   for (const [width, height] of [[320, 640], [390, 844], [1366, 650]]) for (const at of BARE.slice(1)) {
     await page.setViewportSize({ width, height });
     await page.goto(at + "?theme=" + theme);
