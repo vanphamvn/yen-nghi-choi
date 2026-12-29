@@ -95,6 +95,16 @@ test("without scripts the exam is a paper with answers, and nothing is dead", as
   await context.close();
 });
 
+test("the campus page leads to both pages, and both lead back", async ({ page }) => {
+  for (const [name, path] of [["Thi cuối kỳ", THI], ["Bằng đùa Cử nhân Vô tri", BANG]]) {
+    await page.goto("/choi/yen-universilly/");
+    await page.getByRole("link", { name, exact: true }).click();
+    await expect(page).toHaveURL(new RegExp(path + "$"));
+    await page.getByRole("link", { name: "Về trường" }).click();
+    await expect(page).toHaveURL(/\/choi\/yen-universilly\/$/);
+  }
+});
+
 test("the certificate shows the name, short or long, and goes back to nobody", async ({ page }) => {
   await page.goto(BANG);
   await drawn(page);

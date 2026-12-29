@@ -127,6 +127,11 @@ ${term(1, "Học kỳ 1", "Tiếng Anh không ai hỏi", english)}
 ${term(2, "Học kỳ 2", "Bảy khoa còn lại", others)}
 ${term(3, "Văn phòng trường", "Tuyển sinh, bình duyệt, nghiên cứu, tốt nghiệp", OFFICE)}
 </section>
+<section class="cuoi" aria-labelledby="cuoi-khoa">
+<h2 id="cuoi-khoa">Cuối khoá</h2>
+<p>Thi xong thì nhận bằng. Không thi cũng nhận được, vì bằng này là bằng đùa.</p>
+<div><a class="cua" href="/choi/yen-universilly/thi/">Thi cuối kỳ</a><a class="cua" href="/choi/yen-universilly/bang/">Bằng đùa Cử nhân Vô tri</a></div>
+</section>
 <section class="thu" aria-labelledby="thu-ngo">
 <h2 id="thu-ngo">Thư nhà trường</h2>
 ${WELCOME.map(p => pair(p)).join("\n")}

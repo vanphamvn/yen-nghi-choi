@@ -94,6 +94,12 @@ small{font-size:15px;line-height:1.5;color:var(--soft)}
 .ke{display:inline-flex;align-items:center;flex-wrap:wrap;gap:0 .4em;min-height:48px;margin-top:18px;padding:8px 18px;border:1px solid var(--pine);background:var(--pine);color:var(--chalk);text-decoration:none;transition:background-color .16s ease-out}
 .ke:hover{background:#1f4d3e}
 
+/* the doors to the exam and the certificate; not .ke, which page.js keeps on this page */
+.cuoi{margin-top:64px}
+.cuoi p{max-width:44ch;margin-top:12px}
+.cuoi div{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
+.cua{display:inline-flex;align-items:center;justify-content:center;flex:1 1 230px;max-width:340px;min-height:54px;padding:10px 22px;background:var(--pine);color:var(--chalk);font-size:17px;font-weight:600;text-align:center;text-decoration:none;transition:background-color .16s ease-out}
+.cua:hover{background:#1f4d3e}
 .thu{margin-top:64px}
 .thu > p{max-width:40em;margin-top:18px}
 .thu dl{margin-top:32px;border-top:3px double var(--rule)}
