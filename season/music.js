@@ -45,7 +45,7 @@
   window.YenMusic = { SONGS, score, room, sound };
   // opened on top of a page that is already playing? then that page keeps the music, and this one only has the button
   let below = null; try { below = window.parent && window.parent !== window && window.parent.YenMusic && window.parent.YenMusic.player || null; } catch { /* framed by another site */ }
-  const theme = window.YenSeason && window.YenSeason.theme, list = SONGS[theme], season = document.querySelector('.season-btn'), beside = season || document.querySelector('.page > .top > .home'); // a page can have the season without its button
+  const theme = window.YenSeason && window.YenSeason.theme, list = SONGS[theme], beside = document.querySelector('.season-btn');
   const Ctx = window.AudioContext || window.webkitAudioContext;
   if (!list || !beside || !Ctx) return;
 
@@ -68,13 +68,13 @@
   const breathe = () => { if (now) document.hidden || hush ? now.ctx.suspend() : now.ctx.resume(); };
   show(playing()); beside.after(btn); btn.addEventListener('click', () => set(!playing()));
   // no music without the decorations
-  if (season) season.addEventListener('click', () => setTimeout(() => { btn.hidden = season.getAttribute('aria-pressed') !== 'true'; if (btn.hidden) set(false); }, 60));
+  beside.addEventListener('click', () => setTimeout(() => { btn.hidden = beside.getAttribute('aria-pressed') !== 'true'; if (btn.hidden) set(false); }, 60));
 
   // From page to page: a browser ends a page's sound with the page, and a phone keeps the next one silent until it is touched.
   // So while the music plays, a link opens the next page in a full-screen frame on top of this one, which stays and plays on.
   // The address bar, the title, back and forward follow the frame. With the music off, links work as they always did.
-  // The homepage, Góc chơi and its two video pages have no music button, so they are never opened that way: the music would play with nothing to stop it.
-  const ours = (url) => url.origin === location.origin && !/^\/((sop|admin|lab|tinh-huong)(\/|$)|(index\.html)?$|choi\/((index\.html)?$|(chuyen-o-yen|chua-ai-chi)\/))/.test(url.pathname) && /(\/|\.html)$/.test(url.pathname);
+  // The homepage, Góc chơi, its two video pages and Yên Universilly have no music button, so they are never opened that way: the music would play with nothing to stop it.
+  const ours = (url) => url.origin === location.origin && !/^\/((sop|admin|lab|tinh-huong)(\/|$)|(index\.html)?$|choi\/((index\.html)?$|(chuyen-o-yen|chua-ai-chi|yen-universilly)\/))/.test(url.pathname) && /(\/|\.html)$/.test(url.pathname);
   document.addEventListener('click', (e) => { const a = e.target.closest && e.target.closest('a[href]');
     if (!a || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || a.hasAttribute('download') || (a.target && a.target !== '_self' && a.target !== '_top')) return;
     const url = new URL(a.href);
