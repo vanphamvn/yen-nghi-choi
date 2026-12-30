@@ -6,10 +6,10 @@ import { readFileSync, readdirSync, statSync } from "node:fs";
 const at = p => new URL("../" + p, import.meta.url), read = p => readFileSync(at(p), "utf8");
 const DIR = "choi/chuyen-o-yen-english/", html = read(DIR + "index.html"), ids = [...html.matchAll(/data-video="([^"]+)"/g)].map(m => m[1]);
 
-// The owner asked for these on 29/12/2026 ("publish finished videos"). A new film joins only after the owner has said yes to it.
-test("80 films, each with its video, its light cover and its words, and no file left over", () => {
-  assert.equal(new Set(ids).size, 80);
-  assert.equal(ids.length, 80);
+// The owner asked for 80 of these on 29/12/2026 ("publish finished videos") and for the three about hair on 30/12/2026. A new film joins only after the owner has said yes to it.
+test("83 films, each with its video, its light cover and its words, and no file left over", () => {
+  assert.equal(new Set(ids).size, 83);
+  assert.equal(ids.length, 83);
   assert.deepEqual(readdirSync(at(DIR + "video")).sort(), ids.map(id => id + ".mp4").sort());
   assert.deepEqual(readdirSync(at(DIR + "hinh")).sort(), ids.map(id => id + ".jpg").sort());
   const words = [...html.matchAll(/<div class="chu" hidden>(.*?)<\/div>/g)].map(m => m[1]);
@@ -20,7 +20,7 @@ test("80 films, each with its video, its light cover and its words, and no file 
     const start = readFileSync(at(DIR + `video/${id}.mp4`)).toString("latin1");
     assert.ok(start.indexOf("moov") > 0 && start.indexOf("moov") < start.indexOf("mdat"), id + ": the index comes first");
   }
-  assert.doesNotMatch(html, /cam-on|hair-tie|long-hair|whose-hair/);
+  assert.doesNotMatch(html, /cam-on/);
 });
 
 test("the eleven films of the 60-second series wait for the same moment as in Vietnamese", () => {

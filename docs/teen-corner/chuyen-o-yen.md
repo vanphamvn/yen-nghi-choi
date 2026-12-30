@@ -37,7 +37,7 @@
 
 ## In English
 
-- `/choi/chuyen-o-yen-english/`, "Yên Stories": 80 of the stories spoken in English, with small Vietnamese captions. Online by the owner's request of 29/12/2026 ("publish finished videos"). Their lines were not approved one by one, and nobody has told us yet that they checked the sound by ear.
+- `/choi/chuyen-o-yen-english/`, "Yên Stories": 83 of the stories spoken in English, with small Vietnamese captions. Online by the owner's request of 29/12/2026 ("publish finished videos"); the three about hair followed on 30/12/2026. Their lines were not approved one by one, and nobody has told us yet that they checked the sound by ear.
 - Player, groups, group pictures and styles are those of this page; `data-link` on its `<body>` is the address that "Gửi bạn" sends. Its stories have no pages of their own.
 - The voices are made by a computer, and the page says so.
 - The eleven films of the 60-second series wait for 4 January 2027 here too, in the same way.

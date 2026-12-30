@@ -29,7 +29,7 @@ test("every film plays", async ({ page }) => {
   await page.clock.setFixedTime(new Date("2027-01-04T08:00:00+07:00"));
   await page.goto(PAGE);
   const ids = await page.locator("[data-video]").evaluateAll(all => all.map(one => one.dataset.video));
-  expect(ids.length).toBe(80);
+  expect(ids.length).toBe(83);
   for (const id of ids) { await page.goto(PAGE + "#" + id); await page.reload(); await film(page).evaluate(v => { v.muted = true; return v.play(); }); await plays(page); }
 });
 
@@ -43,7 +43,7 @@ test("a story is sent with the address of this page, and the address opens it", 
   await expect(page.locator("#ten")).toHaveText("Act Natural");
 });
 
-for (const [when, count] of [["2027-01-03T23:59:00+07:00", 69], ["2027-01-04T00:01:00+07:00", 80]]) test(`at ${when} the page has ${count} films`, async ({ page }) => {
+for (const [when, count] of [["2027-01-03T23:59:00+07:00", 72], ["2027-01-04T00:01:00+07:00", 83]]) test(`at ${when} the page has ${count} films`, async ({ page }) => {
   await page.clock.setFixedTime(new Date(when));
   await page.goto(PAGE);
   await expect(page.locator("[data-video]")).toHaveCount(count);
