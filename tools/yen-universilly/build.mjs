@@ -2,7 +2,7 @@
 import { writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { contact, SHEET } from "../lien-he.mjs";
-import { FACULTIES, WELCOME, LECTURES, OFFICE, ENDINGS } from "./lectures.mjs";
+import { FACULTIES, WELCOME, LECTURES, OFFICE, LETTER, ENDINGS } from "./lectures.mjs";
 
 const curl = s => s.replace(/(\w)'(\w)/g, "$1’$2");
 const id = code => code.toLowerCase();
@@ -59,8 +59,8 @@ const DRAW = {
 const pair = ([en, vi], cls = "") => `<p${cls}><span lang="en">${curl(en)}</span> <small>${vi}</small></p>`;
 
 // Both languages are written in the picture. A lecture film reads out the lecture next to it; a talk has its own words.
-const lectureFilm = ({ code, title, video, talk }) => `
-<figure class="phim-bai"><span class="coi"><video controls playsinline preload="none" width="1080" height="1920" data-bia="/choi/yen-universilly/hinh/${id(code)}.jpg" src="/choi/yen-universilly/video/${id(code)}.mp4" aria-label="Video: ${curl(title)}, tiếng Anh, có chữ hai thứ tiếng"></video></span><figcaption>Hình 2. ${talk ? `Hai người bạn nói về chuyện này, ${talk}` : `Bài giảng này bằng video, ${video}`} giây, có tiếng.</figcaption></figure>`;
+const lectureFilm = ({ code, title, video, talk }, words = `Hình 2. ${talk ? `Hai người bạn nói về chuyện này, ${talk}` : `Bài giảng này bằng video, ${video}`}`) => `
+<figure class="phim-bai"><span class="coi"><video controls playsinline preload="none" width="1080" height="1920" data-bia="/choi/yen-universilly/hinh/${id(code)}.jpg" src="/choi/yen-universilly/video/${id(code)}.mp4" aria-label="Video: ${curl(title)}, tiếng Anh, có chữ hai thứ tiếng"></video></span><figcaption>${words} giây, có tiếng.</figcaption></figure>`;
 
 function row(lecture, at) {
   const next = ALL[(at + 1) % ALL.length], last = lecture.say.length - 1;
@@ -152,7 +152,7 @@ ${term(3, "Văn phòng trường", "Tuyển sinh, bình duyệt, nghiên cứu, 
 <div><a class="cua" href="/choi/yen-universilly/thi/">Thi cuối kỳ</a><a class="cua" href="/choi/yen-universilly/bang/">Bằng Cử nhân Vô tri</a></div>
 </section>
 <section class="thu" aria-labelledby="thu-ngo">
-<h2 id="thu-ngo">Thư nhà trường</h2>
+<h2 id="thu-ngo">Thư nhà trường</h2>${lectureFilm(LETTER, `Hai người bạn nói về lá thư này, ${LETTER.talk}`)}
 ${WELCOME.map(p => pair(p)).join("\n")}
 <dl>
 <div><dt>Thành lập</dt><dd>MMXXVI</dd></div>

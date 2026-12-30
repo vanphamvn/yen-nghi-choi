@@ -62,6 +62,14 @@ for (const film of films) {
     else film.pause();
   });
 }
+// The film beside the letter stands on the open page: its cover loads when somebody comes near it.
+const letter = document.querySelector(".thu video");
+const near = new IntersectionObserver(seen => {
+  if (!seen.some(one => one.isIntersecting)) return;
+  letter.poster = letter.dataset.bia;
+  near.disconnect();
+}, { rootMargin: "300px" });
+near.observe(letter);
 for (const chip of chips) chip.addEventListener("click", () => show(chip.dataset.khoa));
 // Turning a tablet carries the trailer on in its other shape.
 addEventListener("resize", () => {

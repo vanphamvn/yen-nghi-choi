@@ -12,7 +12,7 @@ Online since 29 December 2026. The same day the owner asked for the card in Góc
 
 ## Videos
 Online since 29 December 2026, each new one only after its own yes:
-- Talks: two friends, drawn as two iced teas, at real places of Yên. ECO101, ECO102, ENG101, ENG102, ENG103, ENG104, ENG105, ENG106, ENG107, ENG108, ENG109, ENG110, ENG111, ENG112, ENG113, ENG115, MAT101, MAT102, PHI101, PHI102, PHI103, PHI104, PRO101, PSY101, PSY102, ROM101, ROM102, SCI101, SCI102. All new videos are talks (owner, 29 December 2026). `talk: 29` (seconds) in `lectures.mjs` shows one.
+- Talks: two friends, drawn as two iced teas, at real places of Yên. ADM001, ECO101, ECO102, ENG101, ENG102, ENG103, ENG104, ENG105, ENG106, ENG107, ENG108, ENG109, ENG110, ENG111, ENG112, ENG113, ENG115, GRD001, MAT101, MAT102, PHI101, PHI102, PHI103, PHI104, PRO101, PRR001, PSY101, PSY102, RES001, ROM101, ROM102, SCI101, SCI102, and the letter of the school (`LETTER`, code `thu-ngo`; its cover loads when somebody scrolls near it). All new videos are talks (owner, 29 December 2026). `talk: 29` (seconds) in `lectures.mjs` shows one.
 - Lectures read out, the older kind: none are left. ENG102, ENG103, ENG105, ENG110 and PHI102 had one; the talks took their places. ENG114 has no video.
 - `video: 45` (seconds) shows the older kind. For both the files are `choi/yen-universilly/video/<code>.mp4` and the cover `hinh/<code>.jpg`, with the code in small letters.
 - Nothing loads before somebody presses play. One video at a time. Both languages are in the picture. Only the older kind says the words of the lecture next to it.
