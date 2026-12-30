@@ -2,7 +2,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync, readdirSync, statSync } from "node:fs";
-import { FACULTIES, LECTURES, OFFICE, ENDINGS } from "../tools/yen-universilly/lectures.mjs";
+import { FACULTIES, LECTURES, OFFICE, LETTER, ENDINGS } from "../tools/yen-universilly/lectures.mjs";
 import { page } from "../tools/yen-universilly/build.mjs";
 
 const read = p => readFileSync(new URL("../" + p, import.meta.url), "utf8");
@@ -79,10 +79,11 @@ test("the made-up research says that it is made up", () => {
 // Then "Both": MAT101, SCI101.
 // Then "All but the lisp film": ECO102, PHI101, PHI104, PSY102. ENG114 has no yes.
 // Then "All seven": the last ones; ENG103, ENG105, ENG110 and PHI102 replace their lecture films.
+// On 30/12/2026, again "All five": ADM001, PRR001, RES001, GRD001 and the letter of the school.
 // ENG102 has the talk in place of its first video. A new video joins a list only after its own yes.
 test("only the videos with a yes, each with its cover and a size for mobile data", () => {
-  const read = [], talks = ["eco101", "eco102", "eng101", "eng102", "eng103", "eng104", "eng105", "eng106", "eng107", "eng108", "eng109", "eng110", "eng111", "eng112", "eng113", "eng115", "mat101", "mat102", "phi101", "phi102", "phi103", "phi104", "pro101", "psy101", "psy102", "rom101", "rom102", "sci101", "sci102"], all = [...read, ...talks].sort();
-  const dir = d => readdirSync(new URL(`../choi/yen-universilly/${d}/`, import.meta.url)).sort(), having = key => LECTURES.filter(l => l[key]).map(l => l.code.toLowerCase()).sort();
+  const read = [], talks = ["adm001", "eco101", "eco102", "eng101", "eng102", "eng103", "eng104", "eng105", "eng106", "eng107", "eng108", "eng109", "eng110", "eng111", "eng112", "eng113", "eng115", "grd001", "mat101", "mat102", "phi101", "phi102", "phi103", "phi104", "pro101", "prr001", "psy101", "psy102", "res001", "rom101", "rom102", "sci101", "sci102", "thu-ngo"], all = [...read, ...talks].sort();
+  const dir = d => readdirSync(new URL(`../choi/yen-universilly/${d}/`, import.meta.url)).sort(), having = key => [...LECTURES, ...OFFICE, LETTER].filter(l => l[key]).map(l => l.code.toLowerCase()).sort();
   assert.deepEqual(having("video"), read);
   assert.deepEqual(having("talk"), talks);
   assert.deepEqual(dir("video"), all.map(x => x + ".mp4"));
@@ -91,9 +92,10 @@ test("only the videos with a yes, each with its cover and a size for mobile data
     assert.ok(statSync(new URL(`../choi/yen-universilly/video/${x}.mp4`, import.meta.url)).size < 7_000_000, x);
     assert.ok(statSync(new URL(`../choi/yen-universilly/hinh/${x}.jpg`, import.meta.url)).size < 90_000, x);
   }
-  assert.equal(html.match(/<video controls playsinline preload="none"/g).length, 29);
-  assert.equal(html.match(/Hai người bạn nói về chuyện này/g).length, 29);
-  assert.equal(html.match(/<video /g).length, 31, "the lectures and the trailer in two shapes");
+  assert.equal(html.match(/<video controls playsinline preload="none"/g).length, 34);
+  assert.equal(html.match(/Hai người bạn nói về chuyện này/g).length, 33);
+  assert.equal(html.match(/Hai người bạn nói về lá thư này/g).length, 1);
+  assert.equal(html.match(/<video /g).length, 36, "the lectures, the offices, the letter and the trailer in two shapes");
   assert.doesNotMatch(html, /autoplay/);
 });
 

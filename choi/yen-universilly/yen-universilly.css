@@ -100,7 +100,7 @@ summary::-webkit-details-marker{display:none}
 [data-khoa=PHI] .bang-den,[data-khoa=SCI] .bang-den,[data-khoa=MAT] .bang-den{--noi:url(/assets/quan/san-vuon.webp)}
 [data-khoa=ROM] .bang-den{--noi:url(/assets/quan/cong-quan.webp)}
 [data-khoa=PRO] .bang-den{--noi:url(/assets/quan/truoc-quan-dem.webp)}
-.trong figure{position:relative;padding:9px 9px 0;background:#fff;color:var(--ink);box-shadow:0 5px 12px rgba(26,18,16,.22);transform:rotate(-1deg)}
+:is(.trong,.thu) figure{position:relative;padding:9px 9px 0;background:#fff;color:var(--ink);box-shadow:0 5px 12px rgba(26,18,16,.22);transform:rotate(-1deg)}
 .bang-den{display:grid;place-items:center;min-height:270px;padding:26px 16px;background:#8b8f86 var(--noi,url(/assets/quan/truoc-quan-ngay.webp)) center/cover no-repeat}
 .bong{position:relative;display:grid;justify-items:center;align-content:center;gap:5px;min-width:min(100%,200px);min-height:96px;padding:24px 20px 18px;background:#fffdf2;box-shadow:0 5px 12px rgba(0,0,0,.35);font-size:clamp(18px,5vw,23px);font-weight:700;line-height:1.3;text-align:center;overflow-wrap:anywhere;transform:rotate(2deg)}
 .bong::before{content:"";position:absolute;left:calc(50% - 30px);top:-10px;width:60px;height:21px;background:var(--dan);transform:rotate(-4deg)}
@@ -115,8 +115,8 @@ summary::-webkit-details-marker{display:none}
 .ve .to-vang{fill:var(--tape)}
 .ve .cham{fill:var(--ink);stroke:none}
 figcaption{font-size:15px;line-height:1.4}
-.trong figcaption{padding:9px 4px 12px;font-weight:600}
-.trong .phim-bai{width:min(100%,290px);margin:26px auto 0;transform:rotate(1.2deg)}
+:is(.trong,.thu) figcaption{padding:9px 4px 12px;font-weight:600}
+:is(.trong,.thu) .phim-bai{width:min(100%,290px);margin:26px auto 0;transform:rotate(1.2deg)}
 .phim-bai video{display:block;width:100%;height:auto;aspect-ratio:9/16;background:var(--ink)}
 .loi{margin-top:30px}
 .loi p + p{margin-top:19px}
@@ -178,6 +178,7 @@ footer :focus-visible{outline-color:#fff}
   .trong:has(.phim-bai) .loi{grid-row:1/3}
   .trong:has(.phim-bai) .sau{grid-row:3}
   .bang-den{min-height:310px}
+  .thu .phim-bai{float:right;width:270px;margin:4px 0 24px 48px}
   .loi p.lang{text-align:left;margin:66px 0}
 }
 @media (min-width:1080px){.hoc-ky{grid-template-columns:repeat(4,minmax(0,1fr));gap:42px 26px}}

@@ -482,9 +482,12 @@ export const LECTURES = [
 ];
 
 // The administration: the same pieces as a lecture, but no faculty, so there are still eight. Shown after the lectures.
+// The film beside the letter of the school at the end of the page.
+export const LETTER = { code: "THU-NGO", title: "An Open Letter", talk: 27 };
+
 export const OFFICE = [
   {
-    code: "ADM001", ad: "Chiêu sinh", title: "The Admissions Office", vi: "Phòng Tuyển sinh",
+    code: "ADM001", ad: "Chiêu sinh", title: "The Admissions Office", vi: "Phòng Tuyển sinh", talk: 27,
     say: [
       ["Welcome to the Admissions Office. There is only one question: are you curious?", "Chào mừng đến Phòng Tuyển sinh. Chỉ có một câu hỏi: bạn có tò mò không?"],
       ["If your answer is yes, you are admitted.", "Nếu trả lời có, bạn được nhận."],
@@ -499,7 +502,7 @@ export const OFFICE = [
     end: 4,
   },
   {
-    code: "PRR001", ad: "Nếm giùm", title: "Brew Review", vi: "Hội đồng ba cái ly",
+    code: "PRR001", ad: "Nếm giùm", title: "Brew Review", vi: "Hội đồng ba cái ly", talk: 28,
     say: [
       ["Before a paper is published, it is reviewed by its peers.", "Trước khi được đăng, một bài nghiên cứu phải qua tay người cùng ngành (peers)."],
       ["The author of today's paper is a cup. The committee is therefore three cups.", "Tác giả bài hôm nay là một cái ly. Vậy hội đồng là ba cái ly."],
@@ -514,7 +517,7 @@ export const OFFICE = [
     end: 3,
   },
   {
-    code: "RES001", ad: "Tìm vệt nắng", title: "Field Research", vi: "Nghiên cứu một vệt nắng",
+    code: "RES001", ad: "Tìm vệt nắng", title: "Field Research", vi: "Nghiên cứu một vệt nắng", talk: 29,
     say: [
       ["Our professor has measured how long sunlight takes to cross a café table.", "Giáo sư đã đo xem vệt nắng mất bao lâu để đi hết một cái bàn cà phê."],
       ["The result: one coffee, two chapters and a short sleep.", "Kết quả: một ly cà phê, hai chương sách và một giấc ngủ ngắn."],
@@ -529,7 +532,7 @@ export const OFFICE = [
     end: 2,
   },
   {
-    code: "GRD001", ad: "Cho thuê áo cử nhân", title: "Graduation", vi: "Lễ tốt nghiệp của một cái ghế",
+    code: "GRD001", ad: "Cho thuê áo cử nhân", title: "Graduation", vi: "Lễ tốt nghiệp của một cái ghế", talk: 27,
     say: [
       ["Today, we honor the only student who never missed a lecture.", "Hôm nay, chúng tôi vinh danh sinh viên duy nhất chưa từng vắng buổi nào."],
       ["It arrived before the professor, and it was still here after everybody left.", "Tới trước giáo sư, và khi mọi người về hết thì vẫn còn ở đây."],

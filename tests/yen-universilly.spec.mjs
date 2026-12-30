@@ -1,6 +1,6 @@
 // Yên Universilly in real browsers: node_modules/.bin/playwright test -c playwright.yen-universilly.config.mjs
 import { test, expect } from "@playwright/test";
-import { LECTURES } from "../tools/yen-universilly/lectures.mjs";
+import { LECTURES, OFFICE, LETTER } from "../tools/yen-universilly/lectures.mjs";
 
 const PAGE = "/choi/yen-universilly/";
 const open = page => page.locator(".bai[open]");
@@ -114,9 +114,9 @@ test("a cover loads when its lecture opens, a video only when somebody presses p
   expect(asked).toEqual(["eng102.jpg"]);
 });
 
-const FILMS = LECTURES.filter(l => l.video || l.talk).map(l => [l.code.toLowerCase(), l.video || l.talk]);
+const FILMS = [...LECTURES, ...OFFICE].filter(l => l.video || l.talk).map(l => [l.code.toLowerCase(), l.video || l.talk]);
 for (const part of [0, 1, 2]) test(`every video plays, one at a time, and stops when its lecture closes (${part + 1} of 3)`, async ({ page }) => {
-  test.setTimeout(90_000); // up to nine films, each starting over the network
+  test.setTimeout(90_000); // up to twelve films, each starting over the network
   await page.goto(PAGE);
   for (const [id, seconds] of FILMS.filter((_, k) => k % 3 === part)) {
     await page.locator(`#${id} summary`).click();
@@ -166,6 +166,23 @@ test("the trailer and a lecture never play together", async ({ page }) => {
   await expect.poll(() => trailer.evaluate(v => v.paused)).toBe(true);
   await trailer.evaluate(play);
   await expect.poll(() => lecture.evaluate(v => v.paused)).toBe(true);
+});
+
+for (const [width, height] of [[390, 844], [1440, 900]]) test(`${width}x${height}: the film beside the letter shows its cover near it, plays, and gives way to the trailer`, async ({ page }) => {
+  const asked = [];
+  page.on("request", q => /thu-ngo/.test(q.url()) && asked.push(q.url().split("/").pop()));
+  await page.setViewportSize({ width, height });
+  await page.goto(PAGE, { waitUntil: "networkidle" });
+  expect(asked).toEqual([]);
+  const film = page.locator(".thu video"), play = v => { v.muted = true; return v.play(); };
+  await film.scrollIntoViewIfNeeded();
+  await expect.poll(() => asked).toEqual(["thu-ngo.jpg"]);
+  await film.evaluate(play);
+  await expect.poll(() => film.evaluate(v => v.currentTime)).toBeGreaterThan(.3);
+  expect(await film.evaluate((v, s) => [v.videoWidth / v.videoHeight, Math.abs(v.duration - s) < 1.5], LETTER.talk)).toEqual([9 / 16, true]);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  await page.locator(".phim video:visible").evaluate(play);
+  await expect.poll(() => film.evaluate(v => v.paused)).toBe(true);
 });
 
 test("no error and no missing file", async ({ page }) => {
