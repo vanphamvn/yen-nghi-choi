@@ -24,7 +24,7 @@ export const SHEET = '<link rel="stylesheet" href="/assets/lien-he.css">';
 export const PAGES = [
   ["index.html", "gon", "</p>\n      <p class=\"soft\""], ["index.html", "", "</main>"],
   ["soon/index.html", "gon", "<script>console.warn"],
-  ["404.html", "", "</main>"],
+  ["404.html", "", "</main>"], ["menu/index.html", "", "</main>"],
   ["choi/index.html", "", "</main>"], ["choi/chuyen-o-yen/index.html", "gon", "<button class=\"dai\" id=\"dai\""], ["choi/chuyen-o-yen/index.html", "", "</main>"],
   ["choi/chuyen-o-yen-english/index.html", "gon", "<button class=\"dai\" id=\"dai\""], ["choi/chuyen-o-yen-english/index.html", "", "</main>"],
   ["choi/chua-ai-chi/index.html", "", "</main>"], ["choi/nhan-thay-co/index.html", "", "</main>"],
