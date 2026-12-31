@@ -52,11 +52,11 @@ const MENU = [
     ["Matcha latte", { mix: [[0, "#6c9440"], [34, "#86aa52"], [58, "#dfe5bd"], [100, "#fbf7e8"]], inside: ice(.6) }],
     ["Matcha oreo", { mix: [[0, "#6c9440"], [34, "#86aa52"], [58, "#dfe5bd"], [100, "#fbf7e8"]], inside: ice(.5) + crumbs(26, 60, 142, 11) + crumbs(34, 34, 44, 23) }],
   ]],
-  // a drink with ice; the fruit is jam, so nothing fresh on top
+  // jam shaken with yogurt and milk (owner, 2026-12-31): one even colour with a little foam, no fruit on top
   ["Sữa chua", [
-    ["Sữa chua việt quất", { mix: [[0, "#fdf9f1"], [50, "#f3e9f0"], [78, "#8a6aa8"], [100, "#4d3a78"]], inside: ice(.9) + dots([[37, 132], [47, 138], [57, 131], [64, 138], [43, 121], [60, 119]], 4.5, "#3e3f77", ` stroke="#6d70ad"`), behind: straw(9) }],
-    ["Sữa chua xoài", { mix: [[0, "#fdf9f1"], [50, "#fdf0d2"], [78, "#f9b930"], [100, "#f29b13"]], inside: ice(.9) + cubes([[38, 133, 14], [50, 138, -12], [61, 131, 24], [45, 121, 32], [58, 118, 4]], "#f08c12", 9), behind: straw(9) }],
-    ["Sữa chua dâu", { mix: [[0, "#fdf9f1"], [50, "#fbe5e3"], [78, "#e5525c"], [100, "#c22a3c"]], inside: ice(.9) + [[38, 131, -16], [51, 136, 10], [62, 128, 24], [46, 119, 0]].map(([x, y, a]) => `<path transform="translate(${x} ${y}) rotate(${a})" d="M-6-3Q0-7 6-3Q7 3 0 8Q-7 3-6-3Z" fill="#a81f30" stroke="#ef8a90"/>`).join(""), behind: straw(9) }],
+    ["Sữa chua việt quất", { mix: [[0, "#e6d9ec"], [7, "#c3a9d2"], [100, "#b295c6"]], inside: ice(.75), behind: straw(9) }],
+    ["Sữa chua xoài", { mix: [[0, "#fff0cc"], [7, "#fcd57f"], [100, "#f9c75f"]], inside: ice(.75), behind: straw(9) }],
+    ["Sữa chua dâu", { mix: [[0, "#fde3e2"], [7, "#f6b1b4"], [100, "#f09ca2"]], inside: ice(.75), behind: straw(9) }],
   ]],
   ["Món nóng", [
     ["Trà gừng", { shape: "tach", mix: [[0, "#cf8a25"], [100, "#e9b54c"]], inside: `<g fill="#f3dc9a" stroke="#c79a48" stroke-width="1.5"><ellipse cx="36" cy="124" rx="11" ry="8" transform="rotate(-12 36 124)"/><ellipse cx="54" cy="132" rx="10" ry="7" transform="rotate(16 54 132)"/></g>` }],
