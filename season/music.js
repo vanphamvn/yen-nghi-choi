@@ -74,7 +74,7 @@
   // So while the music plays, a link opens the next page in a full-screen frame on top of this one, which stays and plays on.
   // The address bar, the title, back and forward follow the frame. With the music off, links work as they always did.
   // The homepage, Góc chơi, its two video pages, Yên Universilly and Nhà có con have no music button, so they are never opened that way: the music would play with nothing to stop it.
-  const ours = (url) => url.origin === location.origin && !/^\/((sop|admin|lab|tinh-huong|nha-co-con|goi-nuoc)(\/|$)|(index\.html)?$|choi\/((index\.html)?$|(chuyen-o-yen|chua-ai-chi|yen-universilly)\/))/.test(url.pathname) && /(\/|\.html)$/.test(url.pathname);
+  const ours = (url) => url.origin === location.origin && !/^\/((sop|admin|lab|tinh-huong|nha-co-con|goi-nuoc|menu)(\/|$)|(index\.html)?$|choi\/((index\.html)?$|(chuyen-o-yen|chua-ai-chi|yen-universilly)\/))/.test(url.pathname) && /(\/|\.html)$/.test(url.pathname);
   document.addEventListener('click', (e) => { const a = e.target.closest && e.target.closest('a[href]');
     if (!a || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || a.hasAttribute('download') || (a.target && a.target !== '_self' && a.target !== '_top')) return;
     const url = new URL(a.href);

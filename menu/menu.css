@@ -1,4 +1,4 @@
-/* The menu: one paper sheet on the café's sunlit wall. Same colours and type as the homepage. Nothing moves: people come here to read. */
+/* The menu: every drink on a wooden shelf, on the sunlit wall of the homepage. Only the steam moves. */
 :root{--stucco:#f2f1ea;--paper:#fbfaf5;--burg:#6a2028;--leaf:#40561f;--black:#171a1c;--soft:#4b4f50;
   --serif:'Fraunces',Georgia,'Times New Roman',serif;--sans:'Be Vietnam Pro',system-ui,-apple-system,'Segoe UI',sans-serif}
 *{box-sizing:border-box}
@@ -23,16 +23,29 @@ h1{margin:0;font:900 clamp(44px,13vw,84px)/1.05 var(--serif);font-variation-sett
 [data-season] :is(.when,.fine,.call){background:var(--stucco);box-shadow:0 0 6px 5px var(--stucco)}
 [data-season] .when{width:fit-content}
 
-.sheet{padding:clamp(20px,4vw,44px) clamp(16px,4.4vw,48px);background:var(--paper);border-radius:4px;box-shadow:0 2px 0 #e4dfd0,0 16px 30px rgba(30,22,16,.18)}
-.group + .group{margin-top:36px}
-h2{margin:0 0 6px;font:600 28px/1.2 var(--serif);color:var(--burg);overflow-wrap:anywhere;scroll-margin-top:16px}
-ul{list-style:none;margin:0;padding:0}
-li{padding:7px 0;font-size:17px;font-weight:600;line-height:1.35}
+/* the shelves: the wood of the counter and of the bookshelf above it. A group is one shelf; on a phone a long one goes on below */
+.shade{position:absolute;top:0;left:50%;z-index:-1;width:100vw!important;max-width:none!important;height:min(120vw,900px);margin-left:-50vw;pointer-events:none;filter:blur(5px);opacity:.2;fill:#33414f;-webkit-mask:linear-gradient(#000 55%,transparent);mask:linear-gradient(#000 55%,transparent)}
+.khuon{position:absolute}
+.quay{display:flex;flex-wrap:wrap;gap:34px 36px}
+.ke{flex:var(--n) 1 calc(var(--n) * 122px);min-width:min(100%,250px)}
+h2{margin:0 0 10px;font:600 28px/1.2 var(--serif);color:var(--burg)}
+ul{display:flex;flex-wrap:wrap;row-gap:22px;list-style:none;margin:0;padding:0}
+li{flex:1 0 33.3%;min-width:0;display:flex;flex-direction:column;align-items:center;text-align:center}
+.ke[style="--n:2"] li,.ke[style="--n:4"] li{flex-basis:50%}
+li svg{display:block;width:100%;max-width:96px;height:auto;overflow:visible;filter:drop-shadow(-7px 5px 4px rgba(45,28,16,.24))}
+/* the board under every glass; side by side they make one shelf */
+li span{position:relative;width:100%;padding:28px 5px 0;font-size:16px;font-weight:600;line-height:1.3;text-wrap:balance}
+li span::before{content:'';position:absolute;inset:-2px -1px auto 0;height:16px;background:linear-gradient(#c08a5e 0 4px,#8f5633 4px 14px,#5f3519 14px)}
+li span::after{content:'';position:absolute;inset:14px 0 auto;height:12px;background:linear-gradient(rgba(45,28,16,.26),rgba(45,28,16,0))}
+li:first-child span::before{border-radius:3px 0 0 3px}
+@media (min-width:700px){li,.ke[style] li{flex-basis:0}li svg{max-width:116px}}
+.steam path{animation:steam 4.5s ease-in-out infinite alternate}.steam path+path{animation-delay:-2s}
+@keyframes steam{from{opacity:.35;transform:translateY(3px)}to{opacity:1;transform:translateY(-3px)}}
+@media (prefers-reduced-motion:reduce){.steam path{animation:none}}
 .fine{margin:0;font-size:16px;color:var(--soft)}
 
 .visit{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px}
 .go{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:.5em 1.5em;border-radius:999px;background:var(--burg);color:#f8efe0;font-size:18px;font-weight:700;text-decoration:none}
 .go:hover{background:#7f2832}
 .call{display:inline-flex;align-items:center;min-height:44px;font-size:18px;font-weight:600;text-underline-offset:.3em;white-space:nowrap}
-@media (min-width:700px){.sheet{columns:2;column-gap:64px;padding-bottom:12px}.sheet .group{break-inside:avoid;margin:0;padding-bottom:32px}}
-@media print{.top,.go,.lien-he,.season-lights{display:none!important}.sheet{box-shadow:none;padding:0}}
+@media print{.top,.go,.shade,.lien-he,.season-lights{display:none!important}.ke{break-inside:avoid}}
