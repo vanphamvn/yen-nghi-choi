@@ -20,10 +20,12 @@ test("the map sits in the block that other pages link to as /#yen-ngoai-doi", ()
 });
 
 // the invitation left the homepage and the play corner on 2026-12-29 (owner); /soon/ itself is still online
-test("the videos and Yên Universilly are one tap away and exist, and the invitation is no longer offered", () => {
-  assert.match(html, /<a class="cta" href="\/choi\/yen-universilly\/">\s*<svg[^]*?<\/svg>\s*Tới Yên Universilly /);
+// owner, 2026-12-31: the menu took the place of the Yên Universilly button
+test("the menu and the videos are one tap away and exist, and the invitation is no longer offered", () => {
+  assert.match(html, /<a class="cta" href="\/menu\/">\s*<svg[^]*?<\/svg>\s*Coi menu /);
+  assert.doesNotMatch(html, /universilly/i);
   for (const page of [html, readFileSync(new URL("choi/index.html", root), "utf8")]) assert.doesNotMatch(page, /thư mời|href="\/soon\//i);
-  for (const path of ["choi/chuyen-o-yen/", "choi/yen-universilly/"]) {
+  for (const path of ["menu/", "choi/"]) {
     assert.ok(html.includes('href="/' + path + '"'), path);
     assert.ok(existsSync(new URL(path + "index.html", root)), path);
   }
@@ -71,7 +73,7 @@ test("every visitor page loads the season, in the head, and staff pages do not",
     .filter((p) => !readFileSync(new URL(p + "index.html", root), "utf8").includes('<script>location.replace("/choi/chuyen-o-yen/#'));
   assert.ok(games.includes("choi/chuyen-o-yen/"));
   assert.ok(games.length >= 13);
-  const pages = [...games, "doc-gi/", "meo-ngu/", "quet-la/", "tim-khac/", "ve-mai/", "soon/"];
+  const pages = [...games, "menu/", "doc-gi/", "meo-ngu/", "quet-la/", "tim-khac/", "ve-mai/", "soon/"];
   const head = (p) => { const s = readFileSync(new URL(p + "index.html", root), "utf8"); return s.slice(0, s.indexOf("</head>")); };
   for (const p of ["", ...pages]) assert.match(head(p), /<script src="\/season\/season\.js"(?! defer| async)/, p);
   for (const p of pages) assert.ok(head(p).includes('href="/season/season.css"'), p);
@@ -97,4 +99,10 @@ test("the season music waits for a tap, uses no files, and every bar adds up", (
 test("the main button does not move on hover: it would slip away from a pointer on its bottom edge and flicker", () => {
   assert.match(html, /\.cta:hover\{/);
   assert.doesNotMatch(html, /\.cta:hover\{[^}]*(transform|translate|margin|top:)/);
+});
+
+test("the way down is a link that waits for the script, and shows only while the first photo is below the screen", () => {
+  assert.match(html, /<a class="down" href="#photos-title"><span>Kéo xuống coi quán<\/span>/);
+  assert.match(html, /\.down\{[^}]*visibility:hidden/);
+  assert.match(html, /new IntersectionObserver\([^\n]*'\.down'[^\n]*observe\(\$\('\.shot'\)\)/);
 });

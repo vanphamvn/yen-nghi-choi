@@ -11,6 +11,7 @@ Allow: /nha-co-con/
 Allow: /meo-ngu/
 Allow: /tim-khac/
 Allow: /ve-mai/
+Allow: /menu/
 Allow: /season/
 Allow: /assets/quan/
 Allow: /favicon.svg$

@@ -161,6 +161,18 @@ h1{margin:0;font-family:var(--serif);font-weight:900;font-variation-settings:'op
 .dusk .sky .night{opacity:1}
 @media (min-width:700px){.photos{grid-template-columns:repeat(3,minmax(0,1fr))}.photos h2,.big{grid-column:1/-1}}
 
+/* the way down: the title peeks in at the bottom of the first screen but no photo does, so this lies in the gap above the title until one shows */
+.down{position:fixed;left:50%;bottom:calc(32px + env(safe-area-inset-bottom));z-index:5;display:inline-flex;align-items:center;gap:.5em;min-height:44px;padding:0 1.1em;border-radius:999px;background:#fbfaf5;color:var(--black);box-shadow:0 6px 16px rgba(30,20,18,.26);text-decoration:none;white-space:nowrap;font-size:16px;font-weight:600;transform:translateX(-50%);visibility:hidden;opacity:0;transition:opacity .2s,visibility .2s}
+/* where the title sits higher, so does the label */
+@media (min-width:700px) and (min-aspect-ratio:11/10){.down{bottom:calc(78px + env(safe-area-inset-bottom))}}
+/* on a low screen the buttons reach down to here: only the arrow, in the corner beside them */
+@media (max-height:700px){.down{left:auto;right:max(12px,env(safe-area-inset-right));bottom:calc(12px + env(safe-area-inset-bottom));width:48px;height:48px;padding:0;justify-content:center;transform:none}.down span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.down svg{width:22px;height:22px}}
+.down.on{visibility:visible;opacity:1}
+.down svg{width:18px;height:18px;flex:none;color:var(--burg)}
+.down.on svg{animation:nudge .7s ease-in-out 1.6s 3}
+@keyframes nudge{50%{transform:translateY(5px)}}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+
 /* ── wide screens: the words on the left, the door on the right */
 @media (min-width:700px) and (min-aspect-ratio:11/10){
   .wall{grid-template-columns:minmax(0,1.25fr) minmax(320px,.75fr);grid-template-rows:auto 1fr;column-gap:clamp(24px,5vw,90px);padding-bottom:calc(112px + env(safe-area-inset-bottom))}
@@ -213,11 +225,11 @@ h1{margin:0;font-family:var(--serif);font-weight:900;font-variation-settings:'op
       <p class="when"><span class="place"><b>Láng Dài, Đất Đỏ</b> <a class="map" href="https://maps.app.goo.gl/ikdsGnpXakZt47of8" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 22 28" aria-hidden="true"><path d="M11 1C5.5 1 1 5.4 1 10.9 1 18 11 27 11 27s10-9 10-16.1C21 5.4 16.5 1 11 1Z"/><circle cx="11" cy="10.8" r="3.8"/></svg><span>Đường tới quán</span></a></span><b>6:00 – 22:00 mỗi ngày</b><br><a class="tel" href="tel:+84775722586" aria-label="Gọi quán: 0775 722 586">0775 722 586</a><!-- lien-he --><span role="group" class="lien-he gon" aria-label="Nhắn cho quán"><a href="https://www.facebook.com/DoanPTC" target="_blank" rel="noopener noreferrer" aria-label="Facebook của quán"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M14 8.5V6.6c0-.9.5-1.4 1.6-1.4H17V2h-2.6C11.4 2 10 3.7 10 6.2v2.3H7.5V12H10v10h4V12h2.7l.5-3.5Z"/></svg></a><a href="https://zalo.me/0775722586" target="_blank" rel="noopener noreferrer" aria-label="Zalo của quán"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M12 3C6.5 3 2 6.7 2 11.3c0 2.6 1.4 4.9 3.7 6.4L5 21.5l4.2-2c.9.2 1.8.3 2.8.3 5.5 0 10-3.8 10-8.4S17.5 3 12 3Zm-3.6 4.8h7.2v1.5l-4.7 4.9h4.8v1.7H8.2v-1.5l4.7-4.9H8.4Z"/></svg></a><a href="https://www.tiktok.com/@yencafeday" target="_blank" rel="noopener noreferrer" aria-label="TikTok của quán"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M16.5 2h-3.4v13.3a2.7 2.7 0 1 1-2-2.6V9.2a6.2 6.2 0 1 0 5.4 6.1V8.6a7.6 7.6 0 0 0 4.3 1.3V6.5a4.3 4.3 0 0 1-4.3-4.5Z"/></svg></a></span><!-- /lien-he --></p>
       <p class="soft" id="soft">Ghé uống cà phê, trà<br>và ngồi nghỉ một chút.</p>
       <div class="ways">
-        <a class="cta" href="/choi/yen-universilly/">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4.8 1.8 9.4 12 14l10.2-4.6Z"/><path d="M6 11.6v4.6c0 1.5 2.7 2.9 6 2.9s6-1.4 6-2.9v-4.6"/><path d="M22.2 9.4v6.2"/></g></svg>
-          Tới Yên Universilly <i aria-hidden="true">→</i>
+        <a class="cta" href="/menu/">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h13v5a6 6 0 0 1-6 6h-1a6 6 0 0 1-6-6Z"/><path d="M17 10.5h1.5a2.5 2.5 0 0 1 0 5H16.800"/><path d="M8.5 3.5v2.5M12.5 3.5v2.5"/></g></svg>
+          Coi menu <i aria-hidden="true">→</i>
         </a>
-        <a class="play" href="/choi/chuyen-o-yen/">
+        <a class="play" href="/choi/">
           <svg viewBox="0 0 24 24" aria-hidden="true"><g transform="rotate(-8 12 12)"><rect x="3" y="3" width="18" height="18" rx="4.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M9.8 8.2v7.6l6.2-3.8Z" fill="currentColor" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></g></svg>
           Chuyện ở Yên
         </a>
@@ -228,6 +240,7 @@ h1{margin:0;font-family:var(--serif);font-weight:900;font-variation-settings:'op
   <div class="tape" aria-hidden="true"><div id="tape"></div></div>
 </div>
 
+<a class="down" href="#photos-title"><span>Kéo xuống coi quán</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16M5 13l7 7 7-7"/></svg></a>
 <section class="photos" aria-labelledby="photos-title">
   <h2 id="photos-title">Quán trông như vầy nè.</h2>
   <figure class="shot big">
@@ -266,6 +279,9 @@ h1{margin:0;font-family:var(--serif);font-weight:900;font-variation-settings:'op
   if (!still && matchMedia('(hover: hover) and (pointer: fine)').matches) { let tx = .35, ty = -.5, x = tx, y = ty, raf = 0;
     const step = () => { x += (tx - x) * .12; y += (ty - y) * .12; root.style.setProperty('--sx', x.toFixed(3)); root.style.setProperty('--sy', y.toFixed(3)); raf = Math.abs(tx - x) + Math.abs(ty - y) > .004 ? requestAnimationFrame(step) : 0; };
     addEventListener('pointermove', (e) => { tx = (e.clientX / innerWidth - .5) * 2; ty = (e.clientY / innerHeight - .5) * 2; if (!raf) raf = requestAnimationFrame(step); }, { passive: true }); }
+
+  // the way down shows only while the first photo is still below the screen; 80px of it is enough to see that there is more
+  if ('IntersectionObserver' in window) new IntersectionObserver(([e]) => $('.down').classList.toggle('on', !e.isIntersecting && e.boundingClientRect.top > 0), { rootMargin: '0px 0px -80px 0px' }).observe($('.shot'));
 
   // flick a letter
   document.querySelectorAll('.ch').forEach((c) => { const go = () => { if (still) return; c.classList.remove('flick'); void c.offsetWidth; c.classList.add('flick'); }; c.addEventListener('pointerenter', go); c.addEventListener('click', go); c.addEventListener('animationend', (e) => { if (e.animationName === 'flick') c.classList.remove('flick'); }); });

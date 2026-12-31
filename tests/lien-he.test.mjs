@@ -6,7 +6,7 @@ import { LINKS, contact, SHEET } from "../tools/lien-he.mjs";
 import { offline } from "../tools/offline.mjs";
 
 const root = new URL("../", import.meta.url), read = path => readFileSync(new URL(path, root), "utf8");
-const pages = ["index.html", "404.html", "soon/index.html", ...["choi", "nha-co-con"].flatMap(dir => readdirSync(new URL(dir + "/", root), { recursive: true }).filter(f => f.endsWith("index.html")).map(f => dir + "/" + f))]
+const pages = ["index.html", "404.html", "menu/index.html", "soon/index.html", ...["choi", "nha-co-con"].flatMap(dir => readdirSync(new URL(dir + "/", root), { recursive: true }).filter(f => f.endsWith("index.html")).map(f => dir + "/" + f))]
   .filter(path => !offline("/" + path.replace(/index\.html$/, "")) || path === "404.html")
   // the address of a single video only leads on to the page with all of them
   .filter(path => !read(path).includes('<script>location.replace("/choi/chuyen-o-yen/#'));

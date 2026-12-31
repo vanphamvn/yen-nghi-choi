@@ -72,8 +72,8 @@ test("the homepage links to the videos, and the invitation offers the play corne
   assert.equal(scene.match(/stamp: \{[^}]*no: '(\d+)'/)[1], "03", "it opens at scene 03");
   assert.ok(soon.includes("classList.toggle('play-corner-open', i >= playCornerStart)"), "it stays from there on");
   const home = read("index.html");
-  assert.match(home, /<a class="play" href="\/choi\/chuyen-o-yen\/">\s*<svg[^]*?<\/svg>\s*Chuyện ở Yên\s*<\/a>/, "the homepage links to the videos by their name");
-  assert.ok(!home.includes("Góc chơi") && !home.includes('href="/choi/"'), "the homepage does not name the play corner");
+  assert.match(home, /<a class="play" href="\/choi\/">\s*<svg[^]*?<\/svg>\s*Chuyện ở Yên\s*<\/a>/, "\"Chuyện ở Yên\" opens the play corner (owner, 2026-12-31)");
+  assert.ok(!home.includes("Góc chơi"), "the homepage does not name the play corner");
 });
 
 test("the cards do not move on hover: they would slip away from a pointer on their bottom edge and flicker", () => {
