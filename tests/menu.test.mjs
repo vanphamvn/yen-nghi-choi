@@ -9,7 +9,7 @@ const page = read("menu/index.html"), home = read("index.html");
 
 test("the menu is the list the owner confirmed, in the same groups", () => {
   const confirmed = JSON.parse(read("sop/checklist/nguyen-lieu/index.html").match(/const menu=(\[.*?\]);\n/s)[1]);
-  const shown = [...page.matchAll(/<h2[^>]*>([^<]+)<\/h2>([^]*?)<\/section>/g)].map(([, name, list]) => [name, [...list.matchAll(/<span>([^<]+)<\/span><\/li>/g)].map((m) => m[1])]);
+  const shown = [...page.matchAll(/<h2[^>]*>([^<]+)<\/h2>([^]*?)<\/section>/g)].map(([, name, list]) => [name, [...list.matchAll(/<span>([^<]+)<\/span><\/button>/g)].map((m) => m[1])]);
   assert.deepEqual(shown, confirmed);
   assert.deepEqual(NAMES, confirmed);
   assert.equal(render(page), page, "run node tools/menu.mjs");
@@ -25,7 +25,18 @@ test("hours, directions and phone are the homepage's", () => {
 
 // owner, 2026-12-31
 test("the menu has a drawn glass for every drink, and no buttons for the season or the music", () => {
-  assert.equal(page.match(/<li><svg /g).length, page.match(/<li>/g).length);
+  assert.equal(page.match(/<li><button type="button" class="mon"><svg /g).length, page.match(/<li>/g).length);
   assert.match(page, /<script src="\/season\/season\.js" data-buttons="none">/);
   assert.match(read("season/music.js"), /const ours = [^\n]*\|menu\)/);
+});
+
+// owner, 2026-12-31: the owner checked every line
+test("every drink has its line in the page, and a page without scripts shows them", () => {
+  const lines = [...page.matchAll(/<p class="cau" hidden>([^<]+)<\/p><\/li>/g)].map((m) => m[1]);
+  assert.equal(lines.length, page.match(/<li>/g).length);
+  assert.equal(new Set(lines).size, lines.length);
+  for (const line of lines) assert.doesNotMatch(line, /dị ứng|chữa|trị bệnh|giảm cân|sức khỏe|tốt cho/i, "no health claims: " + line);
+  for (const drink of ["Trà thạch đào macchiato", "Oreo đá xay"]) assert.match(page.slice(page.indexOf(`<span>${drink}</span>`)).match(/hidden>([^<]+)</)[1], /Không có cà phê\./);
+  assert.match(page, /<noscript><style>\.cau\{display:block!important\}/);
+  assert.doesNotMatch(read("menu/menu.js"), /localStorage|sessionStorage|fetch\(|cookie/);
 });
