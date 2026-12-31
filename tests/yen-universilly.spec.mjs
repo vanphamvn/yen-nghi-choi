@@ -80,6 +80,21 @@ test("the keyboard opens a lecture", async ({ page }) => {
   await expect(page).toHaveURL(/#eng102$/);
 });
 
+for (const [width, height] of [[390, 844], [768, 1024], [1440, 900]]) test(`${width}x${height}: a lecture opened low on the screen comes to the top of it`, async ({ page }) => {
+  await page.setViewportSize({ width, height });
+  await page.goto(PAGE);
+  await page.evaluate(() => document.fonts.ready);
+  for (const id of ["eng102", "eng103", "eng104", "eng105", "phi102", "sci102"]) { // each opens while the one before is open
+    const summary = page.locator(`#${id} summary`);
+    await summary.evaluate(n => scrollTo({ top: scrollY + n.getBoundingClientRect().top - innerHeight * .7, behavior: "instant" }));
+    await summary.click({ position: { x: 40, y: 40 } });
+    await expect(open(page)).toHaveAttribute("id", id);
+    const top = () => page.locator("#" + id).evaluate(n => n.getBoundingClientRect().top);
+    await expect.poll(top, id).toBeGreaterThanOrEqual(0);
+    await expect.poll(top, id).toBeLessThan(60);
+  }
+});
+
 test("without scripts every lecture still opens, and no button is dead", async ({ browser, baseURL }) => {
   const context = await browser.newContext({ javaScriptEnabled: false });
   const page = await context.newPage();
