@@ -50,9 +50,11 @@ for (const link of document.querySelectorAll(".ke")) link.addEventListener("clic
 });
 for (const lecture of lectures) lecture.addEventListener("toggle", () => {
   // opened or closed by hand: the address follows, so it can be sent to a friend
-  if (lecture.open && asked() !== lecture) history.replaceState(null, "", "#" + lecture.id);
+  const byHand = asked() !== lecture;
+  if (lecture.open && byHand) history.replaceState(null, "", "#" + lecture.id);
   else if (!lecture.open && asked() === lecture) history.replaceState(null, "", location.pathname);
-  if (lecture.open && lecture.getBoundingClientRect().top < 0) lecture.scrollIntoView({ block: "start" });
+  // an open flyer takes a whole row, so it moves away from the finger, often below the screen: the page goes to it
+  if (lecture.open && (byHand || lecture.getBoundingClientRect().top < 0)) lecture.scrollIntoView({ block: "start" });
 });
 const films = [...document.querySelectorAll("video")], trailer = [...document.querySelectorAll(".phim video")];
 for (const film of films) {
