@@ -20,10 +20,9 @@ const cream = (y, h, fill = "#fff3dd") => `<path d="M15 ${y}H85V${y + h}Q74 ${y 
 const dome = (fill) => `<path d="M25 37C22 24 33 22 35 18C39 8 48 13 51 6C55 12 63 10 65 18C68 23 78 24 75 37Z" fill="${fill}"/><path d="M33 29Q50 36 67 27M40 18Q50 24 61 17" fill="none" stroke="#000" stroke-opacity=".1" stroke-width="2.4" stroke-linecap="round"/>`;
 const steam = `<g class="steam" fill="none" stroke="#8d8f8b" stroke-opacity=".5" stroke-width="3" stroke-linecap="round"><path d="M38 54Q31 45 38 37T38 20"/><path d="M53 50Q46 41 53 33T53 14"/></g>`;
 
-// ── the three shapes: [outline, y of the drink's surface]
+// ── the two shapes: [outline, y of the drink's surface]
 const SHAPES = {
   ly: ["M22 28H78L70.5 142Q70 147 65 147H35Q30 147 29.5 142Z", 36],
-  hu: ["M20 66H80Q82 66 81.5 70L74 138Q73 147 64 147H36Q27 147 26 138L18.5 70Q18 66 20 66Z", 74],
   tach: ["M18 70H72V128Q72 147 54 147H36Q18 147 18 128Z", 78],
 };
 
@@ -32,7 +31,7 @@ const MENU = [
   ["Cà phê pha máy", [
     ["Cà phê đen (nóng/đá)", { mix: [[0, "#6b3719"], [8, "#3a1c0e"], [100, "#1e0e07"]], inside: ice(.42) }],
     ["Cà phê sữa (nóng/đá)", { mix: [[0, "#5a2e17"], [45, "#8a5029"], [74, "#b5794a"], [80, "#f0dcb8"], [100, "#f5e6c8"]], inside: ice(.5) }],
-    ["Cà phê muối", { mix: [[0, "#4a2311"], [100, "#1e0e07"]], inside: cream(30, 30) + `<g fill="#b98d5a">${dots([[34, 40], [45, 37], [56, 41], [66, 38], [50, 44]], 1.1, "#b98d5a")}</g>` }],
+    ["Cà phê muối", { mix: [[0, "#4a2311"], [62, "#5a2e17"], [80, "#a56b3e"], [86, "#f0dcb8"], [100, "#f5e6c8"]], inside: cream(30, 30) + `<g fill="#b98d5a">${dots([[34, 40], [45, 37], [56, 41], [66, 38], [50, 44]], 1.1, "#b98d5a")}</g>` }],
     ["Bạc xỉu", { mix: [[0, "#7b4523"], [20, "#a56b3e"], [38, "#e3c7a0"], [100, "#f7ead2"]], inside: ice(.6) }],
   ]],
   ["Cà phê ủ lạnh", [
@@ -45,18 +44,19 @@ const MENU = [
     ["Trà ổi hồng chanh dây", { mix: [[0, "#ef6f78"], [58, "#f58d86"], [82, "#f6b23c"], [100, "#f3a11d"]], inside: ice(.55) + dots([[37, 124], [46, 132], [55, 126], [63, 134], [41, 138], [58, 140]], 2.2, "#2b1d1a") }],
     ["Trà đào", { mix: [[0, "#cf6f2b"], [100, "#eda24c"]], inside: ice(.5) + peach(43, 118, -14) + peach(56, 132, 16), over: peach(66, 27, 24) }],
     ["Trà đào cam sả", { mix: [[0, "#dd7424"], [100, "#f3a83f"]], inside: ice(.5) + peach(45, 126, 10), behind: stick(42, -9, "#d5dc93", "#9caf55", 7), over: wheel(75, 31, 16, ...ORANGE) }],
-    ["Trà ô long sen vàng", { mix: [[0, "#c88a25"], [100, "#e2b04a"]], inside: ice(.5) + `<g stroke="#cdb37c">${dots([[37, 136], [48, 139], [60, 135], [43, 126], [55, 127], [64, 124]], 6, "#f7e8c0")}</g>` }],
-    ["Trà thạch đào macchiato", { mix: [[0, "#b9602a"], [100, "#e39245"]], inside: cubes(JELLY, "#ffb46b") + cream(30, 26) }],
+    ["Trà ô long sen vàng", { mix: [[0, "#c88a25"], [100, "#e2b04a"]], inside: ice(.5) + cream(30, 22) + `<g stroke="#cdb37c">${dots([[37, 136], [48, 139], [60, 135], [43, 126], [55, 127], [64, 124]], 6, "#f7e8c0")}</g>` }],
+    ["Trà thạch đào macchiato", { mix: [[0, "#b9602a"], [100, "#e39245"]], inside: cubes(JELLY, "#ffb46b") + cream(30, 26, "#ffdcb4") }],
     ["Trà kim quất thạch nhài", { mix: [[0, "#dcb93b"], [100, "#eedd86"]], inside: ice(.6) + cubes(JELLY, "#fbf8df") + wheel(39, 100, 9, ...TAC) + wheel(60, 96, 9, ...TAC), over: wheel(73, 28, 11, ...TAC) }],
   ]],
   ["Matcha", [
     ["Matcha latte", { mix: [[0, "#6c9440"], [34, "#86aa52"], [58, "#dfe5bd"], [100, "#fbf7e8"]], inside: ice(.6) }],
-    ["Matcha oreo", { mix: [[0, "#6c9440"], [34, "#86aa52"], [58, "#dfe5bd"], [100, "#fbf7e8"]], inside: ice(.5) + crumbs(26, 60, 142, 11), over: cookie(68, 27, 14) }],
+    ["Matcha oreo", { mix: [[0, "#6c9440"], [34, "#86aa52"], [58, "#dfe5bd"], [100, "#fbf7e8"]], inside: ice(.5) + crumbs(26, 60, 142, 11) + crumbs(34, 34, 44, 23) }],
   ]],
+  // a drink with ice; the fruit is jam, so nothing fresh on top
   ["Sữa chua", [
-    ["Sữa chua việt quất", { shape: "hu", mix: [[0, "#fdf9f1"], [52, "#f6eef0"], [76, "#8a6aa8"], [100, "#4d3a78"]], over: dots([[38, 71], [52, 68], [64, 72], [46, 61], [58, 60]], 7, "#3e3f77", ` stroke="#6d70ad" stroke-width="1.4"`) }],
-    ["Sữa chua xoài", { shape: "hu", mix: [[0, "#fdf9f1"], [52, "#fdf0d2"], [76, "#f9b930"], [100, "#f29b13"]], over: cubes([[36, 68, 14], [50, 66, -12], [64, 69, 24], [44, 57, 32], [57, 56, 4]], "#f7a81d", 13) }],
-    ["Sữa chua dâu", { shape: "hu", mix: [[0, "#fdf9f1"], [52, "#fbe5e3"], [76, "#e5525c"], [100, "#c22a3c"]], over: [[37, 64, -16], [62, 65, 18], [50, 57, 0]].map(([x, y, a]) => `<g transform="translate(${x} ${y}) rotate(${a})"><path d="M-10-5Q0-12 10-5Q11 5 0 14Q-11 5-10-5Z" fill="#d42a3a"/><path d="M-8-6L-3-8L0-13L3-8L8-6L0-3Z" fill="#5f8a35"/>${dots([[-4, 1], [4, 1], [0, 6]], 1, "#ffd9a0")}</g>`).join("") }],
+    ["Sữa chua việt quất", { mix: [[0, "#fdf9f1"], [50, "#f3e9f0"], [78, "#8a6aa8"], [100, "#4d3a78"]], inside: ice(.9) + dots([[37, 132], [47, 138], [57, 131], [64, 138], [43, 121], [60, 119]], 4.5, "#3e3f77", ` stroke="#6d70ad"`), behind: straw(9) }],
+    ["Sữa chua xoài", { mix: [[0, "#fdf9f1"], [50, "#fdf0d2"], [78, "#f9b930"], [100, "#f29b13"]], inside: ice(.9) + cubes([[38, 133, 14], [50, 138, -12], [61, 131, 24], [45, 121, 32], [58, 118, 4]], "#f08c12", 9), behind: straw(9) }],
+    ["Sữa chua dâu", { mix: [[0, "#fdf9f1"], [50, "#fbe5e3"], [78, "#e5525c"], [100, "#c22a3c"]], inside: ice(.9) + [[38, 131, -16], [51, 136, 10], [62, 128, 24], [46, 119, 0]].map(([x, y, a]) => `<path transform="translate(${x} ${y}) rotate(${a})" d="M-6-3Q0-7 6-3Q7 3 0 8Q-7 3-6-3Z" fill="#a81f30" stroke="#ef8a90"/>`).join(""), behind: straw(9) }],
   ]],
   ["Món nóng", [
     ["Trà gừng", { shape: "tach", mix: [[0, "#cf8a25"], [100, "#e9b54c"]], inside: `<g fill="#f3dc9a" stroke="#c79a48" stroke-width="1.5"><ellipse cx="36" cy="124" rx="11" ry="8" transform="rotate(-12 36 124)"/><ellipse cx="54" cy="132" rx="10" ry="7" transform="rotate(16 54 132)"/></g>` }],
@@ -79,7 +79,7 @@ const glass = ({ shape = "ly", mix, inside = "", over = "", behind = "" }, id) =
     + (hot ? steam : "") + behind
     + (hot ? `<path d="M72 88H80Q90 88 90 104T76 122H71" fill="none" stroke="#b9c3c2" stroke-width="6" stroke-linecap="round"/><path d="M72 88H80Q90 88 90 104T76 122H71" fill="none" stroke="#f4f7f5" stroke-width="2.4" stroke-linecap="round"/>` : "")
     + `<path d="${edge}" fill="#fff" fill-opacity=".55"/><g clip-path="url(#trong-${shape})"><rect y="${top}" width="100" height="${150 - top}" fill="url(#${id})"/>${inside}<path d="M0 142H100V150H0Z" fill="#fff" fill-opacity=".35"/></g>`
-    + `<path d="${edge}" fill="none" stroke="#8f9c9b" stroke-width="1.8"/><path d="${{ ly: "M30 40L35.5 126", hu: "M27 80L32 130", tach: "M25 84V124" }[shape]}" stroke="#fff" stroke-opacity=".7" stroke-width="3.4" stroke-linecap="round"/>`
+    + `<path d="${edge}" fill="none" stroke="#8f9c9b" stroke-width="1.8"/><path d="${{ ly: "M30 40L35.5 126", tach: "M25 84V124" }[shape]}" stroke="#fff" stroke-opacity=".7" stroke-width="3.4" stroke-linecap="round"/>`
     + over + "</svg>";
 };
 
