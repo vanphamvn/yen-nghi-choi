@@ -24,8 +24,10 @@ test("hours, directions and phone are the homepage's", () => {
 });
 
 // owner, 2026-12-31
-test("the menu has a drawn glass for every drink, and no buttons for the season or the music", () => {
-  assert.equal(page.match(/<li><button type="button" class="mon"><svg /g).length, page.match(/<li>/g).length);
+test("the menu has no drink illustrations or season or music buttons", () => {
+  assert.equal(page.match(/<li><button type="button" class="mon"><span>/g).length, page.match(/<li>/g).length);
+  assert.doesNotMatch(page, /class="khuon"|class="hinh"|class="mon"><svg/);
+  assert.doesNotMatch(read("menu/menu.js"), /cloneNode|\.hinh/);
   assert.match(page, /<script src="\/season\/season\.js" data-buttons="none">/);
   assert.match(read("season/music.js"), /const ours = [^\n]*\|menu\)/);
 });
